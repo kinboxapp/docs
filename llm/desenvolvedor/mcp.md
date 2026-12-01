@@ -8,8 +8,13 @@ fontes:
   - KIN-7851
   - KIN-7898
   - KIN-7903
+  - KIN-7924
   - kinboxapp/kinbox-api-v2#561
   - kinboxapp/kinbox-api-v2#563
+  - kinboxapp/kinbox-api-v2#591
+  - kinboxapp/kinbox-api-v2#601
+  - kinboxapp/kinbox-api-v2#612
+  - kinboxapp/kinbox-landing#33
   - api:src/modules/mcp/mcp-server.factory.ts
   - api:src/modules/mcp/mcp-rate-limit.service.ts
   - api:src/modules/mcp/mcp-auth.service.ts
@@ -24,7 +29,7 @@ codigo:
   - api:src/modules/mcp/**
   - api:src/shared/auth/operator-access.ts
   - api:src/shared/auth/partner-access.service.ts
-verificado_em: 2026-11-26
+verificado_em: 2026-11-30
 ---
 
 Referência técnica do MCP da Kinbox, complementando [Conectar o Claude, o ChatGPT e outros agentes de IA (MCP)](/docs/desenvolvedor/mcp).
@@ -35,7 +40,7 @@ Referência técnica do MCP da Kinbox, complementando [Conectar o Claude, o Chat
 - **Acesso à tela MCP:** **Configurações** → **Integrações** → **MCP** exige a permissão **Integrações** ou ser proprietário do workspace (veja [Referência de permissões](/docs/administracao/referencia-de-permissoes)).
 - **Aplicativos com passo a passo na tela:** **Claude** (inclui o comando do Claude Code), **ChatGPT**, **Codex** e **Cursor**, todos por OAuth; a aba **Outros** traz a configuração JSON para qualquer aplicativo com servidor MCP, por OAuth ou, sem OAuth, com um token de API no cabeçalho `Authorization: Bearer kb_live_<seu_token>` (veja [Criar um token de API](/docs/desenvolvedor/tokens-de-api)). Passos em [Conectar o Claude, o ChatGPT e outros agentes de IA (MCP)](/docs/desenvolvedor/mcp).
 - **Rótulo da permissão de parceiro:** em **Conexões ativas**, a permissão de parceiro aparece com o rótulo `partner` (sem tradução).
-- **OAuth × token de API:** conexões OAuth valem para o **workspace aberto no navegador** na hora de autorizar e aparecem em **Conexões ativas** (a lista mostra todas as conexões OAuth do workspace). Conexões feitas por token de API não aparecem em **Conexões ativas** — para encerrá-las, revogue o token em **API Tokens**.
+- **OAuth × token de API:** conexões OAuth valem para o **workspace aberto no navegador** na hora de autorizar e aparecem em **Conexões ativas** (a lista mostra todas as conexões OAuth do workspace). Claude, ChatGPT, Claude Code e Codex podem se identificar por uma URL pública, e Claude Code e Codex usam retorno em `localhost` com qualquer porta (sem ação do cliente). Conexões feitas por token de API não aparecem em **Conexões ativas** — para encerrá-las, revogue o token em **API Tokens**.
 - **Papel de quem autoriza:** no workspace da conexão, a IA age com o papel de quem autorizou a conexão (ou de quem criou o token de API). Nos workspaces clientes de um parceiro, vale a regra da seção Parceiros.
 
 ## Permissões da conexão
@@ -92,6 +97,7 @@ Em todos, vale também o papel de quem autorizou: sem a permissão do papel, a c
 ## Confirmação e o que a IA não faz
 
 - **Ações irreversíveis:** exigem confirmação explícita do usuário; sem confirmação a chamada é recusada com `CONFIRMATION_REQUIRED`. Lista: apagar mensagem (`messages_send`); excluir contato e organização (`contacts_write`); excluir negociação, produto e funil (`deals_write`); excluir campanha (`campaigns_write`); excluir tarefa (`tasks_write`); excluir tag, frase rápida, grupo e horário de atendimento (`settings_write`); desativar e remover membro, excluir papel e regra de atribuição (`team_write`).
+- **Aviso ao aplicativo de IA:** toda ferramenta de escrita que altera ou apaga dados (inclusive ferramentas que misturam ações comuns e de exclusão) é anunciada como podendo alterar dados, então o Claude e o ChatGPT podem pedir confirmação antes de executar, mesmo em ações comuns. Isso é separado do `CONFIRMATION_REQUIRED`, que é da Kinbox (as duas confirmações coexistem). As ferramentas que alcançam pessoas fora do workspace — envio e agendamento de mensagens (`messages_send`, `conversations_write`), início de bot (`conversations_write`), campanhas (`campaigns_write`) e convite de membro (`team_write`) — são anunciadas como alcançando terceiros.
 - **Assinatura:** `billing_read` é somente leitura; o MCP não cancela nem troca o plano.
 - **Conversas antigas:** não envia mensagens em conversas resolvidas há mais de 30 dias (`"Conversa resolvida há mais de 30 dias. Envio bloqueado por política do MCP."`).
 - **WhatsApp oficial:** fora da [janela de 24 horas](/docs/canais/whatsapp/whatsapp-cloud-api/janela-de-24-horas), envia apenas template aprovado.
@@ -155,7 +161,7 @@ Se o workspace cliente desativar **Permitir que o parceiro veja as conversas** (
 
 ## Privacidade
 
-Os dados que o assistente lê pelo MCP (conversas, mensagens, contatos, negociações e o que mais as permissões liberarem) são enviados ao provedor do aplicativo de IA conectado e seguem a política de privacidade desse provedor. Na Kinbox, o tratamento dos dados segue a [Política de Privacidade](https://www.kinbox.com.br/privacy/) e os [Termos de Uso](https://www.kinbox.com.br/terms/). Para cortar o acesso, revogue a conexão em **Conexões ativas** (OAuth) ou o token em **API Tokens**.
+Os dados que o assistente lê pelo MCP (conversas, mensagens, contatos, negociações e o que mais as permissões liberarem) são enviados ao provedor do aplicativo de IA conectado e seguem a política de privacidade desse provedor. Na Kinbox, o tratamento dos dados segue a [Política de Privacidade](https://www.kinbox.com.br/privacy/) (seção 21, "Conectores de assistentes de IA (MCP)") e os [Termos de Uso](https://www.kinbox.com.br/terms/) (seção 19, "Conectores de assistentes de IA"). Para cortar o acesso, revogue a conexão em **Conexões ativas** (OAuth) ou o token em **API Tokens**.
 
 ## Auditoria
 

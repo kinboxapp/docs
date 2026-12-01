@@ -8,8 +8,13 @@ fontes:
   - KIN-7851
   - KIN-7898
   - KIN-7903
+  - KIN-7924
   - kinboxapp/kinbox-api-v2#561
   - kinboxapp/kinbox-api-v2#563
+  - kinboxapp/kinbox-api-v2#591
+  - kinboxapp/kinbox-api-v2#601
+  - kinboxapp/kinbox-api-v2#612
+  - kinboxapp/kinbox-landing#33
   - web:src/pages/settings/mcp/index.tsx
   - web:src/pages/oauth/McpConsent.tsx
   - api:src/modules/mcp/oauth/mcp-oauth.service.ts
@@ -21,7 +26,7 @@ codigo:
   - web:src/pages/oauth/McpConsent.tsx
   - api:src/modules/mcp/**
   - api:src/modules/api-tokens/api-token-scopes.ts
-verificado_em: 2026-11-26
+verificado_em: 2026-11-30
 ---
 
 Com o MCP, você liga o Claude, o ChatGPT e outros assistentes de IA ao seu workspace. Você escolhe as permissões ao conectar e pode revogar quando quiser.
@@ -166,7 +171,7 @@ A IA só enxerga as ferramentas das permissões que você marcou, e cada ação 
 - **Enviar mensagens aos seus clientes:** responder e iniciar conversas.
 - **Alterar e Enviar juntas** (as duas permissões): iniciar bot numa conversa, agendar ou editar mensagens agendadas, criar campanhas (WhatsApp por QR Code ou SMS), editar a mensagem ou retomar campanhas, e criar, ligar ou editar bots, agentes, cenários ou automações que podem rodar. Rascunhos e desligar pedem só **Alterar**.
 
-Ações que não têm volta (como excluir ou remover algo) só acontecem depois que a IA confirma com você. A IA não cancela nem troca o plano, não envia mensagens em conversas resolvidas há mais de 30 dias e, no WhatsApp oficial fora da [janela de 24 horas](/docs/canais/whatsapp/whatsapp-cloud-api/janela-de-24-horas), envia apenas templates aprovados. Há também limites de uso para chamadas e envios.
+Ações que não têm volta (como excluir ou remover algo) só acontecem depois que a IA confirma com você. Nas ferramentas que alteram dados, o Claude e o ChatGPT também podem pedir a sua confirmação antes de executar, conforme as regras de cada aplicativo. A IA não cancela nem troca o plano, não envia mensagens em conversas resolvidas há mais de 30 dias e, no WhatsApp oficial fora da [janela de 24 horas](/docs/canais/whatsapp/whatsapp-cloud-api/janela-de-24-horas), envia apenas templates aprovados. Há também limites de uso para chamadas e envios.
 
 ## Exemplos de pedidos
 
@@ -206,7 +211,7 @@ Cada chamada bem-sucedida da IA pelo MCP fica registrada em **Configurações** 
 
 O que o assistente lê no workspace pelo MCP (conversas, contatos, negociações e o que mais as permissões liberarem) é enviado ao provedor do aplicativo de IA que você conectou e segue a política de privacidade desse provedor. Confira essa política antes de conectar.
 
-Na Kinbox, o tratamento dos dados segue a [Política de Privacidade](https://www.kinbox.com.br/privacy/) e os [Termos de Uso](https://www.kinbox.com.br/terms/). Para cortar o acesso do aplicativo, revogue a conexão em **Conexões ativas**.
+Na Kinbox, o tratamento dos dados segue a [Política de Privacidade](https://www.kinbox.com.br/privacy/) (seção 21, "Conectores de assistentes de IA (MCP)") e os [Termos de Uso](https://www.kinbox.com.br/terms/) (seção 19, "Conectores de assistentes de IA"). Para cortar o acesso do aplicativo, revogue a conexão em **Conexões ativas**.
 
 ## Problemas comuns
 
