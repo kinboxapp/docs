@@ -1,7 +1,7 @@
 ---
 title: Exportar relatórios e quem pode ver cada um
 description: Quem pode ver cada relatório da Kinbox, o que fazem as restrições de relatório do papel e onde exportar cada relatório em CSV ou Excel.
-keywords: [permissões de relatórios, gerenciar relatórios, restringir relatórios, não pode exportar relatórios, exportar relatório, csv, excel, planilha, baixar relatório, quem vê os relatórios, visibilidade do dashboard, papéis]
+keywords: [permissões de relatórios, gerenciar relatórios, restringir relatórios, não pode exportar relatórios, exportar relatório, csv, excel, planilha, baixar relatório, quem vê os relatórios, visibilidade do dashboard, papéis, exportação demora, erro ao exportar os dados, exportando]
 publico: humano
 tipo: referencia
 fontes:
@@ -10,6 +10,7 @@ fontes:
   - web:src/pages/reports/useReports.tsx
   - web:src/pages/reports/ReportOverview/IndividualSummaries.tsx
   - api:src/modules/dashboards/dashboards.controller.ts
+  - lacuna suporte-08-03
 codigo:
   - web:src/pages/settings/roles/permissionSections.tsx
   - web:src/pages/reports/**
@@ -68,5 +69,12 @@ Todo relatório com exportação oferece **CSV (.csv)** e **Excel (.xlsx)**, ger
 | [**Ligações**](/docs/relatorios/ligacoes) | **...** → **Exportar** | As ligações do período e da origem escolhida. |
 
 **Relatórios sem opção de exportar:** [**Visão geral**](/docs/relatorios/visao-geral) (exporte pela lista **Ver sessões** dela), [**Atendimento ao vivo**](/docs/relatorios/ao-vivo), [**Vendas ao vivo**](/docs/relatorios/ao-vivo), [**Dashboards**](/docs/relatorios/dashboard) e [**Marketing**](/docs/marketing/relatorios-de-marketing).
+
+### Se a exportação demorar ou der erro
+
+- **Por que demora:** o arquivo é montado na tela do navegador em páginas de **400** registros, com pausa de **1 segundo** entre uma página e a próxima. Períodos longos e filtros com muitos registros levam mais tempo.
+- **Acompanhe o progresso:** durante a busca aparece o aviso **Exportando... N%**. Mantenha a página aberta até o download começar.
+- **Reduza período ou filtros:** intervalos menores e mais filtros diminuem o número de páginas buscadas. Na lista **Ver sessões**, esconder colunas em **Colunas** não acelera a exportação, porque todas as sessões do filtro continuam sendo buscadas.
+- **Erro "Ocorreu um erro ao exportar os dados":** uma das páginas falhou — tente novamente com um período menor. Em **Ver sessões**, a exportação é cancelada e nenhum arquivo é baixado; já na exportação de negociações do funil (**⋯** → **Exportar**), a tela pode baixar um arquivo sem registros depois desse erro. Confira se o arquivo tem registros antes de usá-lo.
 
 Veja também os guias de [Criar dashboards](/docs/relatorios/dashboard), [Relatório de saldo](/docs/relatorios/saldo), [Relatório de ligações](/docs/relatorios/ligacoes), [Relatório do copiloto](/docs/relatorios/copiloto) e a [Referência de permissões](/docs/administracao/referencia-de-permissoes).
