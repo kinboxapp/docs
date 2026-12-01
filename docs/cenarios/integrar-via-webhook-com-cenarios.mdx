@@ -1,10 +1,11 @@
 ---
 title: "Receber dados de um formulário ou outro sistema por webhook"
 description: Como usar o gatilho Webhook recebido para que um formulário, loja ou ERP envie dados à Kinbox e o cenário crie ou atualize contatos e negócios.
-keywords: [webhook, receber webhook, webhook de entrada, integrar formulário, enviar lead para kinbox, endereço do webhook, determinar estrutura, webhook recebido, integração via webhook, formulário do site, leads do site, formulário de contato, criar contato pelo formulário]
+keywords: [webhook, receber webhook, webhook de entrada, integrar formulário, enviar lead para kinbox, endereço do webhook, determinar estrutura, webhook recebido, integração via webhook, formulário do site, leads do site, formulário de contato, criar contato pelo formulário, lead ads, formulário facebook, planilha google, apps script, google sheets]
 publico: humano
 tipo: guia
 fontes:
+  - lacuna suporte-05-17
   - web:src/pages/settings/workflows/actions/trigger/editable-triggers/EditWebhookReceived.tsx
   - web:src/pages/settings/workflows/actions/trigger/editable-triggers/DetermineStructureWebhookModal.tsx
   - web:src/pages/settings/workflows/workflow.defs.tsx
@@ -97,6 +98,18 @@ curl -X POST "SEU_ENDERECO_DO_WEBHOOK" \
   -H "Content-Type: application/json" \
   -d '{"nome": "Cliente Exemplo", "telefone": "5511900000001", "email": "cliente@example.com", "origem": "site"}'
 ```
+
+## Receber leads de formulários e planilhas
+
+Os cenários da Kinbox não possuem gatilho nativo para formulários da Meta (Lead Ads) nem para planilhas do Google — os gatilhos nativos são **Webhook recebido**, **Mensagem de campanha enviada**, **Nova Sessão** e **Agendamento cíclico**.
+
+Para receber leads dessas fontes:
+
+- Configure a planilha ou uma ferramenta externa (ou um script próprio) para enviar cada novo lead em JSON ao **Endereço Url** do gatilho **Webhook recebido**.
+- Determine a estrutura com uma amostra e mapeie os campos recebidos em `{...}` (`$.campo do Webhook`).
+- Monte **um passo por ação** — por exemplo, **Criar contato** e depois **Criar negócio** (**Criar negócio** nunca deduplica e exige nome do negócio ou contato; **Buscar negócio** exige ID, contato ou conversa).
+- Mantenha o cenário **ligado e publicado** (quando publicado, o endereço responde `success: true`).
+- **Lead sem telefone:** **Criar contato** cria o contato sem telefone; **Buscar contato** falha se ID, celular e e-mail vierem todos vazios; **Criar conversa** segue por **Em caso de falha** (ou falha a execução se essa saída não estiver ligada). Para evitar duplicar contatos com telefone, envie o número apenas com dígitos (sem `+`).
 
 ## Cuidados
 

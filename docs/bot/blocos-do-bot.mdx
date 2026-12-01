@@ -1,10 +1,14 @@
 ---
 title: Blocos do bot
 description: O que faz cada bloco do bot da Kinbox (Mensagem, Menu, Entrada de dados, Decisão, Agente de IA, Integração, Fim do bot e os demais) e quais saídas cada um tem.
-keywords: [blocos do bot, mensagem, menu, entrada de dados, decisão, palavra-chave, agente de ia no bot, esperar um tempo, fim do bot, notificar, split, ação de crm, atendimento, pendência, definir campo, adicionar tag, mídia, chatbot, menu automático, menu de opções, atendimento automático]
+keywords: [blocos do bot, mensagem, menu, entrada de dados, decisão, palavra-chave, agente de ia no bot, esperar um tempo, fim do bot, notificar, split, ação de crm, atendimento, pendência, definir campo, adicionar tag, mídia, chatbot, menu automático, menu de opções, atendimento automático, botão no menu, lista de opções, menu instagram, notificar vários e-mails, divisão de leads, teste a/b, variações de mensagem, dividir fluxo, sorteio]
 publico: humano
 tipo: referencia
 fontes:
+  - lacuna suporte-05-23
+  - lacuna suporte-05-34
+  - lacuna suporte-05-39
+  - lacuna suporte-05-53
   - web:src/pages/settings/bot/panels/MidLeftPanel.tsx
   - web:src/pages/settings/bot/drawers/EditNodeMenuDrawer.tsx
   - web:src/pages/settings/bot/drawers/EditNodeLLMDrawer.tsx
@@ -90,11 +94,21 @@ Este bloco não tem tempo limite próprio: para encerrar quando o contato não r
 
 Configure **Texto**, a lista de **Opções** (valor e **Nome da opção**) e **Mensagem se resposta for inválida:**. O contato pode responder pelo número ou pelo nome da opção (sem diferença entre maiúsculas e minúsculas).
 
-- **Como as opções aparecem:**
-  - **WhatsApp oficial:** com até 3 opções e todos os nomes com até 20 caracteres, aparecem como botões; com mais opções ou com algum nome maior, aparecem como lista.
-  - **Chat do site (widget):** as opções aparecem como botões clicáveis enquanto o menu for a última mensagem da conversa; o texto também traz as opções numeradas (veja [Instalar o chat no seu site](/docs/canais/widget)).
-  - **WhatsApp por QR Code:** as opções vão como texto, uma por linha (veja [O que funciona no WhatsApp por QR Code](/docs/canais/whatsapp/whatsapp-app/o-que-funciona)).
-  - **Esconder opções** envia apenas o **Texto**, sem lista e sem botões.
+Quando o contato envia algo fora das opções, o bot manda apenas o texto de **Mensagem se resposta for inválida:** (ou `"Opção inválida, por favor tente novamente"`, se vazio) e aguarda a próxima mensagem — ele não reenvia o menu (para repetir as opções, escreva-as no próprio aviso). Após 15 respostas inválidas seguidas (contador fixo compartilhado com **Entrada de dados**), o bot encerra e deixa a conversa aberta.
+
+#### Como o menu aparece em cada canal
+
+Cada canal exibe as opções do **Menu** de uma forma (com **Esconder opções** ligado, o bot envia apenas o **Texto**, sem lista e sem botões):
+
+| Canal | Como as opções aparecem |
+| --- | --- |
+| **WhatsApp oficial** | Até 3 opções com nomes de até 20 caracteres viram botões; com mais de 3 opções ou com algum nome acima de 20 caracteres, viram lista com o botão **Opções**. |
+| **WhatsApp por QR Code** | Sempre texto numerado, uma opção por linha (veja [O que funciona no WhatsApp por QR Code](/docs/canais/whatsapp/whatsapp-app/o-que-funciona)). |
+| **Instagram e Facebook** | Texto numerado, sem botões clicáveis; o contato responde com o número ou o nome da opção. |
+| **Chat do site (widget)** | Texto numerado e botões clicáveis na tela enquanto o menu for a última mensagem da conversa (veja [Instalar o chat no seu site](/docs/canais/widget)). |
+
+Não existe texto diferente por canal dentro do mesmo **Menu**: para mandar textos diferentes em cada canal, use **Canais que atende** nas configurações e crie um bot separado por canal.
+
 - **Recursos extras:**
   - **Validar similaridade** aceita respostas parecidas com uma opção.
   - **Esperar tempo** cria uma saída extra se o contato não responder no prazo (até 7 dias).
@@ -147,7 +161,9 @@ Encerra o fluxo no ponto escolhido (você pode usar mais de um bloco **Fim do bo
 
 ### Notificar
 
-Envia uma mensagem por um canal escolhido em **Do canal**, para o contato da conversa ou para outra pessoa. Casos comuns:
+Envia uma mensagem por um canal escolhido em **Do canal**, para o contato da conversa ou para outra pessoa. **Do canal** lista canais de WhatsApp, SMS e e-mail do workspace (além do e-mail de envio da Kinbox), sem exigir que seja o mesmo canal atendido pelo bot; no WhatsApp oficial, **Para celular** é opcional (em branco envia para o contato da conversa) e o envio exige um template aprovado, inclusive para avisar um membro. No envio por e-mail, informe apenas **um** endereço em **Para e-mail** por bloco — para avisar vários endereços, adicione um bloco **Notificar** para cada destinatário. Não inclua a chave de link da conversa nos textos do **Notificar**, pois ela sai em branco na conversa real.
+
+Casos comuns:
 
 - Avisar o time num WhatsApp por QR Code: preencha **Para celular** (com código do país e DDD) e **Texto**.
 - Mandar um template aprovado pelo WhatsApp oficial ao contato: escolha o template (veja [Criar um template e enviar para aprovação](/docs/canais/criar-templates-dentro-do-kinbox)) e deixe **Para celular** em branco.

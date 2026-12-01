@@ -1,10 +1,13 @@
 ---
 title: "Meu cenário não rodou"
 description: Como descobrir por que um cenário não começou, parou no meio, falhou ou continuou rodando depois de desligado, e o que fazer em cada caso.
-keywords: [cenário não funciona, cenário não rodou, cenário não dispara, webhook não chega, cenário falhou, erro no cenário, cenário parado, limite de loop, cenário aguardando]
+keywords: [cenário não funciona, cenário não rodou, cenário não dispara, webhook não chega, cenário falhou, erro no cenário, cenário parado, limite de loop, cenário aguardando, lead sem whatsapp, não possui whatsapp, atualizar contato apaga campo, campo vazio, contato duplicado]
 publico: humano
 tipo: solucao-de-problema
 fontes:
+  - lacuna suporte-05-17
+  - lacuna suporte-05-20
+  - lacuna suporte-05-36
   - web:src/pages/settings/workflows/analytics/AnalyticsExecutionModal.tsx
   - api:src/modules/workflows/workflow.consumer.ts
   - api:src/modules/workflows/workflows.service.ts
@@ -63,7 +66,11 @@ Abra o cenário pelo computador e clique no botão **Analítico** no topo do edi
     | Mensagem no Analítico | Causa e o que fazer |
     | --- | --- |
     | **Conversa não encontrada.** | **Buscar conversa** não achou resultado e a saída **Não encontrado** estava desligada. Ligue **Não encontrado** (por exemplo, a **Criar conversa**). |
-    | **Erro ao criar conversa.** | **Criar conversa** não conseguiu criar a conversa (por exemplo, telefone do contato inválido) e a saída **Em caso de falha** estava desligada. Ligue **Em caso de falha** a outro passo para tratar esse caso. **Criar conversa** só funciona em canais de WhatsApp. |
+    | **Erro ao criar conversa.** | **Criar conversa** falhou e a saída **Em caso de falha** estava desligada. Causas comuns: número sem WhatsApp, número com menos de 10 ou mais de 13 dígitos (por exemplo, um ID no lugar do celular), contato sem telefone ou canal inativo ou inexistente. Ligue **Em caso de falha** a outro passo para tratar esse caso. **Criar conversa** só funciona em canais de WhatsApp. |
+    | **Canal não informado para criação de conversa.** | O campo **Canal** (obrigatório; só canais de WhatsApp) ficou vazio em **Buscar conversa** ou **Criar conversa**. Selecione o canal e clique em **Publicar**. |
+    | **Contato #`<número do contato>` não encontrado.** | O contato referenciado em **Criar conversa** (campo **Contato**, obrigatório) não foi encontrado. Confira no **Analítico** se o passo anterior devolveu um contato válido. |
+    | **Necessário informar id, número de telefone ou email para buscar contato.** | **Buscar contato** recebeu **ID**, **Celular** e **E-mail** vazios (por exemplo, lead sem telefone ou campo ausente no webhook). Confira os dados recebidos em **Entrada** no **Analítico**. |
+    | **Duração ou unidade não setada.** | O passo **Esperar um tempo** ficou sem **Duração** ou **Unidade** (**Segundos**, **Minutos**, **Horas** ou **Dias**) preenchida. Preencha os campos e clique em **Publicar**. |
     | **Erro ao enviar mensagem.** (ou outra mensagem do envio) | **Enviar mensagem** não conseguiu enviar. Esse passo não tem saída para falha: confira o canal (só WhatsApp) e, no WhatsApp oficial, use um [**Modelo de mensagem**](/docs/canais/whatsapp/whatsapp-templates/enviar-template) aprovado. |
     | **Limite máximo de iterações excedido.** | A lista do **Loop sobre itens da lista** tem mais itens que o **Limite máximo de repetições** (padrão 300, máximo 1000). Aumente esse limite — por exemplo, **Buscar negócio** com **Todos por funil** retorna até 500 itens. |
     | **Limite de loop excedido.** | Um caminho voltou para um passo anterior e repetiu o mesmo passo vezes demais na mesma execução. Use o passo **Loop sobre itens da lista** em vez de ligar caminhos em círculo. |
@@ -82,6 +89,33 @@ Abra o cenário pelo computador e clique no botão **Analítico** no topo do edi
     Desligar o cenário impede **novas** execuções, mas as que já começaram (inclusive as que estão em **Esperar um tempo**) continuam rodando e passam a usar os passos da versão publicada mais recente.
 
     Não dá para interromper uma execução em andamento, e alterar ou remover um passo não garante que ele deixe de rodar nas execuções já iniciadas. Acompanhe no **Analítico** as execuções em **Executando**, **Aguardando** ou **Pendente** e, se um passo já tiver feito algo indesejado, corrija o registro diretamente (contato, conversa, negociação ou produto).
+  </Accordion>
+
+  <Accordion title="Os leads não chegam ao WhatsApp ou caem numa etapa de falha">
+    Uma etapa como "Não possui WhatsApp" não é uma saída nativa da Kinbox — ela é uma etapa do seu funil ligada às saídas **Não encontrado** (de **Buscar conversa**) ou **Em caso de falha** (de **Criar conversa**).
+
+    Confira as causas mais comuns no **Analítico**:
+
+    - **Telefone sem WhatsApp, ausente ou com formato inválido:** **Criar conversa** cai em **Em caso de falha** (ou falha com `"Erro ao criar conversa."`) quando o número não tem WhatsApp, o contato está sem telefone ou o número tem menos de 10 ou mais de 13 dígitos (por exemplo, um ID preenchido no campo **Celular**). No passo **Buscar contato**, lembre que o campo **ID** espera o ID numérico do contato, não o telefone (os campos do contato são **ID**, **Nome**, **Celular**, **E-mail** e **Notas**).
+    - **Canal vazio, inativo ou inexistente:** **Buscar conversa** e **Criar conversa** só funcionam em canais de WhatsApp e exigem o campo **Canal** preenchido (vazio gera `"Canal não informado para criação de conversa."`). Depois de ajustar, clique em **Publicar**.
+    - **Contato não resolvido:** se o contato não existir, **Criar conversa** falha com `"Contato #<número do contato> não encontrado."`. **Buscar conversa** sem **ID** nem contato falha com `"Necessário informar id da conversa ou id do contato para buscar conversa."`; quando não encontra conversa, segue por **Não encontrado** (se já existe conversa daquele contato no canal, encontra mesmo se estiver resolvida).
+    - **Formato do webhook alterado:** se o sistema de origem mudou o formato dos dados enviados, os campos mapeados chegam vazios até você usar **Determinar estrutura** novamente (veja [Receber dados de um formulário ou outro sistema por webhook](/docs/cenarios/integrar-via-webhook-com-cenarios)).
+    - **Se o erro acontece só às vezes:** quando **Criar conversa** roda logo depois de **Criar contato** e falha de forma intermitente, adicionar um passo **Esperar um tempo** (padrão 1 minuto; campos **Duração**, **Unidade** e **Considerar horários**) entre eles pode evitar a falha.
+  </Accordion>
+
+  <Accordion title="O passo Atualizar contato ou Atualizar negócio apagou ou não alterou campos">
+    - **Atualizar contato apaga valores quando recebe campo vazio:** cada campo adicionado em **Campos** começa vazio, e um campo deixado em branco ou mapeado para uma variável que resolve vazia grava vazio e **apaga** o valor atual de **Nome**, **E-mail**, **Celular**, **Notas** e campos personalizados (diferente de **Criar contato**, que descarta campos vazios). Sem contato referenciado, o passo falha com `"Referência de contato não setada."` ou `"Necessário informar id do contato para atualizar."`.
+    - **Atualizar negócio:** campos nativos vazios (**Nome**, **Etapa**, **Funil**, **Status**, **Responsável**, **Grupo** e **Valor**) são descartados e **não** apagam os dados atuais; já campos personalizados do negócio com variável vazia gravam vazio. Sem nenhum campo configurado, o passo não altera nada e não gera erro (falha apenas com `"Referência de negócio não setada."` ou `"Negócio não encontrado."`).
+    - **Como evitar apagar dados no Atualizar contato:** coloque uma **Decisão** antes do passo:
+      1. Em **Campo**, escolha a variável que será gravada.
+      2. Em **Operador**, selecione **não é vazio** (atenção: objeto `{}` e lista `[]` vazios contam como preenchidos).
+      3. Ligue a saída **Sim** ao passo **Atualizar contato**. Se **Não** ficar sem ligação, a execução termina como **Executado** sem erro.
+    - **Contato duplicado:** quando há dois contatos com o mesmo telefone, **Buscar contato** devolve apenas um deles (sem ordem definida), e o **Atualizar contato** pode alterar o outro cadastro. Confira o que foi enviado em cada passo em [Acompanhar as execuções no Analítico](/docs/cenarios/execucoes).
+  </Accordion>
+
+  <Accordion title="Contato duplicado ao receber leads">
+    - **Envie o telefone apenas com dígitos:** **Criar contato** reaproveita um contato existente com o mesmo número (com ou sem DDI `55`, com ou sem o 9º dígito), mas números enviados com o sinal `+` na frente podem não ser reconhecidos como o mesmo contato e gerar duplicata. Envie apenas dígitos (por exemplo, `5511900000001`).
+    - **Use Buscar contato antes de Criar contato:** ligue a saída **Não encontrado** a **Criar contato** e a saída principal a **Atualizar contato**. Quando já existem contatos duplicados com o mesmo número, **Buscar contato** devolve apenas o primeiro encontrado (sem ordem definida), o que pode fazer o cenário atualizar o cadastro errado.
   </Accordion>
 </AccordionGroup>
 

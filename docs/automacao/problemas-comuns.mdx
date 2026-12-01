@@ -1,10 +1,12 @@
 ---
 title: "Minha automação não disparou"
 description: Por que uma automação da Kinbox não roda, roda só em parte ou atrasa, e como resolver em cada caso.
-keywords: [automação não funciona, automação não disparou, automação não roda, automação atrasada, automação não enviou mensagem, automação parou, gatilho não funcionou, automação em conversa da api, tempo sem resposta do contato]
+keywords: [automação não funciona, automação não disparou, automação não roda, automação atrasada, automação não enviou mensagem, automação parou, gatilho não funcionou, automação em conversa da api, tempo sem resposta do contato, condição horário automação, automação horário errado, fuso horário automação]
 publico: humano
 tipo: solucao-de-problema
 fontes:
+  - lacuna suporte-05-12
+  - lacuna suporte-05-28
   - KIN-7905
   - KIN-7747
   - kinboxapp/kinbox-web#921
@@ -109,7 +111,15 @@ A automação está criada, mas não fez nada, executou só parte das ações, r
   <Accordion title="A automação parou de rodar numa conversa depois de várias vezes">
     Cada automação pode rodar no máximo **10 vezes** na mesma sessão (em um período de 1 dia), contado separadamente para cada automação. Quando esse limite é atingido, essa automação para de rodar naquela sessão (as outras continuam normalmente) e a conversa mostra uma mensagem começando por `"Limite de execução de automação atingido"`. No gatilho **Mensagem recebida do cliente**, esse aviso aparece uma única vez por automação por sessão; nos outros gatilhos, pode se repetir.
 
-    Revise se há automações que disparam umas às outras em cadeia — por exemplo, uma automação com a ação **Adicionar tag** disparando outra com o gatilho **Ao adicionar tag** — ou se a conversa recebeu mais de 10 mensagens do contato usando o gatilho **Mensagem recebida do cliente**.
+    Revise se a conversa recebeu mais de 10 mensagens do contato usando o gatilho **Mensagem recebida do cliente** ou se o mesmo gatilho ocorreu mais de 10 vezes na mesma sessão. A ação **Adicionar tag** de uma automação não dispara **Ao adicionar tag** — esse gatilho só dispara quando a tag é adicionada por um membro, pela API pública ou pelo copiloto.
+  </Accordion>
+
+  <Accordion title="A automação com condição de horário dispara fora do esperado">
+    A condição **Horário** (grupo **Contexto**, operadores **está dentro de** e **está fora de**) usa um horário comercial cadastrado. Não existe campo de fuso horário na condição nem no cadastro do horário: o fuso é único para todo o workspace, definido em **Configurações** → **Ambiente** → **Geral** → **Fuso horário**.
+
+    Em **Automações**, a condição **Horário** usa o fuso horário do workspace apenas quando a mesma automação também tem uma condição de **Canal** ou **Tipo de canal**. Sem uma dessas condições na mesma automação, o resultado pode não respeitar o fuso do workspace: **está fora de** pode valer sempre e **está dentro de** pode usar outro fuso.
+
+    **O que fazer:** para uma regra de horário confiável, use o bloco **Decisão** do bot com **Horário** (que usa sempre o fuso do workspace) ou a **Mensagem quando fora do horário comercial** em **Configurações** → **Ambiente** → **Geral** ([Mensagens automáticas e regras da caixa de entrada](/docs/administracao/mensagens-automaticas)). As ações **Agendar mensagem** e **Executar bot** agendada das automações também usam o fuso do workspace.
   </Accordion>
 
   <Accordion title="A ação de integração não faz nada">

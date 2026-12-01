@@ -5,6 +5,8 @@ keywords: [limite de iterações, limite de loop excedido, split, buscar negóci
 publico: llm
 tipo: referencia
 fontes:
+  - lacuna suporte-05-20
+  - lacuna suporte-05-44
   - api:src/modules/workflows/workflow.consumer.ts
   - api:src/modules/workflows/entities/utils.workflow.ts
   - api:src/modules/workflows/entities/deal/deal.workflow.ts
@@ -120,9 +122,9 @@ Fora de um **Loop sobre itens da lista**, o mesmo passo pode rodar no máximo **
 
 ### Contato
 
-- **Buscar contato**: normaliza o número de celular antes de consultar. Quando mais de um campo (**ID**, **Celular**, **E-mail**) é preenchido, o contato precisa corresponder a **todos os preenchidos**. Nenhum campo informado: `"Necessário informar id, número de telefone ou email para buscar contato."`.
-- **Criar contato**: se já existir um contato com o mesmo telefone, reaproveita esse contato em vez de criar outro (não deduplica por e-mail). Campos vazios são ignorados.
-- **Atualizar contato**: sem contato referenciado, falha com `"Necessário informar id do contato para atualizar."`.
+- **Buscar contato**: normaliza o número de celular antes de consultar. Quando mais de um campo (**ID**, **Celular**, **E-mail**) é preenchido, o contato precisa corresponder a **todos os preenchidos**. Quando há contatos duplicados com o mesmo número, devolve apenas o primeiro encontrado (sem ordem definida). Nenhum campo informado: `"Necessário informar id, número de telefone ou email para buscar contato."`.
+- **Criar contato**: se já existir um contato com o mesmo telefone (com ou sem DDI `55`, com ou sem 9º dígito), reaproveita esse contato em vez de criar outro (não deduplica por e-mail); telefones enviados com `+` na frente podem não ser reconhecidos como o mesmo número (envie só dígitos). Campos vazios são ignorados.
+- **Atualizar contato**: cada campo adicionado em **Campos** começa vazio, e um campo deixado em branco ou mapeado para variável que resolve vazia grava vazio e **apaga** o valor atual de **Nome**, **E-mail**, **Celular**, **Notas** e campos personalizados (diferente de **Criar contato**, que descarta campos vazios). Sem contato referenciado, falha com `"Referência de contato não setada."` ou `"Necessário informar id do contato para atualizar."`.
 
 ### Negócio
 
@@ -136,7 +138,8 @@ As ações de negócio agem sobre as negociações dos funis (veja [Funis e nego
   - Precisa de nome ou contato (`"Necessário informar nome do negócio ou contato."`).
 - **Atualizar negócio**:
   - Campos: **Negócio** (referência, obrigatório) e, na lista **Campos**: **Adicionar tags**, **Remover tags**, **Mudar etapa** (com **Funil** e **Etapa**), **Adicionar produto** (do cadastro), **Adicionar produto por variável**, **Nome**, **Status**, **Responsável**, **Grupo**, **Valor** e os campos personalizados de negociação.
-  - Sem negociação referenciada, falha com `"Negócio não encontrado."`.
+  - Campos nativos vazios (**Nome**, **Etapa**, **Funil**, **Status**, **Responsável**, **Grupo** e **Valor**) são descartados e **não** apagam o valor atual; campos personalizados do negócio cuja variável resolve vazia gravam vazio. Sem nenhum campo configurado, o passo não altera nada e não dá erro.
+  - Sem negociação referenciada, falha com `"Referência de negócio não setada."` ou `"Negócio não encontrado."`.
 
 ### Produto
 
@@ -150,7 +153,7 @@ As ações de produto usam o cadastro de produtos (veja [Cadastrar produtos](/do
 
 - **Requisição HTTP**: use um endereço `https://` (a tela orienta: "Apenas links https são permitidos"). Tamanho máximo da resposta: **50 MB**. Se o sistema externo responder com erro ou não responder, o cenário **segue** para o próximo passo sem os campos da resposta (a execução não falha por isso). Erros que fazem falhar: `"URL ou método não setado."` e `"Erro ao parsear o corpo da requisição."` (quando o JSON do **Body** fica inválido após a substituição das variáveis).
 - **Esperar um tempo**: sem duração ou unidade, falha com `"Duração ou unidade não setada."`. Durante a pausa, a execução fica em **Aguardando** (no detalhe: `"Aguardando delay..."`).
-- **Decisão**: 10 operadores (**é igual a**, **não é igual a**, **é maior que**, **é menor que**, **contém**, **não contém**, **é vazio**, **não é vazio**, **começa com**, **não começa com**). A comparação **diferencia maiúsculas de minúsculas**. Sem campo ou operador: `"Faltando campo ou operador."`.
+- **Decisão**: campos **Campo**, **Operador** e **Valor**, com 10 operadores (**é igual a**, **não é igual a**, **é maior que**, **é menor que**, **contém**, **não contém**, **é vazio**, **não é vazio**, **começa com**, **não começa com**). Compara como texto (inclusive **é maior que** e **é menor que**), **diferencia maiúsculas de minúsculas**, não combina condições com E/OU e **não possui condição de horário ou data** (objeto `{}` e lista `[]` vazios contam como preenchidos em **não é vazio**). Para horário no cenário, **Esperar um tempo** → **Considerar horários** apenas adia a execução sem criar desvio; para desviar por horário, use **Executar bot** e configure **Decisão** com **Horário** no bot. Sem campo ou operador: `"Faltando campo ou operador."`.
 - **Loop sobre itens da lista**:
   - **Limite máximo de repetições**: de 1 a **1000** (padrão **300**). Se a lista tiver mais itens que o limite, a execução **falha** com `"Limite máximo de iterações excedido."`.
   - **Tamanho do lote**: de 1 a **500** (padrão **50**).
@@ -167,7 +170,7 @@ As ações de produto usam o cadastro de produtos (veja [Cadastrar produtos](/do
 - **Contato** (**Contato #…**): **ID**, **Nome**, **Telefone**, **E-mail**, **Origem**, **Criado em**, **ID Externo**, **Tem conversas**, **Foi importado**, **É novo**, **É privado**, **Notas**, **$json**.
 - **Negócio** (**Negócio #…**): **ID**, **Criado em**, **$json**, **Status do negócio**, **Negócio ganho**, **Negócio perdido**, **Negócio em andamento**, **Valor do negócio**, **Etapa do negócio**, **Funil do negócio**.
 - **Produto** (**Produto #…**): **ID do produto**, **Criado em**, **$json**, **Nome**, **ID Externo**, **Preço**, **Descrição**.
-- **Requisição HTTP**: **$json** (contexto da requisição HTTP, incluindo a entrada enviada e os campos retornados pela API; quando a resposta é texto, fica em `response`).
+- **Requisição HTTP**: **$json** ("Contexto da requisição HTTP") aparece no seletor `{...}`, mas a Kinbox não preenche os valores da resposta nos passos seguintes (sai vazio, inclusive na **Decisão**). A resposta só é usada em passos que leem a lista retornada (**Loop sobre itens da lista**).
 - **Loop sobre itens da lista**: **$item** (item atual do loop), **Índice** (começa em 0), **Iteração**, **Total**, **Processados**, **Concluído**, **Cursor**.
 
 ## Mensagens de falha no Analítico
