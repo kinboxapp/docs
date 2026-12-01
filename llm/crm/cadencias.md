@@ -1,7 +1,7 @@
 ---
 title: "Cadências: quando a tarefa nasce, vence, é concluída e roda o bot"
 description: Regras detalhadas da cadência dos funis na Kinbox — quando cada tipo de tarefa é criada, prazo e fuso, o que acontece se a negociação sai ou volta para a etapa, tarefa obrigatória, regras do funil ligadas à cadência e execução automática de bot.
-keywords: [cadência regras, quando a tarefa da cadência é criada, dias corridos, fim de semana, negociação saiu da etapa, voltou para a etapa, tarefa concluída sozinha, obrigatória para avançar, executar o bot sozinho, bots em fila, criar conversa se não houver, bot da cadência não rodou, todo mês, dias depois, ao entrar]
+keywords: [cadência regras, quando a tarefa da cadência é criada, dias corridos, fim de semana, negociação saiu da etapa, voltou para a etapa, tarefa concluída sozinha, obrigatória para avançar, executar o bot sozinho, bots em fila, criar conversa se não houver, bot da cadência não rodou, todo mês, dias depois, ao entrar, follow-up do funil não disparou, cadência bot não roda]
 publico: llm
 tipo: referencia
 fontes:
@@ -10,6 +10,7 @@ fontes:
   - api:src/modules/pipelines/cadence-month-day.service.ts
   - api:src/modules/pipelines/cadence-schedule.helper.ts
   - api:src/modules/tasks/cadence.consumer.ts
+  - lacuna suporte-08-13
 codigo:
   - web:src/pages/crm/tasks/TaskModal/**
   - web:src/pages/settings/pipelines/PipelineCadenceBoard.tsx
@@ -80,6 +81,9 @@ Detalhes de referência de [Cadências: tarefas automáticas por etapa](/docs/cr
 - **Executar o bot sozinho:** sem essa opção ligada, **Iniciar bot** cria apenas uma tarefa manual. Com ela ligada, no prazo da tarefa (ou imediatamente, se um horário fixo de hoje já passou sem a regra de bloqueio), a Kinbox dispara o bot e marca a tarefa como concluída automaticamente.
 - **Conversa usada:** o bot executa na conversa associada à negociação **no momento em que a tarefa nasceu**. Se a negociação não tiver conversa associada, o bot não roda e a tarefa permanece aberta — a menos que **Criar conversa se não houver** esteja ligada com um **Canal** de **WhatsApp** ou **SMS** (dentre os canais dos grupos do membro) e o contato tenha telefone válido; nesse caso, a Kinbox cria a conversa no canal escolhido, associa à negociação e inicia o bot.
 - **Bots em fila:** os bots configurados com essa opção em todo o funil rodam um de cada vez, separados pelo intervalo escolhido (padrão 5 minutos). Cada bot ocupa o próximo horário livre do funil após o seu prazo: o primeiro dispara um intervalo depois do prazo, e cada seguinte um intervalo depois do anterior.
+- **Condição para execução automática:** o disparo automático só acontece quando a tarefa está configurada com **Executar o bot sozinho** e existe uma conversa associada à negociação ou **Criar conversa se não houver** está ligada.
+- **Tarefa concluída ao disparar:** assim que o bot é disparado pela tarefa, a tarefa é marcada como concluída na hora, sem esperar o bot terminar — tarefa concluída não garante que o contato recebeu a mensagem.
+- **Reabertura da conversa:** a cadência não tem opção de reabrir a conversa (as regras disponíveis são **Executar o bot sozinho**, **Criar conversa se não houver** e **Bots em fila**) e manda o bot rodar sem pedido de reabertura. A opção **Não reabrir conversa** existe apenas na ação de bot das **Automações** e nos bots agendados.
 - **Lembrete:** disponível apenas com **Num horário fixo** e sem **Bots em fila**. Envia uma notificação na lista de notificações da Kinbox para o responsável X minutos antes do prazo (se a tarefa não estiver concluída nem cancelada e tiver responsável; se o horário do lembrete já passou na criação e o responsável não é quem criou a negociação, a notificação sai na hora).
 
 ## Onde ver as tarefas

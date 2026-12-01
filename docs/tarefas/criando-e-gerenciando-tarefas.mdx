@@ -1,7 +1,7 @@
 ---
 title: Criar e acompanhar tarefas
 description: Como criar tarefas na Kinbox, definir responsável, prazo, lembrete e prioridade, vincular a negociação, conversa ou contato, usar subtarefas, comentários e anexos, e encontrar, concluir, transferir e excluir tarefas.
-keywords: [tarefas, criar tarefa, nova tarefa, lista de tarefas, prazo da tarefa, lembrete de tarefa, prioridade, responsável, subtarefas, checklist, comentar tarefa, mencionar, anexar arquivo, seguir tarefa, inscritos, tarefas atrasadas, concluir tarefa, transferir tarefas, atribuir tarefas em massa, exportar tarefas, excluir tarefa, motivo da exclusão, tarefa na conversa, calendário de tarefas, iniciar bot, follow-up]
+keywords: [tarefas, criar tarefa, nova tarefa, lista de tarefas, prazo da tarefa, lembrete de tarefa, prioridade, responsável, subtarefas, checklist, comentar tarefa, mencionar, anexar arquivo, seguir tarefa, inscritos, tarefas atrasadas, concluir tarefa, transferir tarefas, atribuir tarefas em massa, exportar tarefas, excluir tarefa, motivo da exclusão, tarefa na conversa, calendário de tarefas, iniciar bot, follow-up, não consigo criar tarefa, botão criar tarefa desativado, não consigo finalizar tarefa, reagendar tarefa, adiar tarefa]
 publico: humano
 tipo: guia
 fontes:
@@ -15,6 +15,7 @@ fontes:
   - web:src/components-old/chat/side/TasksPlugin/index.tsx
   - web:src/pages/settings/roles/permissionSections.tsx
   - api:src/modules/tasks/tasks.service.ts
+  - lacuna suporte-08-37
 codigo:
   - web:src/pages/crm/tasks/**
   - web:src/components-old/chat/side/TasksPlugin/**
@@ -175,6 +176,9 @@ Se **Excluir** não aparecer, seu papel tem a restrição **Proibir excluir tare
 - **Não consigo anexar, comentar nem criar subtarefa.** A tarefa ainda está em rascunho. Clique em **Criar tarefa** primeiro.
 - **Não acho a aba Subtarefas.** Você abriu uma subtarefa, e a Kinbox aceita apenas um nível de subtarefas. Clique em **←** para voltar à tarefa principal.
 - **Não consigo mudar a negociação de etapa.** Existe uma tarefa obrigatória da cadência pendente nessa negociação. Conclua ou cancele a tarefa para liberar a mudança de etapa — veja [Cadências: tarefas automáticas por etapa](/docs/crm/cadencias).
+- **O botão Criar tarefa está desativado.** O campo **O que precisa ser feito?** precisa estar preenchido (um nome vazio ou só com espaços mantém o botão desativado). Digite o nome da tarefa e clique em **Criar tarefa** ou pressione `Enter` no campo de nome.
+- **Não consigo concluir a tarefa que acabei de abrir.** Enquanto a tarefa ainda está em rascunho (antes de clicar em **Criar tarefa** e ver **Tarefa criada**), o círculo de concluir ao lado do nome fica desativado. Crie a tarefa primeiro para poder concluí-la. Em uma tarefa já criada com subtarefas abertas, concluir pela janela pede confirmação entre **Concluir tudo** e **Cancelar**.
+- **Quero mudar o prazo de uma tarefa.** Abra uma tarefa já criada e clique no botão do prazo para usar os atalhos de **Adiar para** (**Em 1 hora**, **Em 3 horas**, **Amanhã de manhã** ou **Próxima semana**) ou escolher outra data no calendário.
 
 ## Veja também
 

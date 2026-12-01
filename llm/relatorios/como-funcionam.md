@@ -1,7 +1,7 @@
 ---
 title: "Métricas dos relatórios: como TME, TMA, sessões novas e resolvidas são contadas"
 description: Regras exatas de cada métrica e relatório de atendimento da Kinbox, o que entra e o que fica fora, e por que números de relatórios diferentes não batem.
-keywords: [tme, tma, tmp, primeira resposta, nota interna, bot, horário comercial, sessão transferida, responsável atual, sessões novas, resolvidas, leads, mensagens, atribuição, interação, presença, avaliação, ao vivo, mapa de calor, setores, análise do setor, cache, números não batem, tempo de resposta, sla]
+keywords: [tme, tma, tmp, primeira resposta, nota interna, bot, horário comercial, sessão transferida, responsável atual, sessões novas, resolvidas, leads, mensagens, atribuição, interação, presença, avaliação, ao vivo, mapa de calor, setores, análise do setor, cache, números não batem, tempo de resposta, sla, mensagem enviada pelo celular, mensagem do app]
 publico: llm
 tipo: referencia
 fontes:
@@ -19,6 +19,9 @@ fontes:
   - api-v0:server/modules/chat/auxiliary/sendMessageToClient.js
   - api-v0:server/modules/chat/botFlowV2.js
   - web:src/pages/reports/useReports.tsx
+  - lacuna suporte-08-30
+  - lacuna suporte-08-31
+  - lacuna suporte-08-29
 codigo:
   - api:src/modules/reports/**
   - api:src/modules/live-floor/**
@@ -55,6 +58,7 @@ Referência técnica complementar de [Como os relatórios contam sessões e temp
   - **Contam:** mensagem comum de membro, **nota interna** enviada por um membro e ligação atendida por um membro.
   - **Não contam:** mensagens de bot e mensagens automáticas do sistema.
 - **Sessão iniciada pela equipe:** sessão aberta por um membro pelo botão **Enviar mensagem** (veja [Iniciar uma conversa com um contato](/docs/conversas/iniciar-conversa)). Na lista de sessões aparece com **Sessão iniciada pelo contato** = "Não", e no filtro **Estado** como **Criado por chat ativo**. Fica fora de **TME** e **TMP** e entra como **Em atendimento** na **Visão geral**.
+- **Mensagem enviada pelo celular:** no WhatsApp por QR Code ([O que funciona no WhatsApp por QR Code](/docs/canais/whatsapp/whatsapp-app/o-que-funciona)) e no WhatsApp oficial em coexistência ([WhatsApp oficial em coexistência](/docs/canais/whatsapp-api-oficial-coexistente)), a mensagem enviada direto pelo aparelho entra na conversa com o remetente **App**, sem membro associado. Ela não grava a primeira resposta (o **TME** só para quando um membro responde pela Kinbox ou a sessão é resolvida sem resposta de membro) e não conta como interação de um membro no [Relatório de interação](/docs/relatorios/interacao).
 
 ## TME, TMP e TMA
 
