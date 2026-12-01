@@ -1,7 +1,7 @@
 ---
 title: Assinar ou mudar o plano
 description: Como contratar a Kinbox depois do teste grátis ou mudar a quantidade de licenças e canais, com dados de cobrança, forma de pagamento e cupom.
-keywords: [assinar, contratar, mudar plano, alterar plano, upgrade, downgrade, aumentar licenças, diminuir plano, cupom, pix, boleto, cartão de crédito, dados de cobrança, checkout]
+keywords: [assinar, contratar, mudar plano, alterar plano, upgrade, downgrade, aumentar licenças, diminuir plano, cupom, pix, boleto, cartão de crédito, dados de cobrança, checkout, trocar forma de pagamento, trocar cartão, mudar de boleto para cartão, mudar de pix para boleto, alterar e-mail de cobrança, alterar cnpj, mudar cpf para cnpj, corrigir endereço do boleto, pro rata não liberou, pix pro rata, cupom não aplica]
 publico: humano
 tipo: guia
 fontes:
@@ -10,6 +10,11 @@ fontes:
   - web:src/pages/settings/billing/v2/BillingDataFormFields.tsx
   - web:src/pages/settings/billing/AddBalanceModal/index.tsx
   - api-v0:server/controllers/NewPaymentController.js
+  - lacuna suporte-01-06
+  - lacuna suporte-01-20
+  - lacuna suporte-01-24
+  - lacuna suporte-01-29
+  - lacuna suporte-01-09
 codigo:
   - web:src/pages/settings/billing/v2/Checkout.tsx
   - web:src/pages/settings/billing/v2/CheckoutModal.tsx
@@ -30,7 +35,7 @@ Use este guia para contratar um plano depois do teste grátis ou para aumentar e
 - Tenha em mãos os **Dados de cobrança**: nome, **E-mails de cobrança** (separados por vírgula), telefone, CPF ou CNPJ e endereço completo.
 - Se você vai aumentar uma assinatura ativa, garanta saldo na carteira para pagar a diferença proporcional aos dias que faltam até o vencimento (veja [Adicionar saldo e créditos de SMS](/docs/assinatura/adicionar-saldo)).
 - Para consultar os valores das unidades antes de contratar, acesse a [página de planos da Kinbox](https://www.kinbox.com.br/pricing/).
-- Se você precisa só trocar a forma de pagamento ou o cartão das próximas cobranças sem mudar o plano, fale com o suporte.
+- Se você precisa só trocar a forma de pagamento, o cartão ou os dados de cobrança sem mudar o plano, siga a seção **Trocar só a forma de pagamento, o cartão ou os dados de cobrança** abaixo.
 
 ## Passo a passo
 
@@ -41,7 +46,7 @@ Use este guia para contratar um plano depois do teste grátis ou para aumentar e
   <Step title="Escolha as quantidades e o cupom">
     Na tela **Checkout** (ou **Alterar Plano**), ajuste os cartões **Membros**, **WhatsApp**, **Instagram Direct**, **SMS** e, se quiser, **Ligações WhatsApp** ([como funcionam as ligações](/docs/canais/ligacoes/visao-geral)) usando o campo ou os botões − e +. Cartões sem unidades contratadas mostram o botão **Adicionar**.
 
-    Confira os itens e o **Total por mês** no **Resumo da fatura**. Se tiver um código promocional, digite em **Cupom** e clique no botão de confirmar ao lado. Clique em **Comprar** ou em **Alterar Plano**.
+    Confira os itens e o **Total por mês** no **Resumo da fatura**. Se tiver um código promocional, digite em **Cupom** e clique no botão de confirmar ao lado. O cupom aplicado pode continuar nas próximas mudanças de plano se ele for renovável e estiver dentro da validade. Clique em **Comprar** ou em **Alterar Plano**.
 
     <Frame caption="Tela Alterar Plano com os cartões de unidades e o Resumo da fatura">
       <img src="/images/ajuda/assinatura/alterar-plano.webp" alt="Tela Alterar Plano mostrando os cartões Membros e WhatsApp, o Resumo da fatura com Total por mês, o campo Cupom e o botão Alterar Plano" />
@@ -58,11 +63,38 @@ Use este guia para contratar um plano depois do teste grátis ou para aumentar e
   </Step>
 </Steps>
 
+## Trocar só a forma de pagamento, o cartão ou os dados de cobrança
+
+Você pode trocar a forma de pagamento, atualizar o cartão ou alterar os dados de cobrança sem mudar as quantidades do plano.
+
+<Steps>
+  <Step title="Abra a tela do plano">
+    Vá em **Configurações** → **Assinatura** e clique em **Mudar plano** (se a assinatura estiver cancelada ou no teste grátis, clique em **Assinar um plano**). Se o botão não aparecer porque o plano é gerenciado por um parceiro, fale com o parceiro ou com o suporte.
+  </Step>
+  <Step title="Mantenha as quantidades atuais">
+    Na tela **Alterar Plano**, deixe as quantidades como estão e clique em **Alterar Plano**.
+  </Step>
+  <Step title="Edite os dados de cobrança">
+    No painel **Dados de cobrança**, atualize o que precisar (**Nome**, **E-mails de cobrança** separados por vírgula, **Número de telefone**, **Tipo de pessoa**, **CPF** ou **CNPJ** e **Endereço**) e clique em **Continuar**. Os dados ficam salvos ao clicar em **Continuar** — se você só queria atualizar esses campos, pode fechar o painel depois desse passo.
+  </Step>
+  <Step title="Escolha o método de pagamento e confirme">
+    Em **Método de pagamento**, o painel sempre abre com **Boleto** marcado. Selecione **Pix**, **Boleto** ou **Cartão de crédito** (no cartão, escolha um cartão salvo ou clique em **Adicionar novo cartão**) e clique em **Contratar**.
+  </Step>
+</Steps>
+
+<Note>A forma de pagamento escolhida vale para as próximas faturas. Ao confirmar em **Contratar**, as faturas em aberto são canceladas — boletos ou códigos Pix gerados antes deixam de valer — e um e-mail "Kinbox - Assinatura atualizada" é enviado para os **E-mails de cobrança**. Uma fatura nova só sai na hora se faltam 5 dias ou menos para a data em **Expira em** ou se ela já passou; fora disso, o cartão só é cobrado quando a próxima fatura for gerada (5 dias antes de **Expira em**).</Note>
+
+Alterações em CNPJ, CPF, endereço ou **E-mails de cobrança** valem para as próximas faturas. Para uma fatura já emitida com dados errados, fale com o suporte.
+
+Pagar um link de pagamento avulso ou fazer uma recarga de saldo não muda a forma de pagamento da assinatura.
+
 ## Quando você aumenta o plano
 
 Se o valor do novo plano for maior que o atual, a diferença proporcional aos dias que faltam até o vencimento (mostrada na tela como **pro-rata**) é debitada do saldo da carteira. A próxima mensalidade já vem com o novo valor.
 
 Se o saldo da carteira não for suficiente, clicar em **Alterar Plano** abre a janela **Adicionar Saldo** com o valor necessário já preenchido para pagamento por **Pix**. Assim que o Pix é confirmado, a Kinbox aplica a mudança do plano sozinha. Se a alteração não puder ser concluída na hora, o saldo continua na carteira e você pode refazer o pedido.
+
+O saldo da carteira também é usado por recursos de IA e ligações, então pode baixar antes de a mudança ser concluída. Se o plano não mudou depois do Pix, atualize a página, confira o **Saldo disponível** em **Carteira** e refaça **Mudar plano** → **Alterar Plano**. Se o saldo estiver no limite, adicione um pouco mais antes.
 
 ## Quando você diminui o plano
 
@@ -76,10 +108,10 @@ A tela não permite reduzir as quantidades abaixo do que está em uso:
 ## Depois de contratar
 
 - **Primeira assinatura (saindo do teste grátis):** o plano passa para **PRO** na hora e a primeira fatura é gerada com vencimento no mesmo dia. No cartão, a cobrança ocorre nesse momento. Se a primeira fatura não for paga, as restrições de assinatura vencida começam no 4º dia depois do vencimento (veja [Minha assinatura venceu ou o pagamento falhou](/docs/assinatura/assinatura-vencida)). Um e-mail de confirmação vai para os **E-mails de cobrança**.
-- **Alteração de plano ativo:** as novas quantidades valem na hora e um e-mail de atualização vai para os **E-mails de cobrança**. As mensalidades que aguardam pagamento são canceladas; se faltarem 5 dias ou menos para o vencimento, uma nova fatura já é gerada com o novo valor.
+- **Alteração de plano ativo:** as novas quantidades valem na hora e um e-mail de atualização vai para os **E-mails de cobrança**. As mensalidades que aguardam pagamento são canceladas (boletos ou códigos Pix gerados antes deixam de valer); se faltarem 5 dias ou menos para o vencimento, uma nova fatura já é gerada com o novo valor.
 
 ## Problemas comuns
 
-- **Cupom recusado.** A tela pode avisar que o cupom não pode mais ser reutilizado mesmo quando o código está incorreto ou expirado. Confira a digitação ou fale com quem forneceu o cupom.
+- **Cupom recusado.** A mensagem "O cupom de desconto não pode mais ser reutilizado" aparece para qualquer cupom que não vale no momento (código errado, vencido ou sem usos). Confira o código e, se precisar, peça outro ao comercial ou ao suporte.
 - **Não consigo diminuir o número de licenças ou canais.** Reduza primeiro os membros ativos ou exclua os canais excedentes em [Canais: conectar e gerenciar](/docs/canais/visao-geral) e tente de novo.
 - **Cartão recusado.** Confira os dados informados ou tente pagar a fatura com outro cartão em [Faturas, boletos e nota fiscal](/docs/assinatura/faturas).
