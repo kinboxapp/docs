@@ -1,10 +1,11 @@
 ---
 title: Criar um template e enviar para aprovação
 description: Passo a passo para criar um template do WhatsApp oficial na Kinbox, com cabeçalho, variáveis e botões, e pedir a aprovação da Meta.
-keywords: [criar template, novo template, modelo de mensagem, solicitar aprovação, aprovação da meta, variável, amostra, cabeçalho, rodapé, botão, copiar código, criar com copiloto, sincronizar meta, editar template, excluir template]
+keywords: [criar template, novo template, modelo de mensagem, solicitar aprovação, aprovação da meta, variável, amostra, cabeçalho, limites de mídia, tamanho imagem template, tamanho vídeo template, tamanho pdf template, rodapé, botão, copiar código, criar com copiloto, sincronizar meta, editar template, excluir template]
 publico: humano
 tipo: guia
 fontes:
+  - lacuna suporte-02-09
   - KIN-7664
   - KIN-7668
   - KIN-7670
@@ -86,6 +87,7 @@ Para criar um template com Flow ou carrossel, veja [Criar WhatsApp Flows (formul
     - **Amostra de mídia**: escolha **Nenhum**, **Imagem**, **Vídeo** ou **Documento**.
       - Com **Nenhum**, aparece o campo **Cabeçalho**, opcional, para uma linha de texto (com no máximo uma variável). O cabeçalho de texto não aceita formatação (`*`, `_`, `~` ou crase), quebra de linha, emoji nem símbolos como ©, ® ou ™.
       - Com **Imagem**, **Vídeo** ou **Documento**, aparece **Mídia do cabeçalho** para enviar um arquivo de exemplo. O rótulo diz "Opcional", mas a Kinbox só deixa pedir a aprovação depois que você envia esse arquivo.
+      - **Limites de mídia no cabeçalho**: imagem JPG ou PNG até 5 MB, vídeo MP4 até 16 MB e documento PDF até 100 MB.
       - Um template tem cabeçalho de texto ou de mídia, nunca os dois.
     - **Corpo da mensagem**: texto obrigatório da mensagem. A barra oferece formatação (negrito, itálico, tachado e monoespaçado), emoji, Copiloto e **Adicionar variável**. Antes de enviar (em templates padrão e com Flow), a Kinbox confere e bloqueia no próprio campo: variáveis no início ou no fim do corpo (mesmo com pontuação ou emoji depois), duas variáveis coladas sem texto entre elas e excesso de variáveis em relação ao tamanho do texto fixo.
     - **Amostras de variáveis**: sempre que você insere uma variável, aparece um campo de amostra abaixo. Preencha uma amostra para cada variável para ajudar a Meta a analisar o modelo.

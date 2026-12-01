@@ -1,10 +1,11 @@
 ---
 title: Quanto custa cada mensagem no WhatsApp oficial, quem cobra e onde pago?
 description: Quem cobra pelas mensagens do WhatsApp oficial é a Meta, direto na conta do WhatsApp; a Kinbox não cobra mensagens nem templates e não mostra estimativa de custo.
-keywords: [preço mensagem whatsapp oficial, custo template, quanto custa whatsapp oficial, cobrança meta, carteira kinbox, valor por mensagem, plano whatsapp, pagar meta pela kinbox, boleto meta, fatura whatsapp oficial, forma de pagamento meta, cobrança separada]
+keywords: [preço mensagem whatsapp oficial, custo template, quanto custa whatsapp oficial, cobrança meta, carteira kinbox, valor por mensagem, plano whatsapp, pagar meta pela kinbox, boleto meta, fatura whatsapp oficial, forma de pagamento meta, cobrança separada, franquia 1000 mensagens, mensagens de serviço, coexistência cobrança]
 publico: llm
 tipo: faq
 fontes:
+  - lacuna suporte-02-10
   - api-v0:server/controllers/WbaCloudController.js
   - api-v0:server/controllers/NewPaymentController.js
   - api-v0:server/modules/meta/CloudApiClient.js
@@ -33,6 +34,8 @@ A Kinbox não intermedia esse pagamento: a forma de pagamento das mensagens é c
 
 A Kinbox também não exibe preços nem estimativa de custo por mensagem ou campanha: os valores seguem as regras da própria Meta. Na Kinbox, o canal oficial ocupa um dos canais de WhatsApp do seu plano (todos os canais de WhatsApp ativos, oficiais e por QR Code, entram na mesma contagem). Já as ligações pelo WhatsApp oficial têm cobrança própria na carteira da Kinbox. Veja mais em [Antes de conectar o WhatsApp oficial](/docs/canais/requisitos-para-se-ter-uma-api-oficial).
 
+Regra da Meta a partir de 1º de outubro de 2026 (essa regra é da Meta e pode mudar): cada número de telefone da conta tem 1.000 mensagens de serviço entregues gratuitas por mês — mensagens de serviço são mensagens livres (sem template) enviadas dentro da janela de 24 horas. O saldo gratuito não acumula e zera todo mês, e a 1.001ª mensagem de serviço entregue em diante é cobrada pela Meta (sem forma de pagamento cadastrada na Meta, as mensagens dentro da franquia são entregues e as que passam dela falham). A isenção de cobrança por mensagem na Kinbox vale também para canais em coexistência. Dentro da janela de 24 horas, a Kinbox permite enviar mensagens livres normalmente, sem bloquear o envio pela franquia da Meta.
+
 ## Variações
 
 - qual o valor de cada mensagem na api oficial do whatsapp
@@ -48,3 +51,7 @@ A Kinbox também não exibe preços nem estimativa de custo por mensagem ou camp
 - onde cadastro o pagamento das mensagens da api oficial
 - preciso pagar a meta separado da kinbox
 - tem como colocar crédito na kinbox para pagar templates da meta
+- como funciona a franquia de 1000 mensagens gratuitas por mês da meta
+- a meta cobra mensagens enviadas dentro da janela de 24 horas
+- no whatsapp oficial em coexistência a cobrança das mensagens muda
+- o que acontece quando passa das 1000 mensagens de serviço sem cartão na meta

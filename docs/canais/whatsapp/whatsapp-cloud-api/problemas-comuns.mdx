@@ -1,10 +1,14 @@
 ---
 title: Problemas ao conectar ou enviar pelo WhatsApp oficial
 description: O que fazer quando o WhatsApp oficial não conecta, mostra um aviso no canal, para de receber mensagens ou dá erro ao enviar.
-keywords: [whatsapp oficial não conecta, erro ao conectar canal de whatsapp, canal sem webhooks configurados, mais de um app conectado, mensagem com erro, não recebe mensagens, opt-out, janela encerrada, atualizar registro, status do canal]
+keywords: [whatsapp oficial não conecta, erro ao conectar canal de whatsapp, canal sem webhooks configurados, mais de um app conectado, mensagem com erro, não recebe mensagens, mensagens não chegam, token, "131042", "131049", erro de pagamento, template não chega, opt-out, janela encerrada, atualizar registro, status do canal]
 publico: humano
 tipo: solucao-de-problema
 fontes:
+  - lacuna suporte-02-02
+  - lacuna suporte-02-03
+  - lacuna suporte-02-06
+  - lacuna suporte-02-11
   - web:src/pages/settings/channels/whatsapp/embed/AddWhatsappEmbedded.tsx
   - web:src/pages/settings/channels/whatsappCloud/EditWhatsappCloud.tsx
   - web:src/pages/inbox/ChatHeader/index.tsx
@@ -29,8 +33,10 @@ Use esta página quando o WhatsApp oficial não conecta, mostra um aviso amarelo
 - Ao conectar, aparece "Erro ao conectar canal de WhatsApp." ou a janela da Meta não abre.
 - O painel do canal mostra um aviso amarelo no topo da aba **Geral**.
 - O canal aparece **Conectado**, mas as mensagens não chegam.
+- Você envia mensagens, mas as respostas dos contatos não chegam à Kinbox.
+- Todos os números pararam ou o app da Kinbox saiu da conta na Meta.
 - A conversa não deixa digitar e mostra apenas **Enviar template**.
-- Uma mensagem enviada fica com ícone de erro.
+- Uma mensagem enviada fica com ícone de erro (como erro de pagamento da Meta ou template não entregue a alguns contatos).
 - Você excluiu o canal e quer trazê-lo de volta.
 
 ## Causas e soluções
@@ -96,6 +102,30 @@ Use esta página quando o WhatsApp oficial não conecta, mostra um aviso amarelo
 
   <Accordion title="Excluí o canal e quero trazê-lo de volta">
     Conecte o mesmo número novamente em **Configurações** → **Chat** → **Canais** → **Novo canal** → **WhatsApp** → **API Oficial** (veja [Conectar o WhatsApp oficial](/docs/canais/whatsapp-api-oficial-padrao)). Se houver canal de WhatsApp livre no plano, a Kinbox reativa o mesmo canal com as conversas anteriores.
+  </Accordion>
+
+  <Accordion title="As respostas dos clientes não chegam à Kinbox">
+    Reconecte o mesmo número pelo botão **Conectar WhatsApp** (**Configurações** → **Chat** → **Canais** → **Novo canal** → **WhatsApp** → **API Oficial**), no mesmo modo em que ele estava: padrão ([Conectar o WhatsApp oficial](/docs/canais/whatsapp-api-oficial-padrao)) ou [coexistência](/docs/canais/whatsapp-api-oficial-coexistente) (em coexistência, escolha o número que está no app WhatsApp Business e mantenha o app no celular). A reconexão renova o acesso e religa o recebimento mantendo o canal, o ID e as conversas.
+
+    A ação **Atualizar registro** apenas refaz o registro do número na Meta e não religa o recebimento de mensagens. Depois de reconectar, teste mandando uma mensagem de outro celular e veja se ela chega na **Caixa de entrada** (com a janela de 24 horas fechada, envie um template e confira se a resposta do contato chega).
+  </Accordion>
+
+  <Accordion title="Todos os números pararam ou o app da Kinbox saiu da Meta">
+    A Kinbox não renova automaticamente o acesso à conta da Meta nem exibe aviso de canal oficial desconectado; quando o acesso expira ou é alterado na Meta, as mensagens enviadas falham com o motivo devolvido pela Meta no ícone de erro.
+
+    Reconecte o mesmo número pelo botão **Conectar WhatsApp** no mesmo modo em que o canal estava — isso renova o acesso e mantém o canal, o ID e as conversas. Quem reconecta precisa ter acesso ao portfólio empresarial (antes Business Manager) na Meta. Se o app da Kinbox foi removido na Meta ou o número foi apagado por lá, remova o número na Meta e refaça a conexão do início.
+  </Accordion>
+
+  <Accordion title="As mensagens falham com erro de pagamento da Meta">
+    Quando o ícone de erro na bolha cita elegibilidade de pagamento da empresa na Meta (`131042`), a pendência está na conta do WhatsApp Business na Meta — não na mensalidade da Kinbox. A Kinbox não cobra mensagens nem templates e não exibe nem altera a forma de pagamento da Meta.
+
+    Regularize a forma de pagamento diretamente na Meta, em Contas de mensagens (conta do WhatsApp Business, e não apenas na conta de anúncios), conferindo cartão expirado ou recusado, débitos pendentes, dados fiscais, moeda e limite. Depois de regularizar, o envio volta sozinho (a propagação na Meta pode levar de alguns minutos até 24 horas). Veja mais na orientação "O que significa o erro de elegibilidade de pagamento (131042) e como cadastro ou troco o cartão na Meta?".
+  </Accordion>
+
+  <Accordion title="O template não chega a alguns contatos">
+    A Meta pode bloquear a entrega de templates de marketing para contatos específicos por engajamento do ecossistema (`131049`) ou por um experimento da própria Meta — isso não é falha da Kinbox nem bloqueio do número (regras da Meta podem mudar).
+
+    Aguarde cerca de 24 horas para reenviar, peça que o contato envie uma mensagem primeiro para responder dentro da janela de 24 horas ou, se o canal estiver em coexistência, fale pelo app WhatsApp Business no celular. Veja mais na orientação "Por que a Meta não entrega meu template a alguns contatos (131049, experimento)?".
   </Accordion>
 </AccordionGroup>
 
