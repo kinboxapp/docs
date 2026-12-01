@@ -210,7 +210,17 @@ Termos fixos. Os rótulos exatos vêm sempre do i18n do `web`; esta lista é com
 
 - Um `<Update>` por dia de produção, o mais novo no topo. A data é a do disparo das 21h que leva o código para produção.
 - Só entra o que o cliente percebe. Correções internas ficam de fora.
-- Cada item: título curto, uma ou duas frases do que mudou para o cliente e link para a página da central, quando existir.
+- Cada item é um título `###` curto (até 10 palavras) e **uma frase** de até 30 palavras com o que mudou para o cliente, seguida de `[Saiba mais](/docs/...)` quando existir página. Os detalhes (rótulos de cada tela, limites, exceções) ficam na página da central, não aqui.
+- Um parágrafo só por item: sem lista, sem componente e sem outro link além do "Saiba mais". Se houver mais de uma página, escolha a que ensina a usar.
+- `bun scripts/check-novidades.ts` confere esse formato (também roda no `checar.ts` e no CI).
+
+Exemplo:
+
+```mdx
+### Canais: Migrar conversas junta o histórico no destino
+
+Ao migrar conversas entre canais de WhatsApp, contatos que já existem no destino passam a ter o histórico juntado na mesma conversa. [Saiba mais](/docs/canais/visao-geral)
+```
 
 ## 10. Antes de entregar
 

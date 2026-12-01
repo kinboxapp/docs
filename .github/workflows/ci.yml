@@ -61,3 +61,6 @@ jobs:
         env:
           BASE_REF: ${{ github.base_ref }}
         run: bun scripts/check-sensivel.ts --base "origin/$BASE_REF"
+
+      - name: 7. Formato das novidades
+        run: bun scripts/check-novidades.ts

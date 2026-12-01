@@ -11,55 +11,55 @@ Para receber as novidades, assine o feed RSS pelo botão no topo da página.
 <Update label="1 de dezembro de 2026" tags={["Copiloto", "Relatórios", "CRM", "Automações", "Canais", "WhatsApp", "Notificações"]} rss={{ date: "2026-12-01" }}>
   ### Copiloto: tópicos das conversas e aba Tópicos
 
-  Os **Avaliadores** de campo de seleção única agora permitem ligar **Deixar a IA criar opções novas** (com limite configurável e gerenciador de opções), e ganharam o modelo pronto **Tópico da conversa** para classificar cada sessão resolvida. Em **Relatórios** → **Copiloto**, a nova aba **Tópicos** reúne indicadores, ranking e evolução diária dos assuntos. Veja [Analisar conversas com IA](/docs/copiloto/analises-de-ia) e [Relatório do copiloto](/docs/relatorios/copiloto).
+  O modelo de avaliador **Tópico da conversa** classifica cada sessão resolvida, e a nova aba **Tópicos** do relatório do Copiloto mostra os assuntos. [Saiba mais](/docs/copiloto/analises-de-ia)
 
   ### CRM: espelhar tags da conversa no negócio
 
-  Os funis ganharam a regra **Espelhar tags da conversa no negócio.** (no funil operacional, **Espelhar tags da conversa no ticket.**), que copia para os negócios abertos daquele funil cada tag nova adicionada à conversa. Veja [Motivos de perda, campos obrigatórios e regras do funil](/docs/crm/motivos-de-perda-e-regras).
+  A regra **Espelhar tags da conversa no negócio** copia para os negócios abertos do funil cada tag nova adicionada à conversa. [Saiba mais](/docs/crm/motivos-de-perda-e-regras)
 
   ### Automações: gatilho Tempo sem resposta do contato
 
-  As **Automações** ganharam o gatilho **Tempo sem resposta do contato**, que conta após a resposta de um membro (ou quando a conversa deixa de estar **Pendente**), cancela quando o contato responde e pode disparar mais de uma vez na mesma conversa. Veja [Gatilhos, condições e ações das automações](/docs/automacao/gatilhos-e-acoes).
+  O novo gatilho **Tempo sem resposta do contato** conta o tempo desde a resposta de um membro e é cancelado quando o contato responde. [Saiba mais](/docs/automacao/gatilhos-e-acoes)
 
   ### Canais: Migrar conversas junta o histórico no destino
 
-  Ao usar **Migrar conversas** entre canais de WhatsApp, contatos que já existem no canal de destino passam a ter o histórico juntado na conversa do destino (inclusive com e sem o 9º dígito). Contatos com conversa aberta na origem ficam de fora até a conversa ser resolvida e a migração rodada novamente. Veja [Canais: conectar e gerenciar](/docs/canais/visao-geral).
+  Ao migrar conversas entre canais de WhatsApp, contatos que já existem no destino passam a ter o histórico juntado na mesma conversa. [Saiba mais](/docs/canais/visao-geral)
 
   ### Notificações: alerta de menção em conversa
 
-  Em **Configurações** → **Notificações**, o cartão **Push** ganhou a opção **Menção em conversa** (ligada por padrão), que envia alerta no celular e no desktop quando um colega menciona você com `@` em uma nota para o time, mesmo que a conversa não seja sua. Veja [Receber notificações no navegador e no celular](/docs/conta/notificacoes).
+  A opção **Menção em conversa** avisa no celular e no desktop quando um colega menciona você com `@` numa nota para o time. [Saiba mais](/docs/conta/notificacoes)
 
-  ### WhatsApp oficial: erros da Meta em português e motivos de template
+  ### WhatsApp oficial: motivo de recusa dos templates em português
 
-  Os templates do **WhatsApp oficial** passaram a mostrar banners com o motivo traduzido para o português quando a Meta recusa, pausa ou desativa o modelo, o filtro **Recusado, pausado ou desativado** na lista, o banner **O último envio para a Meta falhou** com **Código para suporte** e validação de cabeçalho e variáveis antes do envio. Veja [Meu template foi rejeitado, pausado ou desativado](/docs/canais/whatsapp/whatsapp-templates/template-rejeitado) e [Criar um template e enviar para aprovação](/docs/canais/criar-templates-dentro-do-kinbox).
+  Quando a Meta recusa, pausa ou desativa um template, a Kinbox mostra o motivo traduzido para o português. [Saiba mais](/docs/canais/whatsapp/whatsapp-templates/template-rejeitado)
 
   ### WhatsApp Express: Sincronizar histórico
 
-  A ação **Sincronizar histórico** agora também funciona na conexão **Express** do WhatsApp por QR Code, tanto no canal inteiro quanto dentro da conversa, importando até 50 mensagens recentes enviadas pelo celular ao conectar (sem mídia). Veja [Configurações do WhatsApp por QR Code](/docs/canais/whatsapp/whatsapp-app/configuracoes).
+  A ação **Sincronizar histórico** agora funciona na conexão **Express** e importa até 50 mensagens recentes enviadas pelo celular. [Saiba mais](/docs/canais/whatsapp/whatsapp-app/configuracoes)
 </Update>
 
 <Update label="27 de novembro de 2026" tags={["Automações", "Membros e perfil", "Relatórios", "API", "MCP"]} rss={{ date: "2026-11-27" }}>
-  ### Automações: gatilho Mensagem recebida do cliente e condição Texto da mensagem
+  ### Automações: gatilho Mensagem recebida do cliente
 
-  As automações ganharam o gatilho **Mensagem recebida do cliente**, que dispara a cada mensagem recebida do contato, e a condição **Texto da mensagem** (exclusiva desse gatilho). Além disso, o limite de 10 execuções por sessão passou a valer separadamente para cada automação. Veja [Gatilhos, condições e ações das automações](/docs/automacao/gatilhos-e-acoes).
+  O gatilho **Mensagem recebida do cliente** dispara a cada mensagem do contato e pode usar a nova condição **Texto da mensagem**. [Saiba mais](/docs/automacao/gatilhos-e-acoes)
 
-  ### Proprietário: Permissão fixa e preferência no Perfil
+  ### Proprietário: permissão fixa e preferência no Perfil
 
-  Em **Editar membro**, o campo **Permissão** do proprietário agora mostra **Proprietário** fixo e bloqueado. O proprietário também ganhou em **Configurações** → **Perfil** a opção **Não marca como lido ao abrir uma conversa**, abaixo de **Idioma**. A opção vale no navegador. Veja [Editar seu perfil](/docs/configuracoes-no-workspace/configurar-o-perfil-do-usuario).
+  A permissão do proprietário agora aparece fixa como **Proprietário**, e ele ganhou no Perfil a opção **Não marca como lido ao abrir uma conversa**. [Saiba mais](/docs/configuracoes-no-workspace/configurar-o-perfil-do-usuario)
 
-  ### Atendimento ao vivo: mapa de calor por setor e ajustes na fila
+  ### Atendimento ao vivo: mapa de calor por setor
 
-  O **Atendimento ao vivo** ganhou o **Mapa de calor** por setor (grupo), com a lista **Setores** e a análise de cada setor, acessível pelo seletor **Escritório** | **Mapa de calor**, ao afastar a câmera ou após 15 segundos sem interação. Na mesma tela, a contagem de **atrasados** ao lado de **aguardando** não inclui mais as conversas da fila. Ao abrir a tela, conversas já encerradas não aparecem mais como esperando resposta. Veja [Atendimento e vendas ao vivo](/docs/relatorios/ao-vivo).
+  O **Atendimento ao vivo** ganhou o **Mapa de calor** por setor (grupo), com a análise de cada setor. [Saiba mais](/docs/relatorios/ao-vivo)
 
   ### Relatório de Atribuição: atribuições da noite no dia certo
 
-  No relatório de **Atribuição**, as atribuições feitas das 21h à meia-noite (horário de Brasília) passaram a contar no dia em que aconteceram, em vez do dia seguinte. Veja [Relatório de atribuição](/docs/relatorios/atribuicao).
+  As atribuições feitas das 21h à meia-noite (horário de Brasília) passaram a contar no dia em que aconteceram. [Saiba mais](/docs/relatorios/atribuicao)
 
   ### API: bloqueio por papel nas rotas `/v1`
 
-  As rotas antigas da API `/v1` passaram a responder `403` quando o papel de quem criou o token não permite a ação (o proprietário do workspace continua sem bloqueio). Veja [Criar um token de API](/docs/desenvolvedor/tokens-de-api).
+  As rotas antigas `/v1` passaram a responder `403` quando o papel de quem criou o token não permite a ação. [Saiba mais](/docs/desenvolvedor/tokens-de-api)
 
-  ### MCP: consulta de campos e avisos na validação de fluxos
+  ### MCP: consulta de campos e avisos na validação
 
-  A IA conectada pelo MCP agora consegue consultar os campos aceitos de cada etapa de bot, agente de IA, cenário e automação e receber avisos sobre campos e referências ao validar fluxos antes de salvar. Veja [Conectar o Claude, o ChatGPT e outros agentes de IA (MCP)](/docs/desenvolvedor/mcp).
+  A IA conectada pelo MCP agora consulta os campos de cada etapa e recebe avisos ao validar fluxos antes de salvar. [Saiba mais](/docs/desenvolvedor/mcp)
 </Update>
