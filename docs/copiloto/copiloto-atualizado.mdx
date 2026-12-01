@@ -1,7 +1,7 @@
 ---
 title: "Copiloto: visão geral"
 description: O que o copiloto da Kinbox faz pelo time, quais funções ele tem, onde configurar, quem pode e como ele usa o saldo da carteira.
-keywords: [copiloto, assistente de ia, ia para atendentes, sugestão de resposta, resumir conversa, corrigir texto, análise de sentimento, lead score, avaliadores, assistente kin, ia no chat, funções do copiloto]
+keywords: [copiloto, assistente de ia, ia para atendentes, sugestão de resposta, resumir conversa, corrigir texto, análise de sentimento, lead score, avaliadores, assistente kin, ia no chat, funções do copiloto, opção do copiloto não aparece, lead score não aparece, botão do copiloto sumiu, copiloto sumiu para um usuário, função nova do copiloto]
 publico: humano
 tipo: conceito
 fontes:
@@ -11,6 +11,7 @@ fontes:
   - web:src/pages/settings/roles/permissionSections.tsx
   - web:src/pages/settings/copilot/CopilotChatDrop.tsx
   - api:src/modules/copilot/copilot.service.ts
+  - lacuna suporte-06-22
 codigo:
   - web:src/pages/settings/copilot/**
   - web:src/lib/copilotChecks.tsx
@@ -65,6 +66,10 @@ As funções ficam em **Configurações** → **Automação** → **Copiloto**.
 </Frame>
 
 A tela funciona como uma galeria: clique em **Adicionar função**, escolha o recurso, clique em **Adicionar** e depois em **Salvar mudanças** na barra inferior (as mudanças podem levar até 60 segundos para fazer efeito) — veja os detalhes em [Configurações do copiloto](/docs/copiloto/configuracoes-de-copiloto).
+
+<Tip>
+  Se uma função ou botão do copiloto não aparece, confira a permissão **Copiloto**, se a função foi adicionada e salva em **Salvar mudanças**, o escopo em **Onde o copiloto atua** e as restrições do papel (**Não mostrar sugestões de respostas**, **Esconder sentimento do cliente** e **Esconder lead score**). Saiba mais em [Configurações do copiloto](/docs/copiloto/configuracoes-de-copiloto).
+</Tip>
 
 ## Quanto gasta
 

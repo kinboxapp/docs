@@ -1,7 +1,7 @@
 ---
 title: Ligar para um contato por telefone (VoIP)
 description: Como ligar do navegador para o telefone fixo ou celular de um contato a partir da conversa na Kinbox, usando o saldo da carteira.
-keywords: [voip, ligar por telefone, ligação telefônica, ligar para fixo, ligar para celular, chamada voip, botão ligar, pode ligar para o contato, saldo voip, ligação de voz, "0800", ura]
+keywords: [voip, ligar por telefone, ligação telefônica, ligar para fixo, ligar para celular, chamada voip, botão ligar, pode ligar para o contato, saldo voip, ligação de voz, "0800", ura, preço da ligação por minuto, tocar áudio gravado na ligação, ligação para fixo e celular]
 publico: humano
 tipo: guia
 fontes:
@@ -11,6 +11,7 @@ fontes:
   - web:src/pages/settings/channels/voip/CallModal.tsx
   - web:src/pages/settings/channels/voip/VoipCallDetailsDrawer.tsx
   - api:src/modules/voip/voip.service.ts
+  - lacuna suporte-06-16
 codigo:
   - web:src/components/whatsappCall/CallContactButton.tsx
   - web:src/components-old/chat/side/DetailsTitle.tsx
@@ -58,6 +59,8 @@ Quem pode: proprietário do workspace ou membro com a permissão **Pode ligar pa
 ## Durante e depois
 
 - **Cobrança:** a cobrança começa quando o contato atende. Ligações não atendidas não são cobradas.
+- **Cobrança por minuto:** o primeiro minuto é cobrado quando o contato atende e, depois, há um débito a cada minuto, igual para qualquer número de destino e sem custo extra por quantidade de membros. Acompanhe o consumo em [Relatório de saldo](/docs/relatorios/saldo).
+- **Áudio gravado:** a Kinbox não toca áudio gravado durante a ligação; a conversa é ao vivo, pelo microfone do navegador.
 - **Saldo acabou no meio:** se o saldo da carteira acabar durante a ligação, aparece "Seu saldo acabou. A chamada será encerrada." e a ligação é encerrada.
 - **Uma ligação por vez:** não é possível iniciar uma nova ligação enquanto outra estiver aberta ("Encerre a ligação atual antes de iniciar outra").
 - **Registro na conversa:** a ligação fica registrada na conversa como a mensagem **Ligação de voz** (que não é enviada ao contato), com a situação ("Chamando...", "Em andamento", duração, "Não atendeu" ou "Ligação falhou").

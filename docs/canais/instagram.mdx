@@ -1,7 +1,7 @@
 ---
 title: Conectar o Instagram
 description: Como conectar uma conta profissional do Instagram à Kinbox pela página do Facebook vinculada e o que entra na Caixa de entrada.
-keywords: [instagram, conectar instagram, instagram direct, direct, dm do instagram, conta profissional, conta comercial, instagram business, página do facebook, meta, novo canal instagram, stories]
+keywords: [instagram, conectar instagram, instagram direct, direct, dm do instagram, conta profissional, conta comercial, instagram business, página do facebook, meta, novo canal instagram, stories, instagram não conecta, instagram bot, agente de ia no instagram, distribuir conversas instagram, nova sessão instagram]
 publico: humano
 tipo: guia
 fontes:
@@ -11,6 +11,8 @@ fontes:
   - api-v0:server/controllers/IntegrationsController.js
   - api-v0:server/controllers/KinboxDirectController.js
   - api-v0:server/controllers/NewPaymentController.js
+  - lacuna suporte-03-39
+  - lacuna suporte-03-05
 codigo:
   - web:src/pages/settings/channels/AddChannel.tsx
   - web:src/pages/settings/channels/facebook/AddMetaChannel.tsx
@@ -75,6 +77,14 @@ O canal de Instagram traz as mensagens do Direct de uma conta profissional do In
 - **Comentários:** não entram. Comentários em posts, reels e anúncios não viram conversa na Kinbox.
 
 Para não criar conversa com respostas ou menções em stories, use **Ignorar resposta de story** e **Ignorar menções**, opções que só o canal de Instagram tem. Elas valem para o que chegar depois de ligadas.
+
+## Distribuir as conversas, bot e agente de IA
+
+As conversas do Instagram entram na **Caixa de entrada** quando o contato envia uma mensagem.
+
+- **Bot:** para um bot atender o Instagram, o canal precisa estar em **Canais que atende** do bot (ou o bot em **Atende todos os canais**); veja [Bot: como funciona e quando inicia](/docs/bot/visao-geral). O bot só começa quando o contato escreve e abre uma sessão nova.
+- **Tempo de tolerância ao resolver conversa:** em **Configurações** → **Ambiente** → **Geral** do workspace (na tela, **ambiente**), veja [Configurações gerais do workspace](/docs/configuracoes-no-workspace/configuracoes-gerais). Se o contato escreve antes desse tempo, a sessão anterior é reaberta e o bot não começa de novo. Para cada mensagem depois de resolver abrir uma sessão nova, desligue essa configuração.
+- **Agente de IA:** para ligar um agente de IA ao canal de Instagram, veja [Ligar o agente aos canais e passar para um humano](/docs/agente-de-ia/conectar-canais).
 
 ## Problemas comuns
 

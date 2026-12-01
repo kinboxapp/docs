@@ -9,6 +9,7 @@ fontes:
   - kinboxapp/kinbox-api-v2#567
   - kinboxapp/kinbox-web#923
   - kinboxapp/kinbox-api-v0#143
+  - lacuna suporte-05-44
   - web:src/pages/settings/workflows/actions/workflow.triggers.defs.ts
   - web:src/pages/settings/workflows/workflow.defs.tsx
   - web:src/pages/settings/workflows/entities/utils/make-request/MakeRequestModal.tsx
@@ -137,7 +138,7 @@ As tarefas criadas aparecem em **Tarefas** (veja [Criar e acompanhar tarefas](/d
 
 | Ação | O que faz | O que configurar | Saídas extras |
 | --- | --- | --- | --- |
-| **Requisição HTTP** | Chama um endereço externo e disponibiliza a resposta para os próximos passos. | **Método**, **Endereço URL**, **Headers** e **Body** (JSON). | — |
+| **Requisição HTTP** | Chama um endereço externo (a resposta pode ser percorrida em **Loop sobre itens da lista**). | **Método**, **Endereço URL**, **Headers** e **Body** (JSON). | — |
 | **Esperar um tempo** | Pausa a execução pelo tempo escolhido (fica como **Aguardando** no **Analítico**). | **Duração**, **Unidade** (**Segundos**, **Minutos**, **Horas**, **Dias**) e **Considerar horários** (com um [horário cadastrado](/docs/configuracoes-no-workspace/criar-e-gerenciar-horarios), agendando para o próximo horário permitido se o fim da espera cair fora dele). | — |
 | **Decisão** | Compara uma variável com um valor e escolhe um de dois caminhos. | **Campo** (variável), **Operador** e **Valor**. | **Sim** (saída principal) e **Não** |
 | **Loop sobre itens da lista** | Roda os passos ligados em **Para cada item** uma vez para cada item de uma lista. | **Lista**, **Limite máximo de repetições**, **Tamanho do lote** e **Controle de paginação** (opcional). | **Para cada item** e **Concluído** |
@@ -147,7 +148,7 @@ As tarefas criadas aparecem em **Tarefas** (veja [Criar e acompanhar tarefas](/d
 
 - Use um endereço `https://` (a tela orienta: "Apenas links https são permitidos"). Métodos: **POST** (padrão), **GET**, **PUT**, **PATCH** e **DELETE**.
 - Configure cabeçalhos na aba **Headers** (**Chave** e **Valor**) e o corpo JSON na aba **Body** (**Corpo da requisição**, desabilitada em **GET** e **DELETE**), conferindo o formato em **Pré-visualização (Exemplo)**.
-- Clique em **Testar** (ou em **Testar Requisição** na aba **Resposta**) antes de clicar em **Salvar**: a resposta do teste vira o exemplo dos campos que os passos seguintes podem escolher em `{...}`.
+- Clique em **Testar** (ou em **Testar Requisição** na aba **Resposta**) para ver a resposta da chamada na aba **Resposta**. Os valores da resposta não ficam disponíveis nos campos `{...}` dos passos seguintes (inclusive na **Decisão**); a resposta só é usada em passos que percorrem a lista retornada, como **Loop sobre itens da lista**.
 
 <Note>
   O botão **Testar** chama o sistema externo de verdade usando os valores de exemplo. No **Body**, o botão **Corrigir e formatar com IA** usa o [saldo da carteira](/docs/conceitos/saldo-e-creditos); o restante dos cenários não gasta saldo.

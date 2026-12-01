@@ -5,6 +5,8 @@ keywords: [gatilhos automação, lista de gatilhos, ações da automação, cond
 publico: humano
 tipo: referencia
 fontes:
+  - lacuna suporte-05-12
+  - lacuna suporte-05-27
   - KIN-7905
   - KIN-7747
   - kinboxapp/kinbox-web#921
@@ -51,7 +53,7 @@ Cada automação tem um único **Gatilho**. Trocar o gatilho depois apaga as con
 | **Ao resolver uma conversa reaberta** | É resolvida uma sessão que tinha sido reaberta dentro do tempo de tolerância. Nunca dispara junto com **Ao resolver uma conversa**. |
 | **Ao atribuir membro** | A conversa recebe um membro responsável (inclusive pela atribuição automática). |
 | **Ao mover grupo** | A conversa muda de grupo. |
-| **Ao adicionar tag** | Uma tag é adicionada à conversa (cada tag adicionada dispara de novo). |
+| **Ao adicionar tag** | Uma tag é adicionada à conversa por um membro, pela API pública ou pelo copiloto (cada tag adicionada dispara de novo). Não dispara quando a tag vem de outra automação, de um bot, de um cenário ou do HubSpot. |
 | **Ao transferir conversa** | A conversa é transferida para outro canal; a automação roda na conversa de destino. |
 | **Conversas reaberta dentro do tempo de tolerância** | O contato escreve depois da resolução, dentro do **Tempo de tolerância ao resolver conversa**, e a sessão é reaberta ([Conversas, sessões e status](/docs/conceitos/conversas-e-sessoes) e [Configurações gerais](/docs/configuracoes-no-workspace/configuracoes-gerais)). |
 | **Negócio da conversa atualizado** | Uma negociação ligada à conversa é atualizada. |

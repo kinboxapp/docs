@@ -1,10 +1,15 @@
 ---
 title: Não consigo responder ou ver uma conversa
 description: O que fazer quando a Kinbox não deixa enviar mensagem, esconde as mensagens, fecha a conversa ou não mostra uma conversa na Caixa de entrada.
-keywords: [não consigo responder, não consigo enviar mensagem, sem permissão, mensagens escondidas, aceitar conversa, conversa sumiu, não vejo a conversa, janela de 24 horas encerrada, mensagem com erro, reabrir conversa]
+keywords: [não consigo responder, não consigo enviar mensagem, sem permissão, mensagens escondidas, aceitar conversa, conversa sumiu, não vejo a conversa, janela de 24 horas encerrada, mensagem com erro, reabrir conversa, mensagens só aparecem depois de atualizar, mensagem não aparece, f5, atualizar a página, limpar cache, aba anônima, nova versão disponível, ícone de exclamação no cabeçalho, áudio não grava, microfone bloqueado, erro ao gravar áudio, áudio não toca, baixar áudio, tipo de gravação, mensagem demora para enviar, triângulo vermelho, ícone de erro na mensagem, copiar erro, tentando reenviar]
 publico: humano
 tipo: solucao-de-problema
 fontes:
+  - lacuna suporte-04-01
+  - lacuna suporte-04-02
+  - lacuna suporte-04-07
+  - lacuna suporte-04-08
+  - lacuna suporte-04-33
   - web:src/pages/inbox/ChatTextEditorPure.tsx
   - web:src/pages/inbox/Chat/index.tsx
   - web:src/pages/inbox/index.tsx
@@ -14,6 +19,12 @@ codigo:
   - web:src/pages/inbox/Chat/index.tsx
   - web:src/pages/inbox/ChatHeader/index.tsx
   - web:src/pages/inbox/index.tsx
+  - web:src/pages/inbox/Message.tsx
+  - web:src/pages/inbox/MessageDrop.tsx
+  - web:src/components/base/mic/**
+  - web:src/components/base/audio/**
+  - web:src/components-old/header/index.tsx
+  - web:src/components/feedback/ReloadPrompt.tsx
   - web:src/lib/inboxUtils.ts
   - web:src/components/feedback/PartnerConversationsBlocked.tsx
 verificado_em: 2026-11-26
@@ -89,7 +100,7 @@ Você tenta responder uma conversa e o campo de mensagem não aparece, mostra um
   <Accordion title='Aparece a faixa "Telefone desconectado" ou a mensagem fica marcada com erro'>
     **Causa:** um canal de WhatsApp por QR Code desconectou ou o canal recusou o envio da mensagem.
 
-    **Como confirmar e resolver:** se a faixa **Telefone desconectado** aparecer no topo da lista, quem gerencia canais precisa abrir as configurações do canal e reconectar o aparelho (veja [Meu WhatsApp desconectou](/docs/canais/whatsapp/whatsapp-app/como-evitar-que-o-celular-desconecte)). Quando uma mensagem fica marcada com erro, passe o mouse sobre ela para ver o motivo (ou abra o menu da mensagem → **Copiar erro**). A Kinbox faz até 4 tentativas de envio; se continuar falhando, corrija o problema indicado pelo canal.
+    **Como confirmar e resolver:** se a faixa **Telefone desconectado** aparecer no topo da lista, quem gerencia canais precisa abrir as configurações do canal e reconectar o aparelho (veja [Meu WhatsApp desconectou](/docs/canais/whatsapp/whatsapp-app/como-evitar-que-o-celular-desconecte)). Quando uma mensagem fica marcada com erro, passe o mouse sobre ela para ver o motivo (ou abra o menu da mensagem → **Copiar erro**). No WhatsApp por QR Code **Clássica**, a Kinbox pode tentar enviar de novo (com ícone de relógio e o aviso "Tentativa n/4"); nos demais canais, a mensagem fica com erro logo. Veja mais em **O envio demora ou a mensagem fica com um triângulo vermelho** abaixo.
   </Accordion>
 
   <Accordion title="O contato está bloqueado ou faltam botões como Resolver e Enviar mensagem">
@@ -105,6 +116,34 @@ Você tenta responder uma conversa e o campo de mensagem não aparece, mostra um
     - **"Campo obrigatório ... não foi setado."**: preencha o [campo personalizado](/docs/configuracoes-no-workspace/campos-personalizados-no-kinbox) destacado no painel lateral e clique em **Resolver** novamente. Se o campo não aparecer no painel, veja [Problemas com contatos, importação e campos personalizados](/docs/clientes/problemas-comuns).
     - **"Você só pode resolver essa conversa se for o atendente responsável."**: seu papel tem a restrição **Esconder mensagens se não atribuído.**; peça a atribuição da conversa antes de encerrar.
     - **"Encerre a ligação antes de resolver a conversa"**: finalize a ligação de WhatsApp em andamento e tente novamente.
+  </Accordion>
+
+  <Accordion title="As mensagens só aparecem depois de atualizar a página, ou somem">
+    **Causa:** a página perdeu a conexão em tempo real com a Kinbox (ícone de exclamação no cabeçalho), a sessão desconectou por inatividade ("Você foi desconectado por inatividade.", com o botão **Reconectar**) ou há uma atualização pendente da plataforma (**Nova versão disponível** ou **Atualizar versão** na barra lateral).
+
+    **Como confirmar e resolver:**
+    - Atualize a página com `F5` ou `Ctrl+F5`. Se aparecer **Reconectar**, **Nova versão disponível** ou **Atualizar versão**, clique no botão.
+    - Se o ícone de exclamação aparecer no cabeçalho, verifique sua conexão com a internet e aguarde a reconexão automática.
+    - Se continuar, limpe o cache do navegador (`Ctrl+Shift+Del`, marcando imagens e arquivos em cache), teste em uma aba anônima ou no Google Chrome, ou saia e entre de novo na Kinbox.
+    - Se as mensagens do WhatsApp nunca chegam na Kinbox, veja [As conversas não chegam para mim ou para a equipe](/docs/atendimento/problemas-comuns).
+  </Accordion>
+
+  <Accordion title="O áudio não grava, não envia ou não toca">
+    **Gravar e enviar:** o botão **Áudio** só aparece nos canais que aceitam áudio (WhatsApp, Instagram, Facebook, Widget e Telegram; não aparece em e-mail e SMS).
+    - Se a barra de gravação não abrir, confira se o microfone não está bloqueado no navegador (aviso "Acesso ao microfone foi bloqueado. Por favor, ajuste as configurações do seu navegador para continuar."), se há um microfone conectado e se o seu papel pode enviar mensagens naquele canal e horário.
+    - Se aparecer **Erro ao gravar áudio!** (microfone em uso por outro aplicativo ou falha ao gravar), clique em **Excluir** e tente novamente. Em canais que não são WhatsApp oficial, clique em **Configurações de áudio** (engrenagem) durante a gravação, troque o **Tipo de gravação**, clique em **Salvar** e grave de novo (no WhatsApp oficial, essa escolha não muda o formato).
+    - Se o envio falhar, a gravação continua na barra para você tentar novamente. Limpar o cache (`Ctrl+F5`), usar o Google Chrome ou sair e entrar de novo costuma resolver.
+
+    **Ouvir áudio do cliente:** quando o áudio não toca, aparece "Não foi possível reproduzir este áudio." com o link **Baixar áudio** (também disponível no menu da mensagem) para ouvir fora da Kinbox. Atualizar a página (`Ctrl+F5`), abrir no Google Chrome ou pedir ao contato que reenvie o áudio também costuma resolver.
+  </Accordion>
+
+  <Accordion title="O envio demora ou a mensagem fica com um triângulo vermelho">
+    **Causa:** o canal recusou a mensagem, houve falha na conexão com o servidor ou atraso no envio. No WhatsApp, os tiques mostram o estado da mensagem (enviada, recebida ou lida), um relógio aparece quando a Kinbox tenta reenviar (apenas no WhatsApp por QR Code **Clássica**) e o triângulo vermelho indica falha no envio.
+
+    **Como confirmar e resolver:**
+    - Passe o mouse sobre o triângulo vermelho ou clique nele para copiar o motivo (ou abra o menu da mensagem → **Copiar erro**). No WhatsApp oficial, o motivo exibido vem da Meta.
+    - Não há botão de reenviar: envie a mensagem novamente. Com anexos, se aparecer "Erro ao subir arquivos" ou "Erro ao enviar", os arquivos continuam no editor para tentar de novo.
+    - Atualize a página (`F5`), limpe o cache, verifique a internet ou teste no Google Chrome — isso costuma resolver falhas pontuais e demora no envio.
   </Accordion>
 </AccordionGroup>
 

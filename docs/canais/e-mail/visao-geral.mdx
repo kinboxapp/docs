@@ -1,7 +1,7 @@
 ---
 title: "Conectar o e-mail: qual opção escolher"
 description: As três formas de conectar uma caixa de e-mail à Kinbox (encaminhamento, IMAP/SMTP e Outlook), como cada uma recebe e responde e qual escolher.
-keywords: [e-mail, email, conectar e-mail, canal de e-mail, caixa de e-mail, encaminhamento, imap, smtp, outlook, microsoft 365, gmail, receber e-mails na caixa de entrada, qual escolher]
+keywords: [e-mail, email, conectar e-mail, canal de e-mail, caixa de e-mail, encaminhamento, imap, smtp, outlook, microsoft 365, gmail, receber e-mails na caixa de entrada, qual escolher, campanha por e-mail, disparo de e-mail, leads de formulário por e-mail, enviar e-mail pela kinbox]
 publico: humano
 tipo: conceito
 fontes:
@@ -10,6 +10,7 @@ fontes:
   - api-v0:server/controllers/MailController.js
   - api-v0:server/controllers/IntegrationsController.js
   - api-v0:server/modules/accessRestriction/rules.js
+  - lacuna suporte-03-36
 codigo:
   - web:src/pages/settings/channels/AddChannel.tsx
   - web:src/pages/settings/channels/email/**
@@ -54,6 +55,11 @@ Para escolher o tipo de conexão, vá em **Configurações** → **Chat** → **
 - **Como o e-mail aparece na conversa:** cada e-mail recebido vira mensagem na conversa do contato naquele canal, e o contato é identificado pelo endereço do remetente. Na conversa, o balão mostra **Para:**, **De:** e **Assunto:**.
 - **Iniciar uma conversa por e-mail:** você também pode mandar a primeira mensagem para um contato por e-mail pela Kinbox; veja [Iniciar uma conversa com um contato](/docs/conversas/iniciar-conversa).
 - **Respostas e arquivos:** por encaminhamento e IMAP/SMTP, as respostas saem em texto simples e arquivos enviados vão como link; no Outlook, o arquivo vai como anexo.
+
+## O que o canal de e-mail não faz
+
+- **Campanhas:** não há campanha por e-mail na Kinbox. Campanhas funcionam apenas em WhatsApp e SMS (veja [Campanhas](/docs/campanhas/visao-geral)). Para enviar a primeira mensagem por e-mail a um contato, use **Enviar mensagem** e escolha o canal de e-mail (veja [Iniciar uma conversa com um contato](/docs/conversas/iniciar-conversa)).
+- **Contatos a partir de formulário do site:** e-mails enviados por um formulário do site entram como conversa do remetente do formulário, não do contato que preencheu o formulário. Para criar o contato diretamente a partir do formulário, use um cenário com o gatilho **Webhook recebido** e o bloco **Criar contato** (veja [Integrar via webhook com cenários](/docs/cenarios/integrar-via-webhook-com-cenarios)).
 
 <CardGroup cols={2}>
   <Card title="Conectar o e-mail por encaminhamento" href="/docs/canais/e-mail/por-encaminhamento">

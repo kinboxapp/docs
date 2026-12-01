@@ -1,7 +1,7 @@
 ---
 title: "Diagnóstico do agente: saldo, canal com outro agente, gerenciado pelo parceiro, agente em uso"
 description: Matriz de diagnóstico do agente de IA da Kinbox, com causa, como confirmar, mensagem exata e o que fazer para cada sintoma.
-keywords: [diagnóstico agente, agente não responde, saldo insuficiente, mover canal de agente, também atendido pelo bot, gerenciado pelo parceiro, agente em uso, execução do agente, houve falha durante a execução, logs não encontrados]
+keywords: [diagnóstico agente, agente não responde, saldo insuficiente, mover canal de agente, também atendido pelo bot, gerenciado pelo parceiro, agente em uso, execução do agente, houve falha durante a execução, logs não encontrados, resposta errada, agente inventa, agente inventa informação, resposta muito longa, instruções conflitantes, agente encerra a conversa sozinho, agente passa tudo para humano, condição de saída, avaliar antes de responder, follow-up não disparou, follow-up pulado, erro do modelo, houve um erro ao processar a mensagem]
 publico: llm
 tipo: solucao-de-problema
 fontes:
@@ -11,6 +11,10 @@ fontes:
   - api:src/modules/agents/agent.runner.ts
   - api-v0:server/modules/chat/chatBotHandler.js
   - web:src/pages/inbox/AgentExecution/AgentExecutionDrawer.tsx
+  - lacuna suporte-06-01
+  - lacuna suporte-06-10
+  - lacuna suporte-06-11
+  - lacuna suporte-06-13
 codigo:
   - web:src/pages/agents/components/AgentStatusTag.tsx
   - web:src/pages/agents/components/connections/**
@@ -18,7 +22,10 @@ codigo:
   - api:src/modules/agents/agent.runner.ts
   - api:src/modules/agents/agents.service.ts
   - api:src/modules/agents/agent-bot.service.ts
+  - api:src/modules/agents/flow/**
+  - web:src/pages/agents/flow/drawers/**
   - api-v0:server/modules/chat/chatBotHandler.js
+  - api-v0:server/modules/chat/botFlowV2.js
   - web:src/pages/inbox/AgentExecution/**
 verificado_em: 2026-11-26
 ---
@@ -56,6 +63,71 @@ Matriz de diagnóstico complementar de [O agente não responde ou responde errad
 | Teste criou evento ou chamou sistema real | Google Calendar, HubSpot e ferramenta HTTP / **Requisição HTTP** rodam de verdade no teste (o **Agendar follow-up** dispara só dentro da simulação) | Eventos/chamadas reais durante teste no editor | Testar com dados descartáveis; criar/reagendar/cancelar do **Kinbox Agenda** (ferramentas e fluxograma) são simulados. |
 | **Inspecionar** sumiu da conversa | Logs expiraram após 60 dias | Mensagem de início do agente sem botão **Inspecionar** | Esperado: histórico de execução fica disponível por 60 dias. |
 | **Agente de voz** não atende ligações | Recurso em teste não liberado, número em coexistência, sem plano de **Ligações WhatsApp** ou saldo em **R$ 0,50 ou menos** sem franquia | `"Ligações do WhatsApp ainda não estão liberadas para este workspace"`, `"Em coexistência com o app WhatsApp Business: {{channels}}. A Meta não oferece ligações nesse modo."`, `"Para usar as ligações, o ambiente precisa assinar um dos planos de Ligações WhatsApp."` | Conferir os requisitos em [Agente de voz para as ligações do WhatsApp (Beta)](/docs/agente-de-ia/agente-de-voz). |
+| Agente parou com erro do modelo | O modelo de IA falhou mesmo após tentativas automáticas | Mensagem de sistema na conversa `"Houve um erro ao processar a mensagem pelo Agente de IA"` e registro `"Houve falha durante a execução."` | Trocar o **Modelo** nas configurações do agente (veja a seção **Falha do modelo de IA**). |
+| Follow-up não disparou | Fluxo saiu do bloco, bot foi interrompido, follow-up foi removido ou há **Agendar follow-up** pendente (somente follow-ups do fluxograma) | Mensagem de retomada não enviada após o prazo | Conferir as causas na seção **O follow-up do fluxograma não disparou, foi pulado ou veio depois da resposta**. |
+| Agente respondeu depois que a equipe respondeu pelo celular | Em canais de **WhatsApp por QR Code**, mensagens enviadas pelo aparelho entram como **Celular** e não desligam o bot do agente | Mensagem com remetente **Celular** seguida de nova resposta do agente | Colocar um bloco **Decisão** com a condição **Tags** antes do bloco **Agente de IA** no bot e aplicar a tag nas conversas atendidas pelo celular. |
+
+## Respostas erradas, inventadas ou longas demais
+
+As causas mais comuns de o agente errar, inventar informações ou mandar textos longos demais são:
+
+- **Instruções que se contradizem:** duas regras dizem coisas opostas ou regras de horário e agenda nas **Instruções** diferem das regras reais da empresa.
+- **Informação ausente ou regra vaga:** o agente precisa de um dado que não está nas **Instruções** nem no **Conhecimento** (por exemplo, quais convênios a empresa atende), ou a orientação ficou aberta demais.
+- **Conhecimento ainda indisponível:** o agente consulta apenas itens prontos; item com ícone girando (em processamento) ou riscado com selo **Error** não entra na resposta.
+
+Como corrigir:
+
+- Reescreva as **Instruções** com regras claras e inclua explicitamente o que o agente **não** deve fazer ou prometer (regras do que não fazer).
+- Acrescente a informação que falta nas **Instruções** ou no **Conhecimento**.
+- Para encurtar respostas longas demais, peça mensagens curtas e uma pergunta por vez diretamente nas **Instruções**. A Kinbox não tem campo de tamanho máximo de resposta nas configurações do agente. Instruções muito extensas e muitas mensagens na memória também aumentam o consumo de saldo.
+- Abra o botão **Inspecionar** na mensagem de início do agente na conversa ou no chat de teste (disponível por 60 dias) para ver o que o agente consultou e como decidiu.
+
+Veja [Criar um agente de IA](/docs/agente-de-ia/criando-seu-agente-de-ia) e [Testar o agente antes de ativar](/docs/agente-de-ia/testar).
+
+## O agente encerra, transfere ou não segue o fluxo
+
+| Se acontece... | Causa | O que fazer |
+| --- | --- | --- |
+| Agente encerra logo após a primeira resposta | Bloco **Subagente** ou **Coletar dados** sem nenhuma seta **Condição LLM**, saindo direto pela **Transição direta** ligada a **Encerrar agente** ou ao fim (sem **Condição LLM**, o fluxo vai direto pela **Transição direta**, sem a IA decidir) | Adicionar setas **Condição LLM** para controlar quando sair do bloco ou alterar o destino da **Transição direta**. |
+| Agente transfere ou muda de bloco fora de hora | **Condição** da seta **Condição LLM** ou da ferramenta **Transferir para humano** escrita de forma vaga | Reescrever a **Condição** descrevendo uma situação concreta com verbo de ação. |
+| Bloco responde quando deveria sair antes, ou ignora a condição depois de responder | **Avaliar antes de responder** (disponível apenas em **Condição LLM** ou **Condição lógica** saindo de **Subagente** ou **Coletar dados**): ligado, avalia antes da resposta e, se verdadeira, pula o bloco sem chamar o modelo (e não volta a avaliar depois da resposta); desligado (padrão), o bloco responde primeiro e a condição é avaliada sobre a conversa e a resposta | Marcar **Avaliar antes de responder** quando quiser sair direto antes de o bloco responder, ou deixar desmarcado para avaliar após a resposta. |
+| Agente não sai do bloco mesmo quando a condição parece verdadeira | Há dado **Obrigatório** pendente em **Subagente** ou **Coletar dados**; enquanto faltar um dado obrigatório, as condições de saída (**Condição LLM** e **Condição lógica**) ficam bloqueadas e o agente continua pedindo o dado | Conferir os campos marcados como **Obrigatório** (em **Coletar dados**, todos os campos contam para liberar a saída) e desmarcar **Obrigatório** nos dados opcionais. |
+| Contato para de responder e a conversa fica parada no bloco | Não há seta **Sem resposta** no bloco (em **Subagente**, **Coletar dados** ou **Aguardar mensagem do cliente**, ela só dispara depois de todos os follow-ups do bloco) | Adicionar uma seta **Sem resposta** configurando **Duração**, **Unidade** e, se necessário, **Repetir** (**Número máximo de tentativas** de 1 a 10), **Escalonar** e **Considerar horários**. |
+| Agente sai do fluxo antes de concluir o que falta | Uma regra nas **Instruções** manda encerrar ou passar adiante assim que os campos forem preenchidos | Remover esse comando das **Instruções** e deixar a saída sob controle das setas do fluxograma (a ordem de avaliação é **Condição lógica**, depois **Condição LLM**, depois **Transição direta**). |
+
+Exemplos de redação para o campo **Condição** (em setas **Condição LLM** e na ferramenta **Transferir para humano**):
+
+- **Vago:** `"cliente interessado"` → **Claro:** `"Quando o cliente demonstrar interesse em contratar"`.
+- **Vago:** `"quer atendimento humano"` → **Claro:** `"Quando o cliente pedir para falar com uma pessoa"`.
+- **Claro (exemplo da tela):** `"Quando o cliente confirmar que quer agendar uma reunião"`.
+
+## O follow-up do fluxograma não disparou, foi pulado ou veio depois da resposta
+
+As regras abaixo valem apenas para follow-ups configurados no fluxograma (**Subagente**, **Coletar dados**, **Aguardar mensagem do cliente** e **Setar follow-ups**). Agendamentos feitos pela ferramenta **Agendar follow-up** seguem regras próprias.
+
+- **O fluxo saiu do bloco:** o follow-up do fluxograma só é enviado se a conversa continuar no mesmo bloco que o agendou. Se o fluxo terminou, avançou para outro bloco ou o contato respondeu antes, o envio é descartado.
+- **O bot foi interrompido na conversa:** se um membro respondeu pela Kinbox, a conversa foi resolvida ou houve transferência que desliga o agente, o follow-up não é enviado e os demais temporizadores são cancelados.
+- **Follow-up removido depois de agendado:** se você removeu o follow-up do desenho do fluxograma após ele ter sido agendado, ele não é enviado.
+- **Ferramenta Agendar follow-up pendente:** quando há um agendamento pendente da ferramenta **Agendar follow-up** num bloco de espera, os follow-ups por tempo daquele bloco ficam suspensos até a hora combinada.
+- **Prazo da seta Sem resposta e horários:** a seta **Sem resposta** soma o tempo de todos os follow-ups do bloco e só dispara depois deles. Com **Considerar horários**, se o prazo acabar fora do horário escolhido, o disparo é reagendado para o próximo horário válido. Os follow-ups em si não têm **Considerar horários** (somente **Delay** e a seta **Sem resposta** têm essa opção).
+
+Veja detalhes em [Ações do fluxograma](/docs/agente-de-ia/acoes-do-fluxograma). Se o contato respondeu antes do envio ou o follow-up foi pulado sem se encaixar em nenhuma dessas causas, fale com o suporte informando o nome do agente, o canal e o horário da conversa.
+
+## Falha do modelo de IA
+
+Quando o modelo de IA falha, o agente tenta de novo automaticamente em alguns erros temporários (como falta de resposta no prazo, resposta vazia ou imagem que não baixou a tempo) antes de desistir.
+
+Se a falha persistir, a execução termina pela saída **Erro**:
+
+- A conversa exibe uma mensagem de sistema para a equipe: `"Houve um erro ao processar a mensagem pelo Agente de IA"`.
+- O painel **Execução do agente** registra `"Houve falha durante a execução."`.
+- **Agente no bloco Agente de IA de um bot:** se a saída **Erro** estiver ligada, o fluxo segue por ela; sem a saída **Erro** ligada, o bot fica parado no bloco esperando a próxima mensagem do contato.
+- **Agente conectado direto a um canal:** o bot criado ao conectar o agente a um canal não liga a saída **Erro**. O contato fica sem resposta nessa rodada, e a próxima mensagem enviada por ele dispara uma nova tentativa.
+- Os tokens já consumidos antes da falha são cobrados do saldo da carteira.
+
+Para trocar de modelo, abra o agente e vá em **Abrir configuração** → bloco **LLM** → campo **Modelo** e clique em **Salvar**. Nos blocos **Subagente** e **Coletar dados** do fluxograma, você também pode escolher um **Modelo LLM** próprio (padrão: `Usar modelo padrão do agente`). Os cifrões (**$**, **$$** e **$$$**) na lista comparam o custo relativo entre os modelos da própria lista e não indicam qualidade nem disponibilidade.
+
+Veja também [O agente não responde ou responde errado](/docs/agente-de-ia/problemas-comuns).
 
 ## Estados do painel Execução do agente
 

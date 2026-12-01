@@ -1,7 +1,7 @@
 ---
 title: Meu WhatsApp desconectou
 description: O que fazer quando o canal de WhatsApp por QR Code aparece desconectado, pede QR Code ou para de enviar mensagens.
-keywords: [whatsapp desconectou, desconectado, deslogou, não conecta, caiu a conexão, celular desconecta, qr code expirou, necessário ler qr-code, necessário reiniciar canal, reconectar whatsapp, telefone desconectado]
+keywords: [whatsapp desconectou, desconectado, deslogou, não conecta, caiu a conexão, celular desconecta, qr code expirou, necessário ler qr-code, necessário reiniciar canal, reconectar whatsapp, telefone desconectado, mensagens não chegam na kinbox, chega no celular mas não no kinbox, canal desatualizado, atualizar canal, recriar canal, reiniciar ou recriar, canal fica criando, não consigo excluir o canal, cai toda hora, reinicia sozinho, o que fazer antes de ler o qr code]
 publico: humano
 tipo: solucao-de-problema
 fontes:
@@ -10,6 +10,10 @@ fontes:
   - web:src/pages/inbox/Conversations/index.tsx
   - api-v0:server/modules
   - motor-qr:apps/docs/webhooks/instance-status.mdx
+  - lacuna suporte-03-01
+  - lacuna suporte-03-02
+  - lacuna suporte-03-11
+  - lacuna suporte-03-15
 codigo:
   - web:src/pages/settings/channels/whatsapp/**
   - api-v0:server/controllers/**
@@ -26,6 +30,7 @@ verificado_em: 2026-11-26
 - Na lista de canais (**Configurações** → **Chat** → **Canais**), o canal aparece como **Desconectado**, **Necessário ler QR-Code**, **Necessário reiniciar canal**, **Recomendado recriar canal**, **Criando...** ou com um status em inglês (`starting`, `connecting`).
 - No topo da lista de conversas aparece a faixa **Telefone desconectado**.
 - Na **Express**, as mensagens enviadas pela Kinbox ficam com erro na hora. Elas não são reenviadas sozinhas: reenvie depois que o canal voltar.
+- O celular recebe as mensagens, mas elas não aparecem na Kinbox (ou chegam com atraso), mesmo com o canal **Conectado**.
 
 ## Onde ficam as ações
 
@@ -83,17 +88,55 @@ Reiniciar o canal não apaga conversas nem configurações.
     **O que fazer:** clique em **Reiniciar canal**. Se aparecer "Necessário recriar o canal para reiniciar", ou se o status for **Recomendado recriar canal**, clique em **Recriar**. Se a **Versão** do canal for **Multidevice**, a janela mostra **Tipo de conexão**: escolha **Express**. Sem esse seletor, o **Recriar** mantém a **Clássica**. Veja [Migrar da conexão Clássica para a Express](/docs/canais/whatsapp/whatsapp-app/migracao-tipo-classico-para-alternativo).
   </Accordion>
 
-  <Accordion title="Clássica presa em Criando...">
-    **Como confirmar:** um canal **Clássica** está em **Criando...** há mais de 10 minutos.
+  <Accordion title="Chega no celular, mas não aparece na Kinbox">
+    **Como confirmar:** o canal aparece **Conectado**, mas as mensagens recebidas no celular não entram na Kinbox (por exemplo, depois de atualizações do WhatsApp). Pode aparecer o status **Recomendado recriar canal** ou, na **Clássica**, o selo **Atualização disponível**.
 
-    **O que fazer:** fale com o suporte, com o ID do canal.
+    **O que fazer:**
+
+    1. Veja se o status é **Recomendado recriar canal** ou, na **Clássica**, se aparece o selo **Atualização disponível** com o botão **Atualizar canal**. Se aparecer **Atualizar canal**, clique nele e confirme em **Atualizar agora** (o canal fica fora do ar por alguns instantes e pode pedir o QR Code de novo).
+    2. Clique em **Reiniciar canal**.
+    3. Se continuar, clique em **Desconectar** e leia o QR Code de novo com o mesmo número e o mesmo celular (na **Express**, **Desconectar** já encerra a sessão e pede um QR Code novo).
+    4. Na **Clássica**, se o problema persistir, clique em **Recriar** e escolha **Express** em **Tipo de conexão** (veja [Migrar da conexão Clássica para a Express](/docs/canais/whatsapp/whatsapp-app/migracao-tipo-classico-para-alternativo)).
+
+    Mensagens que não chegaram à Kinbox durante a queda não são recuperadas depois. Na **Express**, você pode trazer apenas o histórico recente enviado pelo celular ao conectar usando **Sincronizar histórico** (veja [Configurações do WhatsApp por QR Code](/docs/canais/whatsapp/whatsapp-app/configuracoes)).
+  </Accordion>
+
+  <Accordion title="O canal fica em Criando... ou não consigo excluir, desconectar ou recriar">
+    **Como confirmar:** o canal está em **Criando...** ou **Reiniciando...** (a linha mostra carregamento, **Desconectar** fica desativado nos dois estados e **Recriar** fica desativado em **Criando...**), ou **Excluir** não aparece no menu de três pontos.
+
+    **O que fazer:**
+
+    - Espere o prazo da dica na tela: até 10 minutos em **Criando...** e até 5 minutos em **Reiniciando...**. Na **Clássica**, se passar de 10 minutos em **Criando...**, fale com o suporte da Kinbox informando o ID do canal (**Copiar ID**, no menu de três pontos).
+    - Se **Recriar** não adiantar, use **Reiniciar** no menu de três pontos e leia o QR Code de novo.
+    - Se **Excluir** não aparecer no menu de três pontos, o seu papel tem a restrição **Somente pode dar manutenção simples em canais**; peça ao proprietário ou a quem administra os canais para excluir.
+    - Um canal excluído ainda pode aparecer no histórico dos contatos: clique no nome do contato no topo da conversa para abrir **Informações da conversa** e veja a seção **Conversas**, onde ele aparece marcado como **Canal excluído**.
   </Accordion>
 </AccordionGroup>
+
+## Reiniciar, desconectar ou recriar: qual usar
+
+| Ação | O que faz | Quando usar | Express × Clássica |
+| --- | --- | --- | --- |
+| **Reiniciar canal** | Reinicia a conexão sem apagar conversas nem configurações. | Primeiro passo quando o canal cai, o QR Code expira ou as mensagens param de sincronizar. | Funciona nos dois tipos. Se o status for **Recomendado recriar canal**, a tela avisa que é preciso recriar o canal para reiniciar. |
+| **Desconectar** | Encerra a sessão vinculada ao celular. | Quando **Reiniciar canal** não resolve e você precisa ler o QR Code de novo com o mesmo número. | Na **Express**, já encerra a sessão e pede um QR Code novo. Na **Clássica**, apenas desconecta o aparelho. |
+| **Recriar** | Refaz a conexão mantendo o mesmo ID e as conversas, sem ocupar uma linha nova no plano. | Quando aparece **Recomendado recriar canal** ou quando desconectar não resolve na **Clássica**. | Na **Express**, apenas reinicia a conexão. Na **Clássica**, a janela avisa que o processo demora até 10 minutos, o canal fica indisponível e você lê o QR Code de novo; em canais **Multidevice**, permite escolher **Express** em **Tipo de conexão**. |
+
+**Antes de ler o QR Code** (orientações práticas):
+
+- Atualize o WhatsApp no celular.
+- Abra **Dispositivos conectados** no celular e remova aparelhos que você não usa mais.
+- Use o celular do mesmo número do canal.
+- Apenas na **Clássica**: depois de **Desconectar**, aguarde cerca de 10 segundos antes de clicar em **Recriar**.
 
 ## Como evitar novas quedas
 
 - Deixe o celular do número com internet e abra o WhatsApp de tempos em tempos.
 - Não remova a Kinbox de **Dispositivos conectados** no celular.
+- A conexão funciona como um aparelho conectado ao WhatsApp do celular, por isso o WhatsApp pode derrubá-la, principalmente depois de atualizações do aplicativo. Uma queda curta de rede costuma se resolver sozinha.
+- Em geral, ajuda usar um aparelho dedicado ao atendimento e, se possível, o WhatsApp Business.
+- Não deixe o mesmo número conectado em outro sistema ou no WhatsApp Web ao mesmo tempo que a Kinbox.
+- Se o canal ainda usa a **Clássica**, passe para a **Express** em [Migrar da conexão Clássica para a Express](/docs/canais/whatsapp/whatsapp-app/migracao-tipo-classico-para-alternativo).
+- Se a sua operação precisa de mais estabilidade, compare as opções em [Qual WhatsApp usar: oficial ou QR Code](/docs/canais/whatsapp/visao-geral).
 
 ## Ainda não resolveu?
 

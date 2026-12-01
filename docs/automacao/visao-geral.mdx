@@ -1,10 +1,12 @@
 ---
 title: "Automações: visão geral"
 description: O que são as automações da Kinbox, como gatilho, condições e ações funcionam, quando uma automação roda e quando usar bot, cenário ou atribuição automática.
-keywords: [automação, automações, automatizar atendimento, gatilho, condição, ação, mensagem automática, regra automática, follow-up automático, o que é automação]
+keywords: [automação, automações, automatizar atendimento, gatilho, condição, ação, mensagem automática, regra automática, follow-up automático, o que é automação, gatilho membro offline, gatilho ganho, remover tag automação]
 publico: humano
 tipo: conceito
 fontes:
+  - lacuna suporte-05-12
+  - lacuna suporte-05-27
   - KIN-7747
   - kinboxapp/kinbox-web#934
   - kinboxapp/kinbox-api-v0#152
@@ -84,6 +86,9 @@ Veja a comparação completa em [Bot, automações, cenários e agentes de IA: q
 - Não conversam com o contato sozinhas além do que uma ação envia (mensagem, template, bot ou avaliação): para conversar com o contato, use um bot ou um [agente de IA](/docs/agente-de-ia/visao-geral).
 - Não chamam endereços externos nem recebem webhooks (só executam ações de **Integração** de apps conectados): para isso, use [Cenários](/docs/cenarios/visao-geral).
 - Não agem sobre conversas ou eventos antigos (não são retroativas).
+- Não têm gatilho de membro offline (existe apenas **Ao membro ficar online**), nem gatilho de negócio **Ganho** ou de classificação.
+- Não têm ação para remover tags (há apenas **Adicionar tag**; para remover tags automaticamente em um fluxo, use o bloco **Adicionar tag** do bot).
+- Não disparam **Ao atribuir membro** nem **Ao mover grupo** quando a atribuição fixa vem do bloco **Atendimento** do bot, e não disparam **Ao adicionar tag** quando a tag vem de uma automação, de um bot ou de um cenário (veja [Gatilhos, condições e ações das automações](/docs/automacao/gatilhos-e-acoes)).
 
 <CardGroup cols={2}>
   <Card title="Criar uma automação" href="/docs/automacao/configurando-automacoes">

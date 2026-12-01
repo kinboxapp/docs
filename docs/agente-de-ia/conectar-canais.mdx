@@ -1,7 +1,7 @@
 ---
 title: Ligar o agente aos canais e passar para um humano
 description: Como conectar o agente de IA aos canais, ligar e pausar o atendimento, acompanhar o que ele fez na conversa e passar a conversa para um membro.
-keywords: [conectar canal agente, ligar agente, pausar agente, agente no whatsapp, agente no instagram, um agente de texto por canal, mover canal de agente, transferir para atendente, passar para humano, inspecionar execução]
+keywords: [conectar canal agente, ligar agente, pausar agente, agente no whatsapp, agente no instagram, um agente de texto por canal, mover canal de agente, transferir para atendente, passar para humano, inspecionar execução, agente responde depois que a equipe respondeu no celular]
 publico: humano
 tipo: guia
 fontes:
@@ -11,6 +11,7 @@ fontes:
   - api:src/modules/agents/agents.service.ts
   - api-v0:server/modules/chat/chatBotHandler.js
   - api-v0:server/modules/chat/auxiliary/sendMessageToClient.js
+  - lacuna suporte-06-24
 codigo:
   - web:src/pages/agents/components/connections/**
   - web:src/pages/inbox/AgentExecution/**
@@ -83,6 +84,6 @@ Quando o agente inicia o atendimento numa conversa:
 Uma conversa atendida pelo agente pode ir para a equipe de duas formas:
 
 - **Pelo agente:** configure a ferramenta **Transferir para humano** ou **Mover para grupo** (veja [Ferramentas](/docs/agente-de-ia/ferramentas)) ou a ação **Transferir** no fluxograma (veja [Ações do fluxograma](/docs/agente-de-ia/acoes-do-fluxograma)). Quando o agente transfere para um membro ou grupo, ele para de responder naquela sessão e só volta numa sessão nova.
-- **Pelo membro:** quando qualquer membro envia uma mensagem comum para o contato na conversa, o agente para de atender; se a conversa ainda não tinha responsável, o membro passa a ser o responsável. Enviar uma nota pro time não desliga o agente.
+- **Pelo membro:** quando qualquer membro envia uma mensagem comum **pela Kinbox** para o contato na conversa, o agente para de atender naquela sessão; se a conversa ainda não tinha responsável, o membro passa a ser o responsável. Enviar uma nota pro time não desliga o agente. Em canais de **WhatsApp por QR Code**, uma resposta digitada no celular do número aparece na conversa como **Celular** e não para o agente: para impedir que o agente responda nessas conversas, coloque um bloco **Decisão** com a condição **Tags** antes do bloco **Agente de IA** no bot (veja [Blocos do bot](/docs/bot/blocos-do-bot)) e aplique a tag na conversa.
 
 Se o [saldo](/docs/conceitos/saldo-e-creditos) ficar insuficiente (R$ 1,00 ou menos) durante o atendimento, o agente para de responder e a conversa fica sem o agente. Se o agente não estiver entrando nas conversas como esperado, veja [O agente não responde ou responde errado](/docs/agente-de-ia/problemas-comuns).

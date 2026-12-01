@@ -1,7 +1,7 @@
 ---
 title: O Instagram ou o Facebook não conecta ou desconectou
 description: O que fazer quando a página não aparece, o Instagram ou o Facebook não conecta, o canal fica desconectado ou a mensagem não é enviada.
-keywords: [instagram não conecta, facebook não conecta, página não aparece, não encontramos nenhuma página, instagram desconectado, facebook desconectado, reconectar instagram, reconectar facebook, mensagem não enviada instagram, já está ativado em outro ambiente, página cinza, página desativada, comentários instagram, conta comercial, instagram business, mensagem não chega]
+keywords: [instagram não conecta, facebook não conecta, página não aparece, não encontramos nenhuma página, instagram desconectado, facebook desconectado, reconectar instagram, reconectar facebook, mensagem não enviada instagram, já está ativado em outro ambiente, página cinza, página desativada, comentários instagram, conta comercial, instagram business, mensagem não chega, instagram não aparece na lista, erro de login do facebook, conta profissional, gerenciador de negócios, instagram conectado e não recebe]
 publico: humano
 tipo: solucao-de-problema
 fontes:
@@ -11,6 +11,8 @@ fontes:
   - api-v0:server/controllers/KinboxDirectController.js
   - api-v0:server/controllers/MessengerController.js
   - api-v0:server/modules/scheduler/facebookScheduler.js
+  - lacuna suporte-03-05
+  - lacuna suporte-03-27
 codigo:
   - web:src/pages/settings/channels/facebook/**
   - web:src/pages/settings/channels/instagram/**
@@ -39,6 +41,14 @@ Use esta página quando o Instagram ou o Facebook não conecta, a página não a
 ## Causas e soluções
 
 <AccordionGroup>
+  <Accordion title="A conta do Instagram não aparece ou o login da Meta falha">
+    Para conectar o Instagram, a conta precisa ser profissional e estar vinculada a uma página do Facebook, a conta do Facebook usada no login precisa ter acesso à página e os pop-ups precisam estar liberados no navegador.
+
+    Na janela da Meta, a Kinbox pede acesso às páginas, às mensagens e à empresa na Meta. Em geral, se ninguém consegue concluir o login, vale conectar com uma conta do Facebook que tenha acesso total à página e à empresa na Meta.
+
+    Se o canal não aparecer depois de vincular a página, atualize a página da Kinbox e refaça **Novo canal** → **Instagram** → **Conectar página do Instagram**. Se o aviso for de plano ou teste grátis, veja **Erros de plano ou teste grátis**, abaixo.
+  </Accordion>
+
   <Accordion title="Cliquei em Conectar página do Instagram ou Conectar página do Facebook e nada aconteceu">
     A conexão abre uma janela (pop-up) da Meta. Se o navegador bloquear o pop-up ou se você fechar a janela antes do fim, nenhum canal é criado e nenhum aviso aparece na Kinbox.
 
@@ -106,8 +116,9 @@ Use esta página quando o Instagram ou o Facebook não conecta, a página não a
     1. Abra o canal e confira se o **Status** está **Conectado**.
     2. Confira **Restringir visibilidade**: essa opção escolhe os grupos de membros da Kinbox que podem ver o canal (veja [Criar grupos de atendimento](/docs/configuracoes-no-workspace/criar-e-gerenciar-grupos)). Se estiver ligada, veja se você está num dos grupos escolhidos.
     3. Mande uma mensagem de teste a partir de outra conta do Instagram ou do Facebook.
+    4. Se a mensagem de teste não aparecer, costuma ajudar excluir o canal e conectar de novo a mesma página (siga os mesmos passos de **O canal está Desconectado**, acima; as conversas continuam no workspace). Se ainda assim não chegar, espere um pouco e teste de novo, porque a Meta pode atrasar a entrega.
 
-    Se a mensagem de teste não aparecer, fale com o suporte informando o canal e o horário do teste.
+    Se a mensagem de teste continuar sem aparecer, fale com o suporte da Kinbox informando o canal e o horário do teste.
   </Accordion>
 
   <Accordion title="A mensagem ficou com erro">

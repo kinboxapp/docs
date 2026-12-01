@@ -1,10 +1,12 @@
 ---
 title: Criar filtros de conversa
 description: Como criar filtros na Caixa de entrada para ver só as conversas de um grupo, membro, canal, tag ou estado, organizar em pastas e mostrar o filtro para a equipe.
-keywords: [filtro de conversa, criar filtro, filtros personalizados, segmento, pasta de filtros, gerenciar filtros, filtrar conversas, mostrar filtro, contador de conversas, aba de conversas, conversas sem responsável, não atribuído, só as conversas do suporte]
+keywords: [filtro de conversa, criar filtro, filtros personalizados, segmento, pasta de filtros, gerenciar filtros, filtrar conversas, mostrar filtro, contador de conversas, aba de conversas, conversas sem responsável, não atribuído, só as conversas do suporte, contador sumiu, número ao lado de abertos, atualizar contadores, "999", nunca respondidos, sessão sem resposta de operador, aguardando atendimento, conversas sem primeira resposta, conversas aguardando]
 publico: humano
 tipo: guia
 fontes:
+  - lacuna suporte-04-05
+  - lacuna suporte-04-34
   - web:src/components-old/ManageFilters/index.tsx
   - web:src/components-old/inbox/EditSegmentDrawer.tsx
   - web:src/pages/inbox/index.tsx
@@ -14,8 +16,11 @@ codigo:
   - web:src/components-old/inbox/EditSegmentDrawer.tsx
   - web:src/components-old/forms/RestrictionInput/index.tsx
   - web:src/pages/inbox/index.tsx
+  - web:src/pages/inbox/Conversations/index.tsx
+  - web:src/atoms/segment-counts.atom.ts
   - api-v0:server/controllers/SegmentController.js
   - api-v0:server/services/SegmentService.js
+  - api-v0:server/services/CustomerPlatformService.js
 verificado_em: 2026-11-26
 ---
 
@@ -81,7 +86,10 @@ Em **Gerenciar Filtros**, clique em um filtro para abrir as opções **Esconder*
 
 ## Contadores
 
-O número ao lado de cada filtro conta só as conversas abertas. Para atualizar os números, clique em **Atualizar contadores** (ícone de atualizar) ao lado do título **Filtros**.
+O número ao lado de **Abertos**, **Meus**, **Seguindo** e de cada filtro salvo conta só as conversas abertas que você pode ver (**Arquivados** não tem contador). Acima de 999 conversas, aparece `999+`.
+
+- O botão **Atualizar contadores** (ícone de atualizar) fica no cabeçalho da seção **Filtros**, ao lado de **Adicionar filtro**, e aparece ao passar o mouse sobre a seção **Filtros** (em telas de toque, fica sempre visível).
+- Enquanto a contagem ainda está carregando, o número não aparece; quando o filtro tem conversas demais para contar na hora, aparece `—`. Nesses casos, clique em **Atualizar contadores** ou recarregue a página (`F5`). Não há opção para ocultar ou exibir os contadores.
 
 Os filtros também aparecem no aplicativo de celular da Kinbox, onde você pode editá-los.
 
@@ -93,3 +101,4 @@ Os filtros também aparecem no aplicativo de celular da Kinbox, onde você pode 
   - O estado: com **Aberto** marcado, as conversas resolvidas ficam de fora. Para vê-las, marque **Resolvido**.
   - As outras condições: a conversa precisa atender a todas.
 - **O contador mostra 0 num filtro com Resolvido marcado.** Os contadores somam só conversas abertas.
+- **Quero ver as conversas que ninguém respondeu ainda.** No menu **Mais opções** → **Filtrar por** (ou nas caixas ao criar um filtro salvo), use **Nunca respondidos** para conversas criadas depois de 22/11/2022 em que nenhum membro enviou mensagem comum (nota e mensagem de bot não contam, e depois de respondida a conversa não volta para esse filtro) ou **Sessão sem resposta de operador** para sessões em que ainda não houve resposta de membro.

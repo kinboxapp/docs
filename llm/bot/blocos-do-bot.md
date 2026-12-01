@@ -5,6 +5,14 @@ keywords: [saídas do bloco, sem saldo, erro, timeout, tempo esgotado, resposta 
 publico: llm
 tipo: referencia
 fontes:
+  - lacuna suporte-05-03
+  - lacuna suporte-05-04
+  - lacuna suporte-05-10
+  - lacuna suporte-05-23
+  - lacuna suporte-05-25
+  - lacuna suporte-05-34
+  - lacuna suporte-05-39
+  - lacuna suporte-05-53
   - web:src/pages/settings/bot/panels/MidLeftPanel.tsx
   - web:src/pages/settings/bot/drawers/EditNodeMenuDrawer.tsx
   - web:src/pages/settings/bot/drawers/EditNodeLLMDrawer.tsx
@@ -105,7 +113,7 @@ Detalhes técnicos de campos, valores padrão, saídas, limites e regras de bord
 
 - **Campos:** **Atribuir para** (**Membro**, **Grupo** ou **Usar atribuição automática** com escolha da regra).
 - **Saídas:** 1 saída.
-- **Regras:** atribuir pelo bloco mantém o bot ativo na conversa (diferente da atribuição manual feita por um membro na conversa). **Usar atribuição automática** roda a regra escolhida mesmo se ela estiver desligada na lista de regras e registra `"Conversa transferida por [regra] para [destino]"` (ou a mensagem devolvida pela regra). Erro não interrompe o fluxo.
+- **Regras:** **Atribuir para** nasce sem valor inicial — sem escolher uma opção, o bloco não atribui e o fluxo segue. Atribuir pelo bloco mantém o bot ativo na conversa (diferente da atribuição manual feita por um membro na conversa). Mover para grupo remove o responsável atual se ele não participa do grupo, e atribuir a um membro que não participa do grupo atual remove o grupo (dois blocos **Atendimento** em sequência podem deixar a conversa sem responsável). **Usar atribuição automática** roda a regra escolhida mesmo se ela estiver desligada na lista de regras e registra `"Conversa transferida por [regra] para [destino]"` (ou a mensagem devolvida pela regra). Erro não interrompe o fluxo.
 
 ### Pendência
 
@@ -117,30 +125,37 @@ Detalhes técnicos de campos, valores padrão, saídas, limites e regras de bord
 - **Campos:** **Texto**, **Opções** (valor e **Nome da opção**), **Mensagem se resposta for inválida:**, **Validar similaridade** (padrão 20%, de 0 a 100%), **Esconder opções**, **Esperar tempo** (**Duração** padrão 10; **Unidade** em **Segundos**, **Minutos**, **Horas** ou **Dias**, padrão **Segundos**; máximo de 7 dias = 604.800 s, 10.080 min, 168 h ou 7 dias), **Transcrever áudio**, **Considerar última mensagem do contato**, **Usar prompt**, **Prompt**, **Temperatura**.
 - **Saídas:** 1 saída por opção + saída extra de tempo (quando **Esperar tempo** está ligado).
 - **Apresentação por canal:**
-  - **WhatsApp oficial:** até 3 opções, todas com nome de até 20 caracteres, são enviadas como botões; com mais de 3 opções ou com algum nome acima de 20 caracteres (mesmo com até 3 opções), vão como lista com o botão **Opções** e o título `"Escolha uma opção"` (nomes acima de 24 caracteres são cortados no título e exibidos inteiros na descrição).
+  - **WhatsApp oficial:** até 3 opções, todas com nome de até 20 caracteres, são enviadas como botões; com mais de 3 opções ou com algum nome acima de 20 caracteres (mesmo com até 3 opções), vão como lista com o botão **Opções** e o título `"Escolha uma opção"` (nomes acima de 24 caracteres são cortados no título e exibidos inteiros na descrição). O clique no botão ou na linha da lista chega como mensagem de texto do contato com o título (ou a descrição), e o bot casa pelo nome da opção.
   - **Chat do site (widget):** o texto do menu traz as opções numeradas, e o widget mostra as opções como botões clicáveis enquanto o menu for a última mensagem da conversa. Clicar numa opção envia o nome dela como mensagem do visitante (veja [Instalar o chat no seu site](/docs/canais/widget)).
-  - **WhatsApp por QR Code** (Express e Clássica): enviados como texto, uma opção por linha no formato `"número - nome"`.
+  - **WhatsApp por QR Code** (Express e Clássica): sempre texto numerado, uma opção por linha no formato `"número - nome"`.
+  - **Instagram e Facebook:** texto numerado, sem botões clicáveis; o contato responde com o número ou o nome da opção.
+  - **SMS e e-mail:** no SMS vai em texto; no e-mail vão os nomes das opções separados por quebra de linha, sem número.
   - **Esconder opções:** envia apenas o **Texto**, sem lista e sem botões.
+  - Não existe texto por canal dentro do mesmo **Menu**: para textos diferentes em cada canal, use **Canais que atende** e crie um bot separado por canal.
+- **Resposta inválida:**
+  - A cada resposta inválida, o bot envia **apenas** o aviso e espera a próxima mensagem — **não reenvia o menu** (se quiser mostrar as opções de novo, inclua-as no próprio aviso).
+  - O aviso usa o texto preenchido em **Mensagem se resposta for inválida:** (texto de exemplo no campo: `"Resposta inválida. Digite 1 ou 2."`); se vazio, envia `"Opção inválida, por favor tente novamente"` (na **Entrada de dados**, o padrão é `"Dado inválido, por favor tente novamente"`).
+  - O contador de respostas inválidas é fixo em **15** (não configurável), compartilhado entre **Menu** e **Entrada de dados** na mesma execução do bot, e zera quando o contato acerta uma opção ou casa uma **Palavra-chave**. Na 16ª resposta inválida seguida, o bot envia o aviso, registra `"Número máximo de respostas inválidas excedido"` e sai da conversa, que fica aberta.
+  - Não existe saída "inválido" no **Menu** (nem limite configurável de tentativas). Com a opção coringa `*`, qualquer resposta fora das demais opções desvia por ela sem enviar aviso e sem contar no limite de 15 naquele menu.
 - **Valores especiais e regras:**
   - O valor `timeout` é reservado (`"Valor reservado para rota de timeout."`).
   - O valor `*` funciona como coringa: qualquer resposta que não corresponda a outra opção segue por ela sem enviar mensagem de resposta inválida, e a opção `*` não aparece na lista enviada.
-  - **Esperar tempo:** resposta do contato cancela a contagem.
-  - **Transcrever áudio:** consome saldo; sem saldo, o áudio não é transcrito e conta como resposta inválida.
-  - **Considerar última mensagem do contato:** avalia a mensagem anterior do contato como resposta do menu, sem enviar o texto do menu.
+  - **Esperar tempo:** só agenda se a saída de tempo estiver ligada a um bloco; resposta do contato cancela a contagem. Ligar a saída de tempo de volta ao mesmo **Menu** reenvia a pergunta a cada ciclo.
+  - **Transcrever áudio:** consome saldo; sem saldo (ou desligado), o áudio não é transcrito e conta como resposta inválida.
+  - **Considerar última mensagem do contato:** avalia a mensagem anterior do contato como resposta do menu, sem enviar o texto do menu (se não casar com nenhuma opção, envia o aviso de resposta inválida).
   - **Usar prompt:** consome saldo; sem saldo, envia o texto padrão.
-  - Mais de 15 respostas inválidas seguidas encerram o bot com `"Número máximo de respostas inválidas excedido"`.
   - Se a opção escolhida não tiver saída ligada, o bot encerra ali.
 
 ### Palavra-chave
 
 - **Campos:** **Opções** (uma saída por palavra). Bloco sem entrada (atalho global do bot).
-- **Regras:** compara a mensagem inteira do contato (sem diferenciar maiúsculas/minúsculas ou espaços extras); palavra dentro de uma frase não aciona. Funciona na mensagem que iniciou o bot, nas respostas de **Menu** e **Entrada de dados** e entre blocos.
+- **Regras:** compara a mensagem inteira do contato, sem diferenciar maiúsculas de minúsculas; os espaços nas pontas são ignorados; espaços duplicados no meio, acento e pontuação contam. Palavra dentro de uma frase não aciona. Funciona na mensagem que iniciou o bot, nas respostas de **Menu** e **Entrada de dados** e entre blocos.
 
 ### Decisão
 
 - **Campos:** listas `"Quando todas as condições são verdadeiras"` e `"E quando qualquer das condições são verdadeiras"`, e o interruptor `"Cada condição do tipo qualquer deve virar uma opção"`.
 - **Saídas:** **Sim** e **Não**; no modo individual, 1 saída por condição da lista "qualquer" (vale a primeira verdadeira) e **Nenhum**.
-- **Grupos de condição:** **Contexto** (**Horário**, **Tag**), **Contato** (**Tipo de contato**: **Primeira conversa do canal**, **Já conversou no canal**, **Contato novo**, **Contato já cadastrado**; dados e campos personalizados), **Conversa/Sessão** (**Estado** = **Nunca respondidos**, **Origem da sessão**, **Grupo**, **Atribuído**, **Campanha** (compara com uma das campanhas do workspace; veja [Campanhas: visão geral](/docs/campanhas/visao-geral)), **Janela de resposta**, `source_id`, `utm_source`, `utm_medium`, `utm_campaign`, `gclid`, campos de sessão, **Tags**, **Tipo de canal**, **Canal**, **Negócios abertos da conversa**, **Minutos desde sessão criada**, **Avaliação de atendimento**, **Ads** = Google/Meta), **Negócio** (avalia a negociação mais recente da conversa: status, etapa, grupo, responsável, tag, produto) e **Membro** (**Grupo do membro**, **Disponibilidade do membro**).
+- **Grupos de condição:** **Contexto** (**Horário**), **Contato** (**Tipo de contato**: **Primeira conversa do canal**, **Já conversou no canal**, **Contato novo**, **Contato já cadastrado**; dados e campos personalizados), **Conversa/Sessão** (**Estado** = **Nunca respondidos**, **Origem da sessão**, **Grupo**, **Atribuído**, **Campanha** (compara com uma das campanhas de disparo da Kinbox; veja [Campanhas: visão geral](/docs/campanhas/visao-geral)), **Janela de resposta**, `source_id`, `utm_source`, `utm_medium`, `utm_campaign`, `gclid` (esses cinco campos — além de **Estado**, **Origem da sessão** e **Janela de resposta** — funcionam só no bot e ficam desabilitados em automações; veja a referência "Rotear leads por anúncio, campanha ou palavra-chave no bot"), campos de sessão, **Tags** (no bot, a tag se confere aqui, não em **Contexto**), **Tipo de canal**, **Canal**, **Negócios abertos da conversa**, **Minutos desde sessão criada**, **Avaliação de atendimento**, **Ads** = Google/Meta, sem separar anúncios específicos), **Negócio** (avalia a negociação mais recente da conversa: status, etapa, grupo, responsável, tag, produto) e **Membro** (**Grupo do membro**, **Disponibilidade do membro**).
 - **Janela de resposta (**Aberto** / **Fechado**):** no WhatsApp oficial, Instagram e Facebook Messenger, **Aberto** indica menos de 24 horas desde a última mensagem do contato; nos demais canais é sempre **Aberto** (veja [Janela de 24 horas](/docs/canais/whatsapp/whatsapp-cloud-api/janela-de-24-horas)).
 - **Regras de borda:** erro na avaliação segue por **Não**. Se a saída escolhida não tiver ligação, o fluxo segue pela outra saída ligada (mantenha as duas saídas ligadas).
 
@@ -172,22 +187,23 @@ Detalhes técnicos de campos, valores padrão, saídas, limites e regras de bord
   - Sem opções ligadas: encerra o bot, mantém a conversa aberta e zera o contador de loop.
   - **Resolver conversa** tem prioridade: se ligada, resolve a sessão e não executa **Transferir para outro bot** (apenas **Transferir para outro canal** ocorre junto).
   - **Transferir para outro bot:** inicia o bot de destino mesmo se ele estiver desligado, registrando `"Transferido para Bot [nome]"`. Com **Agendar para próximo horário comercial**, transfere na hora se estiver dentro do **Horário** escolhido ou agenda fora dele (`"Bot [nome] agendado para o próximo horário comercial"` ou `"Não foi possível agendar o Bot [nome]"`).
+  - **Transferir para outro canal:** a lista não filtra por tipo, mas a transferência cria a conversa de destino como **WhatsApp** (use apenas para outro canal de WhatsApp). Sem **Resolver conversa** ligada no mesmo bloco **Fim do bot**, a conversa de origem fica aberta; com **Resolver conversa** e o canal configurados no mesmo bloco, o bot transfere primeiro e resolve a origem logo depois (sem precisar de outro bloco, sem enviar a mensagem de resolução e sem disparar automação de resolução na origem). Acompanham a transferência o **membro responsável** da origem (quando o destino é novo, estava resolvido ou sem responsável; destino aberto com outro responsável não muda) e as **tags** da conversa. **Grupo** e **bot** não acompanham (o destino nasce sem grupo e sem bot ativo). Se o contato já tem conversa no destino, ela é reaproveitada (reaberta se estava resolvida). Mensagens de sistema: `"Conversa transferida para o canal @{canal} por @{operador}"` (origem, operador `[Bot]`) e `"Conversa transferida do canal @{canal} por @{operador}"` (destino). A automação **Ao transferir conversa** roda no destino. Erros (canal igual ao atual ou canal desativado/inexistente) não exibem aviso ao contato.
   - **Transferir para checkpoint:** sem checkpoint gravado na sessão, encerra o bot sem voltar.
 
 ### Notificar
 
-- **Campos:** **Do canal** (WhatsApp oficial, WhatsApp por QR Code, SMS, e-mail do workspace e e-mail de envio da Kinbox).
-  - **WhatsApp oficial:** template aprovado (+ anexo, se o template exigir) e **Para celular** opcional (10 a 13 dígitos com código do país e DDD; vazio envia para o contato em atendimento).
-  - **WhatsApp por QR Code** e **SMS:** **Para celular** obrigatório (10 a 13 dígitos) e **Texto** (SMS até 160 caracteres).
-  - **E-mail:** **Para e-mail** (aceita `{{email}}`), **Assunto** e **Texto**.
+- **Campos:** **Do canal** (lista canais de WhatsApp, SMS e e-mail do workspace e o e-mail de envio padrão da Kinbox, sem filtrar pelo canal do bot).
+  - **WhatsApp oficial:** template aprovado (inclusive para avisar um membro; template com cabeçalho de imagem, vídeo ou documento exige anexo — `"Necessário escolher um anexo"`) e **Para celular** opcional (10 a 13 dígitos com código do país e DDD; vazio envia para o contato em atendimento).
+  - **WhatsApp por QR Code** e **SMS:** **Para celular** obrigatório (10 a 13 dígitos) e **Texto** (SMS até 160 caracteres: `"A mensagem não pode ter mais de 160 caracteres!"`).
+  - **E-mail:** **Para e-mail** (apenas **um** endereço por bloco — não separa vários endereços por vírgula; use um bloco **Notificar** por destinatário; aceita `{{email}}`), **Assunto** e **Texto** obrigatórios. O **Assunto** não troca variáveis e é ignorado quando o envio usa um canal de e-mail do workspace (vai sempre `"Notificação Kinbox"`; o **Assunto** digitado vale apenas no e-mail de envio padrão da Kinbox).
 - **Saídas:** 1 saída.
-- **Regras:** textos aceitam chaves `{{...}}`. A conversa registra `"Template [nome] enviado"` ou `"Notificação enviada"` antes da entrega; erro no envio não interrompe o fluxo.
+- **Regras:** **Texto** aceita chaves `{{...}}` (`{{name}}`, `{{first_name}}`, `{{operator}}`, `{{customer_message}}` e campos personalizados); **Link da conversa** aparece no seletor `{}` mas só funciona no simulador e sai em branco na conversa real. A conversa registra `"Template [nome] enviado"` ou `"Notificação enviada"` antes da entrega; erros no envio (como número sem WhatsApp ou fora de 10 a 13 dígitos) não aparecem na conversa nem interrompem o fluxo. **Notificar** é pulado no **Simular bot**.
 
 ### Split
 
 - **Campos:** **Quantidade de caminhos** (mínimo 2).
 - **Saídas:** 1 saída por caminho.
-- **Regras:** a cada conversa, sorteia uma das saídas ligadas (divisão aproximada, não em rodízio). Saídas sem ligação não entram no sorteio.
+- **Regras:** no bot é sorteio sem memória (em volumes pequenos pode ficar desbalanceado); no cenário é rodízio. A cada execução do bloco, sorteia uma das saídas ligadas; saídas sem ligação não entram no sorteio.
 
 ## Proteções e mensagens de sistema
 

@@ -1,10 +1,11 @@
 ---
 title: "Atribuir, mover para um grupo ou transferir uma conversa"
 description: Como passar uma conversa para outro membro, mover para um grupo, aceitar uma conversa e transferir para outro número de WhatsApp na Kinbox.
-keywords: [atribuir conversa, transferir conversa, transferir atendimento, passar conversa, mover para grupo, setor, departamento, fila, trocar atendente, aceitar conversa, não atribuído, transferir para outro canal, outro número de whatsapp]
+keywords: [atribuir conversa, transferir conversa, transferir atendimento, passar conversa, mover para grupo, setor, departamento, fila, trocar atendente, aceitar conversa, não atribuído, transferir para outro canal, outro número de whatsapp, transferir para outro número, transferir conversa de canal, conversa com símbolo, canal desatualizado, resolver ao transferir, redirecionar para a nova conversa, mudar de número]
 publico: humano
 tipo: guia
 fontes:
+  - lacuna suporte-04-21
   - web:src/pages/inbox/ChatHeader/index.tsx
   - web:src/components-old/inbox/TransferChannelModal/index.tsx
   - web:src/lib/helper.tsx
@@ -13,6 +14,7 @@ codigo:
   - web:src/pages/inbox/ChatHeader/index.tsx
   - web:src/pages/inbox/Chat/index.tsx
   - web:src/components-old/inbox/TransferChannelModal/**
+  - web:src/pages/settings/channels/index.tsx
   - api-v0:server/controllers/CallController.js
   - api-v0:server/modules/chat/auxiliary/DEFAULT_MESSAGES.js
 verificado_em: 2026-11-26
@@ -84,6 +86,10 @@ Esta opção vale apenas entre canais de WhatsApp conectados ao workspace.
 </Steps>
 
 A conversa continua no número de destino com uma mensagem de sistema informando a transferência. O histórico anterior não é copiado como novas mensagens: ele aparece em um bloco dentro da conversa nova, e as mensagens seguintes saem pelo novo canal.
+
+A transferência funciona apenas entre canais de WhatsApp ativos do mesmo workspace (não há transferência para ou a partir do Instagram, nem entre workspaces). Se você escolher o mesmo canal atual, a Kinbox recusa com o aviso "Você está tentando transferir essa conversa para o canal que ela já pertence, escolha outro canal". O contato não é duplicado: se ele já tiver conversa no canal de destino, a Kinbox reaproveita essa conversa (e a reabre se estiver resolvida) e copia as tags da sessão. O contato não recebe nenhum aviso sobre a transferência, e as respostas seguintes passam a sair pelo número de destino. As caixas **Resolver essa conversa ao transferir** e **Redirecionar para a nova conversa** lembram sua última escolha neste navegador.
+
+**Quando o canal da conversa está com problema:** ao lado do nome do canal no cabeçalho, um ícone de elo quebrado indica que o canal não está conectado — passe o mouse para ver o status (**Desconectado**, **Necessário reiniciar canal**, **Recomendado recriar canal**, entre outros). O chip **Ativo em outro canal** indica que o contato tem conversas abertas em mais de um canal. Nesses casos, transferir a conversa para um canal do mesmo workspace que esteja conectado e atualizado costuma resolver.
 
 Para levar todas as conversas de um canal de WhatsApp para outro de uma vez, use [Migrar conversas](/docs/canais/visao-geral#migrar-conversas) nas configurações do canal.
 
