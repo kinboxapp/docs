@@ -1,17 +1,22 @@
 ---
 title: "Minha automação não disparou"
 description: Por que uma automação da Kinbox não roda, roda só em parte ou atrasa, e como resolver em cada caso.
-keywords: [automação não funciona, automação não disparou, automação não roda, automação atrasada, automação não enviou mensagem, automação parou, gatilho não funcionou, automação em conversa da api]
+keywords: [automação não funciona, automação não disparou, automação não roda, automação atrasada, automação não enviou mensagem, automação parou, gatilho não funcionou, automação em conversa da api, tempo sem resposta do contato]
 publico: humano
 tipo: solucao-de-problema
 fontes:
   - KIN-7905
+  - KIN-7747
   - kinboxapp/kinbox-web#921
   - kinboxapp/kinbox-api-v0#141
+  - kinboxapp/kinbox-web#934
+  - kinboxapp/kinbox-api-v0#152
   - web:src/pages/settings/automations/EditAutomations.tsx
   - api-v0:server/controllers/AutomationEventsController.js
   - api-v0:server/controllers/CallController.js
   - api-v0:server/modules/scheduler/schedulerManager.js
+  - api-v0:server/modules/chat/auxiliary/sendMessageToClient.js
+  - api-v0:server/services/V2CompatibilityService.js
 codigo:
   - web:src/pages/settings/automations/**
   - web:src/components-old/forms/ActionsInput/**
@@ -20,7 +25,9 @@ codigo:
   - api-v0:server/controllers/AutomationController.js
   - api-v0:server/controllers/AutomationEventsController.js
   - api-v0:server/modules/EventsEnum.js
-verificado_em: 2026-11-26
+  - api-v0:server/modules/chat/auxiliary/sendMessageToClient.js
+  - api-v0:server/services/V2CompatibilityService.js
+verificado_em: 2026-11-30
 ---
 
 ## Sintoma
@@ -51,7 +58,7 @@ A automação está criada, mas não fez nada, executou só parte das ações, r
   <Accordion title="A sessão foi aberta pela API ou por uma integração">
     Nos gatilhos **Tempo sem nenhuma resposta do membro na sessão nova** e **Tempo sem nova mensagem**, marque a caixa **Habilitar para sessões geradas por API ou Integração** para que a automação também rode nessas sessões. Essa caixa só aparece nesses dois gatilhos; se não aparecer, confira o gatilho escolhido.
 
-    Já os gatilhos **Nova conversa ou sessão** e **Nova conversa ou sessão iniciada pelo membro** não disparam em sessões abertas pela API ou por integrações.
+    Já os gatilhos **Tempo sem resposta do contato**, **Nova conversa ou sessão** e **Nova conversa ou sessão iniciada pelo membro** nunca rodam em sessões abertas pela API ou por integrações.
   </Accordion>
 
   <Accordion title="O gatilho escolhido não corresponde ao caso">
@@ -59,8 +66,8 @@ A automação está criada, mas não fez nada, executou só parte das ações, r
 
     - **Nova conversa ou sessão** só dispara quando o contato abre a sessão; quando um membro envia a primeira mensagem, o gatilho é **Nova conversa ou sessão iniciada pelo membro**.
     - **Mensagem recebida do cliente** não dispara para mensagens de membro, enviadas pelo celular do canal, de bot, notas internas, mensagens de sistema, mensagens enviadas por automação nem mensagens que o copiloto mantém resolvidas. Além disso, uma automação nova ou religada com esse gatilho pode levar até 1 minuto para começar a rodar.
-    - **Tempo sem nenhuma resposta do membro na sessão nova** e **Tempo pendente** não contam em sessões iniciadas pelo membro e param assim que um membro responde. Para agir quando o contato para de responder depois da nossa mensagem, use **Tempo sem nova mensagem**.
-    - **Tempo sem nova mensagem** dispara apenas uma vez por sessão.
+    - **Tempo sem nenhuma resposta do membro na sessão nova** e **Tempo pendente** não contam em sessões iniciadas pelo membro e param assim que um membro responde. Para agir quando o contato para de responder depois da mensagem de um membro, use **Tempo sem resposta do contato** (ou **Tempo sem nova mensagem**, se quiser contar a partir da última mensagem de qualquer um dos dois).
+    - **Tempo sem nova mensagem** dispara apenas uma vez por sessão. Já **Tempo sem resposta do contato** pode disparar de novo a cada novo ciclo em que um membro responde pela tela e o contato não responde (não repete sozinho sem nova resposta do membro).
     - **Ao resolver uma conversa** não roda quando a sessão tinha sido reaberta: para esse caso, o gatilho é **Ao resolver uma conversa reaberta**.
     - **Tempo para expirar a Janela de 24h** funciona apenas em canais de WhatsApp oficial (veja [Janela de 24 horas](/docs/canais/whatsapp/whatsapp-cloud-api/janela-de-24-horas)).
 
