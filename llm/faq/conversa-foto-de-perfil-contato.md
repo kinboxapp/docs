@@ -1,11 +1,13 @@
 ---
-title: Por que aparecem iniciais em vez da foto de perfil do contato na lista de conversas?
-description: A Kinbox sempre mostra a foto do contato na lista de conversas quando há imagem salva; não há botão para alternar entre foto e iniciais nem modo compacto na lista.
-keywords: [foto de perfil do contato, avatar do contato, iniciais na lista de conversas, foto do whatsapp não aparece, mostrar foto em vez das iniciais, modo compacto lista de conversas, atualizar foto do contato, design novo avatar]
+title: Existe modo compacto ou opção para mudar ícones e foto de perfil na lista de conversas?
+description: A lista de conversas não tem modo compacto, ajuste de ícones nem opção para alternar entre foto e iniciais; a foto sempre aparece quando existe imagem salva, e o menu Mais opções traz apenas Filtrar por, Ordenar por, Esconder tags / Mostrar tags e Executar ação.
+keywords: [foto de perfil do contato, avatar do contato, iniciais na lista de conversas, foto do whatsapp não aparece, mostrar foto em vez das iniciais, modo compacto lista de conversas, exibição lista de conversas, ícones lista de conversas, atualizar foto do contato, design novo avatar]
 publico: llm
 tipo: faq
 fontes:
+  - KIN-7985
   - lacuna 6b0ac9e57b8f44290f87e590
+  - lacuna 6b0ac8df7b8f44290f87e49d
   - web:src/components-old/inbox/ConversationItem/index.tsx
   - web:src/components-old/ui/Avatar/index.tsx
   - web:src/pages/inbox/Conversations/index.tsx
@@ -26,11 +28,11 @@ verificado_em: 2026-12-01
 
 ## Pergunta
 
-Existe uma opção para mostrar a foto de perfil do contato na lista de conversas em vez das iniciais no design novo?
+Existe modo compacto, configuração de exibição de ícones ou opção para mostrar a foto de perfil do contato na lista de conversas em vez das iniciais no design novo?
 
 ## Resposta
 
-Não existe uma opção para ligar ou desligar a foto de perfil na lista de conversas, nem um modo compacto para a lista. Tanto no design novo quanto no antigo, a Kinbox sempre mostra a foto quando o contato tem uma imagem salva e carregável; as iniciais aparecem apenas quando não há foto disponível para exibir.
+Não existe modo compacto, ajuste de tamanho/estilo de ícones nem opção para ligar ou desligar a foto de perfil na lista de conversas. A altura dos itens da lista é fixa; no menu **Mais opções** (três pontos no topo da lista) existem apenas **Filtrar por**, **Ordenar por**, **Esconder tags** / **Mostrar tags** e **Executar ação...**. Tanto no design novo quanto no antigo, a Kinbox sempre mostra a foto quando o contato tem uma imagem salva e carregável; as iniciais aparecem apenas quando não há foto disponível para exibir.
 
 Os motivos mais comuns para aparecerem iniciais (ou um ícone genérico) em vez da foto são:
 
