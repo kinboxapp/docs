@@ -1,10 +1,11 @@
 ---
 title: "Envio de template: lista de aprovados, variáveis por lugar, erros e bordas"
 description: Detalhes do envio de templates do WhatsApp oficial na Kinbox, com a origem da lista, como as variáveis são trocadas em cada lugar, mensagens de erro e casos de borda.
-keywords: [template não aparece, template aprovado não aparece, variável não trocou, first_name no template, variável na campanha, coluna do arquivo, anexo do cabeçalho, necessário escolher um anexo, número não cadastrado no whatsapp, apenas receptivo template, enviar template api]
+keywords: [template não aparece, template aprovado não aparece, 800 templates, 15 minutos, sincronizar meta, carrossel flow lista de envio, variável não trocou, first_name no template, variável na campanha, coluna do arquivo, anexo do cabeçalho, necessário escolher um anexo, número não cadastrado no whatsapp, apenas receptivo template, enviar template api]
 publico: llm
 tipo: referencia
 fontes:
+  - lacuna suporte-02-20
   - web:src/components-old/inbox/NewMessageModal/index.tsx
   - web:src/components-old/inbox/NewMessageModal/NewMessageTemplate.tsx
   - web:src/components-old/inbox/ScheduleMessageModal/index.tsx
@@ -35,9 +36,21 @@ Detalhes do envio de templates aprovados do WhatsApp oficial. O passo a passo es
 - Todas as telas de envio consultam na Meta apenas templates com status **Aprovado**, até o limite de **800** modelos por conta do WhatsApp oficial.
 - A lista fica guardada em cache por **15 minutos** por canal.
 - O cache é limpo ao criar, editar ou excluir um template pela Kinbox e quando a Meta notifica mudança de status. Se a mesma conta do WhatsApp oficial tiver mais de um canal conectado, todos compartilham a mesma lista de templates, mas a limpeza por notificação limpa primeiro um canal — outro canal da mesma conta pode levar até 15 minutos para mostrar um template recém-aprovado.
-- Não há filtro por idioma nem por categoria: um template com o mesmo nome em dois idiomas aparece duas vezes apenas pelo nome (em ordem alfabética, com busca por nome).
+- Não há filtro por idioma nem por categoria: um template com o mesmo nome em dois idiomas aparece duas vezes apenas pelo nome (em ordem alfabética, com busca por nome). Templates de carrossel e Flow aprovados aparecem normalmente na lista de envio.
 - O botão de copiar em cada opção do seletor copia `"nome - ID: id"` (`"Copiado para o clipboard"`).
 - Erros de carregamento: `"Id é obrigatório"`, `"Canal não encontrado"` (canal inativo ou de outro workspace) e, nos Cenários, `"Não foi possível carregar os modelos deste canal."`.
+
+### Por que um template aprovado pode não aparecer na lista de envio
+
+Apenas no **WhatsApp oficial**:
+
+1. O status na Meta ainda não é **Aprovado** (pode estar pendente, pausado, desativado, rejeitado, em recurso ou sinalizado).
+2. O template foi aprovado há menos de **15 minutos** e a lista guardada em cache ainda não expirou.
+3. A conta do WhatsApp Business possui mais de **800** templates aprovados (a consulta à Meta retorna até 800 modelos aprovados por conta).
+4. O canal oficial escolhido em **Canal** corresponde a outro número ou outra conta do WhatsApp Business na Meta.
+5. O acesso da Kinbox à conta da Meta expirou ou foi removido — reconecte o canal em **Configurações** → **Chat** → **Canais** (veja [Problemas ao conectar ou enviar pelo WhatsApp oficial](/docs/canais/whatsapp/whatsapp-cloud-api/problemas-comuns)).
+
+Para trazer templates criados diretamente na Meta para a tabela de **Templates** (**Configurações** → **Automação** → **WhatsApp API**, exige permissão **Gerenciar Canais** ou ser proprietário do workspace), use **Sincronizar Meta** no menu de três pontos acima da tabela. A recomendação é criar os templates dentro da Kinbox com variáveis numéricas (`{{1}}`, `{{2}}`), pois variáveis nomeadas (`{{nome}}`) criadas direto na Meta não ganham campo de preenchimento na tela de envio.
 
 ## Variáveis por lugar de envio
 

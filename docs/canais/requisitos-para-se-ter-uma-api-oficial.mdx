@@ -1,10 +1,14 @@
 ---
 title: Antes de conectar o WhatsApp oficial
 description: O que é o WhatsApp oficial na Kinbox, o que você precisa antes de conectar e o que muda no atendimento.
-keywords: [whatsapp oficial, waba, bm, business manager, gerenciador de negócios, api oficial, requisitos, antes de conectar, meta, conta do whatsapp business, facebook, coexistência, janela de 24 horas, template, cobrança da meta]
+keywords: [whatsapp oficial, waba, bm, business manager, portfólio empresarial, gerenciador de negócios, api oficial, requisitos, requisitos do número, antes de conectar, meta, conta do whatsapp business, facebook, coexistência, migrar do app whatsapp, código de verificação, janela de 24 horas, template, cobrança da meta]
 publico: humano
 tipo: conceito
 fontes:
+  - lacuna suporte-02-17
+  - lacuna suporte-02-19
+  - lacuna suporte-02-34
+  - lacuna suporte-02-38
   - web:src/pages/settings/channels/AddChannelWhatsApp.tsx
   - web:src/pages/settings/channels/whatsapp/embed/AddWhatsappEmbedded.tsx
   - web:src/pages/settings/channels/whatsappCloud/WhatsappCallingChannelSettings.tsx
@@ -32,6 +36,33 @@ Se você ainda está decidindo entre o canal oficial e o QR Code, veja [Qual Wha
 - **Modo de uso definido:** decidir se o número vai funcionar só na Kinbox ou no app WhatsApp Business e na Kinbox ao mesmo tempo.
 
 As telas e exigências dentro da janela (como dados da empresa, confirmação do número e forma de pagamento) são da Meta e podem mudar. A Kinbox não controla essas etapas.
+
+## Requisitos do número
+
+- **Tipo de número e conta na Meta:** segundo orientação de suporte, pode ser usado um número móvel, fixo ou 0800 ativo na operadora (confirme a elegibilidade do número na janela da Meta). O número continua sendo da sua empresa (pode ser pré-pago exclusivo) e, para o modo padrão, não pode ter conta ativa no app do WhatsApp. Você precisa também de uma conta do Facebook com acesso na Meta e de um cartão para pagamento das mensagens na Meta.
+- **Portfólio empresarial (antes Business Manager):** se ainda não tiver um portfólio empresarial na Meta, crie em `business.facebook.com` usando um perfil pessoal do Facebook (informando nome da empresa, seu nome e e-mail comercial). A Kinbox não mostra qual portfólio empresarial está vinculado ao canal.
+- **Código de verificação:** o chip precisa receber o SMS ou a ligação de verificação da Meta (para linhas em PABX em nuvem, escolha a verificação por ligação).
+- **Coexistência:** segundo a Meta, para manter o número no app WhatsApp Business e na Kinbox ao mesmo tempo, o app precisa estar na versão mínima **2.24.17** (as regras e requisitos da Meta podem mudar).
+
+## Se o número já está no app do WhatsApp
+
+Se você quiser continuar usando o número no app WhatsApp Business do celular ao mesmo tempo, escolha o modo de [coexistência](/docs/canais/whatsapp-api-oficial-coexistente) sem apagar a conta no app.
+
+Para migrar um número que está no app WhatsApp ou WhatsApp Business para o modo padrão (só na Kinbox):
+
+<Warning>Excluir a conta no app do WhatsApp apaga o histórico do app. Faça backup antes de continuar.</Warning>
+
+<Steps>
+  <Step title="Faça backup e exclua a conta no app">
+    Salve o backup das conversas no celular e exclua a conta do número no app WhatsApp ou WhatsApp Business.
+  </Step>
+  <Step title="Aguarde alguns minutos e conecte na Kinbox">
+    Espere alguns minutos e faça a conexão pela janela da Meta em [Conectar o WhatsApp oficial](/docs/canais/whatsapp-api-oficial-padrao). Mantenha o chip no telefone para receber o código de verificação por SMS ou ligação.
+  </Step>
+  <Step title="Ajuste contatos que apareçam fora do WhatsApp, se acontecer">
+    Ao migrar do WhatsApp Business para o WhatsApp oficial, o número é tratado como novo. Se ele aparecer como fora do WhatsApp no celular de alguém, excluir a conversa e o contato no celular costuma resolver.
+  </Step>
+</Steps>
 
 ## Padrão ou coexistência
 

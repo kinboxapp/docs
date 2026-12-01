@@ -1,10 +1,11 @@
 ---
 title: Enviar um template aprovado
 description: Onde dá para enviar um template aprovado do WhatsApp oficial na Kinbox (conversa, agendamento, campanhas, automações, bot, cenários e agentes de IA) e como enviar pela conversa.
-keywords: [enviar template, mandar template, modelo de mensagem, enviar mensagem, retomar conversa, janela de 24 horas, campanha whatsapp oficial, agendar mensagem template, automação template, bot notificar, variável do template, anexo do cabeçalho]
+keywords: [enviar template, mandar template, modelo de mensagem, enviar mensagem, retomar conversa, janela de 24 horas, campanha whatsapp oficial, agendar mensagem template, automação template, bot notificar, variável do template, anexo do cabeçalho, template aprovado não aparece, não achei o template, sincronizar meta]
 publico: humano
 tipo: guia
 fontes:
+  - lacuna suporte-02-20
   - web:src/components-old/inbox/NewMessageModal/index.tsx
   - web:src/components-old/inbox/NewMessageModal/NewMessageTemplate.tsx
   - web:src/components-old/inbox/ScheduleMessageModal/index.tsx
@@ -36,6 +37,17 @@ Se ainda não criou o template, veja [Criar um template e enviar para aprovaçã
 ## Quais templates aparecem
 
 As telas de envio listam só os templates **Aprovado** do canal oficial escolhido, pelo nome e com busca. Templates pendentes, rejeitados, pausados ou desativados não aparecem. Um template recém-aprovado pode levar alguns minutos para aparecer na lista.
+
+## Não achei o template aprovado
+
+Se o template está aprovado na Meta, mas não aparece na lista de envio, confira:
+
+- **Status na Meta:** confirme se o status já é **Aprovado** (templates pendentes, pausados, desativados, rejeitados, em recurso ou sinalizados não entram na lista).
+- **Aprovação recente:** a lista de envio pode levar alguns minutos para atualizar depois da aprovação.
+- **Canal escolhido:** verifique se o canal oficial selecionado em **Canal** é o mesmo onde o template foi aprovado.
+- **Muitos templates na conta:** contas com uma quantidade muito grande de templates aprovados podem não exibir todos os modelos na lista de envio.
+- **Acesso do canal expirado:** se o acesso da Kinbox à conta da Meta expirou ou foi removido, reconecte o canal em **Configurações** → **Chat** → **Canais** (veja [Problemas ao conectar ou enviar pelo WhatsApp oficial](/docs/canais/whatsapp/whatsapp-cloud-api/problemas-comuns)).
+- **Template criado direto na Meta:** abra **Configurações** → **Automação** → **WhatsApp API** → **Templates**, clique no menu de três pontos acima da tabela e selecione **Sincronizar Meta**. A recomendação é criar templates dentro da Kinbox com variáveis numéricas (`{{1}}`, `{{2}}`); se precisar, recrie o modelo na Kinbox com o mesmo texto.
 
 ## Onde dá para enviar
 

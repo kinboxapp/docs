@@ -1,10 +1,13 @@
 ---
 title: "Templates: status, sincronizar com a Meta, exclusão pendente e cabeçalho de mídia"
 description: Regras dos templates e carrosséis do WhatsApp oficial na Kinbox, com todos os status, limites, mensagens de erro, notificações e sincronização com a Meta.
-keywords: [status do template, rascunho, pendente, submetido, em recurso, sinalizado pela meta, exclusão pendente, permissão de exclusão pendente, recusado pausado ou desativado, código para suporte, erros da meta, último envio para a meta falhou, sincronizar meta, limite de caracteres, botões do template, copiar código, mídia do cabeçalho, variáveis coladas, variáveis demais, carrossel limites, notificação de template]
+keywords: [status do template, rascunho, pendente, submetido, em recurso, sinalizado pela meta, exclusão pendente, permissão de exclusão pendente, recusado pausado ou desativado, código para suporte, erros da meta, último envio para a meta falhou, sincronizar meta, limite de caracteres, botões do template, copiar código, mídia do cabeçalho, necessário escolher um anexo, "131053", authentication não suportado, rascunho de template inválido, variáveis coladas, variáveis demais, carrossel limites, notificação de template]
 publico: llm
 tipo: referencia
 fontes:
+  - lacuna suporte-02-09
+  - lacuna suporte-02-15
+  - lacuna suporte-02-20
   - KIN-7664
   - KIN-7668
   - KIN-7670
@@ -105,7 +108,7 @@ Qualquer outro texto de recusa passa como a Meta enviou.
 - **Atualização automática por eventos da Meta**: mudanças de status, categoria e qualidade são aplicadas automaticamente pela Kinbox assim que a Meta notifica.
 - **Reconsulta periódica**: a cada **15 minutos**, a Kinbox consulta na Meta os templates em análise enviados nos últimos **30 dias**.
 - **Ao abrir a área**: abrir **WhatsApp API** ou a lista **Templates** dispara uma sincronização com a Meta.
-- **Sincronizar Meta** (menu de três pontos acima da tabela): sincroniza manualmente e traz inclusive templates criados direto na Meta. Se um template foi apagado na Meta, pode sumir da lista depois da sincronização. Sem canal oficial com acesso válido, a sincronização é ignorada.
+- **Sincronizar Meta** (menu de três pontos acima da tabela, na aba **Templates** de **WhatsApp API**): sincroniza manualmente e traz inclusive templates criados direto na Meta, de qualquer status, categoria e idioma. Se um template foi apagado na Meta, pode sumir da lista depois da sincronização. Sem canal oficial com acesso válido, a sincronização é ignorada.
 - **Mensagens da sincronização na tela**:
   - `"Sync de templates concluído: {{templates}} template(s) em {{channels}} canal(is)."`
   - `"Sync de templates parcial: ..."`
@@ -189,6 +192,29 @@ Valem antes de enviar para templates **padrão** e **com Flow** (no carrossel, a
   - `"Formato não permitido. Use JPG ou PNG."` / `"Imagem deve ter no máximo 5 MB."`
   - `"Formato não permitido. Use MP4."` / `"Vídeo deve ter no máximo 16 MB."`
   - `"Formato não permitido. Use PDF."` / `"Documento deve ter no máximo 100 MB."`
+
+### Mídia ao enviar um template pela conversa
+
+Apenas no **WhatsApp oficial**:
+
+- Ao enviar um template com cabeçalho de imagem, vídeo ou documento pela janela **Enviar mensagem**, é obrigatório anexar o arquivo clicando em **Anexar**; sem anexo aparece `"Necessário escolher um anexo"`. Essa janela não valida formato nem tamanho antes do disparo — sem arquivo aceito pela Meta, a entrega falha na bolha da conversa com o motivo original da Meta (na API pública, o código `131053` é traduzido como `"A Meta não conseguiu processar a mídia. Confira o formato e o tamanho do arquivo."`).
+- Em conversas de WhatsApp (oficial e por QR Code), imagens que não são JPEG são convertidas para JPEG pelo anexo da conversa (qualidade 0,85, fundo branco, até 1.600 px de largura). No canal oficial, imagem e vídeo vão para a Meta sem conferência prévia de tamanho na Kinbox. Para detalhes completos por tipo de arquivo, veja a FAQ "Quais formatos e tamanhos de imagem, vídeo e áudio o WhatsApp oficial aceita (erro de mídia)?".
+
+## Mensagens de validação do editor
+
+Resumo das validações locais do editor de templates do **WhatsApp oficial** (exige permissão **Gerenciar Canais** ou ser proprietário do workspace). Quando o rascunho tem conteúdo inválido (erro 400), a Kinbox responde `"Rascunho de template inválido"` ou `"Template inválido para submissão"` com a lista de erros, e a tela mostra o primeiro.
+
+| Regra | Mensagem exata na tela |
+| --- | --- |
+| Limite de caracteres (corpo, cabeçalho, botão) | `"O corpo pode ter no máximo 1024 caracteres."`, `"O cabeçalho pode ter no máximo 60 caracteres."`, `"Botão {{index}}: o texto pode ter no máximo {{max}} caracteres."` (máximo 25 no botão; nome até 512; rodapé até 60) |
+| Cabeçalho de texto com formatação ou excesso de variáveis | `"O cabeçalho não pode ter formatação (*, _, ~ ou `)."` (também recusa quebra de linha, emoji e `©`, `®`, `™`), `"O cabeçalho pode ter no máximo uma variável."` (o corpo não bloqueia formatação com asterisco) |
+| Posição, espaçamento, proporção e amostra de variáveis | `"As variáveis não podem estar no início ou no fim do corpo da mensagem."`, `"Coloque um texto entre as variáveis; elas não podem ficar uma ao lado da outra."`, `"O template tem variáveis demais para o tamanho do texto. Escreva mais texto ou use menos variáveis."`, `"Adicione texto de amostra para {{variable}}."` |
+| Variáveis nomeadas (`{{nome}}`) | `"Variáveis nomeadas ainda não estão disponíveis nesta versão da API."` (use variáveis numéricas como `{{1}}`) |
+| Regras de botões (até 10 no total) | `"Use no máximo um botão de copiar código da oferta."`, `"Use no máximo 2 botões de link (URL)."`, `"Use no máximo 1 botão de telefone."`, `"Os botões de resposta rápida devem ficar juntos, antes ou depois dos demais botões."`, `"Botão de copiar código da oferta exige categoria MARKETING."` |
+| Categoria **Authentication** no criador assistido | `"Templates de AUTHENTICATION ainda não são suportados pelo criador assistido. Use MARKETING ou UTILITY."` |
+| Rascunho ou submissão com erro 400 | `"Rascunho de template inválido"` ou `"Template inválido para submissão"` (acompanhado do primeiro erro de validação) |
+
+Para erros devolvidos pela Meta após o envio (como nome duplicado, limite de caracteres na Meta, formato de cabeçalho/rodapé ou acesso expirado), veja a tabela em **Erros da Meta (mensagens exatas e Código para suporte)** abaixo.
 
 ## Edição, envio e exclusão (mensagens exatas)
 

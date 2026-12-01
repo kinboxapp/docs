@@ -1,10 +1,11 @@
 ---
 title: Meu template foi rejeitado, pausado ou desativado
 description: O que fazer quando a Meta rejeita, pausa ou desativa um template do WhatsApp oficial, muda a categoria dele ou a aprovação não sai.
-keywords: [template rejeitado, template recusado, template reprovado, template pausado, template desativado, recusado pausado ou desativado, código para suporte, último envio para a meta falhou, categoria alterada, meta mudou a categoria, template pendente, aprovação demorando, qualidade do template, motivo da rejeição, não consigo editar template]
+keywords: [template rejeitado, template recusado, template reprovado, template pausado, template desativado, recusado pausado ou desativado, código para suporte, último envio para a meta falhou, categoria alterada, meta mudou a categoria, template pendente, aprovação demorando, qualidade do template, motivo da rejeição, não consigo editar template, template em rascunho, erro ao salvar template, erro ao enviar template, editar cabeçalho template]
 publico: humano
 tipo: solucao-de-problema
 fontes:
+  - lacuna suporte-02-15
   - KIN-7664
   - KIN-7668
   - KIN-7670
@@ -37,6 +38,8 @@ verificado_em: 2026-11-30
 ## Sintoma
 
 Na lista de **Templates** (em **Configurações** → **Automação** → **WhatsApp API**), o status do template aparece como **Rejeitado**, **Pausado** ou **Desativado** (você pode localizá-los pelo filtro **Recusado, pausado ou desativado**), a categoria foi alterada, o status continua em **Pendente**, a edição está bloqueada ou surge um erro ao solicitar aprovação ou excluir. Você também pode ver um aviso no sino de notificações do cabeçalho ou um banner no editor do template.
+
+Também pode acontecer de o template continuar em **Rascunho** sem ir para aprovação ou de a tela exibir um erro ao tentar salvar ou enviar para a Meta.
 
 <Note>Quem pode: membros com a permissão **Gerenciar Canais** e o proprietário do workspace. Templates existem apenas no **WhatsApp oficial**.</Note>
 
@@ -97,6 +100,24 @@ A decisão de aprovar, recusar, pausar, desativar ou reclassificar um template �
     **Como confirmar:** ao abrir o template no editor (quando ele não está em análise), aparece o banner **O último envio para a Meta falhou**, com a mensagem do erro em português, a data e um **Código para suporte** com o botão **copiar**. O **Código para suporte** também aparece nos avisos de erro ao salvar, solicitar aprovação, excluir ou enviar mídia de templates do WhatsApp oficial.
 
     **O que fazer:** corrija o que a mensagem em português indicar (por exemplo, nome duplicado, formato de cabeçalho ou variáveis, ou reconectar o canal oficial em **Configurações** → **Chat** → **Canais**) e envie novamente — assim que o envio dá certo, o banner desaparece. Se o erro continuar, clique em **copiar** no **Código para suporte** e envie o código para o suporte da Kinbox.
+  </Accordion>
+
+  <Accordion title="O template não vai para aprovação ou fica em rascunho">
+    **Como confirmar:** o template permanece com status **Rascunho** na lista depois de salvo ou exibe no editor o banner **O último envio para a Meta falhou**, com a mensagem em português, a data e o **Código para suporte** (botão **copiar**).
+
+    **O que fazer:** clicar em **Salvar** grava apenas o rascunho na Kinbox — para enviar à análise da Meta, clique em **Solicitar Aprovação** (ou em **Enviar atualização para a Meta**, se o template já existe na Meta). Se o envio falhou, corrija o que o banner indicar e envie de novo (o banner desaparece quando o envio dá certo). Em falhas pontuais da Meta que mantêm o template como rascunho com erro, atualize a tela ou aguarde e tente novamente; se persistir, crie um novo template com o mesmo conteúdo.
+  </Accordion>
+
+  <Accordion title="A tela mostra erro ao salvar ou enviar">
+    **Como confirmar:** ao salvar ou solicitar aprovação, a tela mostra um aviso de validação (como `"Rascunho de template inválido"` ou `"Template inválido para submissão"`) apontando o primeiro problema encontrado.
+
+    **O que fazer:** confira as causas mais comuns antes de enviar de novo:
+
+    - **Texto do botão acima de 25 caracteres:** `"Botão {{index}}: o texto pode ter no máximo 25 caracteres."`. Também há limites de botões: até 10 no total, no máximo 2 de link (URL), 1 de telefone e 1 de copiar código; botões de resposta rápida devem ficar juntos e o botão de copiar código exige categoria **Marketing**.
+    - **Formatação no cabeçalho de texto:** ``"O cabeçalho não pode ter formatação (*, _, ~ ou `)."`` (também não aceita quebra de linha, emoji nem símbolos como ©, ® ou ™, e aceita até 60 caracteres e no máximo 1 variável).
+    - **Variável no início ou no fim do corpo:** `"As variáveis não podem estar no início ou no fim do corpo da mensagem."` (também não podem ficar coladas sem texto entre elas, exigem texto suficiente ao redor, amostra preenchida e formato numérico `{{1}}`, pois `"Variáveis nomeadas ainda não estão disponíveis nesta versão da API."`).
+    - **Limites de tamanho e categoria:** nome até 512 caracteres (só minúsculas, números e `_`), corpo até 1024 caracteres, rodapé até 60 caracteres, e a categoria **Authentication** ainda é recusada no criador assistido (`"Templates de AUTHENTICATION ainda não são suportados pelo criador assistido. Use MARKETING ou UTILITY."`).
+    - **Editar cabeçalho de template já aprovado:** a Meta limita o que pode ser alterado e quantas vezes um template aprovado pode ser editado (essa regra é da Meta e pode mudar). Alterar o cabeçalho de um template já aprovado pode gerar erro ao reenviar — se acontecer, crie um novo template.
   </Accordion>
 </AccordionGroup>
 
