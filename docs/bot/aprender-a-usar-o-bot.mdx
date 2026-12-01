@@ -1,28 +1,36 @@
 ---
 title: Criar e publicar um bot
 description: Passo a passo para criar um bot na Kinbox, configurar canais e horários, montar o fluxo com blocos, simular, publicar e ligar.
-keywords: [criar bot, novo bot, publicar bot, ativar bot, ligar bot, simular bot, configurações do bot, canais que atende, horários do bot, expirar sessão, executar bot, importar bot, chatbot, menu automático, menu de opções, atendimento automático]
+keywords: [criar bot, novo bot, publicar bot, ativar bot, ligar bot, simular bot, configurações do bot, histórico de execuções, execuções do bot, canais que atende, horários do bot, expirar sessão, executar bot, importar bot, chatbot, menu automático, menu de opções, atendimento automático]
 publico: humano
 tipo: guia
 fontes:
+  - KIN-4592
+  - kinboxapp/kinbox-web#971
+  - kinboxapp/kinbox-api-v0#177
   - web:src/pages/settings/bot/EditBot.tsx
   - web:src/pages/settings/bot/EditBotSettings.tsx
+  - web:src/pages/settings/bot/BotExecutionsHistory.tsx
   - web:src/pages/settings/bot/panels/TopRightPanel.tsx
   - web:src/pages/settings/bot/helpers/pathTester.ts
   - web:src/pages/settings/bot/run/run.tsx
+  - api-v0:server/routes/botApiRoutes.js
   - api-v0:server/modules/scheduler/callExpirationScheduler.js
 codigo:
   - web:src/pages/settings/bot/Bot.tsx
   - web:src/pages/settings/bot/EditBot.tsx
   - web:src/pages/settings/bot/EditBotSettings.tsx
+  - web:src/pages/settings/bot/BotExecutionsHistory.tsx
   - web:src/pages/settings/bot/panels/**
   - web:src/pages/settings/bot/helpers/pathTester.ts
   - web:src/pages/settings/bot/run/**
   - web:src/pages/inbox/ChatHeader/index.tsx
+  - api-v0:server/routes/botApiRoutes.js
   - api-v0:server/controllers/BotController.js
+  - api-v0:server/services/BotService.js
   - api-v0:server/modules/chat/chatBotHandler.js
   - api-v0:server/modules/scheduler/callExpirationScheduler.js
-verificado_em: 2026-11-26
+verificado_em: 2026-12-01
 ---
 
 Crie um fluxo de atendimento automático, configure em quais canais e horários ele entra, teste no simulador e publique para começar a atender.
@@ -46,7 +54,9 @@ Crie um fluxo de atendimento automático, configure em quais canais e horários 
   </Step>
 
   <Step title="Configure canais, horários e expiração">
-    Clique em **Configurações** (ícone de controles no topo direito) ou clique no nome do bot no topo esquerdo para abrir **Configurações do bot**. Preencha os campos que precisar e clique em **Salvar**:
+    No computador, clique em **Configurações** (ícone de controles no topo direito) ou clique no nome do bot no topo esquerdo para abrir **Configurações do bot**. Em um bot já salvo, o painel mostra duas abas: **Configurações** e **Histórico de execuções** (em um bot novo ainda não publicado, as abas não aparecem; em bots gerenciados por um agente de IA, abrir o bot leva para a tela do agente, sem essa aba). O que você edita na aba **Configurações** é mantido se você alternar para o histórico, e fechar o painel volta para **Configurações** na próxima abertura.
+
+    Na aba **Configurações**, preencha os campos que precisar e clique em **Salvar**:
 
     - **Nome** e **Cor:** identificam o bot na lista e no editor.
     - **Horários:** limita o início automático do bot aos horários escolhidos (vazio = qualquer horário).
@@ -59,9 +69,16 @@ Crie um fluxo de atendimento automático, configure em quais canais e horários 
 
     Clicar em **Salvar** apenas guarda as configurações no editor; elas só passam a valer depois de **Publicar**.
 
-    <Frame caption="Painel Configurações do bot com nome, cor, horários, canais, grupos, Expirar Sessão e Reabrir conversa">
-      <img src="/images/ajuda/bot/configuracoes-do-bot.webp" alt="Painel Configurações do bot mostrando os campos Nome preenchido com Atendimento inicial, Cor, Horários, Canais que atende com Chat do site e os interruptores Atende todos os canais, Atende grupos do WhatsApp, Expirar Sessão e Reabrir conversa, além dos botões Salvar e Cancelar" />
+    <Frame caption="Aba Configurações do painel Configurações do bot com nome, cor, horários, canais, grupos, Expirar Sessão e Reabrir conversa">
+      <img src="/images/ajuda/bot/configuracoes-do-bot.webp" alt="Aba Configurações do painel Configurações do bot mostrando os campos Nome preenchido com Atendimento inicial, Cor, Horários, Canais que atende com Chat do site e os interruptores Atende todos os canais, Atende grupos do WhatsApp, Expirar Sessão e Reabrir conversa, além dos botões Salvar e Cancelar" />
     </Frame>
+
+    A aba **Histórico de execuções** (somente leitura, sem botão **Salvar**, disponível para quem tem a permissão **Bot** ou é o proprietário em **Configurações** → **Automação** → **Bot**) lista cada vez que o bot foi iniciado em uma conversa:
+
+    - **Colunas:** **Data e hora**, **Sessão** (`#` e o protocolo, ou `#` e o ID da sessão quando não há protocolo), **Contato** (nome; se não houver, telefone ou identificador) e **Canal** (ícone e nome do canal, ou `-` se o canal não existe mais no workspace). Quando não há registros, exibe "Nenhuma execução no período".
+    - **Período:** começa nos **Últimos 30 dias**, com atalhos **Hoje**, **Últimos 7 dias**, **Últimos 30 dias** e **Últimos 90 dias**, ou datas manuais em `DD/MM/AAAA` (período máximo de 90 dias, sem datas futuras). Mudar o período volta para a página 1.
+    - **Ordenação e paginação:** clique no título **Data e hora** para alternar entre mais recente primeiro (padrão) e mais antiga primeiro (ordenar volta para a página 1). A lista mostra 20 execuções por página, com o total do período.
+    - **Abrir a sessão:** clique em uma linha para abrir um painel lateral com as mensagens daquela sessão em modo somente leitura; o botão **Abrir** no topo do painel abre a conversa na **Caixa de entrada** em nova aba. Se o contato foi excluído, a linha continua na lista como **Contato excluído**, mas não é clicável.
   </Step>
 
   <Step title="Monte o fluxo com blocos">
