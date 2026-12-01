@@ -1,4 +1,4 @@
-// Roda localmente as mesmas checagens do CI (1 a 6). Obrigatório antes de todo push: o repositório é público
+// Roda localmente as mesmas checagens do CI (1 a 7). Obrigatório antes de todo push: o repositório é público
 // e uma branch fica visível antes de o CI rodar.
 // Uso: bun scripts/checar.ts [--base origin/main] [--completo]
 const args = process.argv.slice(2)
@@ -12,6 +12,7 @@ const etapas: [string, string[]][] = [
   ['navegação', ['bun', 'scripts/check-navegacao.ts', ...completo]],
   ['imagens', ['bun', 'scripts/check-imagens.ts']],
   ['dados sensíveis', ['bun', 'scripts/check-sensivel.ts', '--base', base]],
+  ['novidades', ['bun', 'scripts/check-novidades.ts']],
 ]
 
 let falhou = false

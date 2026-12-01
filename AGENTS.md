@@ -8,7 +8,7 @@ The Kinbox documentation site, built on [Mintlify](https://mintlify.com). Kinbox
 
 ```bash
 mint dev                       # local preview at http://localhost:3000 (run from the repo root, where docs.json lives)
-bun scripts/checar.ts          # every CI check (mint validate, broken-links, frontmatter, navigation, images, sensitive data)
+bun scripts/checar.ts          # every CI check (mint validate, broken-links, frontmatter, navigation, images, sensitive data, changelog format)
 bun scripts/checar.ts --completo   # same, checking every old help.kinbox.com.br route (cutover gate)
 ```
 
