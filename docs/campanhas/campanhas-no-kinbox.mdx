@@ -1,10 +1,15 @@
 ---
 title: Criar uma campanha
 description: Passo a passo para criar uma campanha na Kinbox, do nome e canal à lista de contatos, à mensagem e ao ritmo de envio.
-keywords: [criar campanha, nova campanha, disparo em massa, enviar para lista, planilha de contatos, csv, xlsx, importar números, variáveis da campanha, frase aleatória, anexo na campanha, canais de disparo, público alvo, buscar sessões, normalizar números]
+keywords: [criar campanha, nova campanha, disparo em massa, enviar para lista, planilha de contatos, csv, xlsx, importar números, variáveis da campanha, frase aleatória, anexo na campanha, canais de disparo, público alvo, buscar sessões, normalizar números, disparar para etapa do funil, negócios ganhos, excluir tag da campanha, não enviar para contatos com tag, campanha enviou para quem não tem a tag, contato bloqueado recebe campanha, anexo na campanha oficial, tamanho do vídeo na campanha]
 publico: humano
 tipo: guia
 fontes:
+  - lacuna suporte-09-23
+  - lacuna suporte-09-35
+  - lacuna suporte-09-36
+  - lacuna suporte-09-37
+  - lacuna suporte-09-08
   - web:src/pages/crm/campaigns/AddCampaign/index.tsx
   - web:src/pages/crm/campaigns/AddCampaign/LeadsSource.tsx
   - web:src/pages/crm/campaigns/AddCampaign/SelectContactsDrawer.tsx
@@ -74,7 +79,7 @@ Crie uma campanha na Kinbox para enviar a mesma mensagem, com personalização p
 
       Depois de ler o arquivo, a tela mostra **Erros**, **Duplicados**, **Sucesso** e **Total**. Clique nos números para abrir a lista **Leads** e revisar as linhas com **Formatação incorreta** ou **Duplicado**: linhas com erro não recebem a campanha.
 
-    - **Contatos**: clique em **Buscar sessões** para abrir **Selecionar Sessões**, filtre em **Filtrar** (veja [Criar filtros de conversa](/docs/conversas/criar-filtros-de-conversa)) e clique em **Selecionar**. A Kinbox junta todas as sessões do filtro, tira contatos repetidos (cada contato entra uma vez) e deixa de fora contatos sem celular válido.
+    - **Contatos**: clique em **Buscar sessões** para abrir **Selecionar Sessões**, monte os filtros em **Filtrar** na própria tela e clique em **Selecionar**. A lista mostra **sessões**, e a Kinbox junta todas as sessões do filtro, tira contatos repetidos (cada contato entra uma vez) e deixa de fora contatos sem celular válido.
 
     A caixa **Normalizar números do Brasil adicionando o DDI 55 automaticamente quando aplicável** vem marcada: ela completa números brasileiros sem DDI ou sem o nono dígito, e não mexe em números que começam com `+`. Números de outro país precisam começar com `+`. Desmarque a caixa se a lista já estiver completa ou tiver números fixos.
 
@@ -96,7 +101,7 @@ Crie uma campanha na Kinbox para enviar a mesma mensagem, com personalização p
       - **Chaves reservadas** (ícone `{ }`): lista **Coluna 1** a **Coluna 5** (`{{1}}` a `{{5}}`). Você também pode digitar números acima de 5 à mão (como `{{6}}`).
       - **Frase aleatória** (ícone de dado): abre **Adicionar frase aleatória**. Digite uma variação em cada campo (o botão **Frase** acrescenta outro campo) e clique em **Adicionar** para inserir as opções no formato `{{opção 1|opção 2}}`. A Kinbox sorteia uma das opções a cada envio (a mesma opção pode sair para mais de um contato).
 
-    - **WhatsApp oficial:** em vez do campo de texto livre, aparece o bloco de template (**Modelo de mensagem**, variáveis, **Anexo** e **Pré-visualização**). Escolha um template aprovado pela Meta, preencha as variáveis usando as colunas da lista (`{{2}}`, `{{3}}`...) e, se o template tiver mídia no cabeçalho, selecione o arquivo. Veja os detalhes em [Enviar um template aprovado](/docs/canais/whatsapp/whatsapp-templates/enviar-template).
+    - **WhatsApp oficial:** em vez do campo de texto livre, aparece o bloco de template (**Modelo de mensagem**, variáveis, **Anexo** e **Pré-visualização**). O clipe **Anexar** não existe no WhatsApp oficial: escolha um template aprovado pela Meta, preencha as variáveis usando as colunas da lista (`{{2}}`, `{{3}}`...) e, se o template pedir mídia no cabeçalho, envie o arquivo no campo **Anexo** do template (o campo só aparece quando o template exige mídia; sem o arquivo, a campanha não é criada e aparece o aviso "Necessário escolher um anexo"). A tela da campanha não restringe o formato nem o tamanho desse arquivo. Os limites de imagem JPG ou PNG até 5 MB, vídeo MP4 até 16 MB e documento PDF até 100 MB aparecem no cadastro do template, no cabeçalho. Se a Meta recusar a mídia, o motivo aparece em **Detalhes** (veja [Minha campanha não envia ou parou](/docs/campanhas/problemas-comuns)). Veja os detalhes do envio de template em [Enviar um template aprovado](/docs/canais/whatsapp/whatsapp-templates/enviar-template).
 
     <Tip>
       Não deixe células vazias nas colunas usadas na mensagem: no WhatsApp por QR Code e no SMS, uma célula vazia sai como o próprio número da coluna (por exemplo, `Olá 2`). Além disso, chaves de contato como `{{first_name}}` ou `{{email}}` não funcionam em campanhas — use sempre o número da coluna (`{{2}}`, `{{3}}`...).
@@ -123,6 +128,43 @@ Crie uma campanha na Kinbox para enviar a mesma mensagem, com personalização p
     Se a Kinbox mostrar um aviso e não criar a campanha (canal desconectado, canal a recriar, falta de permissão, limite do SMS ou anexo do template), veja o que cada aviso quer dizer em [Minha campanha não envia ou parou](/docs/campanhas/problemas-comuns).
   </Step>
 </Steps>
+
+## Escolher quem recebe
+
+### Filtrar ou excluir por tag
+
+Em **Selecionar Sessões**, use **Filtrar** → **Tag** para escolher quem entra ou sai da lista:
+
+- **Enviar só para quem tem a tag:** escolha **é igual a** (para uma tag) ou **é qualquer um dentre** (para várias tags).
+- **Excluir quem tem a tag:** escolha **não é igual a** (para uma tag) ou **é nenhum dentre** (para várias tags).
+- **Combinar com outra condição:** adicione outro filtro na mesma tela.
+
+<Note>
+  A tag vale na **sessão**, porque a lista de **Selecionar Sessões** mostra sessões. Um contato aparece no filtro se alguma sessão dele tinha aquela tag, mesmo que ele não a tenha mais hoje. No filtro **não é igual a** (ou **é nenhum dentre**), um contato com mais de uma sessão pode entrar pela sessão que não tem a tag. Para ter certeza de quem vai receber, revise a lista antes de clicar em **Selecionar** (a tela tem um botão para exportar a lista) ou use a fonte **Upload** com a planilha conferida.
+</Note>
+
+### Disparar para uma etapa do funil ou negociações ganhas
+
+Os filtros de **Selecionar Sessões** não têm funil, etapa nem status da negociação. Para enviar a campanha para esses contatos, exporte do funil e use **Upload**:
+
+<Steps>
+  <Step title="Filtre as negociações no funil">
+    Abra o funil e aplique os filtros de etapa ou status que você precisa (veja [Funis e negociações](/docs/crm/gerenciando-funil-de-vendas)).
+  </Step>
+  <Step title="Exporte a lista do funil">
+    No menu do funil, clique em **Exportar** e escolha CSV ou XLSX. Se a opção não aparecer ou ficar apagada, seu papel tem a restrição **Não pode exportar negociações**.
+  </Step>
+  <Step title="Ajuste a planilha">
+    O arquivo exportado traz as colunas **Funil**, **Etapa**, **Nome do contato**, **E-mail do contato** e **Telefone do contato**. Deixe o telefone na primeira coluna e remova a linha de título, seguindo as regras de **Upload** acima.
+  </Step>
+  <Step title="Envie por Upload">
+    Em **Público alvo**, escolha **Upload** e carregue a planilha ajustada.
+  </Step>
+</Steps>
+
+### Contato bloqueado
+
+O bloqueio feito na Kinbox não tira o número da lista de uma campanha enviada por planilha (**Upload**). Revise a planilha e remova contatos bloqueados antes de enviar.
 
 ## Depois de criar
 

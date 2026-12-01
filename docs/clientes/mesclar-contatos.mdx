@@ -1,10 +1,11 @@
 ---
 title: Mesclar contatos duplicados
 description: Como juntar dois contatos com o mesmo número de WhatsApp pela seção Contato duplicado da conversa, o que passa para o contato que fica e o que se perde.
-keywords: [mesclar contatos, juntar contatos, unir contatos, contato duplicado, contato repetido, contatos duplicados, mesmo número, nono dígito, merge de contatos, duplicidade]
+keywords: [mesclar contatos, juntar contatos, unir contatos, contato duplicado, contato repetido, contatos duplicados, mesmo número, nono dígito, merge de contatos, duplicidade, unificar contatos, por que apareceu contato repetido, não aparece o botão mesclar, número oculto]
 publico: humano
 tipo: guia
 fontes:
+  - lacuna suporte-09-15
   - web:src/components-old/chat/side/MergeContactPlugin/index.tsx
   - web:src/components-old/chat/side/ContactDetails/index.tsx
   - api-v0:server/controllers/CustomerController.js
@@ -24,6 +25,12 @@ Junte dois contatos que têm o mesmo número de WhatsApp pela seção **Contato 
 <Note>
   Onde fica: no painel lateral de uma conversa de WhatsApp, na [Caixa de entrada](/docs/conversas/caixa-de-entrada-do-kinbox).
 </Note>
+
+## Por que aparecem dois contatos
+
+- **Cadastro sem telefone ou com número em formato diferente:** um contato criado à mão ou importado sem telefone, ou com o telefone em um formato que não casa com o da conversa, não é reconhecido quando a mensagem chega e gera outro cadastro.
+- **Conversa pelo WhatsApp oficial sem número informado pela Meta:** quando a Meta não informa o número de telefone (número oculto pela Meta), a Kinbox pode criar um contato novo.
+- **Mais de um canal ou canal recriado:** quando a pessoa conversa com dois canais do seu workspace e o número é conhecido, ela continua sendo o mesmo contato, com uma conversa por canal. Recriar um canal também cria uma nova conversa para o mesmo contato.
 
 ## Quando a seção aparece
 
@@ -80,6 +87,16 @@ Estes dados do contato duplicado se perdem:
 - **Telefone** e os identificadores de **Instagram**, **Facebook** e **Telegram**;
 - **ID Externo** e a marca de **Contato privado**;
 - **Tarefas** (veja [Criar e acompanhar tarefas](/docs/tarefas/criando-e-gerenciando-tarefas)) e o histórico de alterações.
+
+## Se o botão Mesclar não aparecer
+
+A seção **Contato duplicado** (onde fica o botão **Mesclar**) só aparece em conversas de WhatsApp quando existe outro contato com o mesmo número e pelo menos uma conversa do outro cadastro (veja **Quando a seção aparece**, acima). A lista de contatos não tem o botão **Mesclar**.
+
+Se o botão **Mesclar** não aparecer, passe à mão para o cadastro que vai ficar as informações que deseja manter e exclua o cadastro repetido.
+
+<Warning>
+  Excluir um contato remove todas as conversas dele e não pode ser desfeito. Confira o histórico dos dois cadastros antes de apagar qualquer um deles.
+</Warning>
 
 ## Contatos repetidos em outros canais
 
