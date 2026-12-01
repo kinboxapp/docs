@@ -1931,5 +1931,118 @@
     "pergunta": "Qual o horário de funcionamento dos Correios no sábado?",
     "esperado": [],
     "tipo": "negativo"
+  },
+  {
+    "pergunta": "Existe opção para exibir a foto de perfil dos contatos na lista de conversas em vez das iniciais?",
+    "esperado": [
+      "llm/faq/conversa-foto-de-perfil-contato"
+    ],
+    "tipo": "faq"
+  },
+  {
+    "pergunta": "Por que só aparecem as iniciais do contato no WhatsApp em vez da foto de perfil?",
+    "esperado": [
+      "llm/faq/conversa-foto-de-perfil-contato"
+    ],
+    "tipo": "faq"
+  },
+  {
+    "pergunta": "Como configurar o agente de IA para responder apenas fora do horário comercial ou no fim de semana?",
+    "esperado": [
+      "llm/faq/agente-de-ia-fora-do-horario",
+      "docs/agente-de-ia/conectar-canais"
+    ],
+    "tipo": "faq"
+  },
+  {
+    "pergunta": "O agente de IA respeita o horário de funcionamento do workspace?",
+    "esperado": [
+      "llm/faq/agente-de-ia-fora-do-horario",
+      "docs/agente-de-ia/conectar-canais"
+    ],
+    "tipo": "faq"
+  },
+  {
+    "pergunta": "A Kinbox tem integração nativa com a Meta Conversions API para enviar eventos de Pixel ou CTWA?",
+    "esperado": [
+      "llm/faq/marketing-meta-conversions-api"
+    ],
+    "tipo": "faq"
+  },
+  {
+    "pergunta": "Onde configuro o conjunto de dados (dataset) da Meta para disparar conversões pela Kinbox?",
+    "esperado": [
+      "llm/faq/marketing-meta-conversions-api"
+    ],
+    "tipo": "faq"
+  },
+  {
+    "pergunta": "Onde fica o cérebro da empresa e como o agente de IA consulta esse conteúdo?",
+    "esperado": [
+      "llm/faq/agente-de-ia-cerebro-da-empresa",
+      "docs/agente-de-ia/conhecimento"
+    ],
+    "tipo": "faq"
+  },
+  {
+    "pergunta": "O agente de IA consegue consultar a Base de conhecimento do copiloto?",
+    "esperado": [
+      "llm/faq/agente-de-ia-cerebro-da-empresa",
+      "docs/agente-de-ia/conhecimento"
+    ],
+    "tipo": "faq"
+  },
+  {
+    "pergunta": "As tags ficam vinculadas ao contato ou à conversa depois que o atendimento é finalizado?",
+    "esperado": [
+      "llm/faq/conversa-tags-ao-finalizar",
+      "docs/configuracoes-no-workspace/criar-e-gerenciar-tags"
+    ],
+    "tipo": "faq"
+  },
+  {
+    "pergunta": "Quando encerro uma conversa, as tags somem na próxima sessão do mesmo cliente?",
+    "esperado": [
+      "llm/faq/conversa-tags-ao-finalizar",
+      "docs/configuracoes-no-workspace/criar-e-gerenciar-tags"
+    ],
+    "tipo": "faq"
+  },
+  {
+    "pergunta": "Os relatórios por tag medem a data em que a etiqueta foi aplicada ou existe histórico de adição e remoção?",
+    "esperado": [
+      "llm/faq/relatorio-tags-periodo-e-contatos"
+    ],
+    "tipo": "faq"
+  },
+  {
+    "pergunta": "Como listar e exportar todos os contatos por uma etiqueta atual sem definir período?",
+    "esperado": [
+      "llm/faq/relatorio-tags-periodo-e-contatos"
+    ],
+    "tipo": "faq"
+  },
+  {
+    "pergunta": "Como iniciar uma conversa com o contato direto de uma negociação no funil do CRM?",
+    "esperado": [
+      "llm/faq/funil-iniciar-conversa-no-negocio",
+      "docs/crm/gerenciando-funil-de-vendas"
+    ],
+    "tipo": "faq"
+  },
+  {
+    "pergunta": "Por que não aparece botão de enviar mensagem no cartão do funil?",
+    "esperado": [
+      "llm/faq/funil-iniciar-conversa-no-negocio",
+      "docs/crm/gerenciando-funil-de-vendas"
+    ],
+    "tipo": "faq"
+  },
+  {
+    "pergunta": "Como adicionar novos operadores ou agentes na equipe do workspace?",
+    "esperado": [
+      "docs/configuracoes-no-workspace/gerenciar-membros"
+    ],
+    "tipo": "guia"
   }
 ]

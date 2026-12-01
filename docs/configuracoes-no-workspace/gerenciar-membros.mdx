@@ -1,12 +1,13 @@
 ---
 title: Gerenciar membros
 description: Como convidar pessoas para o workspace da Kinbox, editar o papel de um membro, reenviar o convite, desconectar, resetar a senha, desativar, excluir e exportar a lista de membros.
-keywords: [membros, convidar membro, adicionar usuário, adicionar atendente, adicionar funcionário, colaborador, operador, convite, reenviar convite, editar membro, desativar membro, excluir membro, resetar senha, desconectar membro, exportar membros, equipe, disponível, ativo]
+keywords: [membros, convidar membro, adicionar usuário, adicionar atendente, adicionar agente, adicionar operador, adicionar agentes na equipe, adicionar operadores na equipe, adicionar funcionário, colaborador, operador, convite, reenviar convite, editar membro, desativar membro, excluir membro, resetar senha, desconectar membro, exportar membros, equipe, disponível, ativo]
 publico: humano
 tipo: guia
 fontes:
   - KIN-7799
   - kinboxapp/kinbox-web#873
+  - lacuna 6b09bd017b8f44290f877d7a
   - web:src/pages/settings/members/index.tsx
   - web:src/pages/settings/members/EditMember.tsx
   - web:src/pages/settings/members/DeleteMemberModal.tsx
@@ -20,7 +21,7 @@ codigo:
   - api-v0:server/controllers/OperatorController.js
   - api-v0:server/routes/OperatorsApiRoutes.js
   - api-v0:server/services/CallService.js
-verificado_em: 2026-11-26
+verificado_em: 2026-12-01
 ---
 
 Convide pessoas para o workspace (na tela, **ambiente**), defina o papel de cada membro e gerencie quem tem acesso à Kinbox. Nesta central, **papel** é o conjunto de permissões dado a um membro. Na tela, esse conjunto se chama **Permissão**.
