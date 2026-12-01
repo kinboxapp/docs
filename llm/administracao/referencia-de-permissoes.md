@@ -1,17 +1,23 @@
 ---
 title: "Permissões do papel: o efeito de cada opção, papéis prontos, licenças e mensagens"
 description: Referência das opções de um papel de permissão da Kinbox com o efeito de cada uma na tela, os papéis que vêm prontos, as regras de licença e de propriedade, as mensagens de membros e a matriz de "membro não entra ou não vê".
-keywords: [efeito das permissões, papel padrão, administrador, supervisor, atendente, licença de membro, número limite de operadores atingido, já existe um convite para esse operador, resetar senha de membro, tornar proprietário, sessão expirada, nenhum ambiente ativo, fora do horário de acesso, item não aparece em configurações]
+keywords: [efeito das permissões, papel padrão, administrador, supervisor, atendente, licença de membro, número limite de operadores atingido, já existe um convite para esse operador, resetar senha de membro, tornar proprietário, sessão expirada, nenhum ambiente ativo, fora do horário de acesso, item não aparece em configurações, marketing, não pode ver meta ads, não pode ver google ads, não pode ver tracking]
 publico: llm
 tipo: referencia
 fontes:
   - KIN-7799
   - kinboxapp/kinbox-web#873
+  - KIN-7875
+  - KIN-7612
+  - kinboxapp/kinbox-web#908
+  - kinboxapp/kinbox-api-v2#549
   - web:src/pages/settings/roles/permissionSections.tsx
   - web:src/pages/settings/roles/EditRole.tsx
   - web:src/pages/settings/members/index.tsx
   - web:src/pages/settings/members/EditMember.tsx
+  - web:src/pages/reports/Marketing/MarketingAppGate.tsx
   - api:src/modules/workspace-defaults/workspace-defaults.constants.ts
+  - api:src/modules/marketing/marketing-permission.guard.ts
   - api-v0:server/controllers/OperatorController.js
   - api-v0:server/controllers/NewPaymentController.js
   - api-v0:server/controllers/RolesController.js
@@ -25,14 +31,17 @@ codigo:
   - web:src/lib/ownerPreferences.ts
   - web:src/hooks/useToggleAvaliable.ts
   - web:src/hooks/useBusinessHoursAccessLock.ts
+  - web:src/features/marketing-apps/**
+  - web:src/pages/reports/Marketing/MarketingAppGate.tsx
   - api:src/modules/workspace-defaults/**
+  - api:src/modules/marketing/**
   - api-v0:server/controllers/OperatorController.js
   - api-v0:server/controllers/NewPaymentController.js
   - api-v0:server/controllers/RolesController.js
   - api-v0:server/middlewares/MiddlewaresService.js
   - web:src/pages/reports/useReports.tsx
   - web:src/pages/reports/ReportOverview/IndividualSummaries.tsx
-verificado_em: 2026-11-26
+verificado_em: 2026-12-01
 ---
 
 Referência complementar de [Gerenciar membros](/docs/configuracoes-no-workspace/gerenciar-membros), [Criar papéis e permissões](/docs/configuracoes-no-workspace/configurar-permissoes-dos-usuarios), [Licenças, desativar membros e transferir a propriedade](/docs/administracao/licencas-e-propriedade), [Referência de permissões](/docs/administracao/referencia-de-permissoes), [O convite não chegou ou o membro não consegue entrar](/docs/administracao/problemas-com-membros) e [Workspace, membros e papéis](/docs/conceitos/workspace-membros-e-papeis).
@@ -50,7 +59,7 @@ Um workspace (na tela, **ambiente**) novo vem com papéis prontos definidos pela
 ## Regras do editor de papéis
 
 - **Onde fica:** **Configurações** → **Ambiente** → **Permissões** (exige a permissão **Permissões** ou ser o proprietário). Na tela, o papel se chama **Permissão**: botão **Nova permissão**, painel **Criar permissão** / **Editar permissão**, busca `"Pesquisar por nome"`.
-- **Campos:** **Nome** (obrigatório; vazio exibe `"Por favor digite um nome."`), **Descrição** (`"(Opcional) Para ajudar a identificar o que essa permissão faz."`), bloco **Permissões** com um ícone ao lado do título (dica **Expandir tudo** / **Recolher tudo**) e seções na ordem da tela: **Home**, **Acesso as Conversas**, **Conversas**, **Negociações**, **Tarefas**, **Contatos**, **Relatórios**, **Canais**, **Gerenciamento do Ambiente**, **Agendas**, **Copiloto**, **Outros** e **Parceria** (só em workspace de parceiro). No layout antigo (tela de celular e marcas brancas), a seção **Gerenciamento do Ambiente** se chama **Gerenciar Ambiente**.
+- **Campos:** **Nome** (obrigatório; vazio exibe `"Por favor digite um nome."`), **Descrição** (`"(Opcional) Para ajudar a identificar o que essa permissão faz."`), bloco **Permissões** com um ícone ao lado do título (dica **Expandir tudo** / **Recolher tudo**) e seções na ordem da tela: **Home**, **Acesso as Conversas**, **Conversas**, **Negociações**, **Tarefas**, **Contatos**, **Relatórios**, **Marketing**, **Canais**, **Gerenciamento do Ambiente**, **Agendas**, **Copiloto**, **Outros** e **Parceria** (só em workspace de parceiro). No layout antigo (tela de celular e marcas brancas), a seção **Gerenciamento do Ambiente** se chama **Gerenciar Ambiente**.
 - **Home:** só aparece para o proprietário ou quem tem **Gerenciar relatórios**. Opções: **Caixa de entrada** (padrão; `"Abre a caixa de entrada como primeira tela."`) ou **Dashboard** (`"Abre um dashboard como primeira tela."`; trancado com `"Ative a permissão \"Gerenciar relatórios\" para liberar esta opção."` enquanto **Gerenciar relatórios** está desmarcada), com **Dashboard inicial** (`"Ao escolher dashboard, a snapshot mais recente será aberta automaticamente."`). A página inicial definida no papel é ignorada para o proprietário.
 - **Papel novo já vem marcado com:** **Global**, **Responder**, **Iniciar chat ativo**, **Resolver**, **Enviar notas privadas**, **Reabrir**, **Categorizar**, **Atribuir**, **Mover para grupo**, **Iniciar Bot**, **Agendar mensagem**, **Alterar propriedades do contato** e **Mesclar contatos**.
 - **Restrições:** ficam com marca vermelha quando ligadas. Dentro de **Conversas** e de **Outros**, um quadro chamado **Restrições** agrupa restrições adicionais. O proprietário passa em todas as permissões e não sofre restrições de papel — inclusive **Não mostrar sugestões de respostas** (seção **Copiloto**) e **Não marca como lido ao abrir uma conversa** não valem mais pelo papel para ele. Para não marcar conversas como lidas ao abrir no navegador, o proprietário usa a opção pessoal **Não marca como lido ao abrir uma conversa** em **Configurações** → **Perfil** ([Editar seu perfil](/docs/configuracoes-no-workspace/configurar-o-perfil-do-usuario)).
@@ -137,6 +146,16 @@ O que cada relatório mostra com estas opções: [Como os relatórios contam ses
 | **Restringir relatórios aos grupos do membro** | Em relatórios de sessões como **Visão geral** e **Produtividade**, mostra só as sessões dos grupos do membro; na **Atribuição**, as sessões que estão ou já estiveram nos grupos dele (exclui **Restringir relatórios ao membro**). Detalhes em [Como os relatórios contam sessões e tempos](/docs/relatorios/como-funcionam). | Sem grupo, o relatório não abre e aparece um aviso de que o membro não pertence a nenhum grupo. |
 | **Restringir relatórios ao membro** | Em relatórios de sessões como **Visão geral** e **Produtividade**, mostra só as sessões em que o membro é o responsável atual; na **Avaliação**, só as avaliações registradas para ele; na **Presença**, só a presença dele (exclui **Restringir relatórios aos grupos do membro**). Detalhes em [Como os relatórios contam sessões e tempos](/docs/relatorios/como-funcionam). | — |
 
+### Marketing
+
+Seção de restrições (todas vêm desmarcadas por padrão) para os painéis de [Relatórios de Marketing](/docs/marketing/relatorios-de-marketing). O menu **Marketing** em **Relatórios** continua exigindo **Gerenciar relatórios**. O proprietário nunca é restringido; cada opção restringe apenas o seu painel e bloqueia também o acesso aos dados dele; quem tem **Integrações** continua configurando os apps e sites. Se os três painéis estiverem restritos, a seção **Marketing** some de **Relatórios** e o endereço geral de **Marketing** redireciona para **Relatórios**; caso contrário, abre o primeiro painel permitido (na ordem **Meta Ads**, **Google Ads**, **Tracking**). A informação do anúncio dentro da conversa não é afetada.
+
+| Opção | Efeito na tela | Mensagem |
+| --- | --- | --- |
+| **Não pode ver Meta Ads** | Esconde **Meta Ads** em **Relatórios** → **Marketing** e bloqueia os dados do painel. Quem tem **Integrações** continua configurando o app. | `"Você não tem permissão para ver o painel de Meta Ads"` / `"Fale com um administrador do ambiente para liberar o acesso no seu papel."` |
+| **Não pode ver Google Ads** | Esconde **Google Ads** em **Relatórios** → **Marketing** e bloqueia os dados do painel. Quem tem **Integrações** continua configurando o app. | `"Você não tem permissão para ver o painel de Google Ads"` / `"Fale com um administrador do ambiente para liberar o acesso no seu papel."` |
+| **Não pode ver Tracking** | Esconde **Tracking** em **Relatórios** → **Marketing** e bloqueia os dados do painel. Quem tem **Integrações** continua configurando os sites. | `"Você não tem permissão para ver o painel de Tracking"` / `"Fale com um administrador do ambiente para liberar o acesso no seu papel."` |
+
 ### Canais
 
 | Opção | Efeito na tela | Mensagem |
@@ -202,6 +221,7 @@ O que cada relatório mostra com estas opções: [Como os relatórios contam ses
 | **Auditar mensagens diretas** | Libera leitura em modo somente leitura das mensagens diretas nas salas (mensagens diretas envolvendo o proprietário ficam de fora). Veja [Auditar as mensagens diretas dos membros](/docs/salas/auditar-mensagens-diretas). | — |
 | **Limitar horário de acesso ao ambiente** *(Restrições)* | Fora do horário escolhido (pelo fuso horário do workspace), substitui o workspace pela tela de bloqueio **Fora do horário de acesso**, com os horários, `"Ou escolha outro ambiente para continuar."` e **Sair**. | `"Seu perfil só pode acessar o ambiente {nome do workspace} dentro do horário comercial."` |
 | **Limitar horário que pode ficar disponível** *(Restrições)* | Impede ativar disponibilidade fora do horário escolhido. | `"Você não pode ficar disponível fora do horário de trabalho"` |
+| **Bloquear acesso nos dias de folga do membro** *(Restrições)* | Nos dias de folga, falta, atestado ou férias da escala do membro (no fuso do workspace), substitui o workspace pela tela **Hoje é seu dia de descanso** (folga) ou **Acesso bloqueado hoje** (falta, atestado, férias), deixa o membro indisponível em até 10 minutos e corta os alertas de nova mensagem no app do celular. O proprietário nunca é bloqueado. Regras completas em [Escala de acesso e dias de folga](/docs/configuracoes-no-workspace/escala-de-acesso). | — |
 | **Não pode ficar indisponível** *(Restrições)* | Impede alterar disponibilidade para ausente. | `"Você não tem permissão para ficar indisponível"` |
 | **Não pode mudar disponibilidade** *(Restrições)* | Impede alterar a disponibilidade. | — |
 | **Não pode mudar informação de perfil** *(Restrições)* | Bloqueia editar informações em **Perfil** neste workspace. | `"O seu gestor desabilitou a edição de informações do seu perfil. Entre em contato com o gestor para mais informações."` |
@@ -244,6 +264,7 @@ Seção exibida apenas em workspaces de parceiro. **Pode inspecionar clientes (B
 | **Funis** no menu lateral | **Gerenciar negociações** |
 | **Clientes** no menu lateral | **Gerenciar Contatos** ou **Gerenciar Organizações** |
 | **Relatórios** no menu lateral | **Gerenciar relatórios** |
+| **Meta Ads**, **Google Ads** ou **Tracking** em **Relatórios** → **Marketing** | **Gerenciar relatórios** sem a restrição correspondente (**Não pode ver Meta Ads**, **Não pode ver Google Ads** ou **Não pode ver Tracking**) |
 | **Campanhas** no menu lateral | **Campanhas** |
 | Abas **Individual** e **Por API** em **Campanhas** (layout antigo) | **Campanhas** e **Agendamentos** juntas |
 | **Metas** no menu lateral | **Metas** |
