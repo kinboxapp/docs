@@ -1,13 +1,14 @@
 ---
 title: Cancelar a assinatura
 description: Como cancelar a assinatura da Kinbox, o que acontece com o acesso e as faturas depois, e como voltar a assinar.
-keywords: [cancelar assinatura, cancelar plano, encerrar contrato, parar de pagar, cancelamento, reativar, voltar a assinar]
+keywords: [cancelar assinatura, cancelar plano, encerrar contrato, parar de pagar, cancelamento, reativar, voltar a assinar, fidelidade, não pagar cancela, boleto em aberto após cancelar]
 publico: humano
 tipo: guia
 fontes:
   - web:src/pages/settings/billing/BillingV2.tsx
   - api-v0:server/controllers/NewPaymentController.js
   - api-v0:server/modules/scheduler/deleteChannelsScheduler.js
+  - lacuna suporte-01-12
 codigo:
   - web:src/pages/settings/billing/BillingV2.tsx
   - web:src/stores/sessionStore.jsx
@@ -46,3 +47,9 @@ Cancele a assinatura quando quiser interromper a renovação mensal do seu works
 ## Voltar a assinar
 
 Para reativar o plano, vá em **Configurações** → **Assinatura**, clique em **Assinar um plano** e siga o passo a passo de [Assinar ou mudar o plano](/docs/assinatura/assinar-ou-mudar-plano). Se o botão não aparecer porque o plano é gerenciado por um parceiro, fale com o parceiro ou com o suporte.
+
+## Perguntas comuns
+
+- **Deixar de pagar cancela a assinatura?** Não. Sem clicar em **Cancelar assinatura**, o plano continua **PRO** com status **Expirado** depois do vencimento e só passa para **Cancelado** quando você confirma o cancelamento.
+- **Pago pelo mês usado ou pelo próximo mês?** A mensalidade é paga antes de usar o período: a fatura sai 5 dias antes de **Expira em** e, paga, estende o acesso por mais um mês.
+- **Continuo sendo cobrado depois de cancelar?** Não. Conforme descrito em **O que acontece depois**, após cancelar não saem novas faturas nem cobranças no cartão de crédito.

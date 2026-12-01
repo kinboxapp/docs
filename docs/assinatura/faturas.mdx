@@ -1,7 +1,7 @@
 ---
 title: Faturas, boletos e nota fiscal
 description: Onde ver as faturas da assinatura, pegar a segunda via do boleto ou o Pix, baixar a nota fiscal e pagar de novo uma fatura recusada no cartão.
-keywords: [fatura, faturas, boleto, segunda via, código de barras, pix, nota fiscal, nf, comprovante, pagamento recusado, cartão recusado, tentar pagar novamente]
+keywords: [fatura, faturas, boleto, segunda via, código de barras, pix, nota fiscal, nf, comprovante, pagamento recusado, cartão recusado, tentar pagar novamente, e-mail de cobrança, alterar e-mail da fatura, boleto não chegou no e-mail, qr code pix expirado, boleto com vencimento antigo, boleto cancelado, dda]
 publico: humano
 tipo: guia
 fontes:
@@ -11,6 +11,12 @@ fontes:
   - web:src/pages/settings/billing/v2/RetryPaymentModal.tsx
   - api-v0:server/controllers/NewPaymentController.js
   - api-v0:server/modules/scheduler/NewPaymentScheduler.js
+  - lacuna suporte-01-04
+  - lacuna suporte-01-13
+  - lacuna suporte-01-20
+  - lacuna suporte-01-22
+  - lacuna suporte-01-29
+  - lacuna suporte-01-06
 codigo:
   - web:src/pages/settings/billing/BillingV2.tsx
   - web:src/pages/settings/billing/v2/Invoices.tsx
@@ -55,7 +61,7 @@ Quando a fatura tem boleto, Pix, nota fiscal ou uma nova tentativa de pagamento,
 ## Comprovante e nota fiscal
 
 - **Comprovante:** **Ver** (ao passar o mouse na linha) ou **Ver fatura** (no menu **...**) abre a fatura numa aba nova, com número, datas, período, método de pagamento, dados de cobrança e resumo. A fatura pode ser vista ou impressa pelo navegador; use como comprovante de pagamento só quando ela constar como **Pago**.
-- **Nota fiscal:** a opção **Baixar nota fiscal** aparece no menu **...** quando o PDF da nota estiver disponível. Quando não aparecer, fale com o suporte para pedir a nota fiscal.
+- **Nota fiscal:** a opção **Baixar nota fiscal** aparece no menu **...** quando o PDF da nota estiver disponível. Quando não aparecer, fale com o suporte informando o nome do workspace e o mês da mensalidade.
 
 ## Quando a fatura sai
 
@@ -66,7 +72,21 @@ A fatura da mensalidade é gerada automaticamente **5 dias** antes da data em **
 
 Se a fatura não for paga até o vencimento, há 3 dias de carência; as restrições começam no 4º dia depois do vencimento (veja [Minha assinatura venceu ou o pagamento falhou](/docs/assinatura/assinatura-vencida)).
 
-Para trocar a forma de pagamento das próximas cobranças (por exemplo, mudar de boleto para cartão), fale com o suporte.
+Para trocar a forma de pagamento, o cartão ou os dados de cobrança das próximas faturas, siga a seção de troca em [Assinar ou mudar o plano](/docs/assinatura/assinar-ou-mudar-plano).
+
+## E-mails de cobrança
+
+Quando a fatura sai, a Kinbox envia o e-mail "Kinbox - Fatura da assinatura" para os **E-mails de cobrança** cadastrados. Esse e-mail avisa que a fatura está disponível e leva ao painel — o boleto e o Pix ficam sempre em **Configurações** → **Assinatura** → **Faturas**.
+
+Para alterar quem recebe as faturas, vá em **Configurações** → **Assinatura** → **Mudar plano** → **Alterar Plano** e edite o campo **E-mails de cobrança** (separados por vírgula) no painel **Dados de cobrança**. Os e-mails ficam salvos ao clicar em **Continuar** e valem a partir da próxima fatura.
+
+Se o e-mail não chegou, confira a pasta de spam ou lixo eletrônico. Quando a forma de pagamento é **Pix**, não há boleto — apenas o QR Code e o código Pix na fatura.
+
+## Boleto ou Pix com problema
+
+- **Boleto com data antiga, cancelado ou ausente:** procure a fatura com status **Não pago** em **Faturas**. Se não houver fatura em aberto, use **Gerar boleto agora** ou **Pagar agora** (se o botão aparecer) ou vá em **Mudar plano** → **Alterar Plano** → **Continuar** → escolha a forma de pagamento → **Contratar** para gerar uma fatura nova quando o vencimento estiver próximo ou já tiver passado (veja [Assinar ou mudar o plano](/docs/assinatura/assinar-ou-mudar-plano)).
+- **Boleto não aparece no DDA do banco:** se a forma de pagamento é **Pix** ou **Cartão de crédito**, não existe boleto gerado — por isso nenhuma cobrança aparece no DDA. Para receber boletos, troque a forma de pagamento em [Assinar ou mudar o plano](/docs/assinatura/assinar-ou-mudar-plano).
+- **QR Code ou código Pix expirado ou com erro:** o Pix da mensalidade vence 6 dias depois de **Expira em**, e códigos Pix guardados de antes de uma mudança de plano estão cancelados (pagar uma fatura cancelada não libera o acesso). Atualize a página, gere outro Pix por **Pagar agora** (se aparecer) ou por **Mudar plano** → **Contratar** e, se falhar, escolha **Boleto** ou **Cartão de crédito**.
 
 ## Pagamento recusado no cartão
 

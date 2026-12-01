@@ -1,10 +1,15 @@
 ---
 title: "Campanhas: uma por canal, tipos de conexão, erros ao criar e ao enviar"
 description: Regras de borda das campanhas da Kinbox, como fila por canal, distribuição entre canais, normalização de números, variáveis, status dos contatos da lista, contagem de respostas e mensagens de erro.
-keywords: [campanha regras, fila de campanha, aguardando outra campanha, misturar canais, normalizar números, nono dígito, ddi 55, número internacional campanha, variável vazia, first_name campanha, status do lead, formatação incorreta, duplicado, respondido 96 horas, erro campanha, sem créditos disponíveis, canal desconectado campanha express]
+keywords: [campanha regras, fila de campanha, aguardando outra campanha, misturar canais, normalizar números, nono dígito, ddi 55, número internacional campanha, variável vazia, first_name campanha, status do lead, formatação incorreta, duplicado, respondido 96 horas, erro campanha, sem créditos disponíveis, canal desconectado campanha express, disparar para etapa do funil, negócios ganhos, excluir tag da campanha, não enviar para contatos com tag, campanha enviou para quem não tem a tag, contato bloqueado recebe campanha, anexo na campanha oficial, tamanho do vídeo na campanha]
 publico: llm
 tipo: referencia
 fontes:
+  - lacuna suporte-09-08
+  - lacuna suporte-09-23
+  - lacuna suporte-09-35
+  - lacuna suporte-09-36
+  - lacuna suporte-09-37
   - web:src/pages/crm/campaigns/AddCampaign/index.tsx
   - web:src/pages/crm/campaigns/AddCampaign/LeadsSource.tsx
   - web:src/pages/crm/campaigns/AddCampaign/SelectContactsDrawer.tsx
@@ -65,7 +70,10 @@ Referência complementar de [Criar uma campanha](/docs/campanhas/campanhas-no-ki
 
 ## Fonte Contatos e ordem das colunas
 
-- Ao clicar em **Selecionar** em **Selecionar Sessões**, a Kinbox inclui todas as sessões que correspondem ao filtro (não apenas as da página atual), remove contatos repetidos (cada contato recebe uma única vez) e descarta contatos sem celular válido.
+- A lista em **Selecionar Sessões** é uma lista de **sessões** (uma linha por sessão). Ao clicar em **Selecionar**, a Kinbox inclui todas as sessões que correspondem ao filtro (não apenas as da página atual), remove contatos repetidos (cada contato recebe uma única vez) e descarta contatos sem celular válido.
+- O filtro **Tag** (em **Filtrar** → **Tag**) avalia as tags da **sessão**, não as tags atuais do contato. Um contato que tinha a tag em uma sessão antiga aparece ao filtrar por ela mesmo sem a tag hoje; ao excluir uma tag, um contato com várias sessões pode entrar pela sessão que não tem a tag.
+- Operadores do filtro **Tag** em **Selecionar Sessões**: **é igual a** e **não é igual a** (uma tag), **é qualquer um dentre** e **é nenhum dentre** (várias tags). Esses filtros são próprios de **Selecionar Sessões** (não usam os mesmos operadores do editor de filtros da Caixa de entrada).
+- A fonte **Contatos** não filtra por funil, etapa nem status da negociação (como ganho ou perdido); o único campo ligado a negócio em **Estado** é a opção "Tem negócio".
 - Ordem das colunas disponíveis como variáveis na fonte **Contatos** (campos vazios viram `-`):
   - `{{1}}`: celular do contato
   - `{{2}}`: **Nome**
@@ -73,6 +81,25 @@ Referência complementar de [Criar uma campanha](/docs/campanhas/campanhas-no-ki
   - `{{4}}`: **E-mail**
   - `{{5}}`: **Notas**
   - Colunas seguintes: **Importado**, **Contato novo**, **Campanha** e os campos personalizados (primeiro os da sessão, depois os do contato).
+
+## Disparar para uma etapa do funil
+
+Como a fonte **Contatos** não filtra por funil, etapa nem status da negociação, o disparo para esses públicos usa a exportação do funil (menu do funil → **Exportar**, em CSV ou XLSX; bloqueado pela restrição **Não pode exportar negociações**) seguida de **Upload** na campanha. A planilha exportada inclui cabeçalho e as colunas **Funil**, **Etapa**, **Nome do contato**, **E-mail do contato** e **Telefone do contato**, então precisa ser reorganizada antes do envio (telefone na primeira coluna e sem linha de título). Veja [Criar uma campanha](/docs/campanhas/campanhas-no-kinbox).
+
+## Contato bloqueado
+
+Bloquear um contato na Kinbox não tira o número de uma lista de campanha enviada por planilha (**Upload**). Remova contatos bloqueados da planilha antes de enviar. Veja [Criar uma campanha](/docs/campanhas/campanhas-no-kinbox).
+
+## Anexos
+
+- **WhatsApp por QR Code:** usa o botão **Anexar** no editor de texto da campanha.
+- **WhatsApp oficial:** não tem o clipe **Anexar** no editor; o arquivo vai no campo **Anexo** do bloco do template, que só aparece se o template exige mídia no cabeçalho. Sem arquivo quando o template exige, a campanha não é criada e exibe `"Necessário escolher um anexo"`.
+- **Formato e tamanho:** a tela da campanha não define formato nem tamanho máximo para o anexo, tanto no WhatsApp oficial quanto no QR Code.
+- **Formatos e limites do cabeçalho do template (cadastro do template no WhatsApp oficial):**
+  - Imagem: JPG ou PNG até 5 MB (`"Formato não permitido. Use JPG ou PNG."`, `"Imagem deve ter no máximo 5 MB."`).
+  - Vídeo: MP4 até 16 MB (`"Formato não permitido. Use MP4."`, `"Vídeo deve ter no máximo 16 MB."`).
+  - Documento: PDF até 100 MB (`"Formato não permitido. Use PDF."`, `"Documento deve ter no máximo 100 MB."`).
+- **Como vai no WhatsApp oficial:** a mídia vai como link no cabeçalho do template e a Meta baixa o arquivo. O tipo é definido pela extensão do arquivo; arquivos que não são mídia vão como documento. Se a Meta recusar a mídia (erro `131053`), veja "Falhas de envio no WhatsApp oficial".
 
 ## Variáveis, células vazias e chaves de contato
 

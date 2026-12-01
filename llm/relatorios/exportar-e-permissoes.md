@@ -1,7 +1,7 @@
 ---
 title: "Relatórios em detalhe: restrições, exportação, dashboards, saldo, ligações e copiloto"
 description: Regras exatas de acesso e exportação dos relatórios da Kinbox, snapshots e cartões de dashboard, categorias e registros do relatório Saldo, status do relatório Ligações e regras do relatório do Copiloto.
-keywords: [permissões de relatórios, gerenciar relatórios, restringir relatórios ao membro, restringir relatórios aos grupos do membro, não pode exportar relatórios, não pode criar ou excluir dashboard, exportar csv, exportar excel, snapshot, obter dados atualizados, atualizar dados, dashboard compartilhado, visível para, limite de cards, 100 relatórios, carrossel, saldo, categorias do saldo, voip em outros, usos e registros, ligações, status das ligações, não atendeu, relatório do copiloto, faixas de nota, recuperadas, pioraram, período máximo de 1 ano, dashboard em pdf, exportar dashboard, envio agendado do dashboard]
+keywords: [permissões de relatórios, gerenciar relatórios, restringir relatórios ao membro, restringir relatórios aos grupos do membro, não pode exportar relatórios, não pode criar ou excluir dashboard, exportar csv, exportar excel, snapshot, obter dados atualizados, atualizar dados, dashboard compartilhado, visível para, limite de cards, 100 relatórios, carrossel, saldo, categorias do saldo, voip em outros, usos e registros, ligações, status das ligações, não atendeu, relatório do copiloto, faixas de nota, recuperadas, pioraram, período máximo de 1 ano, dashboard em pdf, exportar dashboard, envio agendado do dashboard, condições todas qualquer, o que é o lead, sessão nova de contato novo]
 publico: llm
 tipo: referencia
 fontes:
@@ -17,6 +17,8 @@ fontes:
   - web:src/pages/reports/ReportCopilot/QualityReport.tsx
   - api:src/modules/wallet/micro-debit.service.ts
   - api:src/modules/reports/session-summary/session-summary.service.ts
+  - lacuna suporte-08-05
+  - lacuna suporte-08-02
 codigo:
   - web:src/pages/settings/roles/permissionSections.tsx
   - web:src/pages/reports/**
@@ -117,11 +119,15 @@ Referência técnica complementar de [Exportar relatórios e quem pode ver cada 
 - **Tarefas:**
   - Somente **Por quantidade**; nome fixo **Tarefas**; sem agrupamento; visualização **Métrica única**; filtro **Atribuído a** no lugar de **Condições**.
 - **Visualização:** **Métrica única** (só com **Sem agrupamento**); **Barras**, **Rankings**, **Pizza**, **Linha** (só com agrupamento).
+- **Condições:** dois blocos — "Quando **todas** as condições são verdadeiras" (todas valem juntas) e "E quando **qualquer** das condições são verdadeiras" (basta uma do grupo; botão **Condição**). Não é obrigatório preencher os dois blocos.
+- **Condições de Negócios:** incluem **Status** (**Ganho**, **Perdido**, **Em andamento**), **Atribuído**, **Grupo**, **Produto**, **Funil**, **Etapa**, **Tag** (compara tags da negociação), **Motivo de perda**, **Valor**, **Criado em**, **Ganho/perdido em**, **Previsão de fechamento**, **Última mudança de etapa**, **Associado a uma conversa**, **Criado por Meta Ads**, **Criado por Google Ads** e campos personalizados de negociação.
+- **Campos personalizados:** todos os campos personalizados da entidade (negociação, ou sessão e contato) aparecem nas **Condições**, menos os do tipo JSON. Em **Agrupar por**, a opção **Campos personalizados** só aparece se o workspace tiver pelo menos um campo personalizado visível da entidade; valores vazios aparecem como **Sem preenchimento**.
 
 ### Campos próprios dos outros modelos de cartão
 
 - **Entram direto sem formulário:** **Ciclo médio de vendas**, **Pipeline Atendimento** (um cartão com 5 indicadores: **Não atribuído**, **Em espera**, **Em atendimento**, **Pendente**, **Atribuído**), **Melhor horário de resposta**, **Tarefas** (um cartão com 3 indicadores: **A fazer**, **Completas**, **Atrasadas**).
-- **Funil de vendas** e **Conversão de leads:** **Funil de vendas** (obrigatório) e **O que é o lead?**.
+- **Funil de vendas**: **Funil de vendas** (obrigatório), **Status** (escolhe a data que o período usa: **Data da criação**, **Ganho/perdido em**, **Previsão de fechamento**, **Última mudança de etapa**) e **Condições**.
+- **Conversão de leads**: **O que é o lead?** (**Sessão nova de contato novo**, **Sessão nova qualquer**, **Conversa criada no período**) e **Condições**; não tem campo de funil.
 - **Progressão do funil:** **Modo de análise** (**Negócios criados no período** / **Movimentações realizadas no período**) e **Funil de vendas**.
 - **Taxa de recompra:** **Janela** (30, 60 ou 90 dias), **Escopo do funil** (**Qualquer funil** / **Mesmo funil**), **Funis**, **Amostra mínima**.
 - **Necessidade de leads** e **Meta x Realizado:** **Meta** (obrigatória; depende de meta cadastrada no workspace) e, opcionalmente, **Responsáveis** e **Grupos**.

@@ -1,7 +1,7 @@
 ---
 title: Criar um funil e as etapas
 description: Como criar um funil comercial ou operacional na Kinbox, escolher quem vê o funil, configurar as etapas e os campos obrigatórios, editar e excluir um funil.
-keywords: [criar funil, novo funil, funil de vendas, funil comercial, funil operacional, etapas do funil, adicionar etapa, ordem das etapas, cor da etapa, campos obrigatórios, visibilidade do funil, visível para, funil privado, editar funil, excluir funil, não consigo excluir o funil]
+keywords: [criar funil, novo funil, funil de vendas, funil comercial, funil operacional, etapas do funil, adicionar etapa, ordem das etapas, cor da etapa, campos obrigatórios, visibilidade do funil, visível para, funil privado, editar funil, excluir funil, não consigo excluir o funil, arquivar funil, reordenar funis, copiar funil, duplicar funil, copiar funil para outro ambiente]
 publico: humano
 tipo: guia
 fontes:
@@ -12,6 +12,7 @@ fontes:
   - web:src/pages/settings/pipelines/EditPipelineStagesDnd.tsx
   - web:src/components-old/ui/PrivacyField/index.tsx
   - api:src/modules/pipelines/**
+  - lacuna suporte-08-22
 codigo:
   - web:src/pages/settings/pipelines/index.tsx
   - web:src/pages/settings/pipelines/PipelineWizard.tsx
@@ -139,3 +140,5 @@ A Kinbox bloqueia a exclusão de qualquer funil que ainda tenha negociações (a
 - **Aparece "Não pode deletar funil enquanto tiver negociações associadas a ele.".** O funil ainda possui negociações (inclusive ganhas ou perdidas). Mova todas para outro funil ou exclua-as antes de repetir a exclusão.
 - **Não consigo alterar o tipo do funil.** Depois de criado, um **Funil Comercial** não vira **Funil Operacional** (nem o contrário). Crie um funil novo do tipo desejado.
 - **Um membro não encontra o funil no menu Funis.** Confirme se o funil está visível para **Todos** ou para um grupo do qual esse membro participa e se o papel dele tem **Gerenciar negociações**.
+- **Quero arquivar, reordenar ou duplicar um funil.** A Kinbox não tem opção para arquivar funis, mudar a ordem dos funis na lista nem duplicar um funil (apenas as etapas dentro do funil podem ser reordenadas). Para tirar um funil da vista da equipe sem apagar os dados, edite o funil e altere **Visível para** para **Apenas para mim** (o proprietário continua vendo todos os funis); para removê-lo em definitivo, mova ou exclua as negociações e use **Excluir** (exige a permissão **Funis**).
+- **Quero ter o mesmo funil em outro ambiente.** Não existe cópia de funil entre ambientes: no menu **⋯** do funil aberto, **Exportar** e **Importar** levam apenas as negociações e não copiam etapas, cadência, motivos nem regras. Crie o funil do zero no outro ambiente em **Configurações** → **CRM** → **Funis** → **Novo funil** e, se precisar transferir as negociações, use **Exportar** na origem e **Importar** no destino (veja [Importar negociações](/docs/crm/importar-negociacoes)).

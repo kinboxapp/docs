@@ -1,10 +1,13 @@
 ---
 title: Minha campanha não envia ou parou
 description: Causas e soluções para campanha que não cria, fica aguardando, falha, mostra canal desconectado, troca variáveis errado ou não conta respostas na Kinbox.
-keywords: [campanha não envia, campanha parada, campanha travada, aguardando outra campanha, aguardando horário, campanha falhou, canal desconectado campanha, falhas na campanha, variável errada campanha, criar desabilitado, campanha não aparece, respondido zerado, sms cortado]
+keywords: [campanha não envia, campanha parada, campanha travada, aguardando outra campanha, aguardando horário, campanha falhou, canal desconectado campanha, falhas na campanha, variável errada campanha, criar desabilitado, campanha não aparece, respondido zerado, sms cortado, erro 131049, message undeliverable, mensagem não entregue marketing, engajamento saudável, grupo de controle, erro 131026, erro 131042, pendência de pagamento, forma de pagamento meta, erro 131053, mídia recusada, motivo desconhecido, falha em todas as mensagens, muitos envios falharam, campanha whatsapp oficial falhando]
 publico: humano
 tipo: solucao-de-problema
 fontes:
+  - lacuna suporte-09-09
+  - lacuna suporte-09-34
+  - lacuna suporte-09-08
   - web:src/pages/crm/campaigns/AddCampaign/index.tsx
   - web:src/pages/crm/campaigns/campaign.helper.tsx
   - web:src/pages/crm/campaigns/ChunkLeadsDrawer.tsx
@@ -60,7 +63,7 @@ Você não encontra **Campanhas** no menu, não consegue clicar em **Criar**, re
     Abra a campanha, clique no cartão **Falhas** e veja o motivo de cada envio na coluna **Detalhes** (veja [Acompanhar os resultados da campanha](/docs/campanhas/acompanhar-resultados)). Causas por canal:
 
     - **WhatsApp por QR Code (Express):** número sem WhatsApp (a conexão **Express** verifica antes de enviar — veja [Enviar campanhas pelo QR Code com menos risco de bloqueio](/docs/canais/whatsapp/whatsapp-app/como-fazer-numero-nao-ser-bloqueado-campanhas)) ou canal desconectado durante o disparo.
-    - **WhatsApp oficial:** recusa da Meta, exibida em **Detalhes** no formato código e mensagem da Meta (consulte [Problemas ao conectar ou enviar pelo WhatsApp oficial](/docs/canais/whatsapp/whatsapp-cloud-api/problemas-comuns); se o template foi pausado ou desativado, veja [Meu template foi rejeitado, pausado ou desativado](/docs/canais/whatsapp/whatsapp-templates/template-rejeitado)).
+    - **WhatsApp oficial:** recusa da Meta, cujo motivo aparece em **Detalhes** no formato código e mensagem da Meta. A Meta pode não entregar mensagens de marketing a contatos que receberam muitas recentemente ou interagem pouco (erro `131049`), e também pode recusar a mídia do cabeçalho do template por formato ou tamanho (erro `131053`). O erro `131042` indica pendência de pagamento na conta do WhatsApp Business na Meta. Consulte [Problemas ao conectar ou enviar pelo WhatsApp oficial](/docs/canais/whatsapp/whatsapp-cloud-api/problemas-comuns); se o template foi pausado ou desativado, veja [Meu template foi rejeitado, pausado ou desativado](/docs/canais/whatsapp/whatsapp-templates/template-rejeitado).
     - **SMS (nos canais de SMS da Kinbox):** os **Créditos de SMS** acabaram durante o envio (aparece `"Sem créditos disponíveis"` em **Detalhes**). As mensagens que falharam não são reenviadas.
   </Accordion>
 

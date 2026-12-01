@@ -1,7 +1,7 @@
 ---
 title: O que é um snapshot de dashboard e quando fica pronto?
 description: Snapshot é a foto dos dados de todos os cartões de um dashboard num momento; é gerado ao clicar em Obter dados atualizados, leva alguns minutos e chega uma notificação quando fica pronto.
-keywords: [snapshot, dashboard, obter dados atualizados, atualizar dados, dashboard desatualizado, dashboard não atualiza, dados do dashboard, notificação, cartões carregando]
+keywords: [snapshot, dashboard, obter dados atualizados, atualizar dados, dashboard desatualizado, dashboard não atualiza, dados do dashboard, notificação, cartões carregando, dashboard diferente do funil, número do cartão diferente]
 publico: llm
 tipo: faq
 fontes:
@@ -9,6 +9,7 @@ fontes:
   - web:src/pages/reports/CustomDashboard/DashboardSnapshotSelect.tsx
   - api:src/modules/dashboards/snapshots/snapshots.service.ts
   - api:src/modules/dashboards/snapshots/snapshot.consumer.ts
+  - lacuna suporte-08-02
 codigo:
   - web:src/pages/reports/CustomDashboard/**
   - web:src/models/dashboards.ts
@@ -33,7 +34,7 @@ Um **snapshot** é uma foto dos dados de todos os cartões de um dashboard calcu
 - **Atualização:** o dashboard não atualiza sozinho nem tem agendamento: gere um novo snapshot sempre que precisar de números atualizados.
 - **Dashboard Compartilhado e exceções:** em dashboards com **Período dos relatórios** definido como **Compartilhado**, escolha as datas no seletor do topo antes de atualizar, pois o snapshot usa esse intervalo. Os cartões **Tarefas** são exceção: consultam os dados na hora.
 
-Veja mais em [Criar dashboards](/docs/relatorios/dashboard) e [Exportar relatórios e quem pode ver cada um](/docs/relatorios/exportar-e-permissoes).
+Veja mais em [Criar dashboards](/docs/relatorios/dashboard) e [Exportar relatórios e quem pode ver cada um](/docs/relatorios/exportar-e-permissoes). Para entender por que o cartão difere do funil, veja a seção sobre números diferentes em [Criar dashboards](/docs/relatorios/dashboard).
 
 ## Variações
 

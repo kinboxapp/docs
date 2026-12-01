@@ -1,10 +1,12 @@
 ---
 title: "Importação de contatos: colunas reconhecidas, organizações, telefone, histórico e erros"
 description: Regras da importação de contatos por planilha na Kinbox, com formatos, cabeçalhos reconhecidos, avisos, como o telefone é tratado, como contatos e organizações existentes são encontrados, erros por linha e histórico.
-keywords: [importar contatos regras, cabeçalhos reconhecidos, coluna celular, coluna empresa, notação científica, telefone inválido, linha sem telefone ou e-mail, atualizar contatos existentes, contatos existentes, organizações criadas, vínculos com organizações, histórico de importações, 100 erros, cancelar importação, pendente, 10 mb]
+keywords: [importar contatos regras, cabeçalhos reconhecidos, coluna celular, coluna empresa, notação científica, telefone inválido, linha sem telefone ou e-mail, atualizar contatos existentes, contatos existentes, organizações criadas, vínculos com organizações, histórico de importações, 100 erros, cancelar importação, pendente, 10 mb, importar tags, importar etiquetas, migrar de outra plataforma, importação atualiza contatos existentes, contatos duplicados após importar]
 publico: llm
 tipo: referencia
 fontes:
+  - lacuna suporte-09-17
+  - lacuna suporte-09-14
   - api:src/modules/contact-spreadsheet-imports/contact-spreadsheet-imports.consumer.ts
   - api:src/modules/contact-spreadsheet-imports/contact-spreadsheet-imports.helper.ts
   - api:src/modules/contacts/contact.helper.ts
@@ -94,6 +96,12 @@ A Kinbox identifica um contato existente pelo mesmo telefone (com ou sem o 9, co
 | **Célula vazia** | Nunca apaga dado já existente. | Nunca apaga dado já existente. |
 
 - **Linhas repetidas no mesmo arquivo:** a segunda linha encontra o contato criado pela primeira e conta em **Contatos existentes**; com a opção marcada, prevalece a última linha.
+- **Duplicados já existentes ou formatos sem equivalência:** a importação não une contatos duplicados que já existiam antes. Contatos salvos sem telefone ou com número em formato não reconhecido como equivalente não casam na busca e geram um novo cadastro.
+
+## Tags na importação
+
+- A importação de contatos por planilha não importa tags: na Kinbox, as tags pertencem às conversas e sessões, não ao cadastro do contato.
+- Para importar contatos já com tags, use [Importar negociações](/docs/crm/importar-negociacoes), que aceita a coluna **Tags (separadas por vírgula)**, aplica as tags à negociação (criação automática de tags ligada por padrão) e cria o contato se ele ainda não existir.
 
 ## Telefone
 
@@ -124,7 +132,7 @@ Contatos criados pela importação ficam registrados com origem de importação 
 
 - **Contadores:** **Contatos criados**, **Contatos existentes**, **Organizações criadas**, **Vínculos com organizações** e **Erros**.
 - **Mensagens de conclusão:** "Importação concluída!", "Falha na importação" ou "Importação cancelada" (o botão **Ver detalhes** aparece quando há erros ou falha).
-- **Cancelar:** **Cancelar importação** age sem confirmação e interrompe entre lotes de **50 linhas**, mantendo o que já foi importado. Uma importação concluída não pode ser cancelada ("Não é possível cancelar uma importação concluída"). Não existe desfazer importação.
+- **Cancelar e desfazer:** **Cancelar importação** age sem confirmação e interrompe entre lotes de **50 linhas**, mantendo o que já foi importado. Uma importação concluída não pode ser cancelada ("Não é possível cancelar uma importação concluída"). Não existe desfazer importação de contatos, e a lista de contatos não tem exclusão em lote: para remover contatos importados, exclua um contato por vez pelo menu da linha (a exclusão remove também as conversas do contato). A coluna **Origem** (oculta por padrão na lista) ajuda a localizar contatos vindos da importação.
 - **Segundo plano:** fechar a tela não interrompe a importação. Uma importação que ainda não começou aparece com status **Pendente**; acompanhe pelo **Histórico**.
 - **Histórico de importações:** lista todas as importações do workspace (10 por página; não exibe qual membro importou) com **Arquivo**, **Status** (**Concluído**, **Processando**, **Pendente**, **Falhou**, **Cancelado**), **Data**, **Linhas**, **Criados** e **Erros**.
 - **Detalhes da importação:** aba **Resumo** (**Status**, **Arquivo**, **Criado em**, **Concluído em**, total, **Processadas** e contadores) e aba **Erros ({{count}})** com **Linha** e **Erro** (cada item expande os dados da linha).

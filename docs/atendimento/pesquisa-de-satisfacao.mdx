@@ -1,10 +1,11 @@
 ---
 title: Pedir avaliação no fim do atendimento
 description: Como enviar uma pesquisa de satisfação ao contato quando a conversa é resolvida, usando uma automação com Avaliar atendimento, e como mudar a pergunta, as notas e o agradecimento.
-keywords: [pesquisa de satisfação, avaliação, avaliar atendimento, nota do atendimento, csat, nps, pesquisa ao resolver, configurar avaliação, pergunta de avaliação, estrelas, satisfação do cliente]
+keywords: [pesquisa de satisfação, avaliação, avaliar atendimento, nota do atendimento, csat, nps, pesquisa ao resolver, configurar avaliação, pergunta de avaliação, estrelas, satisfação do cliente, avaliação não enviada, enviar avaliação manualmente, disparar pesquisa à mão, pesquisa por tag, enviar avaliação antes de resolver, avaliação de conversa de teste]
 publico: humano
 tipo: guia
 fontes:
+  - lacuna suporte-07-20
   - web:src/components-old/forms/ActionsInput/index.tsx
   - web:src/pages/reports/ReportRating/ConfigureRatingModal/index.tsx
   - web:src/pages/settings/automations/EditAutomations.tsx
@@ -66,10 +67,24 @@ Ao disparar a automação, o contato recebe a **Pergunta** com as opções confi
 
 A Kinbox não envia a avaliação nestes casos:
 
-- A sessão foi reaberta (mesmo com o gatilho **Ao resolver uma conversa reaberta**, a pesquisa não sai em sessão reaberta).
+- A sessão foi reaberta, inclusive reaberta dentro do tempo de tolerância (mesmo com o gatilho **Ao resolver uma conversa reaberta**, a pesquisa não sai em sessão reaberta).
 - A sessão já recebeu uma avaliação (é permitida apenas uma avaliação por sessão).
 - O contato não mandou nenhuma mensagem naquela sessão.
-- A sessão nunca teve um membro responsável (está sem responsável e não teve nenhum responsável anterior).
+- Uma conversa de teste resolvida sem nenhuma mensagem do contato não recebe a pesquisa.
+- O workspace não tem o bot de avaliação configurado.
+
+Se a sessão nunca teve um membro responsável (está sem responsável e não teve nenhum responsável anterior), a pesquisa pode ser enviada, mas a resposta do contato não vira nota.
+
+## Enviar a pesquisa sem esperar a resolução
+
+Não existe botão para enviar a pesquisa à mão numa conversa, e o bot de avaliação não aparece em **Executar bot**.
+
+Para disparar a pesquisa em outro momento, crie uma automação em **Configurações** → **Automação** → **Automações** com outro gatilho e a ação **Avaliar atendimento**:
+
+- **Por tag (sob demanda):** use o gatilho **Ao adicionar tag** com a condição **Tag** igual à tag escolhida (por exemplo, "avaliação"), para a equipe colocar a tag quando quiser enviar.
+- **Por tempo (antes de resolver):** use um gatilho de tempo, como **Tempo sem nova mensagem**, no lugar de **Ao resolver uma conversa**.
+
+Veja todos os gatilhos em [Gatilhos e ações](/docs/automacao/gatilhos-e-acoes). As mesmas condições de **Quando a pesquisa não é enviada** valem. A pesquisa chega como mensagem na própria conversa do contato, uma vez por sessão.
 
 ## Ver as notas
 

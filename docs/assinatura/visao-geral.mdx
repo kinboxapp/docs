@@ -1,7 +1,7 @@
 ---
 title: "Assinatura: como o plano é montado"
 description: Como funciona a assinatura da Kinbox, o que entra no plano, o teste grátis, a renovação mensal e onde acompanhar tudo em Configurações → Assinatura.
-keywords: [assinatura, plano, mensalidade, licenças, linhas de whatsapp, instagram, teste grátis, trial, renovação, vencimento, pro, plano anual]
+keywords: [assinatura, plano, mensalidade, licenças, linhas de whatsapp, instagram, teste grátis, trial, renovação, vencimento, pro, plano anual, fidelidade, contrato, renovação automática, renova sozinho]
 publico: humano
 tipo: conceito
 fontes:
@@ -10,6 +10,7 @@ fontes:
   - web:src/pages/settings/roles/permissionSections.tsx
   - api-v0:server/controllers/NewPaymentController.js
   - api-v0:server/config/constants.js
+  - lacuna suporte-01-28
 codigo:
   - web:src/pages/settings/billing/BillingV2.tsx
   - web:src/pages/settings/billing/v2/Checkout.tsx
@@ -59,6 +60,8 @@ Todo mês, a fatura da mensalidade é gerada automaticamente **5 dias** antes da
 
 - No **Cartão de crédito**, a cobrança é feita automaticamente.
 - No **Boleto** e no **Pix**, a fatura é enviada para os **E-mails de cobrança** cadastrados e fica disponível na seção **Faturas**.
+
+Na página **Assinatura**, a faixa mostra "Sua assinatura será renovada automaticamente em..." quando a forma de pagamento é cartão de crédito e "Sua assinatura vence em..." quando é boleto ou Pix.
 
 Quando o pagamento é confirmado, a data em **Expira em** avança um mês a partir do vencimento anterior. Se a fatura não for paga até o vencimento, o workspace tem **3 dias** de carência. A partir do 4º dia depois do vencimento, o campo de mensagem some das conversas e não dá para convidar membros nem criar canais de WhatsApp ou Instagram (veja [Minha assinatura venceu ou o pagamento falhou](/docs/assinatura/assinatura-vencida)).
 

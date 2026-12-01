@@ -1,10 +1,11 @@
 ---
 title: Configurar o workspace com o Kin
 description: Como funciona o onboarding com o Kin logo depois do cadastro — empresa, convites, agente de IA, canal e primeira conversa —, o que cada etapa cria no workspace e como pular.
-keywords: [kin, onboarding, configuração inicial, assistente de configuração, primeiros passos, configurar workspace, configurar conta, ler o site, agente de ia, respostas rápidas, boas-vindas, conectar canal, pular onboarding, tutorial inicial]
+keywords: [kin, onboarding, configuração inicial, assistente de configuração, primeiros passos, configurar workspace, configurar conta, ler o site, agente de ia, respostas rápidas, boas-vindas, conectar canal, pular onboarding, tutorial inicial, domínio do site, site sem https, Ler o site, Não temos site, site não aceito]
 publico: humano
 tipo: guia
 fontes:
+  - lacuna suporte-09-19
   - web:src/pages/onboarding/eligibility.ts
   - web:src/pages/onboarding/script.ts
   - web:src/pages/onboarding/knowledge.ts
@@ -55,7 +56,7 @@ O Kin pede os e-mails da equipe e o papel de cada pessoa (o padrão é **Atenden
 
 ### Um cérebro pro atendimento
 
-O Kin lê o site da empresa. Se você não tiver site, ou se o site bloquear a leitura, digite um texto curto sobre o atendimento. Depois, revise o horário, o idioma, a moeda, o fuso, a mensagem de boas-vindas e até 5 frases rápidas (no Kin, **Respostas**). A mensagem de boas-vindas é usada quando você cria o agente de IA, que é opcional.
+O Kin lê o site da empresa na etapa **Site da empresa**. Digite o endereço do site, por exemplo `suaempresa.com.br`: a Kinbox já tira `https://` e a barra final, e com e-mail de empresa o Kin pode preencher o endereço a partir do seu e-mail. O botão **Ler o site** só fica ativo quando o endereço tem um ponto e um final como `.com.br` — se faltar, não há mensagem de erro e o botão fica apagado. Se você não tiver site, clique em **Não temos site**; sem site ou se o site bloquear a leitura, digite um texto curto sobre o atendimento. Depois, revise o horário, o idioma, a moeda, o fuso, a mensagem de boas-vindas e até 5 frases rápidas (no Kin, **Respostas**). A mensagem de boas-vindas é usada quando você cria o agente de IA, que é opcional.
 
 - **O que fica criado:** as frases rápidas marcadas (veja [Criar frases rápidas](/docs/conversas/criar-frases-rapidas-para-suas-conversas)), o horário comercial, se veio do site ou foi editado (veja [Definir os horários de atendimento](/docs/configuracoes-no-workspace/criar-e-gerenciar-horarios)), e o idioma, a moeda e o fuso (veja [Configurações gerais do workspace](/docs/configuracoes-no-workspace/configuracoes-gerais)).
 - **Agente de IA:** com **Criar a [Nome]**, o Kin cria o agente com a base de conhecimento do que leu. Depois, você pode editar o nome da agente no cartão dela. Com **Agora não**, nenhum agente é criado.
