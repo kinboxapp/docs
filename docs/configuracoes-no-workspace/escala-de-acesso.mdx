@@ -1,0 +1,105 @@
+---
+title: Escala de acesso e dias de folga
+description: Como definir a folga fixa e as ausências de cada membro e bloquear o acesso dele ao workspace nos dias de folga.
+keywords: [escala, folga, dia de folga, folga fixa, escala de trabalho, 5x2, 6x1, 12x36, atestado, férias, falta, ausência, bloquear acesso, direito à desconexão, calendário da equipe, lançar ausência, dia de descanso]
+publico: humano
+tipo: guia
+fontes:
+  - KIN-7612
+  - kinboxapp/kinbox-api-v2#493
+  - kinboxapp/kinbox-web#860
+  - kinboxapp/kinbox-api-v0#124
+  - kinboxapp/kinbox-mobile#21
+codigo:
+  - web:src/components/member-schedule/**
+  - web:src/components/feedback/MemberScheduleAccessLocked.tsx
+  - web:src/components-old/header/TasksHeaderItem.tsx
+  - web:src/hooks/useMemberScheduleAccessLock.ts
+  - api:src/modules/member-schedules/**
+  - api:src/guards/member-schedule.guard.ts
+verificado_em: 2026-12-01
+---
+
+A escala de acesso reúne a folga fixa semanal e as ausências por dia (**Folga**, **Falta**, **Atestado**, **Férias** ou exceção de trabalho) de cada membro do workspace (na tela, **ambiente**). Sozinha, a escala é apenas informativa: para impedir o acesso nos dias de folga, ative a restrição **Bloquear acesso nos dias de folga do membro** no papel.
+
+<Note>
+  Quem pode: definir a folga fixa, ver a visão **Equipe** do **Calendário** e lançar ausências exige a permissão **Membros** (em **Gerenciamento do Ambiente**) ou ser o proprietário. Ligar a restrição no papel exige a permissão **Permissões** ou ser o proprietário. Qualquer membro pode ver as próprias folgas em **Meu calendário**, sem precisar de permissão. O proprietário do workspace nunca é bloqueado pela escala, mesmo com folga marcada ou com a restrição no papel.
+</Note>
+
+## Definir a folga fixa
+
+Você pode marcar de 0 a 7 dias da semana para cada membro, atendendo a escalas como 5x2, 6x1 ou 12x36. Sem nenhum dia marcado, o membro fica sem folga fixa.
+
+Há duas formas de configurar (ambas exigem a permissão **Membros** ou ser o proprietário):
+
+- **Pelo cadastro do membro:** vá em **Configurações** → **Ambiente** → **Membros**, clique no membro para abrir **Editar membro**, marque os dias em **Folga fixa da semana** (**Seg**, **Ter**, **Qua**, **Qui**, **Sex**, **Sáb**, **Dom**) e clique em **Salvar**. Clicar novamente em um dia desmarca. O campo **Folga fixa da semana** aparece apenas ao editar um membro já cadastrado — ele não aparece ao convidar um membro novo. Se o cadastro do membro for gravado mas a folga fixa falhar, aparece o aviso "Membro salvo, mas não foi possível salvar a folga fixa."
+- **Pela visão Equipe do Calendário:** clique no resumo abaixo do nome do membro (**Folga fixa: ...** ou **Sem folga fixa**) para abrir o editor **Folga fixa da semana**, marque ou desmarque os dias e clique em **Salvar** (ou **Cancelar**). Ao gravar, aparece o aviso "Folga fixa salva".
+
+## Ver a escala da equipe
+
+Clique no ícone **Calendário** no topo da tela para abrir o painel lateral.
+
+- Para quem tem a permissão **Membros** (ou é o proprietário), o painel mostra duas abas: **Meu calendário** e **Equipe**. Sem essa permissão, as abas não aparecem e a tela abre direto o calendário pessoal.
+- Na aba **Equipe**, a grade mostra os membros ativos do workspace em ordem alfabética (coluna **Membro**) e os dias nas colunas.
+- Alterne entre **Semana** (padrão) e **Mês**, navegue pelos períodos com **Hoje**, **Voltar** e **Próximo**, e filtre por nome ou e-mail em **Pesquisar membro**. Se nenhum membro corresponder à busca, aparece "Não encontramos nenhum registro com esses filtros...". Se a grade não carregar, aparece "Não foi possível carregar a escala." com o botão **Tentar novamente**.
+- A legenda identifica cada marcação: **Folga**, **Falta**, **Atestado**, **Férias** e **Trabalha (exceção)**.
+- Um ícone **ⓘ** ao lado do nome do membro avisa quando ele não será bloqueado: para o proprietário, informa `"O proprietário do ambiente nunca é bloqueado pela escala."`; para os demais, informa `"A permissão deste membro não bloqueia o acesso nos dias de folga."`
+
+## Marcar um dia
+
+Na grade da visão **Equipe** (exige a permissão **Membros** ou ser o proprietário), clique no dia de um membro para abrir o menu de opções:
+
+- **Folga**, **Falta**, **Atestado** ou **Férias:** registra a ausência naquele dia. Os quatro motivos bloqueiam da mesma forma quando a restrição está ativa no papel — só mudam o rótulo exibido e o título da tela de bloqueio.
+- **Trabalha neste dia:** aparece apenas em um dia de folga fixa que ainda não foi liberado. Libera o membro naquele dia específico e exibe a marcação **Trabalha** na grade.
+- **Voltar à folga fixa:** aparece apenas quando o dia já tem uma exceção marcada. Remove a exceção e volta a seguir a folga fixa da semana.
+
+A marcação do dia tem prioridade sobre a folga fixa: uma ausência bloqueia um dia comum, e **Trabalha neste dia** libera um dia de folga fixa. Quando o dia tem observação, passe o mouse sobre ele na grade para ler o texto.
+
+## Lançar ausência para vários dias e membros
+
+Para registrar um período (como férias ou atestado) ou aplicar a mesma marcação a vários membros de uma vez (exige a permissão **Membros** ou ser o proprietário):
+
+<Steps>
+  <Step title="Abra o formulário de ausência">
+    No **Calendário**, abra a aba **Equipe** e clique em **Lançar ausência**.
+  </Step>
+  <Step title="Escolha membros, período e motivo">
+    Selecione um ou mais **Membros** (obrigatório), informe o **Período** no formato `DD/MM/AAAA` (obrigatório) e escolha o **Motivo**: **Folga**, **Falta**, **Atestado** (padrão), **Férias** ou **Remover ausências (volta à folga fixa)**.
+  </Step>
+  <Step title="Adicione uma observação opcional e salve">
+    Se escolheu um motivo de ausência, você pode preencher **Observação** (opcional, até 255 caracteres; o campo desaparece ao escolher remover). Clique em **Salvar**.
+  </Step>
+</Steps>
+
+O mesmo período é aplicado a todos os membros selecionados. Escolher **Remover ausências (volta à folga fixa)** apaga todas as exceções do período — inclusive dias marcados como **Trabalha neste dia** — e faz o intervalo voltar à folga fixa da semana.
+
+## Bloquear o acesso nos dias de folga
+
+Sem a restrição ligada no papel, a escala apenas informa as folgas no calendário. Para bloquear o acesso nos dias de folga, é preciso ter a permissão **Permissões** (ou ser o proprietário):
+
+1. Vá em **Configurações** → **Ambiente** → **Permissões** e edite o papel desejado (veja [Criar papéis e permissões](/docs/configuracoes-no-workspace/configurar-permissoes-dos-usuarios)).
+2. Abra a seção **Outros** → quadro **Restrições** e marque **Bloquear acesso nos dias de folga do membro**.
+3. Salve o papel.
+
+Essa restrição funciona de forma independente de **Limitar horário de acesso ao ambiente** e **Limitar horário que pode ficar disponível**. O proprietário do workspace nunca é bloqueado pela escala.
+
+Trocar o papel do membro ou ligar e desligar a restrição passa a valer em até cerca de 1 minuto, sem precisar entrar novamente. Se o membro já estiver com a Kinbox aberta no navegador, pode ser preciso recarregar a página ou entrar de novo para a tela de bloqueio aparecer.
+
+## O que o membro vê no dia de folga
+
+O dia de folga vai de 00h00 a 23h59 no [**Fuso horário**](/docs/configuracoes-no-workspace/configuracoes-gerais#preferências) do workspace (se o workspace não tiver fuso válido configurado, vale o horário de Brasília, UTC-3).
+
+- **Sem aviso na tela de login:** a tela de bloqueio aparece logo depois que o membro entra com a senha, antes de o workspace carregar.
+- **No navegador (web):** aparece a tela **Hoje é seu dia de descanso** (quando o motivo é **Folga**) ou **Acesso bloqueado hoje** (para **Falta**, **Atestado** ou **Férias**), com a data, o motivo e a observação, se houver. Se o membro participa de outros workspaces, a tela mostra o seletor "Ou escolha outro ambiente para continuar." e o botão **Sair**.
+- **No app do celular:** exibe os mesmos títulos (**Hoje é seu dia de descanso** ou **Acesso bloqueado hoje**), a opção de escolher outro workspace (se houver) e o botão **Sair da conta**. O app não tem calendário nem tela de escala — apenas o bloqueio. Enquanto está bloqueado, o membro não consegue entrar no workspace nem para mudar a própria disponibilidade.
+- **Disponibilidade e distribuição:** em até **10 minutos** no dia de folga, o membro ativo e disponível cujo papel tem a restrição (exceto o proprietário) é marcado automaticamente como indisponível e deixa de entrar na distribuição automática de conversas.
+- **Notificações no celular:** enquanto está bloqueado, o membro não recebe alertas de nova mensagem no app do celular.
+- **Volta ao trabalho:** o membro não volta a ficar disponível sozinho. Quando ele abre a Kinbox no navegador ou no app em um dia de trabalho, se havia ficado indisponível automaticamente pela folga, volta a ficar disponível (se tinha ficado indisponível por outro motivo, continua indisponível).
+
+## Meu calendário
+
+Qualquer membro do workspace pode consultar as próprias folgas pelo ícone **Calendário** no topo da tela (na aba **Meu calendário**, se tiver a permissão **Membros**, ou direto no calendário pessoal, se não tiver).
+
+As folgas aparecem como eventos de dia inteiro nas visões **Mês**, **Semana**, **Dia** e **Agenda**, mostrando o motivo (**Folga**, **Falta**, **Atestado** ou **Férias**) e a observação, quando preenchida. Dias seguidos com o mesmo motivo e a mesma observação aparecem como uma única barra. Dias marcados como **Trabalha (exceção)** não geram evento. Os eventos de escala em **Meu calendário** são somente leitura.
+
+Veja também [Gerenciar membros](/docs/configuracoes-no-workspace/gerenciar-membros), [Criar papéis e permissões](/docs/configuracoes-no-workspace/configurar-permissoes-dos-usuarios), [Referência de permissões](/docs/administracao/referencia-de-permissoes) e [Ficar disponível ou indisponível](/docs/conta/disponibilidade).
