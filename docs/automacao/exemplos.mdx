@@ -5,6 +5,8 @@ keywords: [exemplo de automação, follow-up automático, lembrete automático, 
 publico: humano
 tipo: guia
 fontes:
+  - lacuna suporte-05-12
+  - lacuna suporte-05-28
   - web:src/pages/settings/automations/EditAutomations.tsx
   - web:src/components-old/forms/ActionsInput/index.tsx
   - web:src/components-old/forms/ConditionsInput/index.tsx
@@ -116,6 +118,10 @@ Use estes modelos prontos como base para montar suas primeiras automações na K
 
 **O que acontece:** sempre que um contato envia uma mensagem abrindo uma nova sessão fora do horário **Atendimento da loja**, a Kinbox responde automaticamente na própria conversa.
 
+<Note>
+  Em **Automações**, a condição **Horário** usa o fuso horário do workspace apenas se a mesma automação também tiver uma condição de **Canal** ou **Tipo de canal**. Para uma regra de horário confiável, use a **Decisão** do bot ou a **Mensagem quando fora do horário comercial** em **Configurações** → **Ambiente** → **Geral** ([Mensagens automáticas e regras da caixa de entrada](/docs/administracao/mensagens-automaticas)).
+</Note>
+
 **Cuidados:**
 
 - Cadastre o horário antes em [Definir os horários de atendimento](/docs/configuracoes-no-workspace/criar-e-gerenciar-horarios).
@@ -138,6 +144,6 @@ Use estes modelos prontos como base para montar suas primeiras automações na K
 **Cuidados:**
 
 - A condição **Tag** (no singular, no grupo **Contexto**) só aparece quando o gatilho escolhido é **Ao adicionar tag** — se não aparecer, confira o gatilho escolhido. Ela confere a tag que acabou de ser adicionada, enquanto **Tags** confere todas as tags da conversa.
-- Cada tag adicionada dispara **Ao adicionar tag** de novo, inclusive quando a tag vem de outra automação (**Adicionar tag**): evite automações que adicionem tags em cadeia.
+- Cada tag adicionada por um membro, pela API pública ou pelo copiloto dispara **Ao adicionar tag** de novo. Tags adicionadas por outra automação (**Adicionar tag**), por bot, por cenário ou pelo HubSpot não disparam esse gatilho.
 
 Para conhecer todos os gatilhos, campos de condição e ações que você pode combinar, veja [Gatilhos, condições e ações das automações](/docs/automacao/gatilhos-e-acoes).

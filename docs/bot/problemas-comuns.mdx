@@ -1,10 +1,13 @@
 ---
 title: O bot não ativa, travou ou repete mensagens
-description: Causas e soluções quando o bot não liga, não começa numa conversa, para no meio, repete mensagens, atende fora do horário ou a integração não funciona.
-keywords: [bot não funciona, bot não ativa, bot não responde, bot travou, bot parou, bot em loop, bot repetindo, loop inválido detectado, fim do bot, bot fora do horário, bot respondeu no grupo, integração não funciona, chatbot não responde, robô não responde]
+description: Causas e soluções quando o bot não liga, não começa numa conversa, para no meio, repete mensagens, deixa conversas sem atribuição ou com a pessoa errada, conflita com automações, atende fora do horário ou a integração não funciona.
+keywords: [bot não funciona, bot não ativa, bot não responde, bot travou, bot parou, bot em loop, bot repetindo, loop inválido detectado, fim do bot, bot fora do horário, bot respondeu no grupo, integração não funciona, chatbot não responde, robô não responde, conversa sem atribuição, atribuída à pessoa errada, automação conflita, bot repete pergunta, follow-up duplicado]
 publico: humano
 tipo: solucao-de-problema
 fontes:
+  - lacuna suporte-05-04
+  - lacuna suporte-05-12
+  - lacuna suporte-05-16
   - web:src/pages/settings/bot/helpers/pathTester.ts
   - web:src/pages/settings/bot/Bot.tsx
   - api-v0:server/modules/chat/chatBotHandler.js
@@ -90,6 +93,37 @@ Você tenta ligar ou publicar um bot e recebe um erro, o bot está ativo mas nã
     **Como confirmar:** a conversa registra a mensagem de sistema "Bot interrompido por detecção de loop". Isso ocorre quando o fluxo executa mais de 200 blocos seguidos sem passar por um **Menu**, **Entrada de dados** ou **Fim do bot** sem transferência.
 
     **O que fazer:** revise as ligações que voltam para etapas anteriores e garanta que o caminho passe por **Menu** ou **Entrada de dados** para aguardar o contato, ou encerre em **Fim do bot**.
+
+    Se o bot estiver reenviando a pergunta do **Menu** em intervalos curtos ou disparando mensagens duplicadas junto com uma automação, veja o item **O bot repete a pergunta do menu ou envia duas mensagens** abaixo.
+  </Accordion>
+
+  <Accordion title="As conversas chegam sem responsável ou com a pessoa errada">
+    **Como confirmar:** abra a conversa e confira as mensagens de sistema na linha do tempo — elas mostram quem atribuiu ou moveu a conversa: `"Conversa transferida por @{operador} para @{nome}"` (`[Bot]` quando vem do bot, `"Automação <nome>"` quando vem de uma automação ou `"Conversa transferida por [regra] para [destino]"` em regra de atribuição automática) e `"Conversa movida por @{operador} para o grupo X"`.
+
+    **O que fazer:**
+    - **Bot desligado:** confirme em **Configurações** → **Automação** → **Bot** se o bot está ligado; um bot desligado não atende nem atribui conversas.
+    - **Fluxo sem ligação até Atendimento:** qualquer bloco sem saída ligada ou um **Fim do bot** sem transferência encerra o bot deixando a conversa aberta e sem responsável. Ligue todas as saídas até o bloco **Atendimento**.
+    - **Atendimento sem opção em Atribuir para:** abra o bloco **Atendimento** e confira se **Atribuir para** (**Membro**, **Grupo** ou **Usar atribuição automática**) está escolhido. Sem opção selecionada, o bloco não atribui e o fluxo segue.
+    - **Validar similaridade com percentual baixo no Menu:** quando **Validar similaridade** está ligado, o campo **Deve ter similaridade maior que (%):** vem com `20` por padrão — com 20%, quase qualquer texto entra em uma opção e pode seguir para o ramo de outro responsável. Desligue **Validar similaridade** ou aumente o percentual.
+    - **Dois blocos Atendimento seguidos:** mover para um grupo remove o responsável atual se ele não participa desse grupo, e atribuir a um membro que não participa do grupo atual remove o grupo. Revise a ordem dos blocos **Atendimento**.
+    - **Regra com Membro precisa estar disponível:** se a regra de atribuição automática exige membro disponível e ninguém está disponível, a conversa não é atribuída e a linha do tempo registra avisos como `"Nenhum operador ou grupo disponível [1]"`, `"Atribuição [regra]: Nenhum operador disponível para o grupo"` ou `"Não foi possível atribuir. Agente inativo ou indisponível"` (veja [Estratégias de atribuição automática](/docs/atendimento/estrategias-de-atribuicao)).
+    - **Conversa sem responsável escondida de parte da equipe:** quem enxerga conversas sem grupo e sem responsável depende do escopo **Acesso as Conversas** do papel (**Por Grupo**, **Por Grupo Limitado** e **Restrito** não mostram essas conversas; veja [Referência de permissões](/docs/administracao/referencia-de-permissoes)).
+  </Accordion>
+
+  <Accordion title="A automação e o bot disputam a conversa">
+    **Como confirmar:** outra pessoa recebe a conversa depois que o bot já atendeu, ou o bot ativo é trocado por outro. Procure na linha do tempo da conversa mensagens como `"Automação {nome da automação} executou o bot {nome do bot}"`, `"Conversa transferida por Automação <nome> para <destino>"`, `"Automação atribuiu a tag [X] à conversa"`, `"Execução do bot cancelada, outro bot já está em execução"` ou `"Bot [nome] não está mais ativo na conversa"`. Gatilhos como **Nova conversa ou sessão**, **Mensagem recebida do cliente** e os gatilhos de tempo podem rodar ao mesmo tempo que o bot; quando uma automação executa **Executar bot**, ela substitui o bot que estava ativo.
+
+    Atribuir **Membro** ou **Grupo** fixo pelo bloco **Atendimento** do bot e aplicar tag pelo bloco **Adicionar tag** do bot **não** disparam os gatilhos **Ao atribuir membro**, **Ao mover grupo** e **Ao adicionar tag** (apenas uma regra de atribuição automática chamada pelo **Atendimento** que grave um membro dispara **Ao atribuir membro**).
+
+    **O que fazer:** leve a regra para dentro do bot usando o bloco **Decisão** (veja [Blocos do bot](/docs/bot/blocos-do-bot)), adicione condições na automação (**Tags**, **Grupo**, **Atribuído**) para que ela não rode quando o bot já cuidou da conversa, ou mova o bloco **Atendimento** para a última etapa do fluxo. Veja também [Minha automação não disparou](/docs/automacao/problemas-comuns).
+  </Accordion>
+
+  <Accordion title="O bot repete a pergunta do menu ou envia duas mensagens">
+    **Como confirmar e resolver cada causa:**
+    - **Esperar tempo ligado de volta ao mesmo Menu:** ao ligar **Esperar tempo** no **Menu**, a duração inicial é `10` **Segundos** (máximo 7 dias). Se a saída de tempo voltar para o mesmo **Menu**, a pergunta é reenviada a cada ciclo até o contato responder. Para encaminhar quem não responde, ligue a saída de tempo a um bloco **Atendimento** ou a outro caminho.
+    - **Considerar última mensagem do contato ligado:** no **Menu**, essa opção usa a mensagem anterior do contato como resposta sem enviar o texto do menu; se ela não casar com nenhuma opção, o contato recebe o aviso de resposta inválida.
+    - **Automação de tempo e bot com intervalos diferentes:** nos gatilhos de tempo das automações (**Tempo sem nova mensagem**, **Tempo sem nenhuma resposta do membro na sessão nova**), mensagens do bot não reiniciam a contagem. Se houver uma automação de tempo e uma cobrança montada no bot (**Esperar um tempo** + **Mensagem**) com tempos diferentes, as duas mensagens são enviadas. Alinhe os intervalos ou deixe apenas um deles ativo.
+    - **Follow-up montado no bot:** o editor do bot não tem recurso nativo de follow-up em cascata (esse recurso existe apenas no **Agente de IA**). Quando você monta um follow-up no bot com blocos **Esperar um tempo** + **Mensagem**, o bot não acompanha mudanças de etapa do funil sozinho — os passos agendados continuam sendo enviados, a menos que o fluxo tenha uma **Decisão** (grupo **Negócio**) conferindo a etapa antes de cada mensagem.
   </Accordion>
 
   <Accordion title="O bloco Agente de IA não responde">
