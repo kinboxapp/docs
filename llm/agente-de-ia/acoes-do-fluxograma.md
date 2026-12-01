@@ -1,7 +1,7 @@
 ---
 title: "Ações do fluxograma: parâmetros, saídas e limites de cada uma"
 description: Referência detalhada de cada ação do fluxograma do agente de IA, com campos, saídas, limites, valores padrão, comportamento no teste e as regras de publicação e de execução.
-keywords: [saídas do bloco, condição llm, condição lógica, sem resposta, erro não tratado, transição direta, follow-up, delay, requisição http, publicar fluxograma, erro ao publicar, loop no fluxograma]
+keywords: [saídas do bloco, condição llm, condição lógica, sem resposta, erro não tratado, transição direta, follow-up, delay, requisição http, publicar fluxograma, erro ao publicar, loop no fluxograma, coletar dados, ordem da coleta, tentar inferir da conversa, validar data, repetir sem resposta, escalonar]
 publico: llm
 tipo: referencia
 fontes:
@@ -14,6 +14,9 @@ fontes:
   - web:src/pages/agents/flow/useFlow.tsx
   - web:src/pages/agents/flow/actions/select-action/SelectAction.form.tsx
   - api:src/modules/agents/flow/actions/meta.registry.ts
+  - lacuna suporte-06-25
+  - lacuna suporte-06-10
+  - lacuna suporte-06-11
 codigo:
   - web:src/pages/agents/flow/*.tsx
   - web:src/pages/agents/flow/drawers/**
@@ -24,6 +27,7 @@ codigo:
   - web:src/pages/agents/components/AgentStages.tsx
   - web:src/pages/agents/components/stages/**
   - web:src/pages/agents/components/AIFormItem/**
+  - api:src/modules/agents/flow/**
   - api:src/modules/agents/flow/flow-runner.service.ts
   - api:src/modules/agents/flow/flow-execution.consumer.ts
   - api:src/modules/agents/flow/actions/**
@@ -77,6 +81,17 @@ Na janela **Selecione uma ação**, as abas são **Top** (todas), **Apps** (**Go
 | **Reagendar** (Apps › Kinbox Agenda) | **Agendamento**, **Novo início**, **Manter o profissional atual** | D, L | Exige o Kinbox Agenda ativo no workspace. | **Simulado** (não altera o Agenda) |
 | **Cancelar agendamento** (Apps › Kinbox Agenda) | **Agendamento** | D, L | Exige o Kinbox Agenda ativo no workspace. | **Simulado** (não cancela no Agenda) |
 
+## Coleta de dados: ordem, inferir e formato
+
+Regras do bloco **Coletar dados** (e da seta **Sem resposta** ligada a blocos de espera; veja como montar o fluxo em [Montar o fluxograma do agente](/docs/agente-de-ia/fluxograma-e-etapas)):
+
+- **Ordem das perguntas:** o agente pergunta um dado por vez, na ordem em que os dados aparecem na lista do bloco, e passa ao próximo quando o atual é preenchido. Para mudar a sequência, reordene os dados na lista do bloco.
+- **Tentar inferir da conversa:** vem marcado por padrão e faz a IA tentar extrair o dado de mensagens anteriores antes de perguntar. Desmarcado, a IA só extrai o dado depois de já ter feito a pergunta uma vez (evita gastar tokens tentando inferir algo que o contato ainda não disse).
+- **Dados já preenchidos:** antes de perguntar, o agente verifica se o dado já está preenchido no contato, na sessão ou na variável e pula a pergunta quando o valor já existe. Use **Coletar dados** (e não **Enviar mensagem** fixa) quando quiser esse comportamento.
+- **Formato do dado:** a Kinbox não valida o formato do dado automaticamente (por exemplo, data completa). Oriente a IA escrevendo o formato esperado na **Descrição** do dado (até 1.000 caracteres) e nos **Exemplos de pergunta** (por exemplo, pedindo dia, mês e ano). Em dados do tipo **Temporário**, **Valores possíveis** força a IA a devolver exatamente um dos valores listados.
+- **Obrigatório:** enquanto um dado marcado como **Obrigatório** estiver sem preencher, o fluxo permanece no bloco e não avança pelas condições de saída.
+- **Repetir e Escalonar na seta Sem resposta:** em **Subagente**, **Coletar dados** e **Aguardar mensagem do cliente**, ligar **Repetir** permite que a seta **Sem resposta** dispare mais de uma vez sem resposta do contato (até o **Número máximo de tentativas**, de `1` a `10`; a contagem zera quando o contato responde). **Escalonar** dobra o intervalo a cada tentativa (por exemplo, 5 min → 10 min → 20 min).
+
 ## Setas, ordem de avaliação e variáveis
 
 - **Tipo padrão de uma seta nova:** saindo de **Subagente**, nasce como **Condição LLM**; saindo dos demais blocos, a primeira seta nasce como **Transição direta** e as seguintes como **Condição LLM**.
@@ -84,7 +99,9 @@ Na janela **Selecione uma ação**, as abas são **Top** (todas), **Apps** (**Go
   1. **Condição lógica**, na ordem (todas as regras de uma condição lógica são combinadas com E/AND).
   2. **Condição LLM** (a IA escolhe uma condição ou nenhuma; na dúvida, escolhe nenhuma).
   3. **Transição direta**, como reserva.
-- **Avaliar antes de responder:** disponível apenas em **Condição LLM** e **Condição lógica** saindo de **Subagente** ou **Coletar dados**; se verdadeira, pula a resposta do bloco e segue direto.
+- **Transição direta como saída única:** se um bloco **Subagente** ou **Coletar dados** não tem nenhuma seta **Condição LLM**, o fluxo vai direto para a **Transição direta** (se existir), sem a IA decidir; se ela levar a **Encerrar agente** ou ao fim, o agente encerra logo após a primeira resposta.
+- **Dado obrigatório pendente:** enquanto houver dado **Obrigatório** sem preencher em **Subagente** ou **Coletar dados**, as condições de saída (**Condição LLM** e **Condição lógica**) ficam bloqueadas e o agente continua pedindo o dado (em **Coletar dados**, todos os campos contam para a saída).
+- **Avaliar antes de responder:** disponível apenas em **Condição LLM** e **Condição lógica** saindo de **Subagente** ou **Coletar dados**; se verdadeira, pula a resposta do bloco e segue direto (sem voltar a ser avaliada depois da resposta).
 - **Sem resposta:** **Duração** padrão `5`; **Unidade** padrão **Minutos** (**Segundos**, **Minutos**, **Horas**, **Dias**); **Repetir** com **Número máximo de tentativas** de `1` a `10`; **Escalonar** dobra o intervalo a cada tentativa (ex.: 5 min → 10 min → 20 min); **Considerar horários** reagenda para a próxima data dentro do horário selecionado caso o tempo acabe fora dele.
 - **Modos de preenchimento e variáveis:** **Manual**, **Prompt AI** e **Auto** (nem todo campo oferece **Auto**). **Injetar contexto** lista **Etapas anteriores** (com **Exemplo de Output** e **Última execução**), **Contexto** (fluxo, sessão, contato, negociações e tarefas abertas/fechadas) e **Utilitarios**. Sintaxe de variáveis como `{{$contact.name}}` e saídas anteriores como `{{$node.<id>.output...}}`.
 

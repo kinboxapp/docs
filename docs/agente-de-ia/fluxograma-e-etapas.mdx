@@ -1,7 +1,7 @@
 ---
 title: Montar o fluxograma do agente
 description: Como desenhar o caminho da conversa do agente de IA no fluxograma, ligar os blocos com setas, publicar e usar etapas.
-keywords: [fluxograma, flow, fluxo do agente, blocos, setas, condição llm, condição lógica, sem resposta, publicar fluxograma, etapas, subagente, triador]
+keywords: [fluxograma, flow, fluxo do agente, blocos, setas, condição llm, condição lógica, sem resposta, publicar fluxograma, etapas, subagente, triador, condição de saída, agente encerra sozinho, coletar dados, tentar inferir da conversa, avaliar antes de responder]
 publico: humano
 tipo: guia
 fontes:
@@ -11,6 +11,8 @@ fontes:
   - web:src/pages/agents/components/stages/EditAgentStage.tsx
   - api:src/modules/agents/flow/flow-runner.service.ts
   - api:src/modules/agents/flow/flow-execution.consumer.ts
+  - lacuna suporte-06-10
+  - lacuna suporte-06-25
 codigo:
   - web:src/pages/agents/flow/*.tsx
   - web:src/pages/agents/flow/drawers/**
@@ -67,6 +69,12 @@ Comece só com as instruções se o atendimento for aberto. Use o fluxograma qua
     | **Erro** | Segue automaticamente quando ocorre um erro no bloco. | Todos os blocos |
 
     Em setas de **Condição LLM** ou **Condição lógica** que saem de **Subagente** ou **Coletar dados**, você pode marcar **Avaliar antes de responder** para testar a condição antes do bloco enviar uma mensagem.
+
+    Se um bloco **Subagente** ou **Coletar dados** não tiver nenhuma **Condição LLM**, o fluxo segue direto pela **Transição direta** (quando existir). Enquanto houver dado marcado como **Obrigatório** sem preencher em **Subagente** ou **Coletar dados**, as condições de saída aguardam esse dado ser coletado antes de liberar a transição.
+
+    <Tip>
+      No campo **Condição**, descreva uma situação concreta com verbo de ação (por exemplo, "Quando o cliente demonstrar interesse em contratar" ou "Quando o cliente pedir para falar com uma pessoa"), em vez de uma frase vaga como "cliente interessado".
+    </Tip>
   </Step>
   <Step title="Preencha campos com IA ou contexto">
     Muitos campos das ações oferecem três modos de preenchimento:

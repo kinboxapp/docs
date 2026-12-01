@@ -1,7 +1,7 @@
 ---
 title: O agente não responde ou responde errado
 description: Causas mais comuns de um agente de IA que não responde, para de responder ou responde errado, e como resolver cada uma.
-keywords: [agente não responde, agente parou de responder, ia não responde, agente responde errado, agente inventa, saldo insuficiente, sem canais, pausado, agente em uso, não consigo excluir agente, conhecimento com erro]
+keywords: [agente não responde, agente parou de responder, ia não responde, agente responde errado, agente inventa, saldo insuficiente, sem canais, pausado, agente em uso, não consigo excluir agente, conhecimento com erro, agente inventa informação, resposta muito longa, erro do modelo, agente responde junto com a equipe, agente não aprende, agente esquece o cliente]
 publico: humano
 tipo: solucao-de-problema
 fontes:
@@ -10,6 +10,10 @@ fontes:
   - web:src/pages/agents/useRemoveAgent.tsx
   - api:src/modules/agents/agent.runner.ts
   - api-v0:server/modules/chat/chatBotHandler.js
+  - lacuna suporte-06-01
+  - lacuna suporte-06-13
+  - lacuna suporte-06-24
+  - lacuna suporte-06-35
 codigo:
   - web:src/pages/agents/components/AgentStatusTag.tsx
   - web:src/pages/agents/components/connections/**
@@ -71,6 +75,18 @@ O agente de IA não responde ninguém nos canais, parou de responder no meio da 
   </Accordion>
   <Accordion title="O agente inventa ou erra informações">
     Clique em **Inspecionar** na resposta (no [chat de teste](/docs/agente-de-ia/testar) ou na mensagem de início do agente na conversa) para conferir se o agente encontrou os trechos certos do conhecimento e qual decisão tomou. Ajuste as **Instruções** e o **Conhecimento** e teste novamente.
+  </Accordion>
+  <Accordion title="As instruções se contradizem ou faltam informações">
+    Regras opostas no texto, horários diferentes dos reais da empresa ou informações ausentes fazem o agente responder errado. Revise as **Instruções** para tirar contradições, inclua os dados que faltam e escreva de forma clara o que o agente **não** deve fazer ou prometer. Veja como estruturar o texto em [Criar um agente de IA](/docs/agente-de-ia/criando-seu-agente-de-ia).
+  </Accordion>
+  <Accordion title="As respostas ficam longas demais">
+    A Kinbox não tem um campo de tamanho máximo de resposta nas configurações do agente. Para encurtar os textos, peça mensagens curtas e uma pergunta por vez diretamente nas **Instruções**. Veja como editar em [Criar um agente de IA](/docs/agente-de-ia/criando-seu-agente-de-ia).
+  </Accordion>
+  <Accordion title="O modelo de IA falhou">
+    Quando o modelo falha, a conversa exibe para a equipe a mensagem de sistema `Houve um erro ao processar a mensagem pelo Agente de IA` e o registro mostra `Houve falha durante a execução.`. Sem uma saída **Erro** ligada no bloco **Agente de IA** do bot, o agente espera a próxima mensagem do contato para tentar de novo. Para resolver, troque o **Modelo** em **Abrir configuração** → **LLM** → **Modelo** e clique em **Salvar** (veja [Criar um agente de IA](/docs/agente-de-ia/criando-seu-agente-de-ia)).
+  </Accordion>
+  <Accordion title="O agente respondeu junto com a equipe">
+    Quando um membro envia uma mensagem comum pela Kinbox, o agente para de atender naquela sessão. Em canais de **WhatsApp por QR Code**, porém, mensagens enviadas pelo celular do número aparecem como **Celular** e não param o agente. Para impedir que o agente responda nesses casos, coloque um bloco **Decisão** com a condição **Tags** antes do bloco **Agente de IA** no bot e aplique a tag nessas conversas. Veja mais em [Ligar o agente aos canais e passar para um humano](/docs/agente-de-ia/conectar-canais).
   </Accordion>
 </AccordionGroup>
 

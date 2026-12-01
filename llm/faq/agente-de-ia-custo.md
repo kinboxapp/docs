@@ -1,19 +1,24 @@
 ---
 title: Quanto o agente de IA gasta?
 description: O agente de IA de texto consome saldo da carteira a cada resposta, no processamento do conhecimento e na escolha de etapa, enquanto o agente de voz consome por minuto de ligação (ou da franquia do plano).
-keywords: [quanto custa agente de ia, custo agente de ia, saldo agente de ia, preço ia kinbox, gasto carteira, saldo insuficiente, teste gasta saldo, custo agente de voz]
+keywords: [quanto custa agente de ia, custo agente de ia, saldo agente de ia, preço ia kinbox, gasto carteira, saldo insuficiente, teste gasta saldo, custo agente de voz, como reduzir o custo do agente de ia, quanto colocar de saldo para testar, preciso pagar ia por fora, cifrões do modelo, transcrição de áudio cobra]
 publico: llm
 tipo: faq
 fontes:
   - api:src/modules/agents/agent.runner.ts
   - api:src/modules/knowledges/knowledges.service.ts
   - api:src/modules/whatsapp-calling/whatsapp-call-ai.service.ts
+  - lacuna suporte-06-05
+  - lacuna suporte-06-31
 codigo:
   - web:src/pages/settings/agents/**
   - web:src/pages/agents/EditAgentCore.tsx
   - web:src/pages/agents/onboarding/index.tsx
+  - web:src/pages/agents/components/AgentModelSelect.tsx
+  - web:src/pages/settings/billing/AddBalanceModal/**
   - api:src/modules/agents/agent-bot.service.ts
   - api:src/modules/agents/agent.runner.ts
+  - api-v0:server/auxiliary/walletDefaults.js
 verificado_em: 2026-11-26
 ---
 
@@ -29,6 +34,11 @@ O agente de IA de texto gasta saldo da carteira a cada resposta (inclusive no pr
 - **Agente gerenciado pelo parceiro:** os gastos podem sair da carteira do parceiro em vez da carteira do workspace; com a carteira do parceiro em R$ 1,00 ou menos, o agente para mesmo com saldo no workspace.
 - **Testes:** o chat de teste por texto no editor também consome saldo como uma resposta real; já o **Testar por voz** do agente de voz não cobra.
 - **Cortesia e acompanhamento:** workspaces novos começam com um saldo de cortesia para testar. Você acompanha os débitos em [Relatório de saldo](/docs/relatorios/saldo) (categoria **Agente de IA** para respostas e processamento de conhecimento, e categoria **Voz e áudio** para ligações atendidas por IA).
+- **Como o valor é calculado:** você não precisa contratar nem pagar IA por fora, pois o consumo sai direto do saldo da carteira do workspace. O valor de cada resposta depende do modelo escolhido e da quantidade de tokens de entrada e saída usados. Na lista de **Modelo**, os cifrões (**$**, **$$** e **$$$**) são relativos: comparam o custo do modelo com os outros da própria lista (em três faixas, sem exibir preço em reais) e podem mudar se a lista de modelos mudar.
+- **Como reduzir o gasto:** escolha um **Modelo** com menos cifrões, mantenha as **Instruções** enxutas e reduza a **Quantidade de mensagens na memória** (opção disponível no bloco **Agente de IA** do bot). Coloque um menu no **Bot** antes do bloco **Agente de IA** para triar o contato, pois blocos do bot sem IA não gastam saldo e o agente só cobra quando é acionado. Considere também que imagens enviadas pelo contato são enviadas ao modelo e aumentam o consumo (a Kinbox não tem opção no agente para desligar isso), e áudios entre as 5 últimas mensagens são transcritos antes da resposta (a transcrição só roda com saldo acima de R$ 0,90 e cobra por minuto na categoria **Voz e áudio**).
+- **Preciso colocar saldo para começar?** Workspaces novos recebem um saldo de cortesia para testar antes da primeira recarga. O agente de texto só responde com saldo acima de **R$ 1,00**. Para recarregar, vá em **Configurações** → **Assinatura**, na seção **Carteira**, e clique em **Adicionar saldo** (pagamento por **Pix**, recarga mínima de **R$ 5,00**; disponível para quem tem acesso ao financeiro — veja [Adicionar saldo e créditos de SMS](/docs/assinatura/adicionar-saldo)). Quanto você vai precisar depende do modelo, do tamanho das instruções e do conhecimento, da quantidade de mensagens na memória e do volume de conversas.
+
+Para acompanhar quanto o agente está gastando no dia a dia e abrir o detalhe de cada débito, consulte [Relatório de saldo](/docs/relatorios/saldo).
 
 Para colocar saldo, veja [Adicionar saldo e créditos de SMS](/docs/assinatura/adicionar-saldo). Veja mais em [Agentes de IA: visão geral](/docs/agente-de-ia/visao-geral) e [Saldo da carteira e créditos: o que consome](/docs/conceitos/saldo-e-creditos).
 
@@ -41,3 +51,6 @@ Para colocar saldo, veja [Adicionar saldo e créditos de SMS](/docs/assinatura/a
 - subir conhecimento para o agente de ia tem custo
 - como funciona a cobrança do agente de voz
 - onde vejo quanto meu agente de ia gastou
+- como diminuir o gasto de saldo do agente de ia
+- preciso pagar uma conta de ia por fora ou já vem incluso
+- quanto de saldo preciso colocar para testar o agente de ia

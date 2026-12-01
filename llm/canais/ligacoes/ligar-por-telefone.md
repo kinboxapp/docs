@@ -13,6 +13,7 @@ fontes:
   - api:src/modules/voip/voip.service.ts
   - web:src/pages/settings/channels/voip/voip.helper.ts
   - api:src/modules/copilot/copilot.service.ts
+  - lacuna suporte-06-16
 codigo:
   - web:src/components/whatsappCall/CallContactButton.tsx
   - web:src/components-old/chat/side/DetailsTitle.tsx
@@ -44,6 +45,8 @@ Detalhes de referência da página [Ligar para um contato por telefone (VoIP)](/
 - **Saldo mínimo para iniciar:** é preciso ter pelo menos **R$ 0,60** de [saldo na carteira](/docs/conceitos/saldo-e-creditos) para iniciar uma ligação VoIP. Abaixo disso, aparece `"Você precisa ter mais saldo na carteira para fazer chamadas."`.
 - **Encerramento por saldo baixo:** durante a ligação, se o saldo da carteira estiver em **R$ 0,50 ou menos** no momento de uma cobrança, a ligação é encerrada (com o aviso `"Seu saldo acabou. A chamada será encerrada."` e a cobrança daquele minuto).
 - **Cobrança:** cobrada por minuto, a partir do atendimento do contato. Ligações não atendidas não são cobradas. Na carteira e no relatório de saldo, o lançamento aparece como `"Voip"`. Para recarregar, veja [Adicionar saldo e créditos de SMS](/docs/assinatura/adicionar-saldo).
+- **Regra por minuto:** a cobrança começa no atendimento com o primeiro minuto (mínimo de 60 s) e segue com um débito a cada minuto, sem diferença por destino nem por quantidade de membros.
+- **Áudio gravado:** a Kinbox não toca áudio gravado na ligação por telefone; a conversa é ao vivo, pelo microfone do navegador.
 
 ## Formatação do número e nono dígito
 
