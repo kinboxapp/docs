@@ -1,10 +1,12 @@
 ---
 title: Criar dashboards
 description: Como criar dashboards em Relatórios, adicionar e organizar cartões a partir dos modelos e atualizar os dados com snapshots.
-keywords: [dashboard, dashboards, painel, painel de indicadores, kpi, indicadores, cartões, relatório personalizado, carrossel, pipeline atendimento, funil de vendas, metas, snapshot, atualizar dados, obter dados atualizados, visível para]
+keywords: [dashboard, dashboards, painel, painel de indicadores, kpi, indicadores, cartões, relatório personalizado, carrossel, pipeline atendimento, funil de vendas, status, data da criação, ganho/perdido em, previsão de fechamento, última mudança de etapa, metas, snapshot, atualizar dados, obter dados atualizados, visível para]
 publico: humano
 tipo: guia
 fontes:
+  - KIN-7915
+  - kinboxapp/kinbox-web#938
   - web:src/pages/reports/CustomDashboard/EditDashboard.tsx
   - web:src/pages/reports/CustomDashboard/AddTemplateDashboard.tsx
   - web:src/pages/reports/CustomDashboard/EditDashboardCard.tsx
@@ -19,7 +21,7 @@ codigo:
   - web:src/hooks/usePrivacy.ts
   - web:src/components/navigation/HomeRedirect.tsx
   - api:src/modules/dashboards/**
-verificado_em: 2026-11-26
+verificado_em: 2026-12-01
 ---
 
 Um dashboard é um painel que reúne vários relatórios (cartões) em uma mesma tela. Os números vêm de um **snapshot**, uma foto dos dados calculada em um momento, e não de dados ao vivo. A exceção são os cartões **Tarefas**, que consultam os dados na hora.
@@ -108,6 +110,21 @@ Você pode adicionar até **100** cartões em um mesmo dashboard. Adicionar, edi
 | **Do seu jeito** | **Personalizado**, **Carrossel** |
 
 Cada modelo traz uma descrição curta na janela **Escolha um template...**. Para os modelos de **Tarefas**, veja [Criar e acompanhar tarefas](/docs/tarefas/criando-e-gerenciando-tarefas); para os de **Metas**, crie antes uma meta em [Criar metas para a equipe](/docs/metas/criando-metas-no-kinbox).
+
+## Configurar o cartão Funil de vendas
+
+O cartão **Funil de vendas** exige as permissões **Gerenciar relatórios** e **Gerenciar negociações** (ou ser o proprietário); quem tem a restrição **Não pode criar ou excluir Dashboard** não edita cartões. Ele tem os campos **Funil de vendas** (obrigatório), **Status** e **Condições**.
+
+O campo **Status** escolhe qual data do negócio define o período do cartão — ele **não** filtra pelo status do negócio (Aberto, Ganho ou Perdido):
+
+- **Data da criação** *(padrão)*: conta negócios criados no período. Cartões **Funil de vendas** já existentes mantêm essa opção até serem editados.
+- **Ganho/perdido em**: considera apenas negócios com data de ganho ou perda dentro do período (negócios em andamento não entram).
+- **Previsão de fechamento**: filtra pela data prevista de fechamento do negócio.
+- **Última mudança de etapa**: filtra pela data em que o negócio mudou de etapa pela última vez (opção exclusiva do modelo **Funil de vendas**).
+
+Em **Condições**, os campos **Funil** e **Status** não aparecem no modelo **Funil de vendas** (o funil já é escolhido acima e as etapas mostram os negócios juntos); esses campos continuam disponíveis nos modelos **Progressão do funil** e **Personalizado**. O modelo **Progressão do funil** não tem o campo **Status** e mantém **Modo de análise**.
+
+Como os números do dashboard vêm de um **snapshot**, depois de alterar **Status** clique em **Obter dados atualizados** e confirme em **Atualizar dados** para o cartão refletir a nova data.
 
 ## Montar um relatório Personalizado
 
