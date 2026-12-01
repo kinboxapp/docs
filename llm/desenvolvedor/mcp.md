@@ -1,10 +1,11 @@
 ---
 title: "MCP: clientes aceitos, OAuth e token, permissões e o que aparece na Auditoria"
 description: Referência do MCP da Kinbox — aplicativos e configurações, permissões da conexão, ferramentas por permissão, limites de uso, travas por papel, erros, parceiros, duração da conexão e registro na Auditoria.
-keywords: [mcp erro, rate_limited, provisional_lock, permission_denied, confirmation_required, limite mcp, limite diário por token de api, conexão expirou, autorização indisponível, pedido de autorização expirou, conversations_read, messages_send, automations_read, node_types, validate, FIELD_UNKNOWN, VALUE_INVALID, FIELD_REQUIRED, REF_NOT_FOUND, FIELD_WARNINGS_TRUNCATED, auditoria mcp, parceiro mcp, scope_required, ferramenta não aparece, privacidade mcp, exemplos de pedidos]
+keywords: [mcp erro, rate_limited, provisional_lock, permission_denied, confirmation_required, limite mcp, limite diário por token de api, conexão expirou, autorização indisponível, pedido de autorização expirou, conversations_read, messages_send, automations_read, node_types, validate, FIELD_UNKNOWN, VALUE_INVALID, FIELD_REQUIRED, REF_NOT_FOUND, FIELD_WARNINGS_TRUNCATED, auditoria mcp, parceiro mcp, scope_required, ferramenta não aparece, privacidade mcp, exemplos de pedidos, mcp não aparece, onde fica o mcp]
 publico: llm
 tipo: referencia
 fontes:
+  - lacuna suporte-10-10
   - KIN-7851
   - KIN-7898
   - KIN-7903
@@ -35,6 +36,8 @@ verificado_em: 2026-11-30
 Referência técnica do MCP da Kinbox, complementando [Conectar o Claude, o ChatGPT e outros agentes de IA (MCP)](/docs/desenvolvedor/mcp).
 
 ## Endereço, aplicativos e formas de conexão
+
+O item **MCP** aparece em **Configurações** → **Integrações** nos dois layouts (antigo e novo), para quem tem a permissão **Integrações**.
 
 - **URL única do servidor MCP:** `https://mcp.kinbox.com.br/mcp`.
 - **Acesso à tela MCP:** **Configurações** → **Integrações** → **MCP** exige a permissão **Integrações** ou ser proprietário do workspace (veja [Referência de permissões](/docs/administracao/referencia-de-permissoes)).
