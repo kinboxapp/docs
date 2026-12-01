@@ -1,7 +1,7 @@
 ---
 title: Minha assinatura venceu ou o pagamento falhou
 description: O que acontece quando a assinatura ou o teste grátis vence, o que deixa de funcionar depois da carência e como regularizar o pagamento.
-keywords: [assinatura vencida, assinatura expirada, teste grátis acabou, pagamento atrasado, atraso, bloqueado, não consigo responder, campo de mensagem sumiu, cartão recusado, boleto vencido, carência]
+keywords: [assinatura vencida, assinatura expirada, teste grátis acabou, pagamento atrasado, atraso, bloqueado, não consigo responder, campo de mensagem sumiu, cartão recusado, boleto vencido, carência, paguei o boleto e continua bloqueado, paguei o pix e não liberou, comprovante de pagamento, aviso de plano expirado depois de pagar, fatura pendente continua, boleto compensação, cartão cadastrado vencido, débito automático não cobrou, mudar data de vencimento, dia de vencimento]
 publico: humano
 tipo: solucao-de-problema
 fontes:
@@ -10,6 +10,10 @@ fontes:
   - web:src/pages/inbox/Chat/index.tsx
   - api-v0:server/controllers/NewPaymentController.js
   - api-v0:server/modules/scheduler/deleteChannelsScheduler.js
+  - lacuna suporte-01-02
+  - lacuna suporte-01-10
+  - lacuna suporte-01-14
+  - lacuna suporte-01-15
 codigo:
   - web:src/hooks/useInit.tsx
   - web:src/stores/sessionStore.jsx
@@ -32,7 +36,7 @@ verificado_em: 2026-11-26
 
 | Momento | O que acontece |
 | --- | --- |
-| 5 dias antes do vencimento | A fatura da mensalidade é gerada e enviada para os **E-mails de cobrança**. No cartão de crédito, a cobrança é automática. |
+| 5 dias antes do vencimento | A fatura da mensalidade é gerada e enviada para os **E-mails de cobrança**. No cartão de crédito, a cobrança é automática e feita nessa hora. |
 | No vencimento (**Expira em**) sem pagamento | O status muda para **Expirado** em **Configurações** → **Assinatura** e a faixa no topo informa quantos dias de acesso restam. |
 | Do 1º ao 3º dia depois do vencimento | Carência: as restrições abaixo ainda não começam. Regularize o pagamento nesse prazo. |
 | A partir do 4º dia depois do vencimento | O campo de mensagem some das conversas e não é possível convidar membros nem criar canais de WhatsApp ou Instagram. |
@@ -47,7 +51,27 @@ A Kinbox não envia e-mail automático avisando que a assinatura venceu — o av
   <Accordion title="Boleto ou Pix não pago">
     Vá em **Configurações** → **Assinatura** → **Faturas**. No menu **...** da fatura em aberto, escolha **Ver Boleto**, **Copiar código do boleto** ou **Ver QR code** e faça o pagamento (veja [Faturas, boletos e nota fiscal](/docs/assinatura/faturas)). Se a fatura do mês ainda não saiu e a seção **Faturas** mostrar o botão **Gerar boleto agora** ou **Pagar agora**, clique nele. Se o botão não aparecer e a fatura não estiver na lista, fale com o suporte.
 
+    O Pix da mensalidade vale por 6 dias depois de **Expira em**. Se a fatura já venceu, ir em **Mudar plano** → **Alterar Plano** → **Continuar** → escolher a forma de pagamento → **Contratar** gera uma fatura nova na hora (veja [Assinar ou mudar o plano](/docs/assinatura/assinar-ou-mudar-plano)).
+
     Quando o pagamento é confirmado, a data em **Expira em** avança e o acesso volta ao normal. Se você pagar o Pix com a janela aberta, a tela confirma sozinha; se pagar depois, a confirmação chega pelo retorno do banco.
+  </Accordion>
+  <Accordion title="Já paguei e o aviso continua">
+    - **Compensação bancária:** boleto pode levar até 2 dias úteis para compensar; Pix costuma confirmar quase na hora. Quando o pagamento confirma, **Expira em** avança e o acesso volta sozinho (se o acesso ficou bloqueado há mais de 30 dias, o novo período conta a partir da data do pagamento).
+    - **Atualize a tela:** recarregue a página ou saia e entre de novo na Kinbox para atualizar o status.
+    - **Confira se pagou a fatura atual:** em **Faturas**, pague a fatura que aparece como **Não pago**. Boletos ou códigos Pix gerados antes de uma mudança de plano foram cancelados e pagá-los não libera o acesso.
+    - **Recarga de saldo não paga mensalidade:** recargas da carteira ficam no **Histórico de recargas** e mensalidades ficam em **Faturas** (veja [Faturas, boletos e nota fiscal](/docs/assinatura/faturas)).
+    - **Confira o workspace aberto:** se o seu e-mail participa de mais de um workspace, verifique se você está no workspace correto em [Trocar de workspace](/docs/conta/trocar-de-workspace).
+
+    Se o aviso continuar, fale com o suporte enviando o comprovante de pagamento, o nome do workspace e a data em **Expira em**.
+  </Accordion>
+  <Accordion title="Tenho cartão cadastrado e mesmo assim aparece vencido">
+    - **Confira a forma de pagamento da assinatura:** na página **Assinatura**, a faixa "Sua assinatura será renovada automaticamente em..." indica cartão de crédito, enquanto "Sua assinatura vence em..." indica boleto ou Pix. Ter um cartão salvo não faz a cobrança automática se a assinatura estiver em boleto ou Pix — troque a forma de pagamento na seção de troca em [Assinar ou mudar o plano](/docs/assinatura/assinar-ou-mudar-plano).
+    - **Quando o cartão é cobrado:** a cobrança do cartão acontece quando a fatura é gerada, 5 dias antes de **Expira em**.
+    - **Cobrança recusada:** se a fatura estiver com **Falha ao pagar**, clique no status para ver o erro e use **Tentar pagar novamente** (se a opção aparecer no menu **...**). Confirme com o banco ou a operadora se a cobrança recorrente foi bloqueada.
+    - **Cartão inválido ou de outro sistema:** se aparecer erro indicando que o cartão é de outro sistema de pagamento ou está inválido, cadastre o cartão de novo com **Adicionar novo cartão**.
+  </Accordion>
+  <Accordion title="Posso mudar a data de vencimento?">
+    Não existe opção na tela para mudar a data de vencimento da assinatura. O vencimento segue o ciclo mensal e cada pagamento avança **Expira em** um mês mantendo o mesmo dia. Depois da data em **Expira em**, há **3 dias** de carência antes do início das restrições.
   </Accordion>
   <Accordion title="Cartão de crédito recusado">
     Em **Configurações** → **Assinatura** → **Faturas**, clique no status **Falha ao pagar** para ver o erro da cobrança. A Kinbox não tenta cobrar o cartão de novo sozinha.

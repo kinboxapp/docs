@@ -12,6 +12,9 @@ fontes:
   - api-v0:server/controllers/NewPaymentController.js
   - api-v0:server/controllers/TransactionOrderController.js
   - api:src/modules/wallet-alerts/wallet-alerts.service.ts
+  - lacuna suporte-01-06
+  - lacuna suporte-01-29
+  - lacuna suporte-01-20
 codigo:
   - web:src/pages/settings/billing/**
   - web:src/hooks/useInit.tsx
@@ -102,11 +105,10 @@ A faixa da carência da assinatura **PRO** não aparece para membros com a restr
   - Pago o Pix, a mudança é aplicada sozinha: "Pagamento confirmado. Aplicando a alteração do plano..." e depois "Pagamento confirmado e plano atualizado". Se a mudança não puder ser aplicada: "Saldo adicionado, mas não foi possível aplicar a alteração do plano. Refaça a alteração; o saldo já está na sua carteira.".
   - O pedido de mudança ligado a essa recarga vale por até 3 horas.
 - **Diminuir o plano:** não gera crédito nem devolução. O novo valor vale a partir da próxima fatura.
-- **Qualquer mudança de plano:** as novas quantidades valem na hora; as mensalidades que aguardam pagamento são canceladas; se faltarem 5 dias ou menos para o vencimento, sai uma fatura nova na hora; vai o e-mail "Kinbox - Assinatura atualizada".
-- **Dados de cobrança:** **Nome**, **E-mails de cobrança** (separados por vírgula), **Número de telefone**, **Tipo de pessoa** (**Pessoa física** ou **Pessoa jurídica**), **CPF** ou **CNPJ** e **Endereço** (**CEP**, **Rua**, **Número**, **Bairro**, **Estado** — com a opção **Estrangeiro** —, **Cidade** e **País**). São preenchidos no painel **Dados de cobrança**, dentro da contratação.
-- **Trocar a forma de pagamento ou o cartão:** não há uma tela só para isso.
+- **Qualquer mudança de plano:** as novas quantidades valem na hora; as mensalidades que aguardam pagamento são canceladas (boletos e códigos Pix anteriores deixam de valer; pagar uma fatura cancelada não é aplicado à assinatura); se faltarem 5 dias ou menos para o vencimento, sai uma fatura nova na hora; vai o e-mail "Kinbox - Assinatura atualizada".
+- **Dados de cobrança:** **Nome**, **E-mails de cobrança** (separados por vírgula), **Número de telefone**, **Tipo de pessoa** (**Pessoa física** ou **Pessoa jurídica**), **CPF** ou **CNPJ** e **Endereço** (**CEP**, **Rua**, **Número**, **Bairro**, **Estado** — com a opção **Estrangeiro** —, **Cidade** e **País**). O painel **Dados de cobrança** pode ser editado sem concluir a contratação: os dados são gravados ao clicar em **Continuar** e valem para as próximas faturas.
+- **Trocar a forma de pagamento ou o cartão:** para assinatura **PRO** não cancelada (quem tem a permissão **Assinatura** e fora de plano gerenciado pelo parceiro), é feito por **Mudar plano** → **Alterar Plano** (sem mudar as quantidades) → **Continuar** → escolher **Pix**, **Boleto** ou **Cartão de crédito** em **Método de pagamento** → **Contratar** (veja [Assinar ou mudar o plano](/docs/assinatura/assinar-ou-mudar-plano)). O passo **Método de pagamento** abre sempre com **Boleto** marcado; com **Cartão de crédito**, é preciso escolher um cartão salvo ou clicar em **Adicionar novo cartão** para habilitar **Contratar**. A forma escolhida vale para as próximas faturas; faturas em aberto são canceladas (boletos e códigos Pix anteriores deixam de valer) e só sai fatura nova na hora se faltam 5 dias ou menos para **Expira em** ou se já passou (fora disso, o novo cartão só é cobrado na próxima geração de fatura, 5 dias antes de **Expira em**). Link de pagamento avulso e recarga de saldo não mudam a forma de pagamento da assinatura.
   - Cartão recusado: se a opção **Tentar pagar novamente** aparecer na fatura, dá para escolher outro cartão; aprovado, ele passa a ser o cartão das próximas cobranças.
-  - Nos outros casos (trocar de boleto para cartão, trocar o cartão sem falha, mudar os dados de cobrança), o caminho é falar com o suporte.
 
 ## Mensagens de erro
 
@@ -120,7 +122,7 @@ A faixa da carência da assinatura **PRO** não aparece para membros com a restr
 | "O cupom de desconto não pode mais ser reutilizado" | Qualquer código de cupom que não vale no momento, inclusive digitado errado, expirado ou esgotado. |
 | "Dados de cobrança são obrigatórios" | Contratar sem dados de cobrança. |
 | "Obrigatório", "E-mail inválido: \<e-mail\>", "CEP não encontrado" | Campos do painel **Dados de cobrança**. |
-| Cartão recusado por ter sido cadastrado em outro sistema de pagamento | A mensagem pede para cadastrar o cartão de novo. |
+| Cartão recusado por ser de outro sistema de pagamento ou inválido | O cartão não é aceito na cobrança; cadastre o cartão de novo com **Adicionar novo cartão**. |
 | Muitas tentativas seguidas | Muitas tentativas seguidas de contratar são recusadas por alguns minutos. |
 
 ## Faturas
@@ -131,7 +133,7 @@ A faixa da carência da assinatura **PRO** não aparece para membros com a restr
 - **Abrir a fatura:** **Ver** aparece ao passar o mouse na linha da fatura, na página **Assinatura**; na lista de **Faturas**, clique na linha. A fatura abre numa aba nova e pode ser vista ou impressa, inclusive quando ainda não foi paga (o campo **Valor pago** mostra um traço). Use como comprovante de pagamento só quando constar como **Pago**.
 - **Menu ...:** só aparece quando a fatura tem boleto, Pix, nota fiscal ou a opção de nova tentativa. Opções possíveis: **Ver fatura**, **Ver Boleto** (abre o boleto; quando o boleto ainda não foi gerado, a opção é **Visualizar boleto**), **Copiar código do boleto**, **Ver QR code**, **Baixar nota fiscal** e **Tentar pagar novamente**. Fatura paga no cartão e sem nota fiscal não tem esse menu, só **Ver**.
 - **Nota fiscal:** a opção **Baixar nota fiscal** aparece na fatura quando o PDF estiver disponível. Quando não aparecer, fale com o suporte para pedir a nota fiscal.
-- **Geração:** a mensalidade é gerada 5 dias antes de **Expira em**, para assinatura **PRO** não cancelada. Paga a fatura, **Expira em** avança um mês a partir do vencimento anterior, não da data do pagamento.
+- **Geração:** a mensalidade é gerada 5 dias antes de **Expira em**, para assinatura **PRO** não cancelada. No cartão de crédito, a cobrança é feita nesse momento (5 dias antes de **Expira em**). Paga a fatura, **Expira em** avança um mês a partir do vencimento anterior, não da data do pagamento (exceto quando o acesso ficou bloqueado há mais de 30 dias, caso em que o período conta da data do pagamento). As regras de datas e o diagnóstico detalhado estão em "Assinatura: pagamento, vencimento e faturas, regras e diagnóstico".
 - **Vencimento do Pix da mensalidade:** 6 dias depois do vencimento da assinatura. As restrições de assinatura vencida começam no 4º dia depois do vencimento, então pagar o Pix perto da data de vencimento dele pode deixar o workspace alguns dias sem responder conversas.
 - **Gerar boleto agora** / **Pagar agora:** aparecem na seção **Faturas** só quando a assinatura **PRO** não está cancelada, é no boleto ou no Pix, a data em **Expira em** está entre 4 dias atrás e 1 mês à frente, e não há fatura desse período paga ou aguardando pagamento. Respostas possíveis: "Geração antecipada disponível apenas para assinaturas ativas", "Geração antecipada disponível apenas para boleto e Pix", "Já existe uma fatura em aberto ou paga para este período". Se o botão não aparecer e a fatura não estiver na lista, o caminho é falar com o suporte.
 - **Tentar pagar novamente** / **Pagar novamente:**
@@ -173,4 +175,5 @@ A faixa da carência da assinatura **PRO** não aparece para membros com a restr
   - vai o e-mail "Kinbox - Assinatura cancelada" para os **E-mails de cobrança**.
 - **Acesso:** a página mostra "Sua assinatura foi cancelada. Atualize seu plano para voltar a usar o sistema.". O acesso continua até **Expira em** + 3 dias de carência, mesmo com a assinatura cancelada. Depois, valem as restrições da linha do tempo acima, inclusive a saída dos canais de WhatsApp por QR Code 7 dias depois de **Expira em**.
 - **Dados e carteira:** cancelar não exclui o workspace nem os dados, e não muda o saldo da carteira nem os créditos de SMS.
+- **Deixar de pagar não cancela:** sem clicar em **Cancelar assinatura**, o plano continua **PRO** com status **Expirado** depois do vencimento e não muda para **Cancelado** sozinho.
 - **Voltar a assinar:** com a assinatura cancelada, a página mostra **Assinar um plano**.
