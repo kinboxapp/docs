@@ -1,10 +1,13 @@
 ---
 title: "Acesso: senha, código da verificação, convite, workspace desativado e limite de acessos"
 description: Matriz de diagnóstico para quem não consegue entrar ou foi tirado da Kinbox, com cada mensagem da tela, a causa e o que fazer.
-keywords: [verifique suas credenciais, token inválido ou expirado, nenhum ambiente ativo, você foi deslogado por um gestor, deslogado por outra sessão, limite de sessões ativas, fora do horário de acesso, desconectado por inatividade, sem permissão para acessar este workspace, você ainda não tem uma conta, esqueci a senha, link de redefinição]
+keywords: [verifique suas credenciais, token inválido ou expirado, nenhum ambiente ativo, você foi deslogado por um gestor, deslogado por outra sessão, limite de sessões ativas, fora do horário de acesso, desconectado por inatividade, sem permissão para acessar este workspace, você ainda não tem uma conta, esqueci a senha, link de redefinição, senha nova não funciona, tela branca, loop de login, volta para o login, ambiente errado, senha salva no navegador]
 publico: llm
 tipo: solucao-de-problema
 fontes:
+  - lacuna suporte-07-04
+  - lacuna suporte-07-12
+  - lacuna suporte-07-28
   - web:src/pages/auth/Login.tsx
   - web:src/pages/auth/Reset.tsx
   - web:src/components-old/SessionLimitReached.tsx
@@ -34,6 +37,7 @@ Na interface da Kinbox, o workspace aparece como **ambiente**.
 | Mensagem ou sintoma | Causa | O que fazer |
 | --- | --- | --- |
 | "Verifique suas credenciais e tente novamente" | E-mail sem conta cadastrada ou senha errada (a mensagem é igual nos dois casos) | Conferir o e-mail digitado; se não lembrar a senha, usar **Esqueceu a senha?** |
+| Continua "Verifique suas credenciais e tente novamente" depois de redefinir a senha | E-mail com espaço sobrando ou caractere invisível ao copiar e colar (maiúscula e minúscula não fazem diferença), navegador preenchendo senha antiga salva, novo membro usando e-mail diferente do convite (**Complete seu cadastro**) ou mais de uma aba/endereço diferente | Conferir o e-mail sem espaços extras e digitar a senha nova (usando o ícone de mostrar a senha, se aparecer); testar em aba anônima ou no Google Chrome, manter só uma aba da Kinbox aberta e entrar pelo endereço de sempre; confirmar o mesmo e-mail do convite (a senha vale para todos os workspaces da conta) |
 | A Kinbox não entra depois de várias senhas erradas, mesmo com a senha certa | A Kinbox recusa novas tentativas por um tempo (proteção contra tentativas) | Aguardar 15 minutos; se continuar (por exemplo, em rede compartilhada), esperar até 1 hora sem tentar; se não tiver certeza da senha, usar **Esqueceu a senha?** |
 | **Continuar com o Google** mostra "Você ainda não tem uma conta. Complete seu registro." e abre o cadastro | Não existe conta Kinbox com esse e-mail do Google | Entrar com o e-mail da conta Kinbox ou concluir o cadastro |
 | Tela **Verificação em duas etapas** pede código de 6 dígitos | Verificação em duas etapas (2FA) está ativa na conta | Digitar o código do app autenticador ou clicar em **Usar um código de recuperação** |
@@ -47,9 +51,12 @@ Na interface da Kinbox, o workspace aparece como **ambiente**.
 | Recebeu convite e não consegue entrar | Ainda não concluiu o cadastro pelo link do convite (tela **Complete seu cadastro**) | Abrir o link do e-mail "Convite para se juntar ao workspace [nome]" (o link não expira) ou pedir **Reenviar convite** a quem convidou |
 | Tela **Nenhum ambiente ativo** depois de entrar | Foi desativado ou removido de todos os workspaces da conta, ou o próprio workspace foi desativado | Pedir a quem administra o workspace para reativar ou convidar novamente; não criar um workspace novo achando que recupera o antigo |
 | Workspace não aparece em **Escolha um ambiente** | Foi desativado naquele workspace, o próprio workspace foi desativado ou o convite foi para outro e-mail | Falar com quem administra aquele workspace |
+| Entrou, mas não vê o ambiente esperado | Conta com mais de um workspace (abriu outro ambiente) ou acesso desativado no workspace esperado; plano vencido não bloqueia o login | Escolher o ambiente certo em **Escolha um ambiente** (ou pelo botão do ambiente no topo da tela); a lista mostra só os ambientes em que o membro está ativo |
 | "Você não tem permissão para acessar este workspace." e sai | Foi desativado nesse workspace enquanto estava com a Kinbox aberta | Falar com quem administra o workspace |
 | "Você foi deslogado por um gestor..." (sai em 3 segundos) | Alguém com a permissão **Membros** usou **Desconectar** na sua linha | Entrar novamente |
-| Voltou para a tela de entrada sem aviso | O papel foi editado ou o acesso expirou | Entrar novamente |
+| Voltou para a tela de entrada sem aviso (ou sem mensagem depois de editar o papel) | O acesso deixou de valer — por exemplo, quando o papel (na tela, **Permissão**) do membro foi editado ou trocado depois que ele entrou (o proprietário não é afetado) ou o acesso expirou | Entrar novamente; se acontecer toda vez, falar com o suporte |
+| Tela em branco, só carregando ou loop de login | Cache ou cookies do navegador ou problema no navegador atual | Abrir em aba anônima; se funcionar, limpar cache e cookies do navegador; testar no Google Chrome ou em outro navegador, entrando pelo endereço de sempre; se continuar, falar com o suporte informando o navegador, se ocorre em aba anônima e o horário |
+| "Sem contato com o servidor" | Falha de rede ou conexão instável (o app tenta de novo duas vezes em consultas antes de mostrar o aviso) | Conferir a conexão com a internet e tentar novamente |
 | No navegador: "Você atingiu o limite de sessões ativas no ambiente [nome]." | Muitos acessos abertos ao mesmo tempo nesse workspace (em geral, 3) | Clicar em **Desconectar** em um acesso antigo na lista ou escolher outro workspace |
 | No app para celular: alerta **Limite de sessões** ("Gerencie suas sessões no Kinbox web e entre novamente no aplicativo.") e o app sai da conta | Mesmo limite de acessos abertos | Abrir a Kinbox no navegador, desconectar um acesso antigo na tela de limite e entrar de novo no app |
 | "Você foi deslogado por outra sessão..." (sai em 3 segundos) | Outro acesso seu desconectou este navegador na tela de limite | Entrar novamente; se não foi você, trocar a senha e ativar a verificação em duas etapas |
@@ -76,7 +83,7 @@ Na interface da Kinbox, o workspace aparece como **ambiente**.
 
 ## O e-mail da conta não muda pela tela
 
-- A linha **E-mail** em **Configurações** → **Perfil** não tem edição e exibe "Para mudar entre em contato com o suporte".
+- A linha **E-mail** em **Configurações** → **Perfil** não tem botão de editar.
 - Quem administra os membros também não consegue alterar o e-mail de uma conta (para convite enviado ao endereço errado, é preciso excluir e convidar de novo).
 
 ## Suporte

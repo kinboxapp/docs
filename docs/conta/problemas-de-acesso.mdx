@@ -1,14 +1,19 @@
 ---
 title: Não consigo entrar na Kinbox
 description: O que fazer quando a Kinbox recusa sua senha, pede um código que você não tem, mostra que nenhum ambiente está ativo ou tira você da conta sem aviso.
-keywords: [não consigo entrar, não consigo logar, login, senha incorreta, credenciais, esqueci a senha, código inválido, perdi o celular, verificação expirou, muitas tentativas, nenhum ambiente ativo, deslogado, saiu sozinho, limite de sessões, convite, conta bloqueada]
+keywords: [não consigo entrar, não consigo logar, login, senha incorreta, credenciais, esqueci a senha, código inválido, perdi o celular, verificação expirou, muitas tentativas, nenhum ambiente ativo, deslogado, saiu sozinho, limite de sessões, convite, conta bloqueada, senha nova não funciona, mesmo com a senha redefinida, tela branca, tela em branco, volta para a tela de login, loop de login, aba anônima, limpar cache, ambiente errado, conta antiga, ambiente expirado, senha salva no navegador]
 publico: humano
 tipo: solucao-de-problema
 fontes:
+  - lacuna suporte-07-04
+  - lacuna suporte-07-12
+  - lacuna suporte-07-28
   - web:src/pages/auth/Login.tsx
   - web:src/pages/auth/TwoFactorStep.tsx
   - web:src/pages/auth/SelectWorkspace.tsx
+  - web:src/lib/request.ts
   - api-v0:server/controllers/OperatorController.js
+  - api-v0:server/services/OperatorService.js
   - api-v0:server/security/loginBruteForceGuard.js
   - api:src/modules/operators/two-factor/two-factor.service.ts
 codigo:
@@ -33,6 +38,7 @@ Você tenta entrar na Kinbox e sua senha é recusada, o login com o Google pede 
 <AccordionGroup>
   <Accordion title="Senha ou e-mail recusados, ou bloqueio depois de várias tentativas">
     - **"Verifique suas credenciais e tente novamente":** o e-mail não tem conta ou a senha está errada (a mensagem é igual nos dois casos). Confira o e-mail digitado e, se não lembrar a senha, use **Esqueceu a senha?** em [Trocar a senha, recuperar o acesso e sair da conta](/docs/conta/senha-e-sessoes).
+    - **A mensagem continua depois de redefinir a senha:** confira o e-mail digitado sem espaço no começo ou no fim e sem caractere escondido ao copiar e colar (maiúscula e minúscula não fazem diferença). O navegador pode preencher uma senha antiga salva, então digite a senha nova — use o ícone de mostrar a senha, se aparecer, para conferir; se o ícone não aparecer, digite com atenção. Teste em aba anônima ou no Google Chrome, mantenha só uma aba da Kinbox aberta e confira se abriu pelo mesmo endereço de sempre. Se você é um novo membro, use o mesmo e-mail em que recebeu o convite e a senha que definiu em **Complete seu cadastro**. A senha vale para todos os workspaces da conta.
     - **A Kinbox não entra depois de várias tentativas erradas, mesmo com a senha certa:** a Kinbox recusa novas tentativas por um tempo. Aguarde 15 minutos; se continuar (por exemplo, numa rede compartilhada com outras pessoas), espere até 1 hora sem tentar. Se não tiver certeza da senha, use **Esqueceu a senha?**.
     - **Continuar com o Google mostra "Você ainda não tem uma conta. Complete seu registro.":** não existe conta Kinbox com esse e-mail do Google. Entre com o e-mail da sua conta ou, se você ainda não tiver conta, faça o cadastro (veja [Criar sua conta e o workspace](/docs/primeiros-passos/criar-seu-workspace-no-kinbox)).
   </Accordion>
@@ -65,6 +71,7 @@ Você tenta entrar na Kinbox e sua senha é recusada, o login com o Google pede 
   <Accordion title="Nenhum ambiente ativo ou workspace não aparece na lista">
     - **Tela "Nenhum ambiente ativo":** você foi desativado ou removido de todos os workspaces da sua conta, ou o próprio workspace foi desativado. Peça a quem administra o workspace para reativar seu acesso ou convidar você de novo — não crie um ambiente novo achando que ele recupera o antigo.
     - **Um workspace não aparece em Escolha um ambiente:** você foi desativado nele, o próprio workspace foi desativado ou o convite foi enviado para outro e-mail. Fale com quem administra aquele workspace.
+    - **Entrei, mas não vejo o ambiente que eu esperava:** quem usa o mesmo e-mail em mais de um ambiente escolhe o certo em **Escolha um ambiente** (ou troca pelo botão do ambiente no topo da tela). A lista mostra só os ambientes em que você está ativo; plano vencido não impede o login. Veja [Trocar de workspace ou criar outro](/docs/conta/trocar-de-workspace) e [Minha assinatura venceu ou o pagamento falhou](/docs/assinatura/assinatura-vencida).
     - **"Você não tem permissão para acessar este workspace.":** seu acesso foi desativado enquanto você estava usando o workspace. Fale com quem administra o workspace. Veja mais em [Trocar de workspace ou criar outro](/docs/conta/trocar-de-workspace).
   </Accordion>
 
@@ -78,6 +85,14 @@ Você tenta entrar na Kinbox e sua senha é recusada, o login com o Google pede 
     - **"Você foi deslogado por um gestor...":** alguém com a permissão **Membros** usou **Desconectar** na sua linha. Entre novamente.
     - **"Você foi deslogado por outra sessão...":** outro aparelho seu desconectou este navegador na tela de limite de acessos. Entre novamente; se não foi você quem desconectou, troque sua senha (veja [Trocar a senha, recuperar o acesso e sair da conta](/docs/conta/senha-e-sessoes)) e ative a [verificação em duas etapas](/docs/conta/verificacao-em-duas-etapas).
     - **Voltou para a tela de entrada sem aviso:** seu papel foi editado ou seu acesso expirou. Entre novamente.
+  </Accordion>
+
+  <Accordion title="A Kinbox fica em branco, não abre ou volta para a tela de entrada">
+    - **Tela em branco ou só carregando:** abra a Kinbox em aba anônima; se funcionar, limpe o cache e os cookies do navegador. Teste também no Google Chrome ou em outro navegador, entrando pelo mesmo endereço de sempre.
+    - **Volta para a tela de entrada sem mensagem:** a Kinbox leva você para a entrada quando seu acesso deixa de valer — por exemplo, se o seu papel (na tela, **Permissão**) foi editado depois que você entrou (isso não afeta o proprietário). Entre de novo; se acontecer toda vez, fale com o suporte.
+    - **"Sem contato com o servidor":** conexão instável com a internet pode fazer a tela parecer travada e exibir esse aviso. Confira sua conexão e tente novamente.
+
+    Se nada resolver, siga **Ainda não resolveu?** abaixo, informando o navegador usado, se funciona em aba anônima e o horário.
   </Accordion>
 
   <Accordion title="Tela Fora do horário de acesso ou desconexão por inatividade">
