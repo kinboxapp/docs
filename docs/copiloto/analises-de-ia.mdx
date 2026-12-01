@@ -1,12 +1,16 @@
 ---
 title: "Analisar conversas com IA: sentimento, avaliadores, intenções e lead score"
-description: Como ligar as análises do copiloto que leem cada conversa sozinhas, onde ver sentimento, intenção, lead score e cliente preso no bot, e como criar avaliadores que salvam o resultado em campos ou tags.
-keywords: [análise de sentimento, cliente irritado, avaliadores, avaliar atendimento com ia, nota do atendimento, motivo de perda, classificação de intenção, intenção do cliente, lead score, lead quente, cliente preso no bot, sos, precisa de humano, cartão sessão]
+description: Como ligar as análises do copiloto que leem cada conversa sozinhas, onde ver sentimento, intenção, tópicos, lead score e cliente preso no bot, e como criar avaliadores que salvam o resultado em campos ou tags.
+keywords: [análise de sentimento, cliente irritado, avaliadores, avaliar atendimento com ia, nota do atendimento, tópico da conversa, tópicos, assunto da conversa, deixar a ia criar opções novas, lista congelada, motivo de perda, classificação de intenção, intenção do cliente, lead score, lead quente, cliente preso no bot, sos, precisa de humano, cartão sessão]
 publico: humano
 tipo: guia
 fontes:
+  - KIN-7794
+  - kinboxapp/kinbox-api-v2#478
+  - kinboxapp/kinbox-web#848
   - web:src/pages/settings/copilot/SentimentSettings.tsx
   - web:src/pages/settings/copilot/evaluators/EvaluatorEditorModal.tsx
+  - web:src/pages/settings/copilot/evaluators/EvaluatorOptionsManager.tsx
   - web:src/pages/settings/copilot/evaluators/evaluatorTemplates.ts
   - web:src/pages/settings/copilot/IntentSettings.tsx
   - web:src/pages/settings/copilot/LeadSettings.tsx
@@ -14,6 +18,7 @@ fontes:
   - web:src/components-old/chat/side/SessionInfoPlugin/SignalFields.tsx
   - api:src/modules/signals/signals.service.ts
   - api:src/modules/signals/signals.definitions.ts
+  - api:src/modules/signals/evaluator-options.service.ts
 codigo:
   - web:src/pages/settings/copilot/SentimentSettings.tsx
   - web:src/pages/settings/copilot/evaluators/**
@@ -27,7 +32,7 @@ codigo:
   - web:src/pages/reports/ReportCopilot/**
   - api:src/modules/signals/**
   - api:src/modules/wallet/micro-debit.service.ts
-verificado_em: 2026-11-26
+verificado_em: 2026-11-30
 ---
 
 As análises do copiloto leem a conversa sozinhas depois das mensagens do contato e guardam o resultado para o time acompanhar no cartão **Sessão**, na lista de conversas e nos relatórios.
@@ -92,18 +97,29 @@ As análises do copiloto leem a conversa sozinhas depois das mensagens do contat
 ## Avaliadores
 
 - **O que faz:** executa avaliações sob medida (até **10 avaliadores** por workspace) que leem a conversa e salvam o resultado em um [campo personalizado](/docs/configuracoes-no-workspace/campos-personalizados-no-kinbox) (da sessão ou do contato) ou aplicam tags na conversa (disparando as automações de tag).
-- **Como configurar:** abra a função **Avaliadores**, clique em **Criar avaliador** (ou **Novo avaliador**) e escolha **Em branco** ou um dos 10 modelos prontos, que já vêm com o momento da avaliação e o campo onde o resultado é salvo:
+- **Como configurar:** abra a função **Avaliadores**, clique em **Criar avaliador** (ou **Novo avaliador**) e escolha **Em branco** ou um dos 11 modelos prontos, que já vêm com o momento da avaliação e o campo onde o resultado é salvo:
   - **Qualidade do atendimento:** **Nota do atendimento**, **Problema resolvido?** e **Pontos a melhorar**.
   - **Vendas:** **Motivo de perda**, **Objeções do cliente**, **Pediu desconto?** e **Oportunidade futura**.
-  - **Suporte:** **Urgência**.
+  - **Suporte:** **Tópico da conversa** e **Urgência**.
   - **Relacionamento:** **Risco de cancelamento** e **Não quer receber mensagens**.
 
 No editor do avaliador, preencha **Nome**, **Quando avaliar** (**No início da conversa**, **A cada mensagem** ou **Ao resolver**), **O que avaliar** e **Onde salvar o resultado**:
 
-- **Campo personalizado:** escolha **Usar campo existente** (campos de número, seleção ou sim/não da sessão ou do contato) ou **Criar campo novo** (**Nome do campo**, **Tipo** entre **Nota**, **Seleção única**, **Seleção múltipla** ou **Sim/não**, e **Fica em** entre **Sessão** ou **Contato**). O campo novo só é criado quando você clica em **Salvar mudanças** na página do Copiloto. Conforme o tipo, você pode ajustar **Nota mínima** e **Nota máxima**, **Como reconhecer cada opção** ou **Aplicar tag quando for "sim" (opcional)**.
+- **Campo personalizado:** escolha **Usar campo existente** (campos de número, seleção ou sim/não da sessão ou do contato) ou **Criar campo novo** (**Nome do campo**, **Tipo** entre **Nota**, **Seleção única**, **Seleção múltipla** ou **Sim/não**, e **Fica em** entre **Sessão** ou **Contato**). O campo novo só é criado quando você clica em **Salvar mudanças** na página do Copiloto. Conforme o tipo, você pode ajustar **Nota mínima** e **Nota máxima**, **Como reconhecer cada opção**, **Deixar a IA criar opções novas** (em **Seleção única**; com ela ligada em um campo novo, **Opções** fica opcional) ou **Aplicar tag quando for "sim" (opcional)**.
 - **Tags:** adicione regras em **Adicionar regra de tag** escolhendo a **Tag** e escrevendo a condição em que ela deve ser aplicada.
 
 Se quiser ignorar quem já comprou, ligue **Pular contatos com negociação ganha**. Clique em **Salvar avaliador**, depois em **Adicionar** (ou **Concluir**, se a função já estava adicionada) na janela da função **Avaliadores** e, por fim, em **Salvar mudanças** na página.
+
+### Deixar a IA criar opções novas
+
+Em avaliadores que salvam em campo de **Seleção única**, você pode ligar **Deixar a IA criar opções novas** dentro de **Onde salvar o resultado** → **Campo personalizado** (não vale para **Classificação de intenção**, **Seleção múltipla** nem **Tags**). O modelo pronto **Tópico da conversa** já vem configurado assim: **Quando avaliar** em **Ao resolver**, campo novo **Tópico** da **Sessão** começando vazio e limite de 15 opções, alimentando a aba **Tópicos** do relatório (veja [Relatório do copiloto](/docs/relatorios/copiloto)).
+
+Quando nenhuma opção da lista se encaixa na conversa, a IA lê a conversa e a lista para escolher uma opção existente ou criar uma nova com nome e descrição.
+
+- **Até N opções e Por que um limite?:** com a chave ligada, defina o limite de opções no campo **Até** [número] **opções** (padrão 15, máximo 20). Com mais opções, o copiloto erra mais; quando a lista fica cheia, o que não se encaixa vai para a opção fixa **Outros** (que não conta no limite).
+- **Lista congelada:** ao desligar **Deixar a IA criar opções novas** em uma lista que já foi gerenciada pela IA, aparece o aviso **Lista congelada.** A IA para de criar opções novas, as que existem continuam valendo e o que não se encaixa vai para **Outros**.
+- **Gerenciador de opções:** ao editar um avaliador **já salvo** no mesmo campo de seleção única, a tela mostra quantas opções foram usadas, os filtros **Todas**, **Criadas pela IA** e **Novas** (criadas pela IA há menos de 7 dias), a contagem de sessões resolvidas nos últimos 90 dias, a linha fixa **Outros** e o campo **Adicionar opção** com o botão **Adicionar**. No menu de cada opção, você pode **Renomear**, **Juntar com outra…** (move as sessões para a opção escolhida e remove a antiga) ou **Excluir** (move as sessões para **Outros**).
+- **Quando vale:** **Renomear**, **Juntar com outra…**, **Excluir** e **Adicionar** valem na hora, sem precisar clicar em **Salvar mudanças**, porque alteram também as sessões antigas (em campos da **Sessão**). As descrições das opções e demais alterações do avaliador continuam sendo salvas com **Salvar avaliador**, **Adicionar** (ou **Concluir**) e **Salvar mudanças**.
 
 Na lista de avaliadores, você pode ligar ou desligar cada um sem apagar, editar pelo ícone de lápis ou remover pela lixeira (**Remover**).
 
@@ -117,7 +133,7 @@ Na lista de avaliadores, você pode ligar ou desligar cada um sem apagar, editar
 
 - **Cartão Sessão (painel lateral da conversa):** as linhas das funções ligadas aparecem no topo do cartão, acima dos campos personalizados da sessão. Com saldo de R$ 0,20 ou menos, as linhas ainda sem leitura mostram **Sem saldo** (os resultados já registrados continuam aparecendo). No lead score, **Já é cliente** indica um contato com negociação ganha, que não é mais avaliado.
 - **Lista de conversas (conversas abertas):** mostra 🆘 para cliente preso no bot, 😡 ou 😕 para contato irritado ou impaciente, e o selo com a nota apenas para leads **Quente** ou **Excelente**.
-- **Relatórios → Copiloto:** o [Relatório do copiloto](/docs/relatorios/copiloto) reúne os resultados em abas (**Qualidade**, **Sentimento**, **Intenções**, **Lead score** e **Atendimento automático**), cada uma disponível quando a função correspondente está ligada (**Qualidade** com os modelos de qualidade dos avaliadores; **Atendimento automático** com **Cliente preso no bot** ou **Não reabrir por agradecimento**). O item aparece para quem tem a permissão **Gerenciar relatórios** (veja [Como os relatórios contam sessões e tempos](/docs/relatorios/como-funcionam)).
+- **Relatórios → Copiloto:** o [Relatório do copiloto](/docs/relatorios/copiloto) reúne os resultados em abas (**Qualidade**, **Sentimento**, **Intenções**, **Tópicos**, **Lead score** e **Atendimento automático**), cada uma disponível conforme o recurso configurado (**Qualidade** com os modelos de qualidade dos avaliadores; **Tópicos** com o modelo **Tópico da conversa** ligado a um campo, mesmo com o avaliador desligado; **Atendimento automático** com **Cliente preso no bot** ou **Não reabrir por agradecimento**). O item aparece para quem tem a permissão **Gerenciar relatórios** (veja [Como os relatórios contam sessões e tempos](/docs/relatorios/como-funcionam)).
 
 ## Restrições de papel
 
@@ -125,4 +141,4 @@ Os papéis podem ter as restrições **Esconder sentimento do cliente** e **Esco
 
 ## Quanto gasta
 
-Todas as análises ligadas rodam juntas em uma única leitura depois das mensagens do contato (e avaliadores **Ao resolver** rodam quando a conversa é resolvida), descontando do [saldo da carteira](/docs/conceitos/saldo-e-creditos) conforme as funções ativas. Sem saldo, as análises param até você [adicionar saldo](/docs/assinatura/adicionar-saldo).
+Todas as análises ligadas rodam juntas em uma única leitura depois das mensagens do contato (e avaliadores **Ao resolver** rodam quando a conversa é resolvida), descontando do [saldo da carteira](/docs/conceitos/saldo-e-creditos) conforme as funções ativas. Quando a IA é acionada para criar ou reaproveitar uma opção em avaliadores com **Deixar a IA criar opções novas**, essa chamada também consome saldo da carteira. Sem saldo, as análises param até você [adicionar saldo](/docs/assinatura/adicionar-saldo).
