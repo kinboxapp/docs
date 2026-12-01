@@ -1,18 +1,24 @@
 ---
 title: "Negociações e funis: permissões, regras de etapa, mensagens e limites"
 description: Regras detalhadas do quadro do funil e das negociações na Kinbox — permissões e restrições, visibilidade do funil, ordem das conferências ao mudar de etapa, mensagens de erro, filtros, exportação, limites e configuração do funil.
-keywords: [permissões de negociações, restrições de negociação, não pode voltar para etapa anterior, tarefas obrigatórias pendentes, campos obrigatórios, não consigo mover negociação, você não tem permissão para acessar esse funil, máximo de negociações abertas, exportar negociações colunas, filtros do funil, visibilidade do funil, excluir funil com negociações, etapa excluída]
+keywords: [permissões de negociações, restrições de negociação, não pode voltar para etapa anterior, tarefas obrigatórias pendentes, campos obrigatórios, não consigo mover negociação, você não tem permissão para acessar esse funil, máximo de negociações abertas, exportar negociações colunas, filtros do funil, visibilidade do funil, excluir funil com negociações, etapa excluída, espelhar tags, tag não apareceu no negócio, espelhar tags da conversa no negócio, espelhar tags da conversa no ticket]
 publico: llm
 tipo: referencia
 fontes:
+  - KIN-7748
+  - kinboxapp/kinbox-web#936
+  - kinboxapp/kinbox-api-v0#149
   - web:src/pages/crm/deals/*.tsx
   - web:src/pages/crm/deals/*.ts
   - web:src/pages/crm/deals/AddDeal/**
   - web:src/pages/crm/deals/ViewDeal/**
   - web:src/components-old/forms/FiltersInput/deal.filter.tsx
   - web:src/pages/settings/pipelines/wizard/usePipelineWizardController.ts
+  - web:src/pages/settings/pipelines/EditPipelineRules.tsx
   - api:src/modules/deals/**
   - api:src/modules/pipelines/**
+  - api-v0:server/modules/mirrorConversationTagsToDeals.js
+  - api-v0:server/controllers/LabelController.js
 codigo:
   - web:src/pages/crm/deals/*.tsx
   - web:src/pages/crm/deals/*.ts
@@ -21,9 +27,12 @@ codigo:
   - web:src/pages/crm/deals/ViewDeal/**
   - web:src/components-old/forms/FiltersInput/deal.filter.tsx
   - web:src/pages/settings/pipelines/wizard/**
+  - web:src/pages/settings/pipelines/EditPipelineRules.tsx
   - api:src/modules/deals/**
   - api:src/modules/pipelines/**
-verificado_em: 2026-11-26
+  - api-v0:server/modules/mirrorConversationTagsToDeals.js
+  - api-v0:server/controllers/LabelController.js
+verificado_em: 2026-11-30
 ---
 
 Detalhes de referência de [Trabalhar com negociações no funil](/docs/crm/gerenciando-funil-de-vendas). Veja também [Funis e negociações: visão geral](/docs/crm/visao-geral), [Criar um funil e as etapas](/docs/crm/criar-funil-de-vendas), [Ações em lote no funil](/docs/crm/acoes-em-lote) e [Motivos de perda, campos obrigatórios e regras do funil](/docs/crm/motivos-de-perda-e-regras).
@@ -177,6 +186,13 @@ Mensagens de bloqueio na criação:
 - **Excluir funil:** bloqueado se existir qualquer negociação (aberta, ganha ou perdida) no funil, com `"Não pode deletar funil enquanto tiver negociações associadas a ele."`. A exclusão é definitiva (sem lixeira).
 - **Outras mensagens do assistente:** `"Obrigatório"` (nome do funil), `"Obrigatório."` (nome da etapa), **Fechar sem salvar?** / `"As alterações feitas neste funil serão perdidas."`, `"Existem alterações não salvas neste funil. Deseja sair?"`, `"Funil criado."`, `"Funil salvo."`, `"Salve o funil antes de importar."` e `"Salve o funil antes de baixar o modelo."`.
 - **Motivos e regras:** remover um motivo não altera negociações já encerradas. Evite cadastrar a mesma regra duas vezes (nas regras de mover etapa e de mostrar campos selecionados, vale a primeira da lista).
+- **Regra Espelhar tags da conversa no negócio.** (no **Funil Operacional** pelo assistente, **Espelhar tags da conversa no ticket.**; na edição clássica aparece com o texto de negócio): configurada por funil em **Configurações** → **CRM** → **Funis** (exige permissão **Funis** ou proprietário) e vale para qualquer tipo de canal. Começa desligada.
+  - Copia apenas tags **novas** adicionadas depois de ligar a regra; tags que a conversa já tinha antes de ligar a regra ou antes de o negócio existir não são copiadas.
+  - Atua apenas em negócios **abertos** (negócios ganhos/perdidos e tickets resolvidos/não resolvidos ficam de fora) e apenas no funil em que a regra está ligada.
+  - Limite de até **5** negócios abertos por conversa e funil (quando há mais de 5, a ordem não é garantida). Não duplica tags já existentes no negócio, e cadastrar a regra duas vezes no mesmo funil não duplica o espelho.
+  - Remover a tag da conversa **não** a remove do negócio (cópia em sentido único, apenas por adição).
+  - Roda em fila (pode levar um instante; atualizar a tela do negócio mostra a tag). Se o espelho falhar, a tag permanece normalmente na conversa e nenhum erro é exibido na tela.
+  - Cobre tags adicionadas pela caixa de entrada, automações (**Adicionar tags**), cenários, bot e integrações/API atual de tags; na ação **Criar conversa** de cenários, só espelha quando o contato já existia. **Não** cobre tags copiadas ao reabrir conversa com "manter tags", cópia de tags entre conversas nem contato recém-criado em **Criar conversa**.
 
 ## Ações em lote
 

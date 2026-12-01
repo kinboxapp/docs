@@ -1,52 +1,66 @@
 ---
 title: Meu template foi rejeitado, pausado ou desativado
 description: O que fazer quando a Meta rejeita, pausa ou desativa um template do WhatsApp oficial, muda a categoria dele ou a aprovação não sai.
-keywords: [template rejeitado, template recusado, template reprovado, template pausado, template desativado, categoria alterada, meta mudou a categoria, template pendente, aprovação demorando, qualidade do template, motivo da rejeição, não consigo editar template]
+keywords: [template rejeitado, template recusado, template reprovado, template pausado, template desativado, recusado pausado ou desativado, código para suporte, último envio para a meta falhou, categoria alterada, meta mudou a categoria, template pendente, aprovação demorando, qualidade do template, motivo da rejeição, não consigo editar template]
 publico: humano
 tipo: solucao-de-problema
 fontes:
+  - KIN-7664
+  - KIN-7668
+  - KIN-7670
+  - KIN-7678
+  - KIN-7679
+  - kinboxapp/kinbox-web#846
+  - kinboxapp/kinbox-api-v2#476
   - web:src/pages/settings/whatsappApi/sections/TemplatesListSection.tsx
   - web:src/pages/settings/whatsappApi/helpers/templates.ts
+  - web:src/pages/settings/whatsappApi/helpers/apiErrors.tsx
   - web:src/components-old/header/NotificationDropItem.tsx
   - api:src/modules/whatsapp-api/services/core/whatsapp-api-notifications.service.ts
   - api:src/modules/whatsapp-api/services/templates/whatsapp-templates.service.ts
+  - api:src/modules/whatsapp-api/utils/meta-graph-error.mapper.ts
 codigo:
   - web:src/pages/settings/whatsappApi/sections/TemplatesListSection.tsx
   - web:src/pages/settings/whatsappApi/sections/TemplateBuilder.tsx
+  - web:src/pages/settings/whatsappApi/sections/templateBuilder/**
   - web:src/pages/settings/whatsappApi/helpers/templates.ts
+  - web:src/pages/settings/whatsappApi/helpers/templateVariables.ts
+  - web:src/pages/settings/whatsappApi/helpers/apiErrors.tsx
   - web:src/components-old/header/NotificationDropItem.tsx
   - api:src/modules/whatsapp-api/services/core/whatsapp-api-notifications.service.ts
   - api:src/modules/whatsapp-api/services/templates/whatsapp-templates.service.ts
-verificado_em: 2026-11-26
+  - api:src/modules/whatsapp-api/utils/meta-graph-error.mapper.ts
+  - api:src/modules/whatsapp-api/utils/template-variables.ts
+verificado_em: 2026-11-30
 ---
 
 ## Sintoma
 
-Na lista de **Templates** (em **Configurações** → **Automação** → **WhatsApp API**), o status do template aparece como **Rejeitado**, **Pausado** ou **Desativado**, a categoria foi alterada, o status continua em **Pendente**, a edição está bloqueada ou surge um erro ao solicitar aprovação ou excluir. Você também pode ver um aviso no sino de notificações do cabeçalho.
+Na lista de **Templates** (em **Configurações** → **Automação** → **WhatsApp API**), o status do template aparece como **Rejeitado**, **Pausado** ou **Desativado** (você pode localizá-los pelo filtro **Recusado, pausado ou desativado**), a categoria foi alterada, o status continua em **Pendente**, a edição está bloqueada ou surge um erro ao solicitar aprovação ou excluir. Você também pode ver um aviso no sino de notificações do cabeçalho ou um banner no editor do template.
 
 <Note>Quem pode: membros com a permissão **Gerenciar Canais** e o proprietário do workspace. Templates existem apenas no **WhatsApp oficial**.</Note>
 
-A decisão de aprovar, recusar, pausar, desativar ou reclassificar um template é da Meta. A Kinbox exibe o status e o motivo recebidos da Meta e permite corrigir e reenviar o template.
+A decisão de aprovar, recusar, pausar, desativar ou reclassificar um template é da Meta. A Kinbox exibe o status e o motivo recebidos da Meta em português e permite corrigir e reenviar o template.
 
 ## Causas e soluções
 
 <AccordionGroup>
   <Accordion title="Template rejeitado">
-    **Como confirmar:** a coluna **Status** mostra **Rejeitado** em vermelho com o motivo enviado pela Meta logo abaixo (o texto vem como a Meta envia e pode estar em inglês). No sino de notificações também aparece **Template recusado:** com o nome do template e o motivo.
+    **Como confirmar:** use o filtro **Recusado, pausado ou desativado** na lista de **Templates**. A coluna **Status** mostra **Rejeitado** em vermelho, um ícone de informação (passe o mouse para ver o motivo e a recomendação) e o motivo logo abaixo. Os motivos conhecidos da Meta aparecem traduzidos para o português (outros textos enviados pela Meta passam como ela enviou; se a Meta não informar motivo, o editor mostra "A Meta não informou o motivo"). Ao abrir o template (fora de análise), aparece o banner vermelho **A Meta recusou este template** com o motivo e a recomendação "Ajuste o conteúdo e envie novamente para aprovação.". No sino de notificações também aparece **Template recusado:** com o nome do template e o motivo.
 
     **O que fazer:** abra o template em **Editar**, ajuste o conteúdo conforme o motivo informado, clique em **Salvar** e depois em **Enviar atualização para a Meta** (veja [Editar um template](/docs/canais/criar-templates-dentro-do-kinbox#editar-um-template)). Você também pode criar um novo template. A Kinbox não tem botão para contestar a decisão na Meta.
   </Accordion>
 
   <Accordion title="Template pausado">
-    **Como confirmar:** a coluna **Status** mostra **Pausado** e o sino exibe **Template pausado:** "A Meta pausou por qualidade baixa o template". Antes da pausa, pode chegar a notificação **Qualidade do template:** "A qualidade caiu no template".
+    **Como confirmar:** a coluna **Status** mostra **Pausado** em laranja, com ícone de informação exibindo o motivo e a recomendação (o template também aparece no filtro **Recusado, pausado ou desativado**). Ao abrir o template no editor, aparece o banner laranja **A Meta pausou este template** com o motivo (ou "Pausa automática por baixa qualidade (muitos bloqueios ou denúncias dos contatos).") e a recomendação "Revise o conteúdo e o público de envio. A Meta reativa o template automaticamente depois do período de pausa.". No sino, **Template pausado:** exibe `"A Meta pausou por qualidade baixa o template"`, o nome e o tipo de pausa ("primeira pausa, por 3 horas", "segunda pausa, por 6 horas" ou "pausa por limite de envios"). Antes da pausa, pode chegar a notificação **Qualidade do template:** "A qualidade caiu no template".
 
-    **O que fazer:** não use o template em envios enquanto ele estiver pausado. Revise o conteúdo e o público que recebe a mensagem; você pode editar o template, clicar em **Salvar** e usar **Enviar atualização para a Meta**, ou criar outro template.
+    **O que fazer:** não use o template em envios enquanto ele estiver pausado. A Meta reativa o template automaticamente depois do período de pausa; revise o conteúdo e o público que recebe a mensagem — você também pode editar o template, clicar em **Salvar** e usar **Enviar atualização para a Meta**, ou criar outro template.
   </Accordion>
 
   <Accordion title="Template desativado">
-    **Como confirmar:** a coluna **Status** mostra **Desativado** e o sino exibe **Template desativado:** com o nome do template.
+    **Como confirmar:** a coluna **Status** mostra **Desativado** em laranja, com ícone de informação (o template também aparece no filtro **Recusado, pausado ou desativado**). Ao abrir o template no editor, aparece o banner vermelho **A Meta desativou este template** informando que ele foi desativado por baixa qualidade (com a data, quando informada) e não pode mais ser enviado, com a recomendação "Crie um novo template com o conteúdo revisado.". No sino, **Template desativado:** exibe o nome do template e a data.
 
-    **O que fazer:** abra o template em **Editar**, faça os ajustes necessários, clique em **Salvar** e em **Enviar atualização para a Meta**, ou crie um novo template.
+    **O que fazer:** um template desativado não pode mais ser enviado. Crie um novo template com o conteúdo revisado.
   </Accordion>
 
   <Accordion title="A Meta mudou a categoria do template">
@@ -78,10 +92,16 @@ A decisão de aprovar, recusar, pausar, desativar ou reclassificar um template �
 
     **O que fazer:** você escolheu **Imagem**, **Vídeo** ou **Documento** em **Amostra de mídia**, mas não enviou o arquivo de exemplo. Envie o arquivo em **Mídia do cabeçalho** ou mude **Amostra de mídia** para **Nenhum** se quiser usar apenas texto no cabeçalho.
   </Accordion>
+
+  <Accordion title="O último envio para a Meta falhou ou aparece Código para suporte">
+    **Como confirmar:** ao abrir o template no editor (quando ele não está em análise), aparece o banner **O último envio para a Meta falhou**, com a mensagem do erro em português, a data e um **Código para suporte** com o botão **copiar**. O **Código para suporte** também aparece nos avisos de erro ao salvar, solicitar aprovação, excluir ou enviar mídia de templates do WhatsApp oficial.
+
+    **O que fazer:** corrija o que a mensagem em português indicar (por exemplo, nome duplicado, formato de cabeçalho ou variáveis, ou reconectar o canal oficial em **Configurações** → **Chat** → **Canais**) e envie novamente — assim que o envio dá certo, o banner desaparece. Se o erro continuar, clique em **copiar** no **Código para suporte** e envie o código para o suporte da Kinbox.
+  </Accordion>
 </AccordionGroup>
 
 ## Ainda não resolveu?
 
-Fale com o suporte informando o nome do template, o canal oficial, o status exibido e o motivo que aparece abaixo do status ou na notificação.
+Fale com o suporte informando o nome do template, o canal oficial, o status exibido, o motivo que aparece abaixo do status ou na notificação e, se aparecer, o **Código para suporte**.
 
 Se o template já está **Aprovado** mas falha no envio, veja [Problemas ao conectar ou enviar pelo WhatsApp oficial](/docs/canais/whatsapp/whatsapp-cloud-api/problemas-comuns) e [Enviar um template aprovado](/docs/canais/whatsapp/whatsapp-templates/enviar-template).

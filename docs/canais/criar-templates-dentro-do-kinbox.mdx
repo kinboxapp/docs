@@ -5,13 +5,23 @@ keywords: [criar template, novo template, modelo de mensagem, solicitar aprovaç
 publico: humano
 tipo: guia
 fontes:
+  - KIN-7664
+  - KIN-7668
+  - KIN-7670
+  - KIN-7678
+  - KIN-7679
+  - kinboxapp/kinbox-web#846
+  - kinboxapp/kinbox-api-v2#476
   - web:src/pages/settings/whatsappApi/sections/TemplatesListSection.tsx
   - web:src/pages/settings/whatsappApi/sections/TemplateBuilder.tsx
   - web:src/pages/settings/whatsappApi/sections/templateBuilder/TemplateInfoPanel.tsx
   - web:src/pages/settings/whatsappApi/sections/templateBuilder/TemplateContentPanel.tsx
   - web:src/pages/settings/whatsappApi/sections/templateBuilder/fields/StandardButtonsEditor.tsx
   - web:src/pages/settings/whatsappApi/hooks/domains/useWhatsappTemplates.ts
+  - web:src/pages/settings/whatsappApi/helpers/templateVariables.ts
   - api:src/modules/whatsapp-api/services/templates/whatsapp-templates.service.ts
+  - api:src/modules/whatsapp-api/utils/template-variables.ts
+  - api:src/modules/whatsapp-api/utils/meta-graph-error.mapper.ts
 codigo:
   - web:src/pages/settings/whatsappApi/sections/TemplatesListSection.tsx
   - web:src/pages/settings/whatsappApi/sections/TemplateBuilder.tsx
@@ -20,9 +30,12 @@ codigo:
   - web:src/pages/settings/whatsappApi/helpers/templates.ts
   - web:src/pages/settings/whatsappApi/helpers/templateButtons.ts
   - web:src/pages/settings/whatsappApi/helpers/templateVariables.ts
+  - web:src/pages/settings/whatsappApi/helpers/apiErrors.tsx
   - api:src/modules/whatsapp-api/services/templates/whatsapp-templates.service.ts
   - api:src/modules/whatsapp-api/dto/whatsapp-template-draft.zod.ts
-verificado_em: 2026-11-26
+  - api:src/modules/whatsapp-api/utils/meta-graph-error.mapper.ts
+  - api:src/modules/whatsapp-api/utils/template-variables.ts
+verificado_em: 2026-11-30
 ---
 
 Crie templates com cabeçalho, variáveis e botões direto na Kinbox e envie para a aprovação da Meta. Templates existem apenas no **WhatsApp oficial** — no WhatsApp por QR Code esse recurso não existe (veja [Qual WhatsApp usar: oficial ou QR Code](/docs/canais/whatsapp/visao-geral)).
@@ -36,7 +49,7 @@ Crie templates com cabeçalho, variáveis e botões direto na Kinbox e envie par
 
 ## A lista de templates
 
-Na tela **Templates**, você encontra a busca **Pesquisar por nome**, os filtros **Tudo**, **Submetido** (que também inclui **Pendente**) e **Aprovado**, e as colunas **Nome**, **Canal**, **Categoria**, **Idioma**, **Status** e **Última edição**.
+Na tela **Templates**, você encontra a busca **Pesquisar por nome**, os filtros **Tudo**, **Submetido** (que também inclui **Pendente**), **Aprovado** e **Recusado, pausado ou desativado**, e as colunas **Nome**, **Canal**, **Categoria**, **Idioma**, **Status** e **Última edição**.
 
 No topo ficam o botão **Novo Template** e o menu de três pontos com **Sincronizar Meta** (que atualiza os status e traz templates criados direto na Meta). Clicar em uma linha abre o template; o menu de três pontos da linha oferece **Editar**, **Solicitar Aprovação** (para rascunhos ainda não enviados à Meta) e **Excluir**.
 
@@ -71,10 +84,10 @@ Para criar um template com Flow ou carrossel, veja [Criar WhatsApp Flows (formul
 
     - **Tipo de variável**: aceita apenas **Número** (`{{1}}`, `{{2}}`).
     - **Amostra de mídia**: escolha **Nenhum**, **Imagem**, **Vídeo** ou **Documento**.
-      - Com **Nenhum**, aparece o campo **Cabeçalho**, opcional, para uma linha de texto (com no máximo uma variável).
+      - Com **Nenhum**, aparece o campo **Cabeçalho**, opcional, para uma linha de texto (com no máximo uma variável). O cabeçalho de texto não aceita formatação (`*`, `_`, `~` ou crase), quebra de linha, emoji nem símbolos como ©, ® ou ™.
       - Com **Imagem**, **Vídeo** ou **Documento**, aparece **Mídia do cabeçalho** para enviar um arquivo de exemplo. O rótulo diz "Opcional", mas a Kinbox só deixa pedir a aprovação depois que você envia esse arquivo.
       - Um template tem cabeçalho de texto ou de mídia, nunca os dois.
-    - **Corpo da mensagem**: texto obrigatório da mensagem. A barra oferece formatação (negrito, itálico, tachado e monoespaçado), emoji, Copiloto e **Adicionar variável**.
+    - **Corpo da mensagem**: texto obrigatório da mensagem. A barra oferece formatação (negrito, itálico, tachado e monoespaçado), emoji, Copiloto e **Adicionar variável**. Antes de enviar (em templates padrão e com Flow), a Kinbox confere e bloqueia no próprio campo: variáveis no início ou no fim do corpo (mesmo com pontuação ou emoji depois), duas variáveis coladas sem texto entre elas e excesso de variáveis em relação ao tamanho do texto fixo.
     - **Amostras de variáveis**: sempre que você insere uma variável, aparece um campo de amostra abaixo. Preencha uma amostra para cada variável para ajudar a Meta a analisar o modelo.
     - **Rodapé (opcional)**: texto curto exibido abaixo do corpo.
 
@@ -109,7 +122,7 @@ Na tela **Como você quer criar seu template?**, escolher **Criar com Copiloto**
 
 A decisão e o prazo de análise são da Meta. Você acompanha o resultado na coluna **Status**, que atualiza automaticamente e envia uma notificação no sino do cabeçalho. Para forçar a atualização a qualquer momento, clique em **Sincronizar Meta** no menu de três pontos acima da tabela.
 
-Só templates com status **Aprovado** podem ser enviados — veja [Enviar um template aprovado](/docs/canais/whatsapp/whatsapp-templates/enviar-template). Se a Meta recusar, pausar, desativar ou mudar a categoria do modelo, veja [Meu template foi rejeitado, pausado ou desativado](/docs/canais/whatsapp/whatsapp-templates/template-rejeitado).
+Só templates com status **Aprovado** podem ser enviados — veja [Enviar um template aprovado](/docs/canais/whatsapp/whatsapp-templates/enviar-template). Se o envio falhar (exibindo o banner **O último envio para a Meta falhou** com **Código para suporte**) ou se a Meta recusar, pausar, desativar ou mudar a categoria do modelo, veja [Meu template foi rejeitado, pausado ou desativado](/docs/canais/whatsapp/whatsapp-templates/template-rejeitado).
 
 ## Editar um template
 
@@ -128,3 +141,4 @@ No menu de três pontos da linha, clique em **Excluir** e confirme.
 - **Aparece "Envie a mídia do cabeçalho antes de solicitar aprovação."** Você escolheu **Imagem**, **Vídeo** ou **Documento** em **Amostra de mídia**, mas não enviou o arquivo de exemplo em **Mídia do cabeçalho**. Envie o arquivo ou troque a opção para **Nenhum**.
 - **Os campos estão bloqueados para edição.** O template está em análise pela Meta. Aguarde um status final para editar e reenviar.
 - **Aparece Permissão de exclusão pendente ou erro ao excluir.** O canal oficial não tem permissão na Meta para excluir templates; veja como proceder em [Meu template foi rejeitado, pausado ou desativado](/docs/canais/whatsapp/whatsapp-templates/template-rejeitado).
+- **O envio para a Meta falhou ou apareceu Código para suporte.** O editor mostra o banner **O último envio para a Meta falhou** com a mensagem em português e o botão **copiar** no **Código para suporte**. Siga a orientação da mensagem e tente novamente, ou envie o código ao suporte — veja [Meu template foi rejeitado, pausado ou desativado](/docs/canais/whatsapp/whatsapp-templates/template-rejeitado).

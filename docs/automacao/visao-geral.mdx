@@ -5,11 +5,16 @@ keywords: [automação, automações, automatizar atendimento, gatilho, condiç�
 publico: humano
 tipo: conceito
 fontes:
+  - KIN-7747
+  - kinboxapp/kinbox-web#934
+  - kinboxapp/kinbox-api-v0#152
   - web:src/pages/settings/index.tsx
   - web:src/pages/settings/automations/index.tsx
   - web:src/pages/settings/automations/EditAutomations.tsx
   - web:src/pages/settings/roles/permissionSections.tsx
   - api-v0:server/controllers/AutomationEventsController.js
+  - api-v0:server/modules/chat/auxiliary/sendMessageToClient.js
+  - api-v0:server/services/V2CompatibilityService.js
 codigo:
   - web:src/pages/settings/automations/**
   - web:src/components-old/forms/ActionsInput/**
@@ -18,7 +23,9 @@ codigo:
   - api-v0:server/controllers/AutomationController.js
   - api-v0:server/controllers/AutomationEventsController.js
   - api-v0:server/modules/EventsEnum.js
-verificado_em: 2026-11-26
+  - api-v0:server/modules/chat/auxiliary/sendMessageToClient.js
+  - api-v0:server/services/V2CompatibilityService.js
+verificado_em: 2026-11-30
 ---
 
 Uma automação faz a Kinbox executar ações sozinha quando um evento acontece — por exemplo, avisar um contato que escreveu fora do expediente ou resolver conversas paradas.
@@ -50,7 +57,7 @@ As automações ficam em **Configurações** → **Automação** → **Automaç�
 - **Ligada ou desligada:** uma automação nova já nasce com **Ativo** ligado e vale assim que é salva. Automações desligadas não disparam, e uma automação de tempo de conversa desligada antes da hora de disparar também não roda. Em **Tempo sem conversa ao criar contato** é diferente: desligar impede novos agendamentos, mas os contatos que já estavam aguardando ainda podem ter a conversa aberta. Você pode ligar ou desligar direto pelo interruptor na lista.
 - **Não é retroativa:** a automação só reage a eventos que acontecem depois de salva e ligada. Ela não age sobre conversas ou eventos antigos.
 - **Age sem membro:** a automação executa as ações sozinha e só fala com o contato quando alguma ação envia mensagem, executa um bot ou pede avaliação.
-- **Gatilhos de tempo:** podem atrasar até 3 minutos ("Pode haver atraso de até 3 minutos."). Nos gatilhos **Tempo sem nenhuma resposta do membro na sessão nova** e **Tempo sem nova mensagem**, existe a caixa **Habilitar para sessões geradas por API ou Integração** (ela só aparece nesses dois gatilhos): sem marcá-la, esses gatilhos ignoram sessões abertas pela API ou por integrações.
+- **Gatilhos de tempo:** podem atrasar até 3 minutos ("Pode haver atraso de até 3 minutos.") e não agem sobre conversas que já estavam em andamento antes de salvar e ligar a automação. Nos gatilhos **Tempo sem nenhuma resposta do membro na sessão nova** e **Tempo sem nova mensagem**, existe a caixa **Habilitar para sessões geradas por API ou Integração** (ela só aparece nesses dois gatilhos): sem marcá-la, esses gatilhos ignoram sessões abertas pela API ou por integrações; já **Tempo sem resposta do contato** sempre ignora essas sessões e não tem essa caixa.
 - **Uma automação por gatilho de tempo:** só **uma** automação ligada vale por gatilho de tempo. Se precisar de várias ações para o mesmo gatilho de tempo, coloque todas na mesma automação (veja os detalhes em [Gatilhos, condições e ações das automações](/docs/automacao/gatilhos-e-acoes)).
 
 ## Exemplos de uso

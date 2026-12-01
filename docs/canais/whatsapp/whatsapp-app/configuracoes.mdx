@@ -5,19 +5,25 @@ keywords: [configurações whatsapp, apenas receptivo, permitir grupos de whatsa
 publico: humano
 tipo: referencia
 fontes:
+  - KIN-7568
+  - kinboxapp/kinbox-web#944
+  - kinboxapp/kinbox-api-v0#150
   - web:src/pages/settings/channels/whatsapp/EditWhatsApp.tsx
   - web:src/pages/settings/channels/whatsapp/ChannelVersionUpdate.tsx
   - web:src/pages/settings/channels/whatsapp/SyncZapHistoryModal.tsx
   - web:src/pages/settings/channels/whatsapp/ForwardZapModal.tsx
+  - web:src/pages/inbox/ChatHeader/index.tsx
   - api-v0:server/controllers/IntegrationsController.js
+  - api-v0:server/controllers/WppController.js
 codigo:
   - web:src/pages/settings/channels/whatsapp/**
+  - web:src/pages/inbox/ChatHeader/index.tsx
   - api-v0:server/controllers/**
   - api-v0:server/modules/**
   - api-v0:server/controllers/IntegrationsController.js
   - web:src/pages/settings/channels/warmbox/**
   - web:src/pages/settings/channels/index.tsx
-verificado_em: 2026-11-26
+verificado_em: 2026-11-30
 ---
 
 O painel do canal reúne os campos, as ações e as opções de um canal de WhatsApp por QR Code (**Express** e **Clássica**). Para abrir, vá em **Configurações** → **Chat** → **Canais** e clique no canal. O título do painel é o nome do canal.
@@ -58,7 +64,7 @@ As ações ficam no bloco **Ações** do painel. No menu de três pontos da list
 | --- | --- | --- |
 | **Desconectar** | Encerra a conexão do número e já pede um QR Code novo. | Desconecta o número. |
 | **Reiniciar canal** | Reinicia a conexão. Não apaga conversas nem configurações. | Reinicia o canal. Se aparecer "Necessário recriar o canal para reiniciar", use **Recriar**. |
-| **Sincronizar histórico** | Não existe. | Traz conversas recentes do WhatsApp. Só com o canal conectado. |
+| **Sincronizar histórico** | Só com o canal conectado. Traz apenas as mensagens recentes que o celular enviou ao conectar (até 50 por conversa, sem mídia — fotos, áudios e arquivos aparecem como indisponíveis). No canal inteiro, conversas que já existem na Kinbox são puladas; para completar uma delas, use **Sincronizar histórico** no menu de três pontos dentro da conversa. Logo depois de conectar, aguarde alguns minutos antes de sincronizar; canais conectados antes desse recurso precisam ser reconectados. | Traz conversas recentes do WhatsApp. Só com o canal conectado. |
 | **Migrar** | Move as conversas para outro canal de WhatsApp. Veja [Migrar conversas](/docs/canais/visao-geral#migrar-conversas). | Igual. |
 | **Recriar** | Só reinicia a conexão. | Recria o canal. Canais **Multidevice** podem passar para a **Express** aqui. Veja [Migrar da conexão Clássica para a Express](/docs/canais/whatsapp/whatsapp-app/migracao-tipo-classico-para-alternativo). |
 
@@ -77,6 +83,7 @@ Faça isso fora do horário de pico.
 
 - Com a restrição **Somente pode dar manutenção simples em canais**, as opções e **Migrar** ficam desativadas, e salvar mostra "Você não tem permissão para editar o canal". **Desconectar**, **Reiniciar canal**, **Sincronizar histórico** e **Recriar** continuam liberados.
 - Com a restrição **Somente pode ver canais na lista se estiver no grupo do canal**, **Migrar** e **Salvar** ficam desativados.
+- Dentro de uma conversa, a restrição **Não pode sincronizar histórico** desativa o item **Sincronizar histórico** do menu de três pontos.
 
 As opções de cada papel estão na [Referência de permissões](/docs/administracao/referencia-de-permissoes).
 

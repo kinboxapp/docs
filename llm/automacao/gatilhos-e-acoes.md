@@ -1,13 +1,16 @@
 ---
 title: "Automações: ações aceitas por gatilho, atraso dos gatilhos por tempo e sessões criadas por API"
 description: Regras detalhadas das automações da Kinbox — quando cada gatilho dispara e para, uma automação por gatilho de tempo, limite de ações e de repetição, sessões de API ou integração, operadores das condições e bordas de cada ação.
-keywords: [regras automação, limite de ações automação, automação repetida, limite de execução de automação atingido, várias automações mesmo gatilho, sessão de integração, operadores condição, agendar template canal, automação hubspot, janela 24h automação, nome do cliente na mensagem, variáveis na mensagem da automação, first_name automação, mensagem recebida do cliente, texto da mensagem]
+keywords: [regras automação, limite de ações automação, automação repetida, limite de execução de automação atingido, várias automações mesmo gatilho, sessão de integração, operadores condição, agendar template canal, automação hubspot, janela 24h automação, nome do cliente na mensagem, variáveis na mensagem da automação, first_name automação, mensagem recebida do cliente, texto da mensagem, tempo sem resposta do contato]
 publico: llm
 tipo: referencia
 fontes:
   - KIN-7905
+  - KIN-7747
   - kinboxapp/kinbox-web#921
   - kinboxapp/kinbox-api-v0#141
+  - kinboxapp/kinbox-web#934
+  - kinboxapp/kinbox-api-v0#152
   - web:src/pages/settings/automations/EditAutomations.tsx
   - web:src/components-old/forms/ActionsInput/index.tsx
   - web:src/components-old/forms/ConditionsInput/index.tsx
@@ -17,6 +20,8 @@ fontes:
   - api-v0:server/modules/conditionProcessor.js
   - api-v0:server/modules/scheduler/schedulerManager.js
   - api-v0:server/mongodb/services/AutomationService.js
+  - api-v0:server/modules/chat/auxiliary/sendMessageToClient.js
+  - api-v0:server/services/V2CompatibilityService.js
 codigo:
   - web:src/pages/settings/automations/**
   - web:src/components-old/forms/ActionsInput/**
@@ -25,7 +30,9 @@ codigo:
   - api-v0:server/controllers/AutomationController.js
   - api-v0:server/controllers/AutomationEventsController.js
   - api-v0:server/modules/EventsEnum.js
-verificado_em: 2026-11-26
+  - api-v0:server/modules/chat/auxiliary/sendMessageToClient.js
+  - api-v0:server/services/V2CompatibilityService.js
+verificado_em: 2026-11-30
 ---
 
 Referência complementar de [Gatilhos, condições e ações das automações](/docs/automacao/gatilhos-e-acoes), [Automações: visão geral](/docs/automacao/visao-geral) e [Minha automação não disparou](/docs/automacao/problemas-comuns).
@@ -55,28 +62,29 @@ Referência complementar de [Gatilhos, condições e ações das automações](/
 | **Conversa** | **Tempo sem nenhuma resposta do membro na sessão nova** | Conta a partir de quando o contato abre uma sessão (nova ou reaberta) e para quando um membro envia mensagem na conversa (mensagem de bot ou de automação não para). Não conta em sessões iniciadas pelo membro. Possui a caixa **Habilitar para sessões geradas por API ou Integração**. |
 | **Conversa** | **Tempo sem nova mensagem** | Conta desde a última mensagem do contato ou de um membro; cada nova mensagem de um dos dois recomeça a contagem (mensagem de bot ou da própria automação não recomeça). Dispara **uma vez** por sessão — depois de disparar, só volta a contar numa sessão nova ou reaberta. Vale também em sessões iniciadas pelo membro. Possui a caixa **Habilitar para sessões geradas por API ou Integração**. |
 | **Conversa** | **Tempo pendente** | Conta enquanto a conversa está **Pendente** (aguardando resposta do membro); para quando deixa de estar pendente. Não conta em sessões iniciadas pelo membro. |
+| **Conversa** | **Tempo sem resposta do contato** | Inverso de **Tempo pendente**: conta depois que um membro responde com mensagem comum pela tela (ou quando a conversa começa não pendente, como em chat ativo do membro) e cancela quando o contato responde. Cada nova mensagem comum do membro recomeça a contagem; nota interna, mensagem de bot e mensagem enviada pela própria automação não recomeçam a contagem nem reabrem pendência. Pode disparar mais de uma vez na mesma conversa, uma por ciclo "membro responde e contato não responde" (não repete sozinho sem nova resposta do membro). Não executa em conversa resolvida ou pendente, nem em sessões abertas por API ou integração (não possui a caixa **Habilitar para sessões geradas por API ou Integração**). Resposta do atendente enviada pelo celular do canal deixa a conversa pendente e não inicia a contagem. |
 | **Conversa** | **Tempo para expirar a Janela de 24h** | Apenas **WhatsApp oficial**. Os minutos definem a antecedência **antes** de a janela de 24 horas fechar, contada da última mensagem do contato; cada mensagem nova do contato recomeça a contagem. Se faltar menos tempo do que os minutos configurados, dispara em cerca de 2 minutos ([Janela de 24 horas](/docs/canais/whatsapp/whatsapp-cloud-api/janela-de-24-horas)). |
 | **Membro** | **Ao membro ficar online** | Quando um membro fica online na Kinbox ([Ficar disponível ou indisponível](/docs/conta/disponibilidade)). Só aceita a ação **Atribuir conversas sem atendimento** e as condições **Horário**, **Grupo do membro** e **Disponibilidade do membro**. |
 | **Contato** | **Tempo sem conversa ao criar contato** | Quando um contato é cadastrado (na tela, pela API pública ou por outras partes da Kinbox) e, passados os minutos em **Minutos sem conversa criada**, ainda não tem conversa em nenhum canal. Só aceita **Iniciar conversa** e não tem condições (condições ligadas são ignoradas). Contatos que já têm qualquer conversa em qualquer canal são pulados. |
 
 ## Gatilhos de tempo
 
-- **Campo de minutos e atraso:** todos os gatilhos de tempo pedem **Minutos sem resposta** (ou **Minutos sem conversa criada** em **Tempo sem conversa ao criar contato**), obrigatório, mínimo `1` (nos gatilhos de conversa, o valor inicial é `3`, sem máximo na tela), com a ajuda `"Pode haver atraso de até 3 minutos."`.
+- **Campo de minutos e atraso:** todos os gatilhos de tempo pedem **Minutos sem resposta** (ou **Minutos sem conversa criada** em **Tempo sem conversa ao criar contato**), obrigatório, mínimo `1` (nos gatilhos de conversa, o valor inicial é `3`, sem máximo na tela), com a ajuda `"Pode haver atraso de até 3 minutos."` (em **Tempo sem resposta do contato**, a ajuda é `"Conta a partir da resposta do atendente e para quando o contato responde. Pode haver atraso de até 3 minutos."`).
 - **Ciclos de envio e checagem:**
   - **Agendar mensagem** e **Agendar mensagem template**: saem em ciclos de até 3 minutos.
   - **Agendar execução de bot** e **Enviar mensagem** com **Canal** escolhido: saem em ciclos de até 30 segundos.
   - **Tempo sem conversa ao criar contato**: verificado a cada minuto.
   - Esses ciclos são a frequência com que a Kinbox verifica o que já está na hora de sair, não um prazo. Quando um gatilho de tempo dispara uma ação agendada, as duas esperas podem se somar (o atraso do gatilho e o ciclo do envio); por isso não espere disparo no segundo exato.
 - **Fuso horário:** datas e horários das ações agendadas usam o fuso horário do workspace ([Configurações gerais](/docs/configuracoes-no-workspace/configuracoes-gerais)).
-- **Uma automação por gatilho de tempo:** nos quatro gatilhos de tempo de conversa (**Tempo sem nenhuma resposta do membro na sessão nova**, **Tempo sem nova mensagem**, **Tempo pendente** e **Tempo para expirar a Janela de 24h**), só **uma** automação ligada por gatilho vale para cada conversa — a primeira elegível pela ordem do nome (em sessões abertas pela API ou por integração, nos gatilhos que têm a caixa **Habilitar para sessões geradas por API ou Integração**, a primeira com a caixa marcada). As demais com o mesmo gatilho nunca disparam, mesmo com condições diferentes. Em **Tempo sem conversa ao criar contato**, também só a primeira automação ligada vale.
+- **Uma automação por gatilho de tempo:** nos cinco gatilhos de tempo de conversa (**Tempo sem nenhuma resposta do membro na sessão nova**, **Tempo sem nova mensagem**, **Tempo pendente**, **Tempo sem resposta do contato** e **Tempo para expirar a Janela de 24h**), só **uma** automação ligada por gatilho vale para cada conversa — a primeira elegível pela ordem do nome (em sessões abertas pela API ou por integração, nos gatilhos que têm a caixa **Habilitar para sessões geradas por API ou Integração**, a primeira com a caixa marcada). As demais com o mesmo gatilho nunca disparam, mesmo com condições diferentes. Em **Tempo sem conversa ao criar contato**, também só a primeira automação ligada vale.
 - **Condições avaliadas no disparo:** nos gatilhos de tempo, as condições são conferidas na hora de disparar, não quando a contagem começa. Se as condições da automação escolhida não baterem na hora do disparo, nada roda.
-- **Cancelamento ao resolver ou desligar:** resolver a conversa para as contagens de tempo daquela conversa. Uma automação de tempo de conversa já agendada também é conferida na hora de disparar: se foi desligada ou excluída antes do disparo, não roda.
+- **Cancelamento ao resolver ou desligar:** resolver a conversa impede o disparo das contagens de tempo daquela conversa. Uma automação de tempo de conversa já agendada também é conferida na hora de disparar: se foi desligada ou excluída antes do disparo, não roda.
 - **Desligar em Tempo sem conversa ao criar contato:** desligar ou excluir impede novos agendamentos, mas não cancela os contatos que já estavam aguardando: passados os minutos, a conversa desses contatos ainda é aberta e, se a automação só foi desligada (não excluída), as ações dela rodam.
-- **Editar durante a contagem:** editar a automação não muda contagens de tempo de conversa já iniciadas; elas seguem com os minutos, as condições e as ações que valiam quando a contagem começou. A edição vale para as contagens seguintes.
+- **Editar durante a contagem:** editar a automação não muda contagens de tempo de conversa já iniciadas (nem os próximos ciclos da mesma sessão em **Tempo sem resposta do contato**, cuja configuração fica copiada na conversa no início ou reabertura da sessão); elas seguem com os minutos, as condições e as ações de quando a sessão começou. A edição vale para sessões iniciadas ou reabertas depois, sem aviso disso na tela.
 
 ## Sessões geradas por API ou integração
 
-- **Caixa de opção:** **Habilitar para sessões geradas por API ou Integração** só existe em **Tempo sem nenhuma resposta do membro na sessão nova** e **Tempo sem nova mensagem** (não tem efeito nos outros gatilhos). Sem essa caixa marcada, esses dois gatilhos ignoram sessões abertas pela API ou por uma integração.
+- **Caixa de opção:** **Habilitar para sessões geradas por API ou Integração** só existe em **Tempo sem nenhuma resposta do membro na sessão nova** e **Tempo sem nova mensagem** (não tem efeito nos outros gatilhos). Sem essa caixa marcada, esses dois gatilhos ignoram sessões abertas pela API ou por uma integração; **Tempo sem resposta do contato** sempre ignora essas sessões e não possui a caixa.
 - **O que conta como sessão de API ou integração:** sessão aberta sem um membro, por envio pela API ou por integrações que enviam mensagens pela Kinbox. Essa marca fica na sessão e continua valendo mesmo depois que o contato responde.
 - **Gatilhos de nova sessão:** sessões abertas sem membro (por API ou integração) não disparam **Nova conversa ou sessão** (só sessão aberta por mensagem do contato) nem **Nova conversa ou sessão iniciada pelo membro** (exige um membro). Os demais gatilhos de conversa (resolver, tag, atribuir, mover grupo etc.) disparam normalmente quando um membro faz a ação nessa sessão.
 
@@ -187,8 +195,8 @@ Não possui condições (condições ligadas são ignoradas).
 | Não rodou em conversas que já estavam abertas | Automação não é retroativa | Teste em uma sessão nova criada depois de salvar e ligar |
 | Não rodou mesmo com o evento acontecendo | Condições não bateram ("todas" × "qualquer"), condição com campo personalizado apagado, ou condições de gatilho de tempo não batiam na hora do disparo | Revise os dois blocos de **Condições**; teste com **Sem condições** |
 | Segunda automação com o mesmo gatilho de tempo nunca dispara | Só **uma** automação ligada vale por gatilho de tempo (a primeira elegível pela ordem do nome), mesmo com condições diferentes | Deixe apenas uma automação ligada por gatilho de tempo e reúna as ações nela |
-| Não rodou em conversa aberta pela API ou integração | **Habilitar para sessões geradas por API ou Integração** desmarcada (só existe em **Tempo sem nenhuma resposta do membro na sessão nova** e **Tempo sem nova mensagem**), ou gatilho de nova sessão (**Nova conversa ou sessão** / **… iniciada pelo membro**), que não dispara nessas sessões | Marque a caixa nesses dois gatilhos de tempo ou use um gatilho compatível |
-| Não disparou quando o contato sumiu depois da resposta do membro | Usou **Tempo sem nenhuma resposta do membro na sessão nova** ou **Tempo pendente** (ambos param quando um membro responde e não contam em sessões iniciadas pelo membro) | Troque o gatilho para **Tempo sem nova mensagem** |
+| Não rodou em conversa aberta pela API ou integração | **Habilitar para sessões geradas por API ou Integração** desmarcada (só existe em **Tempo sem nenhuma resposta do membro na sessão nova** e **Tempo sem nova mensagem**), ou gatilho que sempre ignora essas sessões (**Tempo sem resposta do contato**, **Nova conversa ou sessão** e **Nova conversa ou sessão iniciada pelo membro**) | Marque a caixa nos dois gatilhos de tempo que a possuem ou use um gatilho compatível |
+| Não disparou quando o contato sumiu depois da resposta do membro | Usou **Tempo sem nenhuma resposta do membro na sessão nova** ou **Tempo pendente** (ambos param quando um membro responde e não contam em sessões iniciadas pelo membro), ou o atendente respondeu pelo celular do canal | Troque o gatilho para **Tempo sem resposta do contato** (e responda pela tela da Kinbox; ou use **Tempo sem nova mensagem** se quiser contar também a partir de mensagens do contato) |
 | Não disparou ao resolver uma sessão reaberta | Usou **Ao resolver uma conversa** (não roda em sessões reabertas) | Use **Ao resolver uma conversa reaberta** |
 | **Tempo para expirar a Janela de 24h** não disparou | Canal não é WhatsApp oficial | Esse gatilho vale apenas para canais de WhatsApp oficial |
 | Gatilho de tempo não disparou porque a conversa foi resolvida | Resolver a conversa interrompe as contagens de tempo daquela conversa | Comportamento esperado; confira se outra automação resolveu a conversa antes |

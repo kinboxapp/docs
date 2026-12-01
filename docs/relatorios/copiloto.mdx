@@ -1,24 +1,30 @@
 ---
 title: Relatório do copiloto
-description: Como ler o relatório do Copiloto, com as abas Qualidade, Sentimento, Intenções, Lead score e Atendimento automático, e quais sessões entram em cada uma.
-keywords: [relatório do copiloto, copiloto, qualidade do atendimento, nota do atendimento, sentimento, clientes irritados, intenções, lead score, leads quentes, cliente preso no bot, reaberturas evitadas, avaliadores, ia]
+description: Como ler o relatório do Copiloto, com as abas Qualidade, Sentimento, Intenções, Tópicos, Lead score e Atendimento automático, e quais sessões entram em cada uma.
+keywords: [relatório do copiloto, copiloto, qualidade do atendimento, nota do atendimento, sentimento, clientes irritados, intenções, tópicos, tópico da conversa, assuntos das conversas, lead score, leads quentes, cliente preso no bot, reaberturas evitadas, avaliadores, ia]
 publico: humano
 tipo: guia
 fontes:
+  - KIN-7794
+  - kinboxapp/kinbox-api-v2#478
+  - kinboxapp/kinbox-web#848
   - web:src/pages/reports/ReportCopilot/index.tsx
   - web:src/pages/reports/ReportCopilot/QualityReport.tsx
+  - web:src/pages/reports/ReportCopilot/TopicsReport.tsx
   - web:src/pages/reports/ReportCopilot/shared.tsx
   - api:src/modules/reports/session-summary/session-summary.service.ts
+  - api:src/modules/signals/evaluator-options.service.ts
 codigo:
   - web:src/pages/reports/ReportCopilot/**
   - web:src/pages/reports/useReports.tsx
   - api:src/modules/reports/session-summary/**
-verificado_em: 2026-11-26
+  - api:src/modules/signals/evaluator-options.service.ts
+verificado_em: 2026-11-30
 ---
 
-O relatório do **Copiloto** reúne os resultados das análises de IA feitas nas sessões resolvidas do workspace em até cinco abas: **Qualidade**, **Sentimento**, **Intenções**, **Lead score** e **Atendimento automático**.
+O relatório do **Copiloto** reúne os resultados das análises de IA feitas nas sessões resolvidas do workspace em até seis abas: **Qualidade**, **Sentimento**, **Intenções**, **Tópicos**, **Lead score** e **Atendimento automático**.
 
-<Note>Para ver este relatório, seu papel precisa da permissão **Gerenciar relatórios** (o proprietário do workspace sempre vê), e o item **Copiloto** só aparece em **Relatórios** quando pelo menos um recurso correspondente está ligado. Se o seu papel tiver **Restringir relatórios ao membro**, você vê só as sessões em que é o responsável; se tiver **Restringir relatórios aos grupos do membro**, você vê só as sessões dos seus grupos.</Note>
+<Note>Para ver este relatório, seu papel precisa da permissão **Gerenciar relatórios** (o proprietário do workspace sempre vê), e o item **Copiloto** só aparece em **Relatórios** quando pelo menos um recurso correspondente está ligado (ou quando existe um avaliador do modelo **Tópico da conversa** ligado a um campo). Se o seu papel tiver **Restringir relatórios ao membro**, você vê só as sessões em que é o responsável; se tiver **Restringir relatórios aos grupos do membro**, você vê só as sessões dos seus grupos.</Note>
 
 ## Quando cada aba aparece
 
@@ -29,10 +35,11 @@ No menu lateral, vá em **Relatórios** → **Copiloto**. O relatório abre na p
 | **Qualidade** | Um avaliador ativo que grava em campo, criado a partir dos modelos **Nota do atendimento**, **Problema resolvido?** ou **Pontos a melhorar** (um avaliador criado só com critério próprio não ativa a aba). |
 | **Sentimento** | **Análise de sentimento** |
 | **Intenções** | **Classificação de intenção** |
+| **Tópicos** | Um avaliador criado a partir do modelo **Tópico da conversa** ligado a um campo (continua visível mesmo com o avaliador desligado; um avaliador criado em branco com a IA criando opções não ativa a aba). |
 | **Lead score** | **Lead score** |
 | **Atendimento automático** | **Cliente preso no bot** ou **Não reabrir por agradecimento** |
 
-Se nenhum desses recursos estiver ligado, a tela avisa que é preciso ligar um recurso do copiloto (em **Configurações** → **Automação** → **Copiloto**) para ver os relatórios. Desligar um recurso esconde a aba, mas não apaga os dados; ao ligar de novo, o histórico volta a aparecer.
+Se nenhum desses recursos estiver disponível, a tela avisa que é preciso ligar um recurso do copiloto (em **Configurações** → **Automação** → **Copiloto**) para ver os relatórios. Desligar um recurso esconde a aba correspondente — exceto **Tópicos**, que continua visível com os dados anteriores mesmo com o avaliador desligado —, mas não apaga os dados; ao ligar de novo, o histórico volta a aparecer.
 
 ## Quais sessões entram
 
@@ -83,6 +90,28 @@ Exibe o título **Intenções dos clientes**. O painel lista **Intenção**, **V
 
 A tabela agrupada mostra as 6 intenções mais frequentes e reúne o restante em **Outras**.
 
+## Tópicos
+
+Exibe o título **Tópicos das conversas**, com o assunto principal marcado em cada sessão resolvida pelo avaliador **Tópico da conversa**.
+
+| Cartão | O que mostra |
+| --- | --- |
+| **Sessões classificadas** | Total de sessões com tópico no período, com a quantidade de tópicos e quantos são novos no período. |
+| **Tópico mais comum** | Tópico com mais sessões no período (sem contar **Outros**) e sua porcentagem sobre as sessões classificadas. |
+| **Tópico que mais cresceu** | Tópico com maior crescimento em comparação ao período anterior. |
+| **Em "Outros"** | Porcentagem de sessões classificadas em **Outros**, com o total de sessões e quantos tópicos a IA ainda pode criar. |
+
+Abaixo dos cartões, aparecem:
+
+- **Ranking:** compara cada tópico com o período anterior (mostra 7 linhas iniciais, com **Ver todos** e **Ver menos**; **Outros** aparece sempre no fim). Clicar nos indicadores ou em uma linha do ranking abre **Ver sessões**, com a coluna **Tópico**.
+- **Por dia:** gráfico com os 5 tópicos principais, com alternância entre **Sessões** e **% do dia**.
+- **Tabela por tópico:** lista **Tópico**, **Sessões**, porcentagem, **Variação**, **TMA**, **TME**, **Sentimento** (**Positivo**, **Neutro**, **Negativo**) e **Nota de qualidade** (disponível quando o avaliador **Nota do atendimento** está ligado; sem ele, a tela avisa para ligá-lo). Tópicos criados pela IA no período exibem o selo **Novo**, e tópicos com crescimento forte contra o período anterior exibem o selo **Em alta**.
+- **Tabela agrupada:** agrupa **Por Dia**, **Por Membro**, **Por Grupo** ou **Por Canal**, exibindo até 6 tópicos em colunas próprias e o restante em **Outros tópicos**.
+
+Quando a IA está ligada e a lista atinge o limite de opções, aparece o aviso **A lista de tópicos está cheia** com o link **Revisar tópicos** (leva para **Configurações** → **Automação** → **Copiloto**) para juntar ou excluir tópicos parecidos ou aumentar o limite.
+
+Sem sessões classificadas no intervalo escolhido, a tela mostra **Nenhuma sessão com tópico neste período** e informa se o avaliador **Tópico da conversa** está desligado ou se as próximas conversas resolvidas já aparecerão ali.
+
 ## Lead score
 
 Exibe o título **Lead score**, classificando os contatos avaliados em **Frio**, **Morno**, **Quente** e **Excelente**.
@@ -109,4 +138,4 @@ Mostra quantos contatos ficaram presos nos bots e agentes de IA e quantas reaber
 
 Abaixo dos cartões, aparecem a lista por bot (**Bot**, **Clientes presos**, **Sessões com bot** e **Presos**) e a tabela por agrupamento. A tabela e a exportação não incluem **Reaberturas evitadas**.
 
-Consultar este relatório não consome saldo, mas as análises do copiloto saem do saldo da carteira. No [Relatório de saldo](/docs/relatorios/saldo), sentimento, intenção, lead score e cliente preso no bot aparecem na categoria **Análises**; os **Avaliadores do copiloto**, que alimentam a aba **Qualidade**, aparecem na categoria **Copiloto**. Para ativar ou ajustar esses recursos, veja [Configurações do copiloto](/docs/copiloto/configuracoes-de-copiloto).
+Consultar este relatório não consome saldo, mas as análises do copiloto saem do saldo da carteira. No [Relatório de saldo](/docs/relatorios/saldo), sentimento, intenção, lead score e cliente preso no bot aparecem na categoria **Análises**; os **Avaliadores do copiloto**, que alimentam as abas **Qualidade** e **Tópicos** (incluindo quando a IA cria opções novas), aparecem na categoria **Copiloto**. Para ativar ou ajustar esses recursos, veja [Configurações do copiloto](/docs/copiloto/configuracoes-de-copiloto).

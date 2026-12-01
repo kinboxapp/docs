@@ -5,11 +5,14 @@ keywords: [limite de canais, plano, whatsapp no plano, linhas de whatsapp, assin
 publico: llm
 tipo: referencia
 fontes:
+  - KIN-7901
+  - kinboxapp/kinbox-api-v0#161
   - web:src/pages/settings/channels/index.tsx
   - web:src/pages/settings/channels/AddChannel.tsx
   - web:src/pages/settings/roles/permissionSections.tsx
   - api-v0:server/controllers/NewPaymentController.js
   - api-v0:server/modules/accessRestriction/rules.js
+  - api-v0:server/controllers/CallController.js
 codigo:
   - web:src/pages/settings/channels/index.tsx
   - web:src/pages/settings/channels/AddChannel.tsx
@@ -17,9 +20,10 @@ codigo:
   - web:src/pages/settings/channels/whatsapp/ForwardZapModal.tsx
   - web:src/pages/settings/roles/permissionSections.tsx
   - api-v0:server/controllers/NewPaymentController.js
+  - api-v0:server/controllers/CallController.js
   - api-v0:server/routes/IntegrationsApiRoutes.js
   - api-v0:server/modules/accessRestriction/**
-verificado_em: 2026-11-26
+verificado_em: 2026-11-30
 ---
 
 Detalhes de referência da página humana [Canais: conectar e gerenciar](/docs/canais/visao-geral).
@@ -84,14 +88,17 @@ No layout novo, os textos aparecem com Inicial Maiúscula em cada palavra por CS
   - WhatsApp oficial (janela da Meta): reaproveita o canal do workspace com o mesmo identificador da Meta ou o mesmo número; só cria um canal novo se não achar nenhum.
 - Excluir um canal **Express** cuja criação não terminou (status cru `pending_review` ou `error`) pode falhar com um erro: nesse caso, falar com o suporte com o ID do canal.
 
-## Migrar conversas: o que não é migrado
+## Migrar conversas: como funciona e o que fica de fora
 
 - **Migrar conversas** (lista) / **Migrar** (painel do canal) move, uma a uma, as conversas do canal de origem para o canal escolhido em **Migrar para:** (só canais de WhatsApp ativos do workspace, oficiais ou por QR Code).
-- Se o contato **já tem conversa no canal de destino**, a conversa dele é pulada e fica no canal de origem. Por isso a migração pode não levar tudo: confira o histórico nos dois canais antes de excluir o canal de origem.
+- Se o contato **já existe no canal de destino**, as conversas e o histórico de mensagens do canal de origem são juntados no contato do destino (reconhecendo também o mesmo número brasileiro com e sem o 9º dígito). O contato de origem fica sem conversa vinculada para que novas mensagens no canal antigo não reabram a conversa migrada; a data da última mensagem do contato no destino não muda (a ordem na lista continua seguindo a última mensagem do canal de destino).
+- **Conversa aberta na origem:** quando o contato já existe no destino e ainda tem uma conversa aberta no canal de origem, ele é pulado **sem aviso na tela** e permanece no canal de origem. Encerre a conversa e rode **Migrar conversas** novamente para completar (rodar de novo é seguro e não duplica nem perde mensagens). Contatos que ainda não existem no destino são movidos inteiros mesmo com conversa aberta.
+- **Contato sem número de telefone:** contatos que o WhatsApp identifica apenas por um código interno mantêm essa identificação na migração, mas, em migração para um canal **Express**, podem aparecer como contato novo se escreverem de novo depois.
+- **Migrações antigas:** contatos já duplicados por migrações anteriores não são corrigidos automaticamente. Confira o histórico nos dois canais antes de excluir o canal de origem.
 - Enquanto migra, a linha do canal de origem mostra o ícone "Em transferência de conversas". Pode levar algumas horas.
 - Só um processo de migração por canal de origem por vez: um segundo pedido recebe "Já existe um processo de transferência de conversas para este canal em andamento".
 - As conversas migradas parecem ter sido sempre do canal de destino.
-- Destino **oficial**: a migração zera a data da última mensagem do contato, então a janela de 24 horas fica fechada até o contato escrever de novo (só template até lá). Conversas de grupo não continuam como grupo no destino oficial: o identificador do grupo vira um número que não existe.
+- Destino **oficial**: a migração zera a data da última mensagem do contato, então a janela de 24 horas fica fechada até o contato escrever de novo (só template até lá). Conversas de grupo não continuam como grupo no destino oficial: o identificador do grupo vira um número que não existe. Em destino por QR Code, grupos continuam como grupos.
 
 ## Permissões que afetam canais
 

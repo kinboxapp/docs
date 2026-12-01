@@ -1,19 +1,28 @@
 ---
 title: "Mensagens no QR Code: avisos exatos, tipos descartados e respostas a mensagens antigas"
 description: Lista detalhada do que o WhatsApp por QR Code (Express) envia, recebe, transforma em texto ou ignora, com os avisos exatos que aparecem na conversa.
-keywords: [aviso na conversa, mensagem não pode ser exibida, cobrança pix, enquete, produto do catálogo, status, newsletter, arquivo grande, 16 mb, 100 mb, 25 mb]
+keywords: [aviso na conversa, mensagem não pode ser exibida, cobrança pix, enquete, produto do catálogo, status, newsletter, arquivo grande, 16 mb, 100 mb, 25 mb, sincronizar histórico, histórico express]
 publico: llm
 tipo: referencia
 fontes:
+  - KIN-7568
+  - kinboxapp/kinbox-web#944
+  - kinboxapp/kinbox-api-v0#150
+  - api-v0:server/controllers/WppController.js
   - api-v0:server/modules
   - web:src/pages/settings/channels/whatsapp/EditWhatsApp.tsx
+  - web:src/pages/settings/channels/whatsapp/SyncZapHistoryModal.tsx
+  - web:src/pages/inbox/ChatHeader/index.tsx
   - motor-qr:apps/docs/resources/limitations.mdx
 codigo:
+  - api-v0:server/controllers/WppController.js
   - api-v0:server/modules/**
   - web:src/pages/settings/channels/whatsapp/EditWhatsApp.tsx
+  - web:src/pages/settings/channels/whatsapp/SyncZapHistoryModal.tsx
+  - web:src/pages/inbox/ChatHeader/index.tsx
   - motor-qr:apps/docs/resources/limitations.mdx
   - motor-qr:apps/engine/internal/wa/**
-verificado_em: 2026-11-26
+verificado_em: 2026-11-30
 ---
 
 Detalhes completos de referência da página humana [O que funciona e o que não funciona no WhatsApp por QR Code](/docs/canais/whatsapp/whatsapp-app/o-que-funciona). Escopo: conexão **Express**.
@@ -70,3 +79,11 @@ Os limites de 16 MB e 100 MB são do motor do WhatsApp por QR Code no envio. Nã
 - **Auto-leitura desligada**: a Kinbox não marca automaticamente as mensagens como lidas no celular.
 - **Mensagens enviadas pelo celular**: entram na conversa da Kinbox, exceto em conversas em que o WhatsApp informa apenas o identificador de privacidade do contato (sem número), que são descartadas.
 - **Notificações no celular**: na conexão **Express**, a Kinbox mantém o número online no WhatsApp para mostrar se o contato está online; por esse motivo, o celular costuma parar de receber notificações do WhatsApp.
+
+## Sincronizar histórico (Express)
+
+- **Onde fica:** **Sincronizar histórico** aparece na lista de canais (**Configurações** → **Chat** → **Canais**), no bloco **Ações** da tela do canal (ambos exigem **Gerenciar Canais** e status **Conectado**) e no menu de três pontos no cabeçalho da conversa (desativado com a restrição **Não pode sincronizar histórico**; não existe no WhatsApp oficial).
+- **O que entra:** apenas as mensagens recentes que o celular enviou ao conectar, até **50 mensagens por conversa** (opções 20, 40 ou 50, padrão 50 no canal inteiro). Entram texto, resposta de botão/lista, legenda de mídia, contato e localização; não entram reações, edições, mensagens apagadas/notificações, newsletters e mensagens aguardando.
+- **Mídia:** imagem, vídeo, áudio, documento e figurinha não são baixados e entram como um texto avisando que a mídia está indisponível.
+- **Canal inteiro × uma conversa:** no canal inteiro, conversas que já existem na Kinbox (inclusive com e sem o 9º dígito), contatos sem número, newsletters, status e grupos não liberados em **Permitir Grupos de WhatsApp** são pulados. Para completar uma conversa já existente, use **Sincronizar histórico** dentro da conversa (descarta mensagens já presentes e grava apenas as novas).
+- **Pré-requisitos de conexão:** aguarde alguns minutos depois de conectar antes de sincronizar; canais conectados antes desse recurso precisam ser reconectados. Conversas sem atividade recente podem vir vazias.

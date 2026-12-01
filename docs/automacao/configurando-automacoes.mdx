@@ -6,14 +6,19 @@ publico: humano
 tipo: guia
 fontes:
   - KIN-7905
+  - KIN-7747
   - kinboxapp/kinbox-web#921
   - kinboxapp/kinbox-api-v0#141
+  - kinboxapp/kinbox-web#934
+  - kinboxapp/kinbox-api-v0#152
   - web:src/pages/settings/automations/index.tsx
   - web:src/pages/settings/automations/EditAutomations.tsx
   - web:src/components-old/forms/ActionsInput/index.tsx
   - web:src/components-old/forms/ConditionsInput/index.tsx
   - web:src/components-old/common/SettingsPage/SettingsPageEdit.tsx
   - web:src/components-old/shared/table/tableActionsColumn.tsx
+  - api-v0:server/modules/chat/auxiliary/sendMessageToClient.js
+  - api-v0:server/services/V2CompatibilityService.js
 codigo:
   - web:src/pages/settings/automations/**
   - web:src/components-old/forms/ActionsInput/**
@@ -22,7 +27,9 @@ codigo:
   - api-v0:server/controllers/AutomationController.js
   - api-v0:server/controllers/AutomationEventsController.js
   - api-v0:server/modules/EventsEnum.js
-verificado_em: 2026-11-26
+  - api-v0:server/modules/chat/auxiliary/sendMessageToClient.js
+  - api-v0:server/services/V2CompatibilityService.js
+verificado_em: 2026-11-30
 ---
 
 Crie uma automação para que a Kinbox execute ações sozinha quando um evento acontece — como responder fora do horário, mover conversas para um grupo ou encerrar atendimentos parados.
@@ -59,11 +66,11 @@ Crie uma automação para que a Kinbox execute ações sozinha quando um evento 
   </Step>
 
   <Step title="Preencha o tempo, se o gatilho for de tempo">
-    Se você escolheu um gatilho de tempo, preencha **Minutos sem resposta** (ou **Minutos sem conversa criada**, no gatilho **Tempo sem conversa ao criar contato**). O campo é obrigatório, aceita no mínimo `1` minuto, vem com `3` nos gatilhos de conversa e mostra a ajuda "Pode haver atraso de até 3 minutos.". Se o campo de minutos não aparecer, confira se escolheu um gatilho de tempo.
+    Se você escolheu um gatilho de tempo, preencha **Minutos sem resposta** (ou **Minutos sem conversa criada**, no gatilho **Tempo sem conversa ao criar contato**). O campo é obrigatório, aceita no mínimo `1` minuto, vem com `3` nos gatilhos de conversa e mostra a ajuda "Pode haver atraso de até 3 minutos." (em **Tempo sem resposta do contato**, "Conta a partir da resposta do atendente e para quando o contato responde. Pode haver atraso de até 3 minutos."). Se o campo de minutos não aparecer, confira se escolheu um gatilho de tempo.
 
-    Nos gatilhos **Tempo sem nenhuma resposta do membro na sessão nova** e **Tempo sem nova mensagem**, também aparece a caixa **Habilitar para sessões geradas por API ou Integração**: marque se a automação também deve rodar em sessões abertas pela API ou por integrações. Se a caixa não aparecer, confira o gatilho escolhido.
+    Nos gatilhos **Tempo sem nenhuma resposta do membro na sessão nova** e **Tempo sem nova mensagem**, também aparece a caixa **Habilitar para sessões geradas por API ou Integração**: marque se a automação também deve rodar em sessões abertas pela API ou por integrações. Se a caixa não aparecer, confira o gatilho escolhido (**Tempo sem resposta do contato** sempre ignora essas sessões e não tem essa caixa).
 
-    Lembre que só **uma** automação ligada vale por gatilho de tempo, e que **Tempo para expirar a Janela de 24h** só vale para WhatsApp oficial.
+    Lembre que só **uma** automação ligada vale por gatilho de tempo (inclusive para **Tempo sem resposta do contato**), e que **Tempo para expirar a Janela de 24h** só vale para WhatsApp oficial.
 
     <Frame caption="Automação com gatilho de tempo, sem condições e duas ações">
       <img src="/images/ajuda/automacao/automacao-editar.webp" alt="Painel Editar automação de Encerrar conversas paradas com gatilho Tempo sem nova mensagem, caixa Habilitar para sessões geradas por API ou Integração, Minutos sem resposta em 1440, Sem condições e ações Enviar mensagem e Resolver conversa" />

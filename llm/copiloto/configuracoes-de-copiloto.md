@@ -1,23 +1,30 @@
 ---
 title: "Copiloto: cada recurso, onde atua, saldo mínimo e tempo para a mudança valer"
 description: Regras do copiloto da Kinbox para responder dúvidas, com o que cada função faz e quando roda, os limites, o saldo mínimo, as descrições no extrato, as restrições de papel e as mensagens de erro.
-keywords: [copiloto não aparece, seus créditos acabaram, saldo insuficiente, escreva um texto para usar essa ação do assistente, sugestões não aparecem, botão sugestões, 60 segundos, onde o copiloto atua, aguardando, sem saldo, analisando, avaliando, já é cliente, revise antes de enviar, ficou algo em aberto, uso do copilot, não mostrar sugestões de respostas, esconder sentimento, esconder lead score]
+keywords: [copiloto não aparece, seus créditos acabaram, saldo insuficiente, escreva um texto para usar essa ação do assistente, sugestões não aparecem, botão sugestões, 60 segundos, onde o copiloto atua, aguardando, sem saldo, analisando, avaliando, já é cliente, revise antes de enviar, ficou algo em aberto, uso do copilot, não mostrar sugestões de respostas, esconder sentimento, esconder lead score, tópico da conversa, aba tópicos, deixar a ia criar opções novas, lista congelada, em alta, outros]
 publico: llm
 tipo: referencia
 fontes:
   - KIN-7799
+  - KIN-7794
   - kinboxapp/kinbox-web#873
+  - kinboxapp/kinbox-api-v2#478
+  - kinboxapp/kinbox-web#848
   - web:src/pages/settings/copilot/index.tsx
   - web:src/pages/settings/copilot/CopilotChatDrop.tsx
+  - web:src/pages/settings/copilot/evaluators/EvaluatorOptionsManager.tsx
+  - web:src/pages/reports/ReportCopilot/TopicsReport.tsx
   - web:src/pages/inbox/Chat/CopilotAutoSuggest.tsx
   - web:src/pages/inbox/Chat/useCopilotAutoSuggestion.ts
   - web:src/lib/copilotChecks.tsx
   - web:src/components-old/chat/side/SessionInfoPlugin/SignalFields.tsx
   - api:src/modules/copilot/copilot.service.ts
   - api:src/modules/signals/signals.service.ts
+  - api:src/modules/signals/evaluator-options.service.ts
   - api:src/modules/wallet/micro-debit.service.ts
 codigo:
   - web:src/pages/settings/copilot/**
+  - web:src/pages/reports/ReportCopilot/**
   - web:src/pages/inbox/Chat/CopilotAutoSuggest.tsx
   - web:src/pages/inbox/Chat/CopilotSuggestions.tsx
   - web:src/pages/inbox/Chat/useCopilotAutoSuggestion.ts
@@ -36,7 +43,7 @@ codigo:
   - api:src/modules/wallet/micro-debit.service.ts
   - api-v0:server/services/**
   - api-v0:server/modules/chat/**
-verificado_em: 2026-11-26
+verificado_em: 2026-11-30
 ---
 
 Detalhes de referência das páginas [Configurações do copiloto](/docs/copiloto/configuracoes-de-copiloto) e [Usar o copiloto na conversa](/docs/copiloto/usar-o-copiloto-de-ia).
@@ -67,7 +74,7 @@ Detalhes de referência das páginas [Configurações do copiloto](/docs/copilot
 | Frases rápidas sugeridas (opção **Sugerir frases rápidas**) | Topo da janela **Frases rápidas** | **Sugestões automáticas** e **Sugerir frases rápidas** ligadas, frases cadastradas, conversa no escopo, saldo acima de R$ 0,20 | `"Uso do copilot"` |
 | **Comandos de chat** | Ícone de estrelas (**Copiloto**) no editor de conversas e de campanhas por WhatsApp por QR Code ou SMS | Função adicionada; nas conversas, a conversa precisa estar no escopo | `"Uso do copilot"` |
 | **Análise de sentimento** | Cartão **Sessão** e lista de conversas abertas (só Irritado/Impaciente) | Mensagem do contato, conversa aberta, no escopo | `"Análise de sentimento"` |
-| **Avaliadores** | Campo personalizado da sessão/contato e tags da conversa | Até 10 avaliadores; campo ativo; campo de contato exige contato | `"Avaliadores do copiloto"` |
+| **Avaliadores** | Campo personalizado da sessão/contato e tags da conversa | Até 10 avaliadores; campo ativo; campo de contato exige contato; em seleção única pode ligar **Deixar a IA criar opções novas** | `"Avaliadores do copiloto"` (inclui cada chamada da IA que cria ou reaproveita opção) |
 | **Revisor de mensagens** | Janela **Revise antes de enviar** | Resposta de texto com 12+ caracteres (não nota interna), no escopo, ao menos 1 categoria/regra ativa | `"Revisor de mensagens"` |
 | **Aviso ao resolver** | Janela **Ficou algo em aberto?** | Botão **Resolver** na conversa aberta (não roda em lote nem ao reabrir), no escopo | `"Aviso de pendência ao resolver"` |
 | **Sugestão de retorno** | Faixa **Ficou um retorno combinado** acima do editor | Sem bot/agente atendendo, sem agendamento pendente, 1 vez por sessão, permissão **Agendar mensagem** | `"Sugestão de retorno"` (detecção) e `"Rascunho de retorno"` (rascunho) |
@@ -118,15 +125,15 @@ Detalhes de configuração em [Analisar conversas com IA: sentimento, avaliadore
 
 - **Ritmo de leitura:** dispara **20 segundos** depois da última mensagem do contato (várias mensagens seguidas geram uma única leitura). Mensagens de membros não disparam análises (apenas a detecção da **Sugestão de retorno**).
 - **Leitura única:** todas as análises ligadas (incluindo avaliadores de início e a cada mensagem) são avaliadas na mesma leitura da conversa.
-- **Conteúdo lido:** até as **20 mensagens mais recentes** da sessão, com até **1.000 caracteres** cada (texto do contato, membro e bot; áudio entra pela transcrição; notas internas, mensagens de sistema, mensagens apagadas, imagens e arquivos ficam de fora). Sem mensagem de texto do contato nesse trecho, não analisa.
-- **Sessão resolvida:** não é lida, exceto por avaliadores com gatilho **Ao resolver** (rodam **5 segundos** após resolver, lendo as últimas 20 mensagens da sessão).
+- **Conteúdo lido:** nas análises durante a conversa, até as **20 mensagens mais recentes** da sessão, com até **1.000 caracteres** cada (texto do contato, membro e bot; áudio entra pela transcrição; notas internas, mensagens de sistema, mensagens apagadas, imagens e arquivos ficam de fora). Sem mensagem de texto do contato nesse trecho, não analisa.
+- **Sessão resolvida:** não é lida, exceto por avaliadores com gatilho **Ao resolver** (rodam **5 segundos** após resolver, lendo as **15 primeiras** e as **35 últimas** mensagens da sessão, sem repetir mensagens — conversas longas ficam sem o meio).
 - **Cobrança e falhas:** cobra a leitura mesmo quando o resultado vem indefinido ou sem certeza suficiente para gravar. Os usos são somados e lançados agrupados por descrição no extrato. Em caso de falha, tenta até **3 vezes** com espera crescente; se falhar todas, nada é gravado.
 - **Regras específicas por análise:**
   - **Análise de sentimento:** 5 níveis (**Irritado**, **Impaciente**, **Neutro**, **Satisfeito**, **Encantado**) mais **Indefinido**; vale por sessão; tendência (**Melhorando** / **Piorando**) compara com a média das até 3 leituras anteriores; roda também durante o bot; lista de conversas mostra só **Irritado** e **Impaciente** em conversas abertas.
   - **Classificação de intenção:** até **10 intenções** mais **Outro** (fixo); nome até **60 caracteres**, descrição até **300 caracteres**; validações `"Dê um nome para a intenção"` e `"Já existe uma intenção com esse nome"`. Roda também durante o bot e trava na primeira intenção identificada com certeza (uma vez por sessão). Após **5 leituras** sem certeza, para de consultar e a linha pode continuar em **Analisando** até o fim da sessão. Quando há tag vinculada, tenta aplicá-la até 5 vezes (disparando automações de tag); se falhar, mostra `"Não foi possível aplicar a tag {{tag}}."`. **Outro** não aplica tag.
   - **Lead score:** nota de `0` a `100` em 4 faixas (`0–16` **Frio**, `17–49` **Morno**, `50–83` **Quente**, `84–100` **Excelente**), com tendência **Esquentando** / **Esfriando**. **Seu cliente ideal** até **1.500 caracteres**; critérios personalizados por faixa até **400 caracteres** cada. Salvo no **contato** (uma nova sessão já exibe a última nota). Contatos com negociação ganha em qualquer funil não são avaliados (**Já é cliente**), nem conversas sem contato. Roda também durante o bot; lista de conversas mostra só **Quente** e **Excelente** em conversas abertas.
   - **Cliente preso no bot:** roda apenas enquanto um bot ou agente de IA atende e depois que o contato responde ao bot (a mensagem que iniciou o bot não conta). Detecta uma vez por sessão. **Só sinalizar** (padrão) marca com 🆘; **Passar para humano** interrompe o bot, registra `"Bot interrompido pelo Copiloto: o cliente parecia preso no atendimento automático."` e transfere para **Mover para o grupo** (se preenchido, disparando automações de grupo). Se um humano já tiver assumido ou a conversa estiver resolvida, nenhuma ação é executada. O 🆘 some da lista e do cartão quando um membro responde (a detecção continua no relatório).
-  - **Avaliadores:** até **10 avaliadores** (`"Limite de 10 avaliadores. Remova um avaliador para criar outro."`). **Nome** até **60 caracteres**; **O que avaliar** até **1.000 caracteres**; **Nome do campo** novo até **60 caracteres**. Gatilhos: **No início da conversa** (repete até decidir ou atingir 5 leituras, uma vez por sessão), **A cada mensagem** (atualiza a cada mensagem do contato, inclusive durante o bot) e **Ao resolver** (5 s após resolver, lê últimas 20 mensagens). Saída em **Campo personalizado** (número/decimal, seleção única, seleção múltipla ou sim/não, em **Sessão** ou **Contato**) ou **Tags** (dispara automações de tag). Campo novo só é criado ao clicar em **Salvar mudanças** (`"Não foi possível criar o campo personalizado. Tente de novo."`). Se o campo for apagado depois, o avaliador mostra `"Campo removido"` e deixa de rodar. Campo de **Contato** só grava se a conversa tiver contato. **Nota** grava valor inteiro na faixa escolhida (padrão `0` a `10`); **Seleção única** e **Sim/não** só gravam quando há boa certeza; **Seleção múltipla** e **Tags** marcam cada item com boa certeza. **Pular contatos com negociação ganha** ignora contatos com negociação ganha em qualquer funil. Validações do editor: `"Dê um nome para o avaliador"`, `"Escreva o que o copiloto deve avaliar"`, `"Dê um nome para o campo"`, `"Adicione as opções"`, `"Escolha o campo"`, `"Escolha a tag"`, `"Escreva a condição"`.
+  - **Avaliadores:** até **10 avaliadores** (`"Limite de 10 avaliadores. Remova um avaliador para criar outro."`). **Nome** até **60 caracteres**; **O que avaliar** até **1.000 caracteres**; **Nome do campo** novo até **60 caracteres**. Gatilhos: **No início da conversa** (repete até decidir ou atingir 5 leituras, uma vez por sessão), **A cada mensagem** (atualiza a cada mensagem do contato, inclusive durante o bot) e **Ao resolver** (5 s após resolver, lê as 15 primeiras e as 35 últimas mensagens da sessão, sem repetir). Saída em **Campo personalizado** (número/decimal, seleção única, seleção múltipla ou sim/não, em **Sessão** ou **Contato**) ou **Tags** (dispara automações de tag). Campo novo só é criado ao clicar em **Salvar mudanças** (`"Não foi possível criar o campo personalizado. Tente de novo."`). Se o campo for apagado depois, o avaliador mostra `"Campo removido"` e deixa de rodar. Campo de **Contato** só grava se a conversa tiver contato. **Nota** grava valor inteiro na faixa escolhida (padrão `0` a `10`); **Seleção única** comum e **Sim/não** só gravam quando há boa certeza (listas de **Seleção única** com **Deixar a IA criar opções novas** ligada ou congelada seguem as regras abaixo); **Seleção múltipla** e **Tags** marcam cada item com boa certeza. **Pular contatos com negociação ganha** ignora contatos com negociação ganha em qualquer funil. Validações do editor: `"Dê um nome para o avaliador"`, `"Escreva o que o copiloto deve avaliar"`, `"Dê um nome para o campo"`, `"Adicione as opções"`, `"Escolha o campo"`, `"Escolha a tag"`, `"Escreva a condição"`.
 
 ### Modelos prontos de avaliador
 
@@ -139,11 +146,27 @@ Detalhes de configuração em [Analisar conversas com IA: sentimento, avaliadore
 | Vendas | **Objeções do cliente** | A cada mensagem | Campo "Objeções" (Sessão, Seleção múltipla) |
 | Vendas | **Pediu desconto?** | A cada mensagem | Campo "Pediu desconto" (Sessão, Sim/não) |
 | Vendas | **Oportunidade futura** | Ao resolver | Campo "Oportunidade futura" (Contato, Sim/não) |
+| Suporte | **Tópico da conversa** | Ao resolver | Campo "Tópico" (Sessão, Seleção única; lista começa vazia e a IA cria opções até o limite 15) |
 | Suporte | **Urgência** | No início da conversa | Campo "Urgência" (Sessão, Seleção única) |
 | Relacionamento | **Risco de cancelamento** | A cada mensagem | Campo "Risco de cancelamento" (Contato, Nota 0–10) |
 | Relacionamento | **Não quer receber mensagens** | A cada mensagem | Campo "Não contatar" (Contato, Sim/não) |
 
 Se o workspace já tem um campo com o mesmo nome e tipo, o modelo usa esse campo. Depois de **Salvar avaliador**, é preciso clicar em **Adicionar** (ou **Concluir**) na janela da função e em **Salvar mudanças** na página.
+
+### Lista que a IA completa (**Deixar a IA criar opções novas**)
+
+- **Onde vale:** apenas em avaliadores que gravam em campo personalizado de **Seleção única** (não vale para **Classificação de intenção**, **Seleção múltipla** nem **Tags**). Em campo novo de seleção única com a chave ligada, o campo **Opções** é opcional.
+- **Limite de opções:** padrão **15**, mínimo **1**, máximo **20** (valor inválido ou menor que 1 volta para 15; acima de 20 vira 20). O limite escolhido é mantido ao desligar e religar a chave. A opção fixa **Outros** não conta no limite.
+- **Quando a IA cria ou escolhe opção:** a IA só entra se a leitura inicial do copiloto responder "nenhuma", tiver confiança abaixo de **0,8** ou a lista estiver vazia. Com espaço na lista, a IA recebe o começo e o fim da conversa e a lista atual, devolvendo uma opção existente ou criando uma nova com nome (até **60 caracteres**, sem aspas nem ponto final, primeira letra maiúscula) e descrição (até **200 caracteres**). A opção criada vale a partir da próxima conversa. Se o tamanho total da lista ultrapassar **4.096 caracteres**, a sessão vai para **Outros**.
+- **Deduplicação e opções removidas:** nomes iguais ignorando acentos, maiúsculas e pontuação não são criados de novo. Uma opção excluída ou juntada não volta com o mesmo nome; evitar sinônimos com nomes diferentes depende do modelo e pode falhar em casos raros.
+- **Limite diário e falhas:** limite de **200 chamadas por dia por workspace** para a IA escolher/criar opções; ao ultrapassar, o avaliador age como lista cheia. A criação acontece uma por vez por avaliador, com espera de até **20 segundos**; se não conseguir a trava, ou se a IA demorar mais de **20 segundos** ou falhar, grava a escolha inicial do copiloto quando houver, senão a sessão fica **sem tópico**.
+- **Lista cheia ou congelada:** desligar **Deixar a IA criar opções novas** numa lista que já foi gerenciada pela IA (ou no modelo **Tópico da conversa**) congela a lista (**Lista congelada.**). Reduzir o limite para um número menor ou igual ao de opções existentes equivale a lista cheia (as opções existentes continuam, mas a IA não cria mais). Em lista cheia, congelada ou com limite diário atingido, o avaliador grava a escolha do copiloto se a confiança for de pelo menos **0,7**; caso contrário, grava **Outros**.
+- **Gerenciador de opções** (em avaliador já salvo, no mesmo campo de seleção única):
+  - Filtros **Todas**, **Criadas pela IA** (com data `DD/MM`) e **Novas** (opções criadas pela IA há menos de **7 dias**).
+  - Contagem de sessões por opção mostra **sessões resolvidas nos últimos 90 dias**, mas **Renomear**, **Juntar com outra…** e **Excluir** atualizam **todas** as sessões antigas do campo da **Sessão** (sem limite de 90 dias), invalidam o cache do relatório e valem na hora, sem clicar em **Salvar mudanças**. **Excluir** move as sessões da opção para **Outros**.
+  - Com a lista congelada (IA desligada), adicionar uma opção manualmente pelo gerenciador não é barrado pelo limite.
+  - Mensagens de erro nas ações do gerenciador: `"O nome não pode ficar vazio"`, `"Essa opção já existe"` (nome repetido ou `"Outros"`), `"A lista está cheia. Aumente o limite ou junte opções."` (com IA ligada e lista cheia), `"A lista de opções ficou grande demais"`, `"A opção \"Outros\" não pode ser renomeada"`, `"Já existe uma opção com esse nome. Use \"Juntar\"."`, `"Escolha outra opção para juntar"`, `"A opção \"Outros\" não pode ser juntada"`, `"Opção de destino não encontrada"`, `"A lista está sendo atualizada. Tente de novo em alguns segundos."` (duas edições simultâneas), `"Avaliador não encontrado"`, `"O avaliador precisa salvar num campo de uma opção"`.
+  - Toasts de sucesso: `"Opção renomeada. N sessões atualizadas."`, `"Opções juntadas. N sessões movidas."` e `"Opção excluída. N sessões foram para \"Outros\"."`.
 
 ## Estados do cartão Sessão
 
@@ -160,7 +183,19 @@ As linhas do copiloto aparecem no topo do cartão **Sessão** na ordem **Atendim
 
 ## Relatório
 
-- **Relatórios** → **Copiloto**: exige a permissão **Gerenciar relatórios** e ao menos uma aba disponível (sem nenhuma função ligada, mostra `"Ligue um recurso do copiloto em Configurações → Copiloto para ver os relatórios."`). Abas disponíveis: **Qualidade** (quando um dos modelos **Nota do atendimento**, **Problema resolvido?** ou **Pontos a melhorar** está ligado salvando em campo), **Sentimento**, **Intenções**, **Lead score** e **Atendimento automático** (com **Cliente preso no bot** ou **Não reabrir por agradecimento**). Desligar a função oculta a aba correspondente.
+- **Relatórios** → **Copiloto**: exige a permissão **Gerenciar relatórios** e ao menos uma aba disponível (sem nenhuma função disponível, mostra `"Ligue um recurso do copiloto em Configurações → Copiloto para ver os relatórios."`). Abas disponíveis: **Qualidade** (quando um dos modelos **Nota do atendimento**, **Problema resolvido?** ou **Pontos a melhorar** está ligado salvando em campo), **Sentimento**, **Intenções**, **Tópicos** (quando existe um avaliador criado a partir do modelo **Tópico da conversa** ligado a um campo; continua visível mesmo com o avaliador desligado; um avaliador criado em branco com a IA criando opções não ativa a aba), **Lead score** e **Atendimento automático** (com **Cliente preso no bot** ou **Não reabrir por agradecimento**). Desligar a função oculta a aba correspondente, exceto **Tópicos**.
+- **Regras da aba Tópicos (**Tópicos das conversas**):**
+  - Um tópico por sessão (campo de seleção única da sessão), marcado ao resolver a conversa.
+  - **Variação:** `(sessões − período anterior) ÷ período anterior`, arredondada; sem período anterior fica sem variação; seta `→` quando `|variação| < 3%`.
+  - **Selo Novo:** tópico criado pela IA em ou depois do início do período escolhido (não conta **Outros** nem tópicos adicionados manualmente).
+  - **Selo Em alta:** tópico que não é **Novo** nem **Outros**, com **10 ou mais sessões** no período anterior, pelo menos **15 sessões a mais** e pelo menos **25% de crescimento**.
+  - **Tópico que mais cresceu:** maior variação positiva entre tópicos que não são **Novo**, com **10 ou mais sessões** no período anterior (não exige os critérios de +15 sessões e +25% do selo **Em alta**).
+  - **Em "Outros":** porcentagem de **Outros** sobre as sessões classificadas; destaque negativo a partir de **10%**. **Tópico mais comum** não considera **Outros**.
+  - **Nota de qualidade:** só aparece com o avaliador **Nota do atendimento** ligado em campo de número da sessão; sem ele, exibe `"Ligue o avaliador \"Nota do atendimento\" para ver a nota de qualidade por tópico."`.
+  - **Aviso de lista cheia (**A lista de tópicos está cheia (N de M)**):** só aparece com a IA ligada e opções usadas ≥ limite; não aparece com a lista congelada.
+  - **Ver sessões:** abre a lista de sessões (com coluna **Tópico**) ao clicar em **Sessões classificadas**, **Tópico mais comum**, **Tópico que mais cresceu**, **Em "Outros"** ou numa linha do **Ranking**.
+  - **Tabela agrupada (**Por Dia**, **Por Membro**, **Por Grupo**, **Por Canal**):** mostra até **6 tópicos** em colunas próprias e reúne o restante em **Outros tópicos**.
+  - **Sem dados:** mostra **Nenhuma sessão com tópico neste período** e indica se o avaliador **Tópico da conversa** está desligado.
 
 ## Avisos ao membro e Não reabrir por agradecimento
 

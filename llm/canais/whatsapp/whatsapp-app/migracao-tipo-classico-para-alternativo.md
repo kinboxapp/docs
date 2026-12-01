@@ -5,33 +5,52 @@ keywords: [clássica, multidevice, sincronizar histórico, atualizar canal, atua
 publico: llm
 tipo: referencia
 fontes:
+  - KIN-7568
+  - kinboxapp/kinbox-web#944
+  - kinboxapp/kinbox-api-v0#150
   - web:src/pages/settings/channels/whatsapp/RecreateWhatsAppConfirm.tsx
   - web:src/pages/settings/channels/whatsapp/EditWhatsApp.tsx
-  - api-v0:server/controllers/IntegrationsController.js
-  - api-v0:server/controllers
   - web:src/pages/settings/channels/whatsapp/SyncZapHistoryModal.tsx
   - web:src/pages/settings/channels/whatsapp/ChannelVersionUpdate.tsx
+  - web:src/pages/inbox/ChatHeader/index.tsx
+  - api-v0:server/controllers/IntegrationsController.js
+  - api-v0:server/controllers/WppController.js
+  - api-v0:server/controllers
 codigo:
   - web:src/pages/settings/channels/whatsapp/RecreateWhatsAppConfirm.tsx
   - web:src/pages/settings/channels/whatsapp/EditWhatsApp.tsx
   - web:src/pages/settings/channels/whatsapp/AddWhatsApp.tsx
   - web:src/pages/settings/channels/whatsapp/ChannelVersionUpdate.tsx
-  - api-v0:server/controllers/IntegrationsController.js
-  - api-v0:server/controllers/**
   - web:src/pages/settings/channels/whatsapp/SyncZapHistoryModal.tsx
-verificado_em: 2026-11-26
+  - web:src/pages/inbox/ChatHeader/index.tsx
+  - api-v0:server/controllers/IntegrationsController.js
+  - api-v0:server/controllers/WppController.js
+  - api-v0:server/controllers/**
+verificado_em: 2026-11-30
 ---
 
-Detalhes de referência sobre a conexão **Clássica**, complementares à página humana [Migrar da conexão Clássica para a Express](/docs/canais/whatsapp/whatsapp-app/migracao-tipo-classico-para-alternativo).
+Detalhes de referência sobre a conexão **Clássica** e sobre **Sincronizar histórico** nas conexões **Express** e **Clássica**, complementares à página humana [Migrar da conexão Clássica para a Express](/docs/canais/whatsapp/whatsapp-app/migracao-tipo-classico-para-alternativo).
 
-## Sincronizar histórico (somente Clássica)
+## Sincronizar histórico (Express e Clássica)
 
-- Disponível apenas em canais **Clássica** com status **Conectado** (não existe na conexão **Express**, onde a opção não aparece e a sincronização é recusada).
-- Texto da janela: `"Sincroniza seu histórico de conversas do Whatsapp com o Kinbox. Esse processo pode levar vários minutos."`
-- Campos:
+- **Onde fica:** disponível no WhatsApp por QR Code (**Express** e **Clássica**; não existe no WhatsApp oficial) em três lugares, sempre com o rótulo **Sincronizar histórico**:
+  - menu de três pontos do canal na lista (**Configurações** → **Chat** → **Canais**);
+  - bloco **Ações** na tela do canal;
+  - menu de três pontos no cabeçalho da conversa na **Caixa de entrada**.
+- **Permissões e status:** no canal inteiro, exige a permissão **Gerenciar Canais** (continua liberado com a restrição **Somente pode dar manutenção simples em canais**) e o canal com status **Conectado**. Dentro da conversa, o item fica desativado para quem tem a restrição **Não pode sincronizar histórico** e, na **Express**, não exige canal conectado.
+- **Janela do canal inteiro:**
+  - Texto: `"Sincroniza seu histórico de conversas do Whatsapp com o Kinbox. Esse processo pode levar vários minutos."`
   - **Quantidade de conversas** ("Mais recentes"): `10`, `200`, `500` (padrão), `1000`, `2000`, `5000` ou `10000`.
-  - **Quantidade de mensagens por conversa**: `20` (padrão) ou `40`.
-- Ao clicar em **Sincronizar**, aparece o aviso `"Sincronizando conversas... 0%"`. O processo pode não trazer todo o histórico.
+  - **Quantidade de mensagens por conversa:** `20` (padrão na **Clássica**), `40` e, apenas na **Express**, `50` (padrão na **Express**).
+  - Ao clicar em **Sincronizar**, exibe `"Sincronizando conversas... 0%"` e fecha a janela.
+- **Na Express (regras e limites):**
+  - Importa apenas as mensagens recentes que o celular enviou ao conectar (até **50 por conversa**); não busca mensagens mais antigas e conversas sem atividade recente podem vir vazias.
+  - Aguarde alguns minutos depois de conectar antes de sincronizar. Canais conectados antes desse recurso precisam ser reconectados para ter histórico disponível.
+  - Mídia (imagem, vídeo, áudio, documento e figurinha) não é baixada: aparece como um texto avisando que a mídia está indisponível. Entram texto, resposta de botão/lista, legenda de mídia, contato e localização; não entram reações, edições, mensagens apagadas/notificações, newsletters e mensagens aguardando.
+  - No canal inteiro, pula conversas que já existem na Kinbox (inclusive reconhecendo o mesmo número com e sem o 9º dígito), contatos sem número de telefone, canais/newsletters, status e grupos não liberados em **Permitir Grupos de WhatsApp**. Rodar o canal inteiro novamente é seguro (conversas existentes são puladas), e falha em uma conversa não interrompe as demais.
+  - Dentro da conversa, a confirmação mostra `"O histórico da sua conversa será sincronizado com o Kinbox. Deseja continuar?"` seguida de `"Serão importadas só as mensagens que o celular enviou ao conectar (até 50, sem mídia)."`, e ao confirmar mostra `"Sincronizando mensagens... 0%"`. Busca pelo número (tentando também a variação com ou sem 9º dígito), descarta mensagens já existentes na conversa (comparando pela própria conversa) e grava apenas as novas no atendimento atual, preservando horário original e remetente.
+  - Avisos de erro possíveis na **Express**: `"Conecte o canal para sincronizar o histórico"`, `"Nenhuma conversa para sincronizar"`, `"Não há histórico do pareamento para esta conversa"` (quando o celular não enviou histórico para aquela conversa ao conectar), `"Não há mensagens novas para sincronizar"`, `"Canal não encontrado"`.
+- **Na Clássica:** aceita `20` (padrão) ou `40` mensagens por conversa, exige canal **Conectado** e pode não trazer todo o histórico.
 
 ## Atualizar canal (somente Clássica)
 

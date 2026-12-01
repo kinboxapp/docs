@@ -5,9 +5,14 @@ keywords: [automação atrasada, automação demora, atraso automação, tempo s
 publico: llm
 tipo: faq
 fontes:
+  - KIN-7747
+  - kinboxapp/kinbox-web#934
+  - kinboxapp/kinbox-api-v0#152
   - web:src/pages/settings/automations/EditAutomations.tsx
   - api-v0:server/controllers/AutomationEventsController.js
   - api-v0:server/modules/scheduler/schedulerManager.js
+  - api-v0:server/modules/chat/auxiliary/sendMessageToClient.js
+  - api-v0:server/services/V2CompatibilityService.js
 codigo:
   - web:src/pages/settings/automations/**
   - web:src/components-old/forms/ActionsInput/**
@@ -16,7 +21,9 @@ codigo:
   - api-v0:server/controllers/AutomationController.js
   - api-v0:server/controllers/AutomationEventsController.js
   - api-v0:server/modules/EventsEnum.js
-verificado_em: 2026-11-26
+  - api-v0:server/modules/chat/auxiliary/sendMessageToClient.js
+  - api-v0:server/services/V2CompatibilityService.js
+verificado_em: 2026-11-30
 ---
 
 ## Pergunta
@@ -39,10 +46,11 @@ Outros comportamentos que podem parecer atraso na contagem:
 
 - **Tempo sem nova mensagem:** recomeça a contagem a cada nova mensagem enviada pelo contato ou por um membro (e dispara apenas uma vez por sessão).
 - **Tempo sem nenhuma resposta do membro na sessão nova** e **Tempo pendente:** param a contagem assim que um membro responde (e não contam em sessões iniciadas pelo membro).
+- **Tempo sem resposta do contato:** só começa a contar depois que um membro envia uma mensagem comum pela tela (ou quando a conversa começa não pendente), cancela quando o contato responde e recomeça a cada nova mensagem comum do membro (nota interna, bot e automação não recomeçam; resposta do atendente pelo celular do canal não inicia a contagem).
 - **Tempo para expirar a Janela de 24h** (apenas WhatsApp oficial): conta a partir da última mensagem do contato e recomeça quando ele envia outra mensagem.
-- **Condições e resolução:** nos gatilhos de tempo, as condições são conferidas na hora de disparar (não quando a contagem começa), e resolver a conversa para as contagens de tempo daquela conversa.
+- **Condições e resolução:** nos gatilhos de tempo, as condições são conferidas na hora de disparar (não quando a contagem começa), e resolver a conversa impede o disparo das contagens de tempo daquela conversa.
 
-Se a automação nunca disparou em vez de apenas atrasar, confira se há outra automação ligada usando o mesmo gatilho de tempo: só **uma** automação ligada vale por gatilho de tempo (a primeira elegível pela ordem do nome; em sessões abertas pela API ou por integração, nos gatilhos **Tempo sem nenhuma resposta do membro na sessão nova** e **Tempo sem nova mensagem**, a primeira com a caixa **Habilitar para sessões geradas por API ou Integração** marcada). Nos gatilhos **Tempo sem nenhuma resposta do membro na sessão nova** e **Tempo sem nova mensagem**, confira também se a sessão foi aberta pela API ou por integração e se a caixa **Habilitar para sessões geradas por API ou Integração** está marcada (ela só existe nesses dois gatilhos). Ver e editar automações em **Configurações** → **Automação** → **Automações** exige a permissão **Automações** ou ser o proprietário.
+Se a automação nunca disparou em vez de apenas atrasar, confira se há outra automação ligada usando o mesmo gatilho de tempo: só **uma** automação ligada vale por gatilho de tempo (a primeira elegível pela ordem do nome; em sessões abertas pela API ou por integração, nos gatilhos **Tempo sem nenhuma resposta do membro na sessão nova** e **Tempo sem nova mensagem**, a primeira com a caixa **Habilitar para sessões geradas por API ou Integração** marcada; já **Tempo sem resposta do contato** sempre ignora sessões de API ou integração e não tem essa caixa). Nos gatilhos **Tempo sem nenhuma resposta do membro na sessão nova** e **Tempo sem nova mensagem**, confira também se a sessão foi aberta pela API ou por integração e se a caixa **Habilitar para sessões geradas por API ou Integração** está marcada (ela só existe nesses dois gatilhos). Ver e editar automações em **Configurações** → **Automação** → **Automações** exige a permissão **Automações** ou ser o proprietário.
 
 Veja mais em [Minha automação não disparou](/docs/automacao/problemas-comuns) e [Gatilhos, condições e ações das automações](/docs/automacao/gatilhos-e-acoes).
 
