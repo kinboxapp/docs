@@ -1,10 +1,13 @@
 ---
 title: Problemas com contatos, importação e campos personalizados
 description: O que fazer quando a tela de contatos não aparece, o contato não salva, a importação dá erro, a exportação está desativada, o campo obrigatório não aparece ou a seção Contato duplicado não surge.
-keywords: [clientes não aparece, não consigo salvar contato, botão salvar desativado, já existe um contato cadastrado com esse telefone, erro na importação, telefone em notação científica, linha sem telefone ou e-mail, telefone inválido, exportar desativado, não consigo exportar contatos, campo obrigatório não foi setado, campo obrigatório não aparece, contato duplicado não aparece, problemas contatos]
+keywords: [clientes não aparece, não consigo salvar contato, botão salvar desativado, já existe um contato cadastrado com esse telefone, erro na importação, telefone em notação científica, linha sem telefone ou e-mail, telefone inválido, exportar desativado, não consigo exportar contatos, campo obrigatório não foi setado, campo obrigatório não aparece, contato duplicado não aparece, problemas contatos, contatos duplicados após importar, triplicados, campos personalizados não aparecem na importação, muitos números com erro, Limite de solicitações atingido, exportação não funciona, exportar lista grande, Não foi possível salvar, contato salvo não aparece]
 publico: humano
 tipo: solucao-de-problema
 fontes:
+  - lacuna suporte-09-14
+  - lacuna suporte-09-30
+  - lacuna suporte-09-42
   - web:src/layouts/BaseLayout.tsx
   - web:src/pages/crm/contacts/EditContact.tsx
   - web:src/pages/crm/contacts/shared/exportContacts.ts
@@ -44,7 +47,16 @@ Você não encontra a tela de contatos, não consegue salvar ou exportar, a impo
   <Accordion title='Aparece "Já existe um contato cadastrado com esse telefone"'>
     **Como confirmar:** o aviso aparece ao salvar um contato novo.
 
-    **Como resolver:** já existe um contato com exatamente esse telefone. Busque o número na lista de [contatos](/docs/conversas/clientes-contatos-e-organizacoes) e edite o cadastro que já existe.
+    **Como resolver:** a Kinbox compara exatamente os mesmos dígitos já cadastrados. Busque o número na lista de [contatos](/docs/conversas/clientes-contatos-e-organizacoes) e edite o cadastro que já existe. O mesmo número salvo em outro formato (por exemplo, com ou sem `55` ou o dígito `9`) pode não ser reconhecido ao salvar e aparecer depois como duplicado — veja [Mesclar contatos](/docs/clientes/mesclar-contatos).
+  </Accordion>
+
+  <Accordion title='Salvei o contato e aparece "Não foi possível salvar." ou ele não aparece'>
+    **Como confirmar:** ao tentar salvar aparece o aviso `"Não foi possível salvar."`, ou o contato foi salvo mas não aparece para você.
+
+    **Como resolver:**
+
+    - **Aviso "Não foi possível salvar.":** esse aviso genérico aparece quando a Kinbox não recebe um motivo específico para a falha. Confira se o seu papel tem a permissão **Alterar propriedades do contato** (como no item acima sobre o botão **Salvar** desativado), tente salvar novamente e, se persistir, fale com o suporte informando a mensagem exata.
+    - **Contato salvo não aparece:** um contato cadastrado sem conversa aparece em **Clientes** → **Contatos**, e não na **Caixa de entrada** (a conversa só nasce ao iniciar troca de mensagens). Na lista de contatos, limpe filtros ou buscas ativos que possam escondê-lo.
   </Accordion>
 
   <Accordion title="A importação terminou com erros">
@@ -59,6 +71,25 @@ Você não encontra a tela de contatos, não consegue salvar ou exportar, a impo
     Depois, importe um arquivo só com as linhas corrigidas. Veja [Importar contatos de uma planilha](/docs/clientes/importar-contatos).
   </Accordion>
 
+  <Accordion title="Depois de importar, apareceram contatos repetidos">
+    **Como confirmar:** após concluir a importação, aparecem cadastros duplicados na lista de contatos.
+
+    **Como resolver:**
+
+    - A importação procura contatos existentes pelo telefone ou pelo e-mail. Um contato salvo sem telefone ou com o número em um formato que a Kinbox não trata como equivalente não é encontrado, e a importação cria outro cadastro.
+    - Uma linha com telefone inválido (menos de 8 dígitos) mas com e-mail entra só com o e-mail; se o mesmo número entrar depois pelo telefone, pode virar outro cadastro.
+    - A importação não une contatos duplicados que já existiam antes.
+    - Não existe desfazer importação (cancelar interrompe apenas os próximos lotes e mantém o que já entrou).
+    - A coluna **Origem** (oculta por padrão na lista de contatos) ajuda a identificar os contatos importados. Para apagar cadastros repetidos, exclua um contato por vez pelo menu da linha (a confirmação pergunta `"Tem certeza que deseja excluir esse contato do ambiente?"` e a exclusão remove também as conversas do contato). Para unir contatos duplicados com conversa no WhatsApp, veja [Mesclar contatos](/docs/clientes/mesclar-contatos).
+    - Se você reenviar a planilha inteira, os contatos que já entraram são tratados como existentes (veja [Importar contatos](/docs/clientes/importar-contatos)).
+  </Accordion>
+
+  <Accordion title="Os campos personalizados não apareceram nos contatos importados">
+    **Como confirmar:** os contatos foram importados, mas os campos personalizados ficaram vazios.
+
+    **Como resolver:** só entram campos personalizados **de contato** com a coluna mapeada na etapa de mapeamento; colunas mantidas em **Não importar** são ignoradas. Campos de sessão e de organização não entram por esse mapeamento, e o valor é gravado como texto. Para conferir erros de linhas da planilha, abra **Histórico** na tela de importação e clique na importação para ver a aba **Erros** (veja [Importar contatos](/docs/clientes/importar-contatos)).
+  </Accordion>
+
   <Accordion title="A importação não mostra os campos de organização">
     **Como confirmar:** no passo **Mapeie as colunas** não existe o grupo **Organização**, e a planilha modelo não traz **Organização**, **CNPJ** e **Cargo**.
 
@@ -69,6 +100,12 @@ Você não encontra a tela de contatos, não consegue salvar ou exportar, a impo
     **Como confirmar:** em **Clientes** → **Contatos** → **⋯**, os itens de **Exportar (CSV)** e **Exportar (XLSX)** estão desativados, ou o **⋯** não aparece em **Organizações**.
 
     **Como resolver:** se não há outra exportação em andamento, seu papel tem a restrição **Não pode exportar contatos**. Peça ao proprietário para tirá-la. Veja [Exportar contatos](/docs/clientes/exportar-contatos).
+  </Accordion>
+
+  <Accordion title='Aparece "Limite de solicitações atingido" ao exportar contatos'>
+    **Como confirmar:** durante a exportação aparece o aviso `"Limite de solicitações atingido. Aguarde alguns instantes e tente novamente."` e nenhum arquivo é baixado.
+
+    **Como resolver:** aguarde cerca de um minuto, feche outras abas ou listas abertas do workspace e refaça a exportação do começo (ela não continua de onde parou e nenhum arquivo parcial é salvo).
   </Accordion>
 
   <Accordion title='Aparece "Campo obrigatório ... não foi setado." e o campo não está no painel'>

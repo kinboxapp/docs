@@ -1,10 +1,12 @@
 ---
 title: Importar contatos de uma planilha
 description: Como importar contatos de uma planilha CSV ou Excel na Kinbox, mapear as colunas, vincular organizações, atualizar contatos que já existem e conferir os erros no histórico.
-keywords: [importar contatos, importação, planilha, csv, excel, xlsx, subir contatos, carregar contatos, migrar contatos, planilha modelo, mapear colunas, atualizar contatos existentes, organizações na importação, erros de importação, notação científica, histórico de importações]
+keywords: [importar contatos, importação, planilha, csv, excel, xlsx, subir contatos, carregar contatos, migrar contatos, planilha modelo, mapear colunas, atualizar contatos existentes, organizações na importação, erros de importação, notação científica, histórico de importações, importar tags, importar etiquetas, migrar de outra plataforma, importação atualiza contatos existentes, contatos duplicados após importar]
 publico: humano
 tipo: guia
 fontes:
+  - lacuna suporte-09-17
+  - lacuna suporte-09-14
   - web:src/pages/crm/contacts/ImportContacts/index.tsx
   - web:src/pages/crm/contacts/ImportContacts/components/ContactColumnMappingStep.tsx
   - web:src/pages/crm/contacts/ImportContacts/components/OrganizationReviewStep.tsx
@@ -39,6 +41,10 @@ Importe uma planilha CSV ou Excel (`.xlsx`) para cadastrar vários contatos de u
 - **Números longos no Excel:** formate as colunas de **telefone** e **CNPJ** como **texto** para evitar que o Excel converta os números em notação científica e apague os últimos dígitos (ou envie o arquivo em `.xlsx`).
 - **Campos personalizados:** a importação grava o texto da célula (sem os espaços do início e do fim), sem conferir formato nem lista de opções. Use exatamente as opções cadastradas nos campos de seleção e o formato de data ou número que a tela usa (veja [Tipos de campo e validações](/docs/clientes/tipos-de-campo)).
 - **Planilha modelo:** no primeiro passo da tela, clique em **Baixar planilha modelo** para baixar um `.csv` com as colunas prontas (**Nome**, **Telefone**, **E-mail**, **Notas**, seus campos personalizados de contato e, com **Gerenciar Organizações**, **Organização**, **CNPJ** e **Cargo**).
+
+<Note>
+  A importação de contatos não traz tags, porque as tags ficam nas conversas e sessões, não no cadastro do contato. Para importar já com tags, use [Importar negociações](/docs/crm/importar-negociacoes), que aceita a coluna **Tags (separadas por vírgula)**, aplica as tags à negociação e cria o contato se ele não existir.
+</Note>
 
 ## Passo a passo
 
@@ -98,7 +104,7 @@ Importe uma planilha CSV ou Excel (`.xlsx`) para cadastrar vários contatos de u
 
 ## Contatos que já existem
 
-A Kinbox reconhece que um contato já existe quando a linha traz o mesmo telefone (com ou sem o `55` e o nono dígito) ou o mesmo e-mail (sem diferenciar maiúsculas). Veja o efeito da opção **Atualizar contatos existentes com os dados da planilha**:
+A Kinbox reconhece que um contato já existe quando a linha traz o mesmo telefone (com ou sem o `55` e o nono dígito) ou o mesmo e-mail (sem diferenciar maiúsculas). Por padrão, **Atualizar contatos existentes com os dados da planilha** vem marcada e atualiza os dados preenchidos dos contatos que já existem:
 
 | Dado na planilha | Opção marcada (padrão) | Opção desmarcada |
 | --- | --- | --- |
