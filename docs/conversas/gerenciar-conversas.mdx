@@ -5,6 +5,12 @@ keywords: [responder conversa, nota interna, nota pro time, anexar arquivo, grav
 publico: humano
 tipo: guia
 fontes:
+  - KIN-7807
+  - KIN-7568
+  - kinboxapp/kinbox-api-v2#497
+  - kinboxapp/kinbox-web#871
+  - kinboxapp/kinbox-web#944
+  - kinboxapp/kinbox-api-v0#150
   - web:src/pages/inbox/ChatTextEditorPure.tsx
   - web:src/pages/inbox/Chat/index.tsx
   - web:src/pages/inbox/ChatHeader/index.tsx
@@ -21,7 +27,7 @@ codigo:
   - api:src/modules/assets/assets.controller.ts
   - api-v0:server/controllers/CallController.js
   - api-v0:server/modules/chat/auxiliary/sendMessageByClient.js
-verificado_em: 2026-11-26
+verificado_em: 2026-11-30
 ---
 
 Na conversa aberta você responde o contato, troca notas internas com o time, usa o menu de cada mensagem e resolve ou reabre a conversa.
@@ -62,7 +68,7 @@ Se a conversa está resolvida, o editor some e aparece **Reabrir conversa** no r
 1. Clique em **Nota pro time** no editor. O contato não recebe nem vê o texto.
 2. Escreva a nota e pressione `Enter`.
 
-Digite `@` na nota para mencionar um membro: ele recebe uma notificação. Uma nota pode ser fixada pelo menu dela (**Fixar**).
+Digite `@` na nota para mencionar um membro: ele recebe uma notificação. Se ele mantiver **Menção em conversa** ligada em **Configurações** → **Notificações** (veja [Receber notificações no navegador e no celular](/docs/conta/notificacoes)), também recebe um alerta no celular e no desktop, mesmo sem ser o responsável pela conversa. Uma nota pode ser fixada pelo menu dela (**Fixar**).
 
 ## Resolver e reabrir
 
@@ -88,7 +94,7 @@ Para voltar a atender, clique em **Reabrir** no cabeçalho ou em **Reabrir conve
 - **Seguir** / **Parar de seguir**: põe a conversa na visão **Seguindo**, sem mudar quem atende.
 - **Executar bot**: inicia um bot; **Atendimento manual** para o bot (veja [Criar e publicar um bot](/docs/bot/aprender-a-usar-o-bot)).
 - **Agendar mensagem**: veja [Agendar uma mensagem](/docs/conversas/agendar-mensagem).
-- **Sincronizar histórico** (só no WhatsApp por QR Code com conexão Clássica): veja [Configurações do WhatsApp por QR Code](/docs/canais/whatsapp/whatsapp-app/configuracoes).
+- **Sincronizar histórico** (só no WhatsApp por QR Code, conexões **Express** e **Clássica**; na **Express**, importa apenas as mensagens recentes enviadas pelo celular ao conectar, até 50, sem mídia): veja [Configurações do WhatsApp por QR Code](/docs/canais/whatsapp/whatsapp-app/configuracoes).
 - **Transferir para outro canal**: veja [Atribuir, mover para um grupo ou transferir uma conversa](/docs/conversas/atribuir-e-transferir).
 - **Bloquear** / **Desbloquear**: a Kinbox deixa de receber mensagens desse contato naquele canal, e o ícone **Bloqueado** aparece ao lado do nome. Desbloquear volta a receber.
 - **Exportar para CSV**: veja [Ações em lote e exportar conversas](/docs/conversas/acoes-em-lote-e-exportar).

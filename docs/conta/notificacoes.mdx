@@ -5,12 +5,16 @@ keywords: [notificações, notificação, push, aviso, alerta, som, barulho, not
 publico: humano
 tipo: guia
 fontes:
+  - KIN-7807
+  - kinboxapp/kinbox-api-v2#497
+  - kinboxapp/kinbox-web#871
   - web:src/pages/settings/profile/Notifications.tsx
   - web:src/sw.ts
   - web:src/hooks/usePushNotification.ts
   - web:src/hooks/useSocket.tsx
   - api:src/modules/push-notifications/push-notifications.service.ts
   - api:src/modules/push-notifications/mobile-push.policy.ts
+  - api:src/modules/notifications/notifications.service.ts
 codigo:
   - web:src/pages/settings/profile/Notifications.tsx
   - web:src/pages/settings/profile/NotificationPushSwitch.tsx
@@ -19,9 +23,10 @@ codigo:
   - web:src/hooks/useSocket.tsx
   - web:src/pages/inbox/index.tsx
   - api:src/modules/push-notifications/**
+  - api:src/modules/notifications/notifications.service.ts
   - api:src/modules/userInfo/**
   - mobile:src/app/notifications.tsx
-verificado_em: 2026-11-26
+verificado_em: 2026-11-30
 ---
 
 A Kinbox tem dois tipos de aviso: **Push** (notificações do sistema; no navegador, quando a Kinbox não está visível na tela) e **Som** (alertas sonoros que tocam só com a Kinbox aberta). As opções de **Push** valem só para o workspace aberto, e os três tipos de aviso são os mesmos do app para celular. Os **Sons** valem para a conta toda, em todos os workspaces.
@@ -60,12 +65,13 @@ Tipos de aviso disponíveis no cartão **Push**:
 | --- | --- | --- |
 | **Mensagem** | "Quando receber nova mensagem atribuída a você" | Só o responsável pela conversa |
 | **Mensagem de time** | "Quando for mencionado em uma sala ou receber uma mensagem direta." | Quem foi mencionado ou recebeu a mensagem direta |
+| **Menção em conversa** | "Quando for mencionado em uma nota para o time de uma conversa." | Quem foi mencionado (ligada por padrão) |
 | **Atribuído** | "Quando uma conversa for atribuída a você." | O novo responsável pela conversa |
 
 ## Quando o push aparece
 
 - O push do navegador só aparece quando nenhuma aba da Kinbox está aberta e visível naquele navegador (é o que a tela chama de "quando não estiver online"). Com a Kinbox visível na tela, valem os sons.
-- **Mensagem** e **Atribuído** avisam apenas conversas sob sua responsabilidade: conversa sem responsável não gera push. **Mensagem de time** avisa quando mencionam você em uma sala ou mandam uma mensagem direta (veja [Conversar nas salas: mensagens diretas, menções e threads](/docs/salas/usar-salas)).
+- **Mensagem** e **Atribuído** avisam apenas conversas sob sua responsabilidade: conversa sem responsável não gera push. **Mensagem de time** avisa quando mencionam você em uma sala ou mandam uma mensagem direta (veja [Conversar nas salas: mensagens diretas, menções e threads](/docs/salas/usar-salas)). **Menção em conversa** avisa quem foi mencionado em uma nota para o time de uma conversa, mesmo que a conversa não seja sua (mencionar a si mesmo não gera alerta).
 - O push não depende da sua disponibilidade: ele chega mesmo com você **Indisponível**.
 
 ## Sons
