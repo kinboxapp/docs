@@ -5,6 +5,7 @@ keywords: [plugin não aparece, plugin em branco, modo tela inteira, placeholder
 publico: llm
 tipo: referencia
 fontes:
+  - lacuna suporte-10-23
   - web:src/pages/settings/plugins/EditPlugin.tsx
   - web:src/components-old/chat/side/SidePlugin/SidePluginContainer.tsx
   - web:src/components-old/chat/side/SidePlugin/index.tsx
@@ -29,7 +30,7 @@ Referência técnica dos plugins da Kinbox, complementando [Criar um plugin para
   - **Modo de exibição:** padrão **Normal**.
   - **Altura em pixels:** exibido em **Normal** e **Modal**, de `200` a `800` (padrão `400`).
   - **Largura em pixels:** exibido em **Painel lateral** e **Página lateral**, de `200` a `1600` (padrão `400`).
-  - **Auth Secret:** preenchido pela Kinbox, sem edição. Não deve ser usado para autenticação.
+  - **Auth Secret:** preenchido pela Kinbox, sem edição. A tela orienta usá-lo para autenticar o seu usuário Kinbox no seu plugin.
   - **Visível para:** **Todos** (padrão), **Grupos** (abre o campo **Grupos**) ou **Apenas para mim**.
 
 ## Modos de exibição

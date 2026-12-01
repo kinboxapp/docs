@@ -1,10 +1,11 @@
 ---
 title: "Tokens de API: permissões, papel de quem criou, erros em inglês e tokens legados"
 description: Referência dos tokens de API da Kinbox — permissões Ler, Alterar, Enviar e Parceiro, ligação com quem criou, mensagens de erro da API, limite de chamadas, envio legado e Token v0.
-keywords: [erro token api, invalid or revoked api token, invalid api token format, lacks the scope, missing authorization header, "429", too many requests, limite da api, token v0, envio legado, permissões do token, papel do token]
+keywords: [erro token api, invalid or revoked api token, invalid api token format, lacks the scope, missing authorization header, "429", too many requests, limite da api, token v0, envio legado, permissões do token, papel do token, erro 429 api kinbox, limite de requisições api pública, 3 chamadas a cada 3 segundos, limite por hora api, limite maior plano api, throttler, 300 por minuto envio]
 publico: llm
 tipo: referencia
 fontes:
+  - lacuna suporte-10-21
   - api:src/modules/auth/guards/api-token-auth.guard.ts
   - api:src/modules/api-tokens/api-tokens.service.ts
   - api:src/modules/api-tokens/api-token-scopes.ts
@@ -58,13 +59,19 @@ Mensagens que a API pode devolver, conforme a rota e a situação:
 | `The role of the user who created this API token lacks permission: <permissões>` | O papel de quem criou o token não tem a permissão que a rota pede. | Ajuste o papel ou crie o token com um membro que tenha a permissão. |
 | `The role of the user who created this API token has the restriction <restrição>, which blocks this route.` | O papel de quem criou o token tem uma restrição que bloqueia a rota. | Ajuste o papel ou crie o token com um membro sem essa restrição. |
 | Começa com `The role of the user who created this API token restricts which conversations and messages it can read…` | O papel de quem criou o token limita quais conversas e mensagens ele vê. | Confira com o proprietário do workspace se o papel de quem criou o token atende ao acesso que a integração precisa. |
-| `ThrottlerException: Too Many Requests` (HTTP 429) | Limite de chamadas excedido. | Espere alguns segundos e repita. |
+| `ThrottlerException: Too Many Requests` (HTTP 429) | Limite de chamadas excedido. | A API responde 429 por rota; aguarde 3 segundos e repita. |
 
 ## Limite de chamadas
 
-- **Maioria das rotas da API pública:** 3 chamadas a cada 3 segundos.
-- **Envio de mensagem (`POST /v1/messages/send`):** 300 chamadas por minuto.
-- A contagem é feita **por workspace** (somando todos os tokens do workspace) e **por rota**. Ao exceder o limite, a API responde HTTP 429 (`ThrottlerException: Too Many Requests`).
+| Rotas | Limite |
+| --- | --- |
+| Maioria das rotas `/v1` (inclui `GET /v1/messages/queue/{id}` e `GET /v1/messages/{id}`) | 3 chamadas a cada 3 segundos |
+| `POST /v1/messages/send` | 300 chamadas a cada 60 segundos |
+
+- A contagem é feita **por workspace** (somando todos os tokens do workspace) e **por rota**.
+- Ao exceder o limite, a API responde HTTP `429` com o corpo `{ "statusCode": 429, "message": "ThrottlerException: Too Many Requests", "error": "ThrottlerException" }`.
+- Não existe limite por hora nas rotas `/v1`, nem plano com limite maior de chamadas.
+- **Como reduzir erros 429:** espace as chamadas (até 1 chamada por segundo por rota evita atingir o limite), use `limit` 100 e filtros de data nas listagens, e não rode vários processos no mesmo workspace sem dividir o limite.
 
 ## Envio legado
 
