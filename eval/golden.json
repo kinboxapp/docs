@@ -2041,8 +2041,79 @@
   {
     "pergunta": "Como adicionar novos operadores ou agentes na equipe do workspace?",
     "esperado": [
+      "llm/faq/membros-adicionar-operadores-equipe",
       "docs/configuracoes-no-workspace/gerenciar-membros"
     ],
-    "tipo": "guia"
+    "tipo": "faq"
+  },
+  {
+    "pergunta": "Como configurar bodyTemplate, responseMapping, routeMode e condições no Data Exchange de WhatsApp Flows?",
+    "esperado": [
+      "llm/canais/criar-flows-dentro-do-kinbox"
+    ],
+    "tipo": "referencia"
+  },
+  {
+    "pergunta": "Qual a sintaxe de variáveis e fallback no Data Exchange de WhatsApp Flows?",
+    "esperado": [
+      "llm/canais/criar-flows-dentro-do-kinbox"
+    ],
+    "tipo": "referencia"
+  },
+  {
+    "pergunta": "Existe webhook ou API para receber o status de entrega (delivered e read) de mensagens enviadas no WhatsApp oficial?",
+    "esperado": [
+      "llm/faq/whatsapp-oficial-webhook-status-entrega"
+    ],
+    "tipo": "faq"
+  },
+  {
+    "pergunta": "Qual endpoint da API pública lista mensagens de uma conversa e ele retorna o campo transcription para áudios?",
+    "esperado": [
+      "llm/faq/api-listar-mensagens-transcricao"
+    ],
+    "tipo": "faq"
+  },
+  {
+    "pergunta": "Consigo transcrever um áudio enviado pelo cliente no bot e salvar o texto em um campo personalizado?",
+    "esperado": [
+      "llm/faq/bot-transcrever-audio-campo-personalizado"
+    ],
+    "tipo": "faq"
+  },
+  {
+    "pergunta": "Como criar uma automação para abrir uma negociação no funil quando o cliente responde a uma campanha?",
+    "esperado": [
+      "llm/faq/automacao-campanha-criar-negocio"
+    ],
+    "tipo": "faq"
+  },
+  {
+    "pergunta": "Existe função nos Cenários para formatar uma variável de data no padrão dd/mm/aaaa?",
+    "esperado": [
+      "llm/faq/cenario-formatar-data-variavel"
+    ],
+    "tipo": "faq"
+  },
+  {
+    "pergunta": "Como iniciar um agente de IA a partir de um Cenário enviando a primeira mensagem com dados do webhook?",
+    "esperado": [
+      "llm/faq/cenario-iniciar-agente-de-ia"
+    ],
+    "tipo": "faq"
+  },
+  {
+    "pergunta": "A Kinbox tem integração com o Projuris e quais ações existem?",
+    "esperado": [
+      "llm/faq/integracao-projuris"
+    ],
+    "tipo": "faq"
+  },
+  {
+    "pergunta": "A lista de conversas tem modo compacto ou configuração para alterar exibição de ícones?",
+    "esperado": [
+      "llm/faq/conversa-foto-de-perfil-contato"
+    ],
+    "tipo": "faq"
   }
 ]
