@@ -1,7 +1,7 @@
 ---
 title: Meu número foi bloqueado
 description: O que fazer quando a Kinbox avisa que o número do WhatsApp por QR Code possivelmente foi bloqueado pelo WhatsApp.
-keywords: [número bloqueado, número banido, whatsapp banido, conta suspensa, possivelmente bloqueado, desbloquear número, migrar conversas]
+keywords: [número bloqueado, número banido, whatsapp banido, conta suspensa, possivelmente bloqueado, desbloquear número, migrar conversas, número restringido, conta restringida, restrição temporária, passkey, quanto tempo dura o bloqueio]
 publico: humano
 tipo: solucao-de-problema
 fontes:
@@ -12,6 +12,7 @@ fontes:
   - api-v0:server/controllers/CallController.js
   - api-v0:server/modules
   - motor-qr:apps/docs/webhooks/instance-status.mdx
+  - lacuna suporte-03-06
 codigo:
   - web:src/pages/settings/channels/whatsapp/EditWhatsApp.tsx
   - web:src/pages/settings/channels/whatsapp/ForwardZapModal.tsx
@@ -31,6 +32,14 @@ verificado_em: 2026-11-30
 
 O WhatsApp avisou que bloqueou o número. A Kinbox para de enviar por esse canal: toda mensagem fica com erro. A Kinbox não consegue desbloquear o número nem pedir o desbloqueio ao WhatsApp.
 
+## Bloqueio e restrição temporária
+
+O WhatsApp pode restringir o número por um tempo em vez de aplicar um bloqueio definitivo. A Kinbox não diferencia os dois casos: mostra o canal como **Desconectado** com o alerta de bloqueio.
+
+O prazo da restrição aparece apenas no WhatsApp do celular (em geral, costuma ser de cerca de 24 horas). Antes do fim do prazo não é possível reconectar o número na Kinbox, nem trocando de aparelho. Depois que o prazo passar, abra o canal na Kinbox, clique em **Reiniciar canal** e leia o QR Code de novo.
+
+A restrição é aplicada pelo WhatsApp, não pela Kinbox, e costuma acontecer com mais frequência em números usados para disparo em massa.
+
 ## O que fazer
 
 <Steps>
@@ -49,6 +58,10 @@ O WhatsApp avisou que bloqueou o número. A Kinbox para de enviar por esse canal
     Abra o canal na Kinbox, clique em **Reiniciar canal** e leia o QR Code de novo no celular.
   </Step>
 </Steps>
+
+A conexão **Express** não aceita passkey: se o WhatsApp do número pedir passkey para conectar o aparelho, o QR Code não conclui.
+
+Para empresas que enviam campanhas ou precisam de mais segurança contra bloqueio, veja [Qual WhatsApp usar: oficial ou QR Code](/docs/canais/whatsapp/visao-geral).
 
 <Warning>No número novo, não repita o que levou ao bloqueio. Leia [Como evitar que o número seja bloqueado](/docs/canais/whatsapp/whatsapp-app/como-nao-ter-numero-bloqueado-whatsapp) e, se for mandar campanhas, [Enviar campanhas pelo QR Code com menos risco de bloqueio](/docs/canais/whatsapp/whatsapp-app/como-fazer-numero-nao-ser-bloqueado-campanhas).</Warning>
 

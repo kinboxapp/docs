@@ -1,7 +1,7 @@
 ---
 title: "QR Code e código de conexão: tempos, formato do número e erros"
 description: Detalhes da conexão do WhatsApp por QR Code na Kinbox, com tempos do QR, regras do número, código de conexão e mensagens de erro.
-keywords: [qr code expirou, código de conexão, número inválido, nono dígito, canal já está ativo, pending_review, criação do canal]
+keywords: [qr code expirou, código de conexão, número inválido, nono dígito, canal já está ativo, pending_review, criação do canal, passkey]
 publico: llm
 tipo: referencia
 fontes:
@@ -10,6 +10,7 @@ fontes:
   - web:src/pages/settings/channels/whatsapp/WhatsappPairingCode.tsx
   - api-v0:server/controllers
   - motor-qr:apps/docs/webhooks/instance-status.mdx
+  - lacuna suporte-03-16
 codigo:
   - web:src/pages/settings/channels/whatsapp/**
   - api-v0:server/controllers/**
@@ -38,6 +39,11 @@ Detalhes técnicos de referência da página humana [Conectar o WhatsApp pelo QR
 - **Nono dígito (Brasil)**: ao gerar o código de conexão (`XXXX-XXXX`), a Kinbox verifica automaticamente se a conta no Brasil está registrada com ou sem o nono dígito e gera o código para o formato correspondente. A conferência pode falhar; nesse caso o código vale para o número como foi digitado. Se o código não funcionar no celular, gere outro (com o número com ou sem o nono dígito) ou conecte pelo QR Code.
 - **Pausa do QR durante o código**: enquanto o painel **Conectar com número de telefone** está aberto (disponível somente na **Express**), a tela para de buscar novos QR Codes para não invalidar o código gerado.
 - **Número após conectar**: na **Express**, depois de conectado, o campo **Número** é atualizado automaticamente com o número confirmado pelo WhatsApp. O campo **Número** fica bloqueado na tela do canal; para trocar de número, é preciso criar outro canal.
+
+## Passkey e outras recusas do WhatsApp
+
+- **Passkey (Express):** a conexão **Express** do WhatsApp por QR Code não aceita passkey. Se o WhatsApp do número pedir passkey para vincular um aparelho, a conexão não conclui.
+- **Recusa do WhatsApp:** o QR Code e o código de conexão só concluem se o WhatsApp do número aceitar vincular um novo aparelho.
 
 ## Mensagens de erro exatas
 

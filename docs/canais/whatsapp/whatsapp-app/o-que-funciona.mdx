@@ -1,7 +1,7 @@
 ---
 title: O que funciona e o que não funciona no WhatsApp por QR Code
 description: Tipos de mensagem que dá para enviar e receber, grupos, histórico, ligações e uso do celular no WhatsApp por QR Code (Express).
-keywords: [o que funciona, limitações, botões, listas, template, localização, figurinha, áudio, grupos, histórico, ligações, enquete, pix, editar mensagem, apagar mensagem, tamanho máximo, celular junto]
+keywords: [o que funciona, limitações, botões, listas, template, localização, figurinha, áudio, grupos, histórico, ligações, enquete, pix, editar mensagem, apagar mensagem, tamanho máximo, celular junto, pdf não envia, vídeo não envia, legenda some, formato de vídeo, chamada perdida]
 publico: humano
 tipo: referencia
 fontes:
@@ -14,6 +14,8 @@ fontes:
   - web:src/pages/settings/channels/whatsapp/SyncZapHistoryModal.tsx
   - web:src/pages/inbox/ChatHeader/index.tsx
   - motor-qr:apps/docs/resources/limitations.mdx
+  - lacuna suporte-03-14
+  - lacuna suporte-03-26
 codigo:
   - api-v0:server/controllers/WppController.js
   - api-v0:server/modules/**
@@ -47,6 +49,10 @@ Esta página vale para o WhatsApp por QR Code na conexão **Express** (o padrão
 
 O que não é enviado fica com erro na conversa.
 
+Na **Express**, imagem, áudio, vídeo, figurinha e GIF vão até **16 MB** e documento até **100 MB**. Acima desse limite, a mensagem fica com erro. Para vídeo, o formato recomendado é `mp4`.
+
+Se um arquivo falhar apenas em um canal, atualizar o canal e ler o QR Code de novo costuma resolver. Na **Clássica**, quando a legenda de um anexo some, atualizar o canal (**Atualizar canal** ou **Recriar**) corrige apenas para mensagens novas.
+
 Se o canal estiver desconectado ou bloqueado, a mensagem fica com erro na hora. Ela não é reenviada sozinha quando o canal volta: reenvie depois.
 
 ## Receber
@@ -62,7 +68,8 @@ Se o canal estiver desconectado ou bloqueado, a mensagem fica com erro na hora. 
 | Mensagem apagada para todos | A mensagem fica marcada como apagada. |
 | Reação | Aparece na mensagem. |
 | Álbum de fotos | As fotos chegam uma a uma. |
-| Status (stories), canais do WhatsApp e avisos de chamada | Não aparecem. |
+| Status (stories) e canais do WhatsApp | Não aparecem. |
+| Ligação perdida de contato individual | Um aviso de chamada perdida na conversa. |
 
 Arquivos recebidos acima de 25 MB não chegam na Kinbox. Peça ao contato um arquivo menor.
 
@@ -81,7 +88,7 @@ Na conversa de grupo, o contato é o próprio grupo, sem telefone. Quem escreveu
 
 ## Ligações
 
-Não dá para fazer nem atender ligações pela Kinbox no QR Code. As ligações tocam só no celular, e nada aparece na conversa. Ligações **pelo WhatsApp** na Kinbox só funcionam no WhatsApp oficial, sem coexistência, como recurso em teste (**Beta**) e com o plano **Ligações WhatsApp** (veja [Fazer e receber ligações pelo WhatsApp oficial (Beta)](/docs/canais/whatsapp/whatsapp-cloud-api/ligacoes-pelo-whatsapp)). Para ligar para o telefone do contato sem depender do WhatsApp, existe a [ligação por telefone (VoIP)](/docs/canais/ligacoes/ligar-por-telefone).
+Não dá para fazer nem atender ligações pela Kinbox no QR Code. As ligações tocam só no celular; na **Express**, se a ligação de um contato individual não for atendida, a Kinbox mostra na conversa um aviso de chamada perdida. Ligações **pelo WhatsApp** na Kinbox só funcionam no WhatsApp oficial, sem coexistência, como recurso em teste (**Beta**) e com o plano **Ligações WhatsApp** (veja [Fazer e receber ligações pelo WhatsApp oficial (Beta)](/docs/canais/whatsapp/whatsapp-cloud-api/ligacoes-pelo-whatsapp)). Para ligar para o telefone do contato sem depender do WhatsApp, existe a [ligação por telefone (VoIP)](/docs/canais/ligacoes/ligar-por-telefone).
 
 ## Celular e Kinbox juntos
 
