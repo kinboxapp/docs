@@ -5,12 +5,15 @@ keywords: [cadência, cadências, tarefas automáticas, follow-up, tarefa por et
 publico: humano
 tipo: guia
 fontes:
+  - KIN-5743
+  - kinboxapp/kinbox-api-v2#607
   - web:src/pages/settings/pipelines/PipelineCadenceBoard.tsx
   - web:src/pages/settings/pipelines/CadenceCard.tsx
   - web:src/pages/crm/tasks/TaskModal/CadenceTemplate.tsx
   - api:src/modules/pipelines/cadence.service.ts
   - api:src/modules/pipelines/cadence-month-day.service.ts
   - api:src/modules/tasks/cadence.consumer.ts
+  - api:src/modules/tasks/tasks-create.consumer.ts
 codigo:
   - web:src/pages/settings/pipelines/PipelineCadenceBoard.tsx
   - web:src/pages/settings/pipelines/EditCadence.tsx
@@ -21,8 +24,9 @@ codigo:
   - api:src/modules/pipelines/cadence-month-day.service.ts
   - api:src/modules/pipelines/cadence-schedule.helper.ts
   - api:src/modules/tasks/cadence.consumer.ts
+  - api:src/modules/tasks/tasks-create.consumer.ts
   - api:src/modules/deals/**
-verificado_em: 2026-11-26
+verificado_em: 2026-12-01
 ---
 
 A cadência é uma lista de **modelos de tarefa** por etapa do funil: quando uma negociação entra naquela etapa, a Kinbox cria automaticamente as tarefas configuradas (na hora, dias depois ou todo mês), que aparecem em **Tarefas** como as demais (veja [Criar e acompanhar tarefas](/docs/tarefas/criando-e-gerenciando-tarefas)). Se ela sair e voltar, as tarefas de **Ao entrar** e **Dias depois** que já recebeu ali não são criadas de novo. Ela funciona no **Funil Comercial** e no **Funil Operacional** (no operacional, o passo chama-se **Cadência operacional** e os textos usam "ticket").
@@ -50,7 +54,7 @@ Os botões **Adicionar à etapa** e **Salvar modelo** guardam o modelo apenas na
     1. **Tipo da tarefa:** clique no tipo acima do nome (padrão **Tarefa**; há também **Ligar**, **Reunião**, **Deadline**, **Almoço**, **E-mail** e **Iniciar bot**). Apenas **Iniciar bot** executa uma ação automaticamente; os outros tipos servem para identificar a tarefa.
     2. **Nome:** escreva o nome da tarefa (único campo obrigatório).
     3. **Quando:** escolha entre **Ao entrar**, **Dias depois** ou **Todo mês** e ajuste o prazo. A janela exibe uma frase de exemplo mostrando quando a tarefa venceria se uma negociação entrasse agora.
-    4. **Propriedades abaixo de Quando:** escolha o **Responsável** (padrão **Responsável do negócio**), a **Prioridade** (padrão **Sem prioridade**), a **Duração** (padrão **5 min**, define o fim da tarefa) e o **Lembrete** (aparece apenas com **Num horário fixo** e sem **Bots em fila**; envia notificação na Kinbox para o responsável antes do prazo).
+    4. **Propriedades abaixo de Quando:** escolha o **Responsável** (padrão **Responsável do negócio** — no **Funil Operacional**, **Responsável do ticket**), a **Prioridade** (padrão **Sem prioridade**), a **Duração** (padrão **5 min**, define o fim da tarefa) e o **Lembrete** (aparece apenas com **Num horário fixo** e sem **Bots em fila**; envia notificação na Kinbox para o responsável antes do prazo). Com **Responsável do negócio**, a tarefa vai para quem é o responsável da negociação no momento em que ela é criada — inclusive se mudou depois da entrada na etapa (se a negociação estiver sem responsável, mantém o responsável da hora da entrada). Com um membro específico escolhido, a tarefa vai sempre para esse membro — tanto na entrada quanto nas tarefas criadas depois (**Alguns minutos depois**, **Dias depois** e **Todo mês**) —, mesmo que o responsável da negociação mude.
     5. **Descrição e Regras:** se quiser, adicione uma descrição e ligue **Obrigatória para avançar** (e, no tipo **Iniciar bot**, as opções do bot).
 
     <Frame caption="Janela Modelo de tarefa com tipo, nome, cartão Quando, responsável, duração e regras">
@@ -79,7 +83,7 @@ Regras importantes sobre a criação das tarefas:
 - **Qualquer entrada na etapa:** a cadência vale para toda negociação que entra na etapa — inclusive as criadas na etapa inicial, importadas por planilha, movidas em lote ou movidas pela ação **Mudar etapa da negociação** de uma [automação](/docs/automacao/gatilhos-e-acoes).
 - **Saída da etapa:** se a negociação sair da etapa antes do dia previsto, a tarefa agendada não nasce. As tarefas pendentes criadas pelos modelos da etapa que ela deixou são **concluídas automaticamente**.
 - **Voltar para a etapa:** se a negociação sair e voltar para a mesma etapa, ela não recebe de novo as tarefas de **Ao entrar** ou **Dias depois** que já recebeu ali (modelos **Todo mês** continuam criando uma tarefa por mês enquanto ela estiver na etapa).
-- **Alterações na cadência:** como avisa o rodapé da janela, `"Vale só para os próximos negócios que entrarem na etapa. Tarefas já criadas não mudam."` (modelos **Todo mês** também se aplicam às negociações que já estão na etapa).
+- **Alterações na cadência:** como avisa o rodapé da janela, `"Vale só para os próximos negócios que entrarem na etapa. Tarefas já criadas não mudam."` (modelos **Todo mês** também se aplicam às negociações que já estão na etapa). Se você trocar o membro escolhido como **Responsável** no modelo, a alteração vale para tarefas agendadas que ainda não foram criadas.
 
 ## Tarefa obrigatória
 
