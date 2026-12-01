@@ -1,16 +1,26 @@
 ---
 title: "Templates: status, sincronizar com a Meta, exclusão pendente e cabeçalho de mídia"
 description: Regras dos templates e carrosséis do WhatsApp oficial na Kinbox, com todos os status, limites, mensagens de erro, notificações e sincronização com a Meta.
-keywords: [status do template, rascunho, pendente, submetido, em recurso, sinalizado pela meta, exclusão pendente, permissão de exclusão pendente, sincronizar meta, limite de caracteres, botões do template, copiar código, mídia do cabeçalho, carrossel limites, notificação de template]
+keywords: [status do template, rascunho, pendente, submetido, em recurso, sinalizado pela meta, exclusão pendente, permissão de exclusão pendente, recusado pausado ou desativado, código para suporte, erros da meta, último envio para a meta falhou, sincronizar meta, limite de caracteres, botões do template, copiar código, mídia do cabeçalho, variáveis coladas, variáveis demais, carrossel limites, notificação de template]
 publico: llm
 tipo: referencia
 fontes:
+  - KIN-7664
+  - KIN-7668
+  - KIN-7670
+  - KIN-7678
+  - KIN-7679
+  - kinboxapp/kinbox-web#846
+  - kinboxapp/kinbox-api-v2#476
   - web:src/pages/settings/whatsappApi/sections/TemplatesListSection.tsx
   - web:src/pages/settings/whatsappApi/sections/TemplateBuilder.tsx
   - web:src/pages/settings/whatsappApi/sections/templateBuilder/TemplateInfoPanel.tsx
   - web:src/pages/settings/whatsappApi/sections/templateBuilder/TemplateContentPanel.tsx
   - web:src/pages/settings/whatsappApi/sections/templateBuilder/fields/StandardButtonsEditor.tsx
   - web:src/pages/settings/whatsappApi/hooks/domains/useWhatsappTemplates.ts
+  - web:src/pages/settings/whatsappApi/helpers/templates.ts
+  - web:src/pages/settings/whatsappApi/helpers/templateVariables.ts
+  - web:src/pages/settings/whatsappApi/helpers/apiErrors.tsx
   - web:src/pages/settings/whatsappApi/sections/CarouselListSection.tsx
   - web:src/pages/settings/whatsappApi/sections/CarouselBuilder.tsx
   - web:src/pages/settings/whatsappApi/helpers/carousels.ts
@@ -18,6 +28,8 @@ fontes:
   - api:src/modules/whatsapp-api/services/templates/whatsapp-templates.service.ts
   - api:src/modules/whatsapp-api/services/carousel/whatsapp-carousels.service.ts
   - api:src/modules/whatsapp-api/services/core/whatsapp-api-notifications.service.ts
+  - api:src/modules/whatsapp-api/utils/meta-graph-error.mapper.ts
+  - api:src/modules/whatsapp-api/utils/template-variables.ts
 codigo:
   - web:src/pages/settings/whatsappApi/sections/TemplatesListSection.tsx
   - web:src/pages/settings/whatsappApi/sections/TemplateBuilder.tsx
@@ -26,6 +38,7 @@ codigo:
   - web:src/pages/settings/whatsappApi/helpers/templates.ts
   - web:src/pages/settings/whatsappApi/helpers/templateButtons.ts
   - web:src/pages/settings/whatsappApi/helpers/templateVariables.ts
+  - web:src/pages/settings/whatsappApi/helpers/apiErrors.tsx
   - web:src/pages/settings/whatsappApi/sections/CarouselListSection.tsx
   - web:src/pages/settings/whatsappApi/sections/CarouselBuilder.tsx
   - web:src/pages/settings/whatsappApi/helpers/carousels.ts
@@ -33,10 +46,12 @@ codigo:
   - web:src/components-old/header/NotificationDropItem.tsx
   - api:src/modules/whatsapp-api/services/templates/whatsapp-templates.service.ts
   - api:src/modules/whatsapp-api/dto/whatsapp-template-draft.zod.ts
+  - api:src/modules/whatsapp-api/utils/meta-graph-error.mapper.ts
+  - api:src/modules/whatsapp-api/utils/template-variables.ts
   - api:src/modules/whatsapp-api/services/carousel/**
   - api:src/modules/whatsapp-api/dto/whatsapp-carousel-draft.zod.ts
   - api:src/modules/whatsapp-api/services/core/whatsapp-api-notifications.service.ts
-verificado_em: 2026-11-26
+verificado_em: 2026-11-30
 ---
 
 Regras e mensagens dos templates e carrosséis do WhatsApp oficial. Os passos estão em [Criar um template e enviar para aprovação](/docs/canais/criar-templates-dentro-do-kinbox), [Criar um carrossel](/docs/canais/criar-carrossel-dentro-do-kinbox) e [Meu template foi rejeitado, pausado ou desativado](/docs/canais/whatsapp/whatsapp-templates/template-rejeitado).
@@ -51,9 +66,9 @@ A coluna **Status** exibe o status informado pela Meta quando ele existe; caso c
 | **Submetido** | Enviado e em análise na Meta. | Sim |
 | **Pendente** | Em análise na Meta. | Sim |
 | **Aprovado** | Aprovado pela Meta e liberado para envio. | Não |
-| **Rejeitado** | Recusado pela Meta; o motivo vindo da Meta aparece em vermelho abaixo (muitas vezes em inglês). | Não |
-| **Pausado** | Pausado pela Meta por qualidade baixa. | Não |
-| **Desativado** | Desativado pela Meta. | Não |
+| **Rejeitado** | Recusado pela Meta; texto em vermelho com ícone de informação (tooltip com motivo e recomendação) e motivo logo abaixo. Os seis motivos conhecidos vêm traduzidos para pt-BR (se for `NONE` ou vazio, não aparece linha abaixo do status e o banner mostra `"A Meta não informou o motivo"`). | Não |
+| **Pausado** | Pausado pela Meta por qualidade baixa; texto em laranja com ícone de informação (tooltip com motivo e recomendação). | Não |
+| **Desativado** | Desativado pela Meta por qualidade baixa; texto em laranja com ícone de informação (tooltip com motivo e recomendação) e não pode mais ser enviado. | Não |
 | **Em recurso** | Em análise de contestação na Meta (a Kinbox não tem botão para abrir recurso). | Sim |
 | **Sinalizado pela Meta** | Sinalizado pela Meta (estado de análise). | Sim |
 | **Exclusão pendente** | Exclusão em andamento na Meta. | Sim |
@@ -61,7 +76,29 @@ A coluna **Status** exibe o status informado pela Meta quando ele existe; caso c
 | **Sincronizado** | Rótulo técnico raro de sincronização. | Não |
 | **Desconhecido** | Rótulo técnico raro quando o estado não é reconhecido. | Não |
 
-Quando um template está em estado de análise (**Submetido**, **Pendente**, **Em recurso**, **Sinalizado pela Meta** ou **Exclusão pendente**), o editor exibe o aviso **Template em análise pela Meta** ("Este template está bloqueado até a Meta concluir a análise. Após um status final, você poderá editá-lo e enviá-lo novamente."). Você não pode editar o template enquanto ele estiver em análise.
+Na lista de **Templates** (apenas **WhatsApp oficial**; exige permissão **Gerenciar Canais** ou proprietário), o filtro **Recusado, pausado ou desativado** reúne os templates nesses três status.
+
+Quando um template está em estado de análise (**Submetido**, **Pendente**, **Em recurso**, **Sinalizado pela Meta** ou **Exclusão pendente**), o editor exibe o aviso **Template em análise pela Meta** ("Este template está bloqueado até a Meta concluir a análise. Após um status final, você poderá editá-lo e enviá-lo novamente.") e não exibe os banners de status nem o banner do último erro. Você não pode editar o template enquanto ele estiver em análise.
+
+### Banners de status e motivos traduzidos (apenas WhatsApp oficial)
+
+- **Recusado (banner vermelho):** título **A Meta recusou este template**, descrição `"Motivo: {{reason}}."`, recomendação `"Ajuste o conteúdo e envie novamente para aprovação."`.
+- **Pausado (banner laranja):** título **A Meta pausou este template**, descrição padrão sem motivo da Meta `"Pausa automática por baixa qualidade (muitos bloqueios ou denúncias dos contatos)."`, recomendação `"Revise o conteúdo e o público de envio. A Meta reativa o template automaticamente depois do período de pausa."`.
+- **Desativado (banner vermelho):** título **A Meta desativou este template**, descrição `"O template foi desativado por baixa qualidade em {{date}} e não pode mais ser enviado."` (ou sem data: `"O template foi desativado por baixa qualidade e não pode mais ser enviado."`), recomendação `"Crie um novo template com o conteúdo revisado."`.
+- **Origem dos motivos e idioma:** o motivo da pausa e da desativação (título, descrição e data) chega apenas pelos eventos automáticos da Meta; o **Sincronizar Meta** manual traz apenas o motivo da recusa. Texto livre enviado pela Meta em inglês (título/descrição da pausa e recomendação da recusa) só é exibido com a interface em inglês; em pt-BR aparece a frase padrão.
+- **Motivos de recusa traduzidos:**
+
+| Código da Meta | Texto em pt-BR |
+| --- | --- |
+| `ABUSIVE_CONTENT` | Conteúdo abusivo ou que viola as políticas da Meta |
+| `INCORRECT_CATEGORY` | Categoria incorreta para o conteúdo do template |
+| `INVALID_FORMAT` | Formato inválido (variáveis, formatação ou estrutura) |
+| `PROMOTIONAL` | Conteúdo promocional em categoria que não permite |
+| `SCAM` | Conteúdo identificado como golpe |
+| `TAG_CONTENT_MISMATCH` | O conteúdo não corresponde à categoria/idioma informado |
+| `NONE` ou vazio | A Meta não informou o motivo |
+
+Qualquer outro texto de recusa passa como a Meta enviou.
 
 ## Sincronização e atualização de status com a Meta
 
@@ -81,9 +118,9 @@ Mudanças feitas pela Meta em templates (incluindo **Template + Flow** e **Templ
 | Rótulo | Mensagem exibida | Quando dispara |
 | --- | --- | --- |
 | **Template aprovado:** | `"A Meta aprovou o template"` + nome | Template muda para aprovado (voltar de **Sinalizado pela Meta** para **Aprovado** não notifica como nova aprovação). |
-| **Template recusado:** | `"A Meta recusou o template"` + nome (+ `" — "` + motivo) | Template muda para rejeitado. |
-| **Template pausado:** | `"A Meta pausou por qualidade baixa o template"` + nome | Template muda para pausado. |
-| **Template desativado:** | `"A Meta desativou o template"` + nome | Template muda para desativado. |
+| **Template recusado:** | `"A Meta recusou o template"` + nome (+ `" — "` + motivo traduzido) | Template muda para rejeitado. |
+| **Template pausado:** | `"A Meta pausou por qualidade baixa o template"` + nome (+ `" — "` `"primeira pausa, por 3 horas"`, `"segunda pausa, por 6 horas"` ou `"pausa por limite de envios"`) | Template muda para pausado. |
+| **Template desativado:** | `"A Meta desativou o template"` + nome (+ `" — em {{date}}"`) | Template muda para desativado. |
 | **Qualidade do template:** | `"A qualidade caiu no template"` + nome | Qualidade cai para baixa/vermelha. A nota de qualidade não aparece na lista nem no editor, apenas nesta notificação. |
 | **Categoria alterada:** | `"A Meta mudou a categoria do template"` + nome | Meta altera a categoria do template; a coluna **Categoria** é atualizada automaticamente. |
 
@@ -95,7 +132,7 @@ Reimportar um template que já estava em estado final não gera notificação.
 | --- | --- |
 | **Nome do template** | Até 512 caracteres; apenas `a-z`, `0-9` e `_` (sem espaços ou acentos). Mensagem de erro: `"use apenas minúsculas, números e underscore (sem espaços)"`. |
 | **Corpo da mensagem** | 1 a 1024 caracteres. |
-| **Cabeçalho de texto** | Até 60 caracteres; no máximo 1 variável. Não convive com cabeçalho de mídia. |
+| **Cabeçalho de texto** | Até 60 caracteres; no máximo 1 variável; sem formatação (`*`, `_`, `~` ou crase), sem quebra de linha, sem emoji e sem `©`, `®` ou `™` (variáveis são ignoradas na checagem de formatação). Não convive com cabeçalho de mídia. |
 | **Rodapé** | Até 60 caracteres. |
 | **Botões** | Até 10 botões por template (acima de 3, aparecem em lista no WhatsApp). |
 | **Texto do botão** | Até 25 caracteres. |
@@ -109,11 +146,22 @@ Reimportar um template que já estava em estado final não gera notificação.
 - Categorias no editor: **Marketing** (padrão), **Utility**, **Authentication**. Na lista aparecem como **Marketing**, **Utility** e **Autenticação**.
 - Idiomas no editor: **Português (Brasil)** (padrão), **English (US)** e **Español**.
 
-## Regras de variáveis e mensagens exatas
+## Regras de conteúdo, variáveis e mensagens exatas
+
+Valem antes de enviar para templates **padrão** e **com Flow** (no carrossel, as regras de cabeçalho e corpo também se aplicam, exceto a de variáveis demais nos cards). Rascunhos gerados pelo Copiloto passam pela mesma validação.
 
 - Apenas variáveis numéricas (`{{1}}`, `{{2}}`...) estão disponíveis.
+- **Variável no início ou no fim:** bloqueada inclusive quando seguida ou precedida apenas por pontuação ou emoji (por exemplo, `Seu código é {{1}}.`).
+- **Variáveis demais para o tamanho do texto:** regra da Kinbox (não é um limite publicado pela Meta) que exige pelo menos `2 palavras por variável + 1` de texto fixo no corpo do template (não vale para os cards do carrossel).
+- No editor, os erros do corpo aparecem em vermelho abaixo do campo enquanto você digita; após tentar enviar, a lista completa de erros de validação aparece também no aviso.
 - Mensagens exatas de validação:
+  - `"O cabeçalho não pode ter formatação (*, _, ~ ou `)."`
+  - `"O cabeçalho não pode ter quebra de linha."`
+  - `"O cabeçalho não pode ter emoji."`
+  - `"O cabeçalho não pode ter símbolos como ©, ® ou ™."`
   - `"As variáveis não podem estar no início ou no fim do corpo da mensagem."`
+  - `"Coloque um texto entre as variáveis; elas não podem ficar uma ao lado da outra."`
+  - `"O template tem variáveis demais para o tamanho do texto. Escreva mais texto ou use menos variáveis."`
   - `"Adicione texto de amostra para {{1}}."`
   - `"O cabeçalho pode ter no máximo uma variável."`
   - `"O cabeçalho pode ter no máximo 60 caracteres."`
@@ -155,12 +203,45 @@ Reimportar um template que já estava em estado final não gera notificação.
   - `"Template em análise pela Meta. Aguarde a Meta concluir a análise para editar ou reenviar."`
   - `"Template inválido para submissão"`
   - `"Submissão ignorada pela Meta: {{reason}}."`
-  - Erros devolvidos pela Meta são exibidos conforme retornados.
 - **Exclusão**:
   - Confirmação: `"Tem certeza que deseja excluir o template {{name}}?"`; sucesso: `"Template excluído."`. Se o template já foi enviado à Meta, a exclusão apaga o modelo também na Meta e não pode ser desfeita.
   - **Exclusão pendente** (coluna **Status**): indica exclusão em andamento na Meta e bloqueia o template.
   - **Permissão de exclusão pendente** (aviso amarelo no topo da lista): indica que o canal oficial não tem permissão na Meta para excluir templates; a solução é reconectar o canal oficial pela janela da Meta.
   - Quando a Meta recusa a exclusão: `"A Meta negou a exclusão. Reconecte o canal WhatsApp e confira as permissões da WABA no Business Manager."`
+
+## Erros da Meta (mensagens exatas e Código para suporte)
+
+Válido apenas para o **WhatsApp oficial**. Quando a Meta recusa uma ação (salvar, enviar para aprovação, excluir ou enviar mídia de template, e também publicar, alterar status, sincronizar ou testar Data Exchange de Flow), a Kinbox exibe um único aviso com a mensagem em português e, quando disponível, **Código para suporte:** com o botão **copiar** (`"Código para suporte copiado."`). O aviso permanece na tela por 10 segundos quando traz lista de validação ou código para suporte (6 segundos sem detalhes).
+
+No editor do template (exceto quando o template está em análise), um envio que falhou também fica salvo no banner **O último envio para a Meta falhou**, mostrando a mensagem no idioma atual da tela, a data (`"Em {{date}}"`) e o **Código para suporte**. O banner some assim que um envio posterior é concluído com sucesso. Em Flows, não há banner nem coluna de motivo na tela — apenas o aviso de erro com a mensagem e o código para suporte.
+
+Com a interface em pt-BR, o texto cru em inglês da Meta não é mostrado (apenas com a interface em inglês o detalhe original da Meta entra na mensagem).
+
+| Situação | Código | Mensagem exata (pt-BR) |
+| --- | --- | --- |
+| Nome e idioma já existem na Meta | `META_TEMPLATE_DUPLICATE` | Já existe um template com este nome e idioma na Meta. Use outro nome ou outro idioma. |
+| Template com esse nome está sendo excluído | `META_TEMPLATE_BEING_DELETED` | Um template com este nome e idioma está sendo excluído na Meta. Use outro nome ou aguarde a exclusão terminar. |
+| Variável no início ou fim do corpo (recusa da Meta) | `META_TEMPLATE_VARIABLE_POSITION` | As variáveis não podem estar no início ou no fim do corpo da mensagem. Adicione um texto antes e depois delas. |
+| Variáveis demais (recusa da Meta) | `META_TEMPLATE_TOO_MANY_VARIABLES` | O template tem variáveis demais para o tamanho do texto. Escreva mais texto ou use menos variáveis. |
+| Campo passou do limite | `META_TEMPLATE_FIELD_TOO_LONG` | Um campo do template passou do limite de caracteres da Meta (corpo 1.024, cabeçalho 60, rodapé 60, botão 25). |
+| Formato do cabeçalho | `META_TEMPLATE_HEADER_FORMAT` | A Meta não aceitou o formato do cabeçalho. Use texto simples, sem formatação nem emoji, e no máximo uma variável fora das pontas. |
+| Formato do corpo | `META_TEMPLATE_BODY_FORMAT` | A Meta não aceitou o formato do corpo. Confira se as variáveis estão em ordem (`{{1}}`, `{{2}}`…) e se as chaves estão fechadas. |
+| Rodapé | `META_TEMPLATE_FOOTER_FORMAT` | A Meta não aceitou o rodapé. Use texto simples, sem variáveis, com até 60 caracteres. |
+| Outra recusa de conteúdo na criação/edição | `META_TEMPLATE_CONTENT_INVALID` | A Meta recusou o conteúdo do template. Revise o texto, as variáveis e a formatação. |
+| Parâmetro inválido | `META_INVALID_PARAMETER` | A Meta recusou os dados enviados. |
+| Dados inválidos genéricos | `META_GENERIC_USER_ERROR` | A Meta recusou a requisição por um problema nos dados enviados. Revise as informações e tente novamente. |
+| Token expirado ou removido | `META_TOKEN_INVALID` | O acesso do Kinbox à conta da Meta expirou ou foi removido. Reconecte o canal do WhatsApp em Configurações > Canais. |
+| Sem permissão | `META_PERMISSION_DENIED` | O Kinbox não tem permissão para esta ação na conta da Meta. Reconecte o canal do WhatsApp e conceda todas as permissões. |
+| Limite de requisições | `META_RATE_LIMITED` | A Meta limitou as requisições deste número por alguns minutos. Tente novamente mais tarde. |
+| Bloqueio por política | `META_POLICY_BLOCKED` | A Meta bloqueou temporariamente esta ação por violação de política. Verifique a qualidade da conta no WhatsApp Manager. |
+| Meta instável / sem resposta | `META_UNAVAILABLE` | A Meta está instável no momento. Tente novamente em alguns minutos. (sem resposta a tempo: `"A Meta não respondeu a tempo. Tente novamente em alguns minutos."`) |
+| Recurso não encontrado | `META_OBJECT_NOT_FOUND` | O recurso não foi encontrado na Meta ou o Kinbox não tem acesso a ele. |
+| Erro desconhecido | `META_GRAPH_ERROR` | A Meta retornou um erro inesperado. Tente novamente. |
+| Registro do número recusado | `META_PHONE_REGISTRATION_ERROR` | A Meta recusou o registro do número no WhatsApp. Confira o número e o PIN de verificação em duas etapas no WhatsApp Manager. |
+| Mídia do cabeçalho recusada pela Meta | `META_MEDIA_UPLOAD_FAILED` | A Meta não aceitou o arquivo de mídia. Confira o formato e o tamanho do arquivo. |
+| Canal sem acesso ao app no upload de mídia | `META_UPLOAD_APP_NOT_ACCESSIBLE` | Não foi possível enviar a mídia para a Meta: este canal não tem acesso ao app do Kinbox. Reconecte o canal do WhatsApp. |
+
+Mensagens de fallback quando a resposta não traz texto próprio: `"Não foi possível salvar o template."`, `"Não foi possível enviar a mídia do cabeçalho para a Meta."`, `"Falha ao submeter o template."`, `"Erro ao salvar template."`, `"Não foi possível excluir o template."`, `"Não foi possível alterar o status do flow."`, `"Não foi possível publicar o Flow."`, `"Sync de {{label}} falhou."`, `"Falha ao testar Data Exchange."`.
 
 ## Template + Flow
 
