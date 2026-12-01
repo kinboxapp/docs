@@ -1,10 +1,12 @@
 ---
 title: "Filtros de conversa: estados, combinação das condições, quem vê e contadores"
 description: Referência dos filtros da Caixa de entrada da Kinbox, com todos os estados, como as condições se combinam, quem vê cada filtro, pastas, contadores e mensagens.
-keywords: [estados do filtro, nunca respondidos, sessão sem resposta de operador, janela de resposta, tags ausentes, deve conter todas as tags, minutos desde última mensagem, contador de filtro, mais de 999, mostrar filtro, pasta de filtros, permissão filtros, não atribuído, conversas sem responsável, aba de conversas]
+keywords: [estados do filtro, nunca respondidos, sessão sem resposta de operador, janela de resposta, tags ausentes, deve conter todas as tags, minutos desde última mensagem, contador de filtro, mais de 999, mostrar filtro, pasta de filtros, permissão filtros, não atribuído, conversas sem responsável, aba de conversas, contador, atualizar contadores, 999+, aguardando atendimento, em espera]
 publico: llm
 tipo: referencia
 fontes:
+  - lacuna suporte-04-05
+  - lacuna suporte-04-34
   - web:src/components-old/ManageFilters/index.tsx
   - web:src/components-old/inbox/EditSegmentDrawer.tsx
   - web:src/pages/inbox/index.tsx
@@ -16,10 +18,13 @@ codigo:
   - web:src/components-old/inbox/EditSegmentDrawer.tsx
   - web:src/components-old/forms/RestrictionInput/index.tsx
   - web:src/pages/inbox/index.tsx
+  - web:src/pages/inbox/Conversations/index.tsx
+  - web:src/atoms/segment-counts.atom.ts
   - api-v0:server/controllers/SegmentController.js
   - api-v0:server/services/SegmentService.js
   - api-v0:server/services/CustomerPlatformService.js
   - api-v0:server/routes/InboxApiRoutes.js
+  - api:src/modules/reports/session-summary/session-summary.helper.ts
   - mobile:src/app/segment-edit.tsx
 verificado_em: 2026-11-26
 ---
@@ -44,11 +49,14 @@ O bloco **Estados** fica sempre visível no painel (o item **Estado** dentro do 
 | **Criado por integração** | Conversas criadas por integração. |
 | **Não lido** | Conversas com indicador de não lida. |
 | **Sem tags** | Conversas sem nenhuma tag aplicada. |
-| **Nunca respondidos** | Conversas sem nenhuma mensagem de membro, considerando apenas conversas criadas após `22/11/2022`. |
-| **Sessão sem resposta de operador** | Sessão atual ainda sem resposta de membro. |
+| **Nunca respondidos** | Conversas criadas após `22/11/2022` em que nenhum membro enviou mensagem comum (nota interna e mensagem de bot não contam). Vale para a conversa inteira: depois de respondida por um membro, não volta a esse filtro nem em uma nova sessão. |
+| **Sessão sem resposta de operador** | Sessão atual em que ainda não houve resposta de membro (nasce marcada quando o contato escreve). |
 | **Janela de resposta expirado** | Conversas individuais do WhatsApp oficial com a janela de 24 h vencida ou sem data de janela (o contato nunca escreveu). Pode incluir grupos do WhatsApp por QR Code (Express), cujo identificador é `<id>-group` e não tem data de janela: combine com **Canais** para ver só o oficial. |
 | **Janela de resposta aberta** | Conversas individuais do WhatsApp oficial com a janela de 24 h aberta. |
 | **Sessão com erro de envio de mensagem** | Sessão marcada com erro de envio. |
+
+- No menu **Mais opções** (três pontos horizontais no topo da lista) → **Filtrar por**, também existem **Nunca respondidos**, **Sessão sem resposta de operador** e **Pendente** (conversas que aguardam resposta do membro), além de **Tudo**, **Não lidos**, **Meus**, **Seguindo**, **Não atribuído**, **Atribuído**, **Sem tags**, **Janela de resposta expirado**, **Janela de resposta aberta** e **Sessão com erro de envio de mensagem**.
+- Nos relatórios, o estado **Em espera** conta sessões abertas em que nenhum membro enviou a primeira mensagem na sessão, independentemente de bot e de atribuição (dica: "Em espera de atendimento. Conversa aberta que o atendente ainda não mandou a primeira mensagem na sessão."; no dashboard, "Conversas aguardando atendimento.").
 
 ### Pares mutuamente exclusivos
 
@@ -76,11 +84,19 @@ Marcar uma opção desmarca automaticamente a outra:
 
 ## Contadores
 
-- Contam apenas conversas **abertas** (dica: "Conversas abertas: {{count}}"). Um filtro com **Resolvido** marcado sempre mostra `0`.
-- Teto de contagem: 999. Acima disso, a dica exibe "Conversas abertas: mais de 999".
+- Contam apenas conversas **abertas** que o membro pode ver (dica: "Conversas abertas: {{count}}"). Um filtro com **Resolvido** marcado sempre mostra `0`.
+- Teto de contagem: 999. Acima disso, a dica exibe "Conversas abertas: mais de 999" (exibe `999+`).
 - Tempo limite: se a contagem demorar mais de 2 segundos, exibe "—" com a dica "Esse filtro tem conversas demais para contar agora".
-- Memória (cache): dura 90 segundos. O filtro aberto consulta o número atual ao ser selecionado; os demais exibem o último valor conhecido (mais apagado, com "atualizado há ..." na dica).
+- Memória (cache): dura 90 segundos. O filtro aberto consulta o número atual ao ser selecionado; os demais exibem o último valor conhecido (mais apagado, com "atualizado {{time}}" na dica).
 - **Atualizar contadores** (dica "Atualizar contadores de conversas"): recarrega sem usar a memória de 90 segundos para os filtros padrão e o filtro aberto (exibe "Atualizando...").
+
+### Contadores: onde ficam e quando não aparecem
+
+- **Onde há contador:** **Abertos**, **Meus**, **Seguindo** e cada filtro salvo. **Arquivados** não tem contador.
+- **Onde fica o botão:** **Atualizar contadores** fica no cabeçalho da seção **Filtros**, ao lado do botão **Adicionar filtro** (`+`), e aparece ao passar o mouse sobre a seção **Filtros** ou navegar até ela pelo teclado (em telas de toque, fica sempre visível).
+- **Quando atualiza e quando some:** não há atualização periódica; os contadores atualizam ao abrir um filtro ou ao clicar em **Atualizar contadores** (ao recarregar com `F5`, aparece a última contagem guardada no navegador). O número `0` só aparece quando a contagem real é zero; enquanto não carrega, o número fica oculto.
+- **Preferência:** não existe configuração, permissão nem opção para ocultar ou exibir os contadores.
+- **Se os números sumirem ou mostrarem "—":** atualizar a página (`F5`) e clicar em **Atualizar contadores** costuma resolver.
 
 ## Pastas
 

@@ -1,10 +1,11 @@
 ---
 title: Agendar uma mensagem
 description: Como programar uma mensagem para ser enviada mais tarde numa conversa, repetir todo mês e editar ou excluir o agendamento.
-keywords: [agendar mensagem, mensagem programada, enviar depois, lembrete, repetir mensalmente, mensagem agendada, editar agendamento, cancelar agendamento]
+keywords: [agendar mensagem, mensagem programada, enviar depois, lembrete, repetir mensalmente, mensagem agendada, editar agendamento, cancelar agendamento, mensagem agendada não foi enviada, agendamento não enviou, agendada não saiu, fechar o kinbox, status do agendamento, aguardando, enviado, falha ao enviar, template agendado com pdf]
 publico: humano
 tipo: guia
 fontes:
+  - lacuna suporte-04-28
   - web:src/components-old/inbox/ScheduleMessageModal/index.tsx
   - web:src/pages/inbox/ChatHeader/index.tsx
   - web:src/components-old/chat/side/ContactSchedules/index.tsx
@@ -14,6 +15,8 @@ codigo:
   - web:src/components-old/chat/side/ContactSchedules/**
   - web:src/pages/inbox/ChatHeader/index.tsx
   - web:src/pages/inbox/ChatHeader/ConversationInfoModal.tsx
+  - web:src/pages/campaigns/index2.tsx
+  - web:src/pages/campaigns/MessageSchedules/**
   - api-v0:server/modules/scheduler/scheduleCallMessagesScheduler.js
   - api-v0:server/modules/scheduler/schedulerManager.js
 verificado_em: 2026-11-26
@@ -45,14 +48,22 @@ Programe o envio de uma mensagem em uma conversa para uma data e horário futuro
 
 ## WhatsApp oficial
 
-Escolha a data antes de escrever. O texto livre só aparece quando a data cai dentro da [janela de 24 horas](/docs/canais/whatsapp/whatsapp-cloud-api/janela-de-24-horas) desde a última mensagem do contato. Se a janela já está fechada, ou fecha antes do horário marcado, a tela troca o campo de texto por **Modelo de mensagem**, e é preciso escolher um template aprovado pela Meta.
+Escolha a data antes de escrever. O texto livre só aparece quando a data cai dentro da [janela de 24 horas](/docs/canais/whatsapp/whatsapp-cloud-api/janela-de-24-horas) desde a última mensagem do contato. Se a janela já está fechada, ou fecha antes do horário marcado, a tela troca o campo de texto por **Modelo de mensagem**, e é preciso escolher um template aprovado pela Meta. Se o **Modelo de mensagem** tiver cabeçalho de imagem, vídeo ou documento, é obrigatório anexar o arquivo ao agendar (sem ele, aparece "Necessário escolher um anexo").
 
 ## Depois de agendar
 
 - O cabeçalho da conversa exibe o selo **Mensagem Agendada** (passar o mouse mostra a data do envio).
 - Clique no selo **Mensagem Agendada** — ou abra **Mais ações** → **Ver Informações** — e vá em **Agendamentos** para consultar todos os agendamentos da conversa.
-- Clique em um agendamento que ainda não saiu para editar ou excluir. Os que já saíram abrem só para consulta, sem botão de salvar.
-- Depois do horário, confira na conversa se a mensagem saiu sem erro. O selo some quando a Kinbox dispara o envio, mesmo que o canal recuse a mensagem.
+- Clique em um agendamento que ainda não saiu para editar ou excluir (não existe estado "cancelado": cancelar é excluir o agendamento). Os que já saíram abrem só para consulta, sem botão de salvar.
+- O envio é feito pela Kinbox, então você não precisa manter o navegador aberto. Quando chega a hora, o agendamento passa para **Enviado** e o selo some; se o canal recusar ou estiver fora do ar, a falha de entrega aparece na própria mensagem dentro da conversa, sem nova tentativa.
+- Se a aba **Individual** aparecer para o seu papel em [Campanhas](/docs/campanhas/visao-geral), você também vê a lista geral de **Agendamentos**, com a coluna **Status** (**Aguardando** e **Enviado**) e opções para editar, excluir e exportar.
+
+## Se a mensagem não saiu
+
+- Confira **Agendamentos** na conversa e olhe o histórico para ver se a mensagem ficou com erro. Se o agendamento não existe mais, ele foi excluído ou a mensagem já foi enviada à mão.
+- Verifique se o canal não está desconectado ou desatualizado na tela de [Canais](/docs/canais/visao-geral).
+- Usar o WhatsApp no celular e a Kinbox ao mesmo tempo no canal pode atrapalhar o envio.
+- Em canal do WhatsApp oficial ou coexistente desatualizado, reconectar ou recriar o canal costuma resolver (veja [Canais: conectar e gerenciar](/docs/canais/visao-geral)).
 
 ## Bom saber
 

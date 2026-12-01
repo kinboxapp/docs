@@ -1,7 +1,7 @@
 ---
 title: "Atender uma conversa: responder, notas, resolver e reabrir"
 description: Como responder um contato, mandar notas para o time, anexar arquivos e áudios, resolver, reabrir, seguir, bloquear e usar o menu de cada mensagem na Caixa de entrada.
-keywords: [responder conversa, nota interna, nota pro time, anexar arquivo, gravar áudio, resolver conversa, encerrar conversa, finalizar atendimento, fechar atendimento, arquivar conversa, reabrir conversa, marcar como pendente, seguir conversa, bloquear contato, excluir mensagem, transcrever áudio, encaminhar mensagem]
+keywords: [responder conversa, nota interna, nota pro time, anexar arquivo, gravar áudio, resolver conversa, encerrar conversa, finalizar atendimento, fechar atendimento, arquivar conversa, reabrir conversa, marcar como pendente, seguir conversa, bloquear contato, excluir mensagem, transcrever áudio, encaminhar mensagem, apagar mensagem enviada, mensagem removida, deletar mensagem, desmarcar pendência, marcar pendência, bolinha azul, reagir a mensagem, reação, joinha]
 publico: humano
 tipo: guia
 fontes:
@@ -11,6 +11,9 @@ fontes:
   - kinboxapp/kinbox-web#871
   - kinboxapp/kinbox-web#944
   - kinboxapp/kinbox-api-v0#150
+  - lacuna suporte-04-19
+  - lacuna suporte-04-37
+  - lacuna suporte-04-43
   - web:src/pages/inbox/ChatTextEditorPure.tsx
   - web:src/pages/inbox/Chat/index.tsx
   - web:src/pages/inbox/ChatHeader/index.tsx
@@ -22,10 +25,14 @@ codigo:
   - web:src/pages/inbox/ChatHeader/index.tsx
   - web:src/pages/inbox/MessageDrop.tsx
   - web:src/pages/inbox/Message.tsx
+  - web:src/pages/inbox/MessageReactionButton.tsx
+  - web:src/components-old/inbox/ConversationItem/**
   - web:src/lib/copilotChecks.tsx
   - api:src/modules/assist/assist.service.ts
   - api:src/modules/assets/assets.controller.ts
   - api-v0:server/controllers/CallController.js
+  - api-v0:server/controllers/CustomerController.js
+  - api-v0:server/controllers/WppController.js
   - api-v0:server/modules/chat/auxiliary/sendMessageByClient.js
 verificado_em: 2026-11-30
 ---
@@ -90,7 +97,7 @@ Para voltar a atender, clique em **Reabrir** no cabeçalho ou em **Reabrir conve
 ## Outras ações do menu Mais ações
 
 - **Marcar como não lido** / **Marcar como lido**.
-- **Marcar como pendente** / **Desmarcar como pendente**.
+- **Marcar como pendente** / **Desmarcar como pendente** (no item da lista, **Marcar pendência** / **Desmarcar pendência**): controla a bolinha azul da lista, que significa "aguardando resposta do membro". A conversa sai de pendente quando um membro responde ao contato ou resolve a conversa, e volta a ficar pendente quando o contato escreve de novo. Não há como desmarcar várias conversas de uma vez nem desligar a pendência automática — só dá para desativar ou ajustar a mudança de cor em [Mensagens automáticas e regras da caixa de entrada](/docs/administracao/mensagens-automaticas).
 - **Seguir** / **Parar de seguir**: põe a conversa na visão **Seguindo**, sem mudar quem atende.
 - **Executar bot**: inicia um bot; **Atendimento manual** para o bot (veja [Criar e publicar um bot](/docs/bot/aprender-a-usar-o-bot)).
 - **Agendar mensagem**: veja [Agendar uma mensagem](/docs/conversas/agendar-mensagem).
@@ -109,7 +116,8 @@ Para voltar a atender, clique em **Reabrir** no cabeçalho ou em **Reabrir conve
 - **Conversar com** + número: numa conversa de grupo, abre a conversa com o participante.
 - **Baixar áudio** e **Transcrever** (transforma o áudio em texto e usa o saldo da carteira).
 - **Copiar texto** e **Copiar erro**.
-- **Excluir**: aparece só em alguns canais e depende das permissões de deletar mensagens.
+- **Excluir**: aparece apenas no WhatsApp por QR Code e no Telegram (nunca no WhatsApp oficial), sem limite de tempo, para mensagens já entregues ao canal enviadas por membro ou bot. No WhatsApp por QR Code, exige as permissões **Deletar própria mensagem** (para as suas) ou **Deletar mensagens de outros membros** (para mensagens de outros membros ou do bot); depois de excluir, a mensagem continua na conversa com o aviso **Mensagem removida** e deixa de aparecer para o contato.
+- **Reagir**: só em conversas de WhatsApp; passe o mouse sobre uma mensagem já entregue ao canal e clique no botão **Reagir** para escolher um emoji da barra rápida (ou **Mais emojis**) ou clique na reação de novo para removê-la.
 
 <Warning>
   Excluir uma mensagem não pode ser desfeito.

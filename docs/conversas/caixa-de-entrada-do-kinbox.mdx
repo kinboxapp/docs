@@ -1,10 +1,12 @@
 ---
 title: "Caixa de entrada: visão geral"
 description: Como a Caixa de entrada da Kinbox organiza as conversas de todos os canais, o que são as visões Abertos, Meus, Seguindo e Arquivados e como encontrar uma conversa.
-keywords: [caixa de entrada, inbox, conversas, abertos, meus, seguindo, arquivados, compartilhados, pesquisar conversa, lista de conversas, chat]
+keywords: [caixa de entrada, inbox, conversas, abertos, meus, seguindo, arquivados, compartilhados, pesquisar conversa, lista de conversas, chat, aumentar a lista de conversas, diminuir a lista, arrastar a borda, painel do contato não aparece, esconder detalhes, modo foco, zoom, tela apertada, digitação pequena, pesquisar mensagem, buscar texto]
 publico: humano
 tipo: conceito
 fontes:
+  - lacuna suporte-04-39
+  - lacuna suporte-04-52
   - web:src/pages/inbox/index.tsx
   - web:src/pages/inbox/Conversations/index.tsx
   - web:src/lib/inboxUtils.ts
@@ -15,6 +17,9 @@ codigo:
   - web:src/pages/inbox/index.tsx
   - web:src/pages/inbox/Conversations/index.tsx
   - web:src/pages/inbox/ChatHeader/index.tsx
+  - web:src/pages/inbox/ChatHeader/FocusMode.tsx
+  - web:src/components-old/chat/side/index.tsx
+  - web:src/components-old/inbox/SearchMessageDrawer.tsx
   - web:src/lib/inboxUtils.ts
   - web:src/components/navigation/GlobalSearch/**
   - web:src/layouts/BaseLayout.tsx
@@ -35,6 +40,14 @@ Você acessa a **Caixa de entrada** no primeiro item da barra lateral. A tela se
   <img src="/images/ajuda/conversas/caixa-de-entrada.webp" alt="Painel Chat à esquerda com Abertos, Meus, Seguindo, Arquivados e Filtros, ao lado da lista Abertos com quatro conversas fictícias, campo Pesquisar e botões Mais opções e Enviar mensagem" />
 </Frame>
 
+## Ajustar o espaço da tela
+
+- **Redimensionar colunas:** arraste a borda direita da lista de conversas ou a borda esquerda do painel de detalhes do contato para alargar ou estreitar cada área. Não há botão para recolher a coluna da lista.
+- **Abrir ou fechar o painel do contato:** clique nos ícones **Detalhes**, **Linha do tempo** ou **Notas** na lateral direita (clicar no ícone da aba já aberta fecha o painel). **Ver Informações**, em **Mais ações**, abre os detalhes da conversa e da sessão, não esse painel.
+- **Modo foco:** com uma conversa aberta no computador, clique em **Modo foco** no cabeçalho para esconder o menu, os filtros e a lista de conversas; clique em **Sair do foco** para voltar.
+- **Recolher filtros e tags:** clique na seta ao lado de **Filtros** para recolher só essa seção, ou use **Mais opções** → **Esconder tags** na lista para deixar cada item menor.
+- **Zoom do navegador:** a Caixa de entrada não tem controle próprio de zoom; quando a tela ficar apertada, reduzir o zoom do navegador (`Ctrl` e `-` ou `⌘` e `-`) costuma ajudar.
+
 ## Visões padrão
 
 | Visão | O que mostra |
@@ -50,7 +63,8 @@ O número ao lado das visões e dos filtros conta só as conversas abertas.
 ## Encontrar uma conversa
 
 - **Na lista atual:** use o campo **Pesquisar** no topo da lista para buscar dentro da visão ou do filtro aberto.
-- **Em todo o workspace:** use o campo **Pesquisar** no topo da tela (ou `Ctrl+K` / `⌘K`). Ele encontra o contato por nome, telefone, e-mail ou [campo personalizado](/docs/configuracoes-no-workspace/campos-personalizados-no-kinbox) e lista as conversas dele.
+- **Em todo o workspace:** use o campo **Pesquisar** no topo da tela (ou `Ctrl+K` / `⌘K`). Ele encontra o contato por nome, telefone, e-mail ou [campo personalizado](/docs/configuracoes-no-workspace/campos-personalizados-no-kinbox) e lista as conversas dele — a pesquisa geral não procura texto dentro das mensagens.
+- **Dentro de uma conversa aberta:** abra **Mais ações** → **Pesquisar mensagem** para buscar uma palavra nas mensagens daquela conversa e clicar em **Ver** para ir até o trecho. Não existe busca de texto de mensagem em todas as conversas ao mesmo tempo.
 
 ## O que dá para fazer na lista
 
