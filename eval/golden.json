@@ -2115,5 +2115,377 @@
       "llm/faq/conversa-foto-de-perfil-contato"
     ],
     "tipo": "faq"
+  },
+  {
+    "pergunta": "Paguei o boleto ontem e meu acesso continua bloqueado, o que acontece?",
+    "esperado": [
+      "llm/faq/assinatura-paguei-e-continua-bloqueado"
+    ],
+    "tipo": "faq"
+  },
+  {
+    "pergunta": "Cadastrei meu cartão, mas a Kinbox mostra que minha assinatura venceu. Quando ela cobra?",
+    "esperado": [
+      "llm/faq/assinatura-cartao-nao-cobrou"
+    ],
+    "tipo": "faq"
+  },
+  {
+    "pergunta": "Como troco meu cartão ou o e-mail que recebe a fatura sem mexer no plano?",
+    "esperado": [
+      "llm/faq/assinatura-trocar-forma-de-pagamento",
+      "docs/assinatura/assinar-ou-mudar-plano"
+    ],
+    "tipo": "guia"
+  },
+  {
+    "pergunta": "O QR Code do Pix da mensalidade não funciona mais, como gero outro?",
+    "esperado": [
+      "llm/faq/assinatura-pix-expirado"
+    ],
+    "tipo": "faq"
+  },
+  {
+    "pergunta": "Posso escolher outro dia para a fatura vencer?",
+    "esperado": [
+      "llm/faq/assinatura-mudar-data-de-vencimento"
+    ],
+    "tipo": "faq"
+  },
+  {
+    "pergunta": "Minhas mensagens no WhatsApp oficial estão falhando e a Meta fala em problema de pagamento. Como troco o cartão?",
+    "esperado": [
+      "llm/faq/whatsapp-oficial-erro-pagamento-meta"
+    ],
+    "tipo": "faq"
+  },
+  {
+    "pergunta": "Mandei um template para uma lista e alguns contatos não receberam, o erro fala em experimento da Meta. O que faço?",
+    "esperado": [
+      "llm/faq/whatsapp-oficial-template-nao-entregue"
+    ],
+    "tipo": "faq"
+  },
+  {
+    "pergunta": "O template já está aprovado na Meta mas não aparece na hora de enviar pela conversa.",
+    "esperado": [
+      "docs/canais/whatsapp/whatsapp-templates/enviar-template",
+      "llm/canais/whatsapp/whatsapp-templates/enviar-template"
+    ],
+    "tipo": "solucao-de-problema"
+  },
+  {
+    "pergunta": "Meu número está no app WhatsApp Business no celular. Preciso apagar a conta para usar o WhatsApp oficial só na Kinbox?",
+    "esperado": [
+      "docs/canais/requisitos-para-se-ter-uma-api-oficial",
+      "llm/faq/whatsapp-oficial-migrar-de-outro-provedor"
+    ],
+    "tipo": "guia"
+  },
+  {
+    "pergunta": "Em quais formatos e tamanhos posso subir vídeo e imagem no cabeçalho do template?",
+    "esperado": [
+      "llm/faq/whatsapp-oficial-formato-de-midia",
+      "docs/canais/criar-templates-dentro-do-kinbox"
+    ],
+    "tipo": "faq"
+  },
+  {
+    "pergunta": "até quantos dias eu consigo responder um cliente no direct do instagram?",
+    "esperado": [
+      "llm/faq/instagram-prazo-para-responder"
+    ],
+    "tipo": "faq"
+  },
+  {
+    "pergunta": "o whatsapp está conectado mas as mensagens chegam no celular e não aparecem na kinbox",
+    "esperado": [
+      "docs/canais/whatsapp/whatsapp-app/como-evitar-que-o-celular-desconecte",
+      "llm/faq/whatsapp-mensagens-nao-chegam"
+    ],
+    "tipo": "guia"
+  },
+  {
+    "pergunta": "meu canal não aparece na lista pra mandar mensagem nova, mas consigo responder quem me chamou",
+    "esperado": [
+      "llm/faq/whatsapp-apenas-receptivo"
+    ],
+    "tipo": "faq"
+  },
+  {
+    "pergunta": "dá pra importar a conversa que exportei do whatsapp pra kinbox?",
+    "esperado": [
+      "llm/faq/whatsapp-qr-historico"
+    ],
+    "tipo": "faq"
+  },
+  {
+    "pergunta": "a kinbox conecta com o tiktok?",
+    "esperado": [
+      "llm/faq/canais-tiktok"
+    ],
+    "tipo": "faq"
+  },
+  {
+    "pergunta": "Qual o tamanho máximo de arquivo ou áudio que consigo mandar na conversa?",
+    "esperado": [
+      "llm/faq/conversa-arquivos-aceitos"
+    ],
+    "tipo": "faq"
+  },
+  {
+    "pergunta": "Apagar uma mensagem que mandei pro cliente, o Excluir não aparece nos três pontinhos",
+    "esperado": [
+      "llm/faq/conversa-excluir-mensagem"
+    ],
+    "tipo": "faq"
+  },
+  {
+    "pergunta": "Minhas mensagens só aparecem quando eu dou F5, o que faço?",
+    "esperado": [
+      "docs/conversas/problemas-comuns",
+      "llm/conversas/problemas-comuns"
+    ],
+    "tipo": "guia"
+  },
+  {
+    "pergunta": "Dá pra buscar uma palavra em todas as conversas, tipo achar quem falou 'boleto'?",
+    "esperado": [
+      "llm/faq/conversa-pesquisar-mensagem"
+    ],
+    "tipo": "faq"
+  },
+  {
+    "pergunta": "Tem aplicativo da Kinbox pra instalar no computador?",
+    "esperado": [
+      "llm/faq/app-instalar-no-computador"
+    ],
+    "tipo": "faq"
+  },
+  {
+    "pergunta": "Coloquei uma automação que adiciona tag e outra que dispara quando entra uma tag, mas a segunda nunca roda. Por quê?",
+    "esperado": [
+      "llm/automacao/quando-a-automacao-dispara",
+      "docs/automacao/gatilhos-e-acoes"
+    ],
+    "tipo": "faq"
+  },
+  {
+    "pergunta": "O cliente digita uma opção errada no menu do bot e ele não manda as opções de novo, dá para mudar?",
+    "esperado": [
+      "llm/faq/bot-resposta-invalida-menu"
+    ],
+    "tipo": "faq"
+  },
+  {
+    "pergunta": "Como separo no bot quem veio de cada anúncio do Instagram para colocar uma tag diferente?",
+    "esperado": [
+      "llm/faq/bot-rotear-por-anuncio",
+      "llm/bot/rotear-por-anuncio"
+    ],
+    "tipo": "faq"
+  },
+  {
+    "pergunta": "Posso receber os leads do formulário da Meta e de uma planilha do Google direto nos cenários?",
+    "esperado": [
+      "llm/faq/cenario-lead-ads-e-planilha"
+    ],
+    "tipo": "faq"
+  },
+  {
+    "pergunta": "Dá para a automação avisar quando o atendente fica offline ou apagar uma tag sozinha?",
+    "esperado": [
+      "llm/faq/automacao-pedidos-nao-suportados"
+    ],
+    "tipo": "faq"
+  },
+  {
+    "pergunta": "meu agente de IA parou e apareceu 'houve um erro ao processar a mensagem', preciso trocar o modelo?",
+    "esperado": [
+      "llm/faq/agente-de-ia-erro-do-modelo",
+      "docs/agente-de-ia/problemas-comuns"
+    ],
+    "tipo": "faq"
+  },
+  {
+    "pergunta": "respondi pelo WhatsApp do celular e a IA continuou falando com o cliente, como faço ela parar?",
+    "esperado": [
+      "llm/faq/agente-de-ia-responde-junto-com-humano",
+      "docs/agente-de-ia/conectar-canais"
+    ],
+    "tipo": "faq"
+  },
+  {
+    "pergunta": "onde eu vejo quanto de saldo o agente de IA gastou e dá pra saber os tokens de cada conversa?",
+    "esperado": [
+      "llm/faq/agente-de-ia-acompanhar-gasto"
+    ],
+    "tipo": "faq"
+  },
+  {
+    "pergunta": "o lead score sumiu da lateral da conversa para um atendente, o que confiro?",
+    "esperado": [
+      "llm/faq/copiloto-opcoes-nao-aparecem",
+      "docs/copiloto/copiloto-atualizado"
+    ],
+    "tipo": "faq"
+  },
+  {
+    "pergunta": "dá pra tocar um áudio gravado quando ligo pelo VoIP da Kinbox?",
+    "esperado": [
+      "llm/faq/ligacoes-voip-tocar-audio",
+      "docs/canais/ligacoes/ligar-por-telefone"
+    ],
+    "tipo": "faq"
+  },
+  {
+    "pergunta": "O funcionário saiu da empresa, como passo o acesso dele para outra pessoa? Dá pra trocar o e-mail do usuário?",
+    "esperado": [
+      "llm/faq/membros-trocar-email-ou-passar-acesso",
+      "docs/configuracoes-no-workspace/gerenciar-membros"
+    ],
+    "tipo": "faq"
+  },
+  {
+    "pergunta": "Redefini minha senha e continua dizendo verifique suas credenciais, o que pode ser?",
+    "esperado": [
+      "docs/conta/problemas-de-acesso",
+      "llm/conta/problemas-de-acesso"
+    ],
+    "tipo": "guia"
+  },
+  {
+    "pergunta": "Acho que alguém entrou na minha conta, o que eu faço?",
+    "esperado": [
+      "llm/faq/acesso-suspeita-de-acesso-indevido"
+    ],
+    "tipo": "faq"
+  },
+  {
+    "pergunta": "Dá pra dividir os leads 60% pra um time e 40% pro outro?",
+    "esperado": [
+      "llm/faq/atendimento-distribuir-leads-em-proporcao"
+    ],
+    "tipo": "faq"
+  },
+  {
+    "pergunta": "Como mando a pesquisa de avaliação pro cliente antes de resolver a conversa? Não tem um botão?",
+    "esperado": [
+      "docs/atendimento/pesquisa-de-satisfacao",
+      "llm/atendimento/pesquisa-de-satisfacao"
+    ],
+    "tipo": "guia"
+  },
+  {
+    "pergunta": "O número de leads do meu dashboard não bate com o do funil, por quê?",
+    "esperado": [
+      "llm/faq/dashboard-numeros-diferentes-do-funil",
+      "docs/relatorios/dashboard"
+    ],
+    "tipo": "faq"
+  },
+  {
+    "pergunta": "Dá para arquivar um funil ou copiar ele para outro ambiente?",
+    "esperado": [
+      "llm/faq/funil-arquivar-reordenar-copiar",
+      "docs/crm/criar-funil-de-vendas"
+    ],
+    "tipo": "faq"
+  },
+  {
+    "pergunta": "Como coloco um monte de conversas arquivadas dentro do funil de uma vez?",
+    "esperado": [
+      "llm/faq/funil-conversas-arquivadas-e-remover-do-funil"
+    ],
+    "tipo": "faq"
+  },
+  {
+    "pergunta": "A exportação do relatório fica travada em porcentagem e depois dá erro, o que faço?",
+    "esperado": [
+      "llm/faq/relatorio-exportacao-demora-ou-erro",
+      "docs/relatorios/exportar-e-permissoes"
+    ],
+    "tipo": "faq"
+  },
+  {
+    "pergunta": "Se eu respondo o cliente pelo meu celular, isso conta no tempo de resposta do relatório?",
+    "esperado": [
+      "llm/faq/relatorio-tme-tma",
+      "llm/relatorios/como-funcionam"
+    ],
+    "tipo": "faq"
+  },
+  {
+    "pergunta": "Mandei campanha pelo WhatsApp oficial e várias mensagens deram erro 131049, o que é isso?",
+    "esperado": [
+      "llm/campanhas/falhas-de-envio-whatsapp-oficial",
+      "docs/campanhas/problemas-comuns"
+    ],
+    "tipo": "solucao-de-problema"
+  },
+  {
+    "pergunta": "Quero mandar campanha para todo mundo menos quem tem uma tag, como filtro?",
+    "esperado": [
+      "docs/campanhas/campanhas-no-kinbox",
+      "llm/campanhas/campanhas-no-kinbox"
+    ],
+    "tipo": "guia"
+  },
+  {
+    "pergunta": "Importei minha planilha de contatos e as tags não vieram, como faço?",
+    "esperado": [
+      "docs/clientes/importar-contatos",
+      "llm/clientes/importar-contatos"
+    ],
+    "tipo": "faq"
+  },
+  {
+    "pergunta": "Cliquei em Voltar ao design antigo, como volto pro novo? E meu favorito sempre abre o antigo.",
+    "esperado": [
+      "llm/faq/primeiros-passos-design-antigo-e-novo"
+    ],
+    "tipo": "faq"
+  },
+  {
+    "pergunta": "Dá pra baixar cada conversa em um arquivo txt ou excel separado?",
+    "esperado": [
+      "llm/faq/contatos-exportar-conversas-so-csv"
+    ],
+    "tipo": "faq"
+  },
+  {
+    "pergunta": "A Kinbox manda webhook pro meu sistema quando chega mensagem nova ou abre uma sessão? Como pego o ctwa_clid do anúncio?",
+    "esperado": [
+      "llm/faq/webhook-eventos-e-dados-que-a-kinbox-envia"
+    ],
+    "tipo": "faq"
+  },
+  {
+    "pergunta": "Recebi erro 429 na API da Kinbox, qual é o limite de requisições e dá pra ter um maior?",
+    "esperado": [
+      "llm/desenvolvedor/tokens-de-api"
+    ],
+    "tipo": "faq"
+  },
+  {
+    "pergunta": "Como mando um template com variável e botão de link dinâmico pela API de envio?",
+    "esperado": [
+      "llm/faq/api-enviar-template-variaveis-e-botao-url"
+    ],
+    "tipo": "faq"
+  },
+  {
+    "pergunta": "Os leads do anúncio do Instagram estão chegando sem campanha nem origem, dá pra recuperar depois?",
+    "esperado": [
+      "llm/faq/origem-leads-origem-vazia-anuncio"
+    ],
+    "tipo": "faq"
+  },
+  {
+    "pergunta": "A tela do sistema ficou cortada do lado direito e não rola, o que eu faço?",
+    "esperado": [
+      "llm/faq/navegador-tela-cortada-ou-novo-layout"
+    ],
+    "tipo": "faq"
   }
 ]
