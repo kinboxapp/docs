@@ -5,18 +5,25 @@ keywords: [migrar clássica para express, migração whatsapp, recriar canal, ti
 publico: humano
 tipo: guia
 fontes:
+  - KIN-7568
+  - kinboxapp/kinbox-web#944
+  - kinboxapp/kinbox-api-v0#150
   - web:src/pages/settings/channels/whatsapp/RecreateWhatsAppConfirm.tsx
   - web:src/pages/settings/channels/whatsapp/EditWhatsApp.tsx
+  - web:src/pages/settings/channels/whatsapp/SyncZapHistoryModal.tsx
   - api-v0:server/controllers/IntegrationsController.js
+  - api-v0:server/controllers/WppController.js
   - api-v0:server/controllers
 codigo:
   - web:src/pages/settings/channels/whatsapp/RecreateWhatsAppConfirm.tsx
   - web:src/pages/settings/channels/whatsapp/EditWhatsApp.tsx
   - web:src/pages/settings/channels/whatsapp/AddWhatsApp.tsx
   - web:src/pages/settings/channels/whatsapp/ChannelVersionUpdate.tsx
+  - web:src/pages/settings/channels/whatsapp/SyncZapHistoryModal.tsx
   - api-v0:server/controllers/IntegrationsController.js
+  - api-v0:server/controllers/WppController.js
   - api-v0:server/controllers/**
-verificado_em: 2026-11-26
+verificado_em: 2026-11-30
 ---
 
 Passe um canal de WhatsApp por QR Code da conexão **Clássica** para a **Express** pelo próprio canal. O canal continua o mesmo: mesmo ID, mesmas conversas e mesmas configurações. "Alternativa" era o nome antigo da **Express**.
@@ -68,7 +75,7 @@ Se o seletor **Tipo de conexão** não aparecer na janela, cancele e fale com o 
 
 ## O que muda depois
 
-- **Sincronizar histórico** deixa de existir.
+- **Sincronizar histórico** continua disponível, mas na **Express** importa apenas as mensagens recentes que o celular enviou ao conectar (até 50 por conversa, sem mídia — fotos, áudios e arquivos aparecem como indisponíveis) e, no canal inteiro, pula conversas que já existem na Kinbox (para completar uma conversa existente, use a ação dentro dela).
 - **Recriar** passa a só reiniciar a conexão.
 - O canal ganha **Conectar com número de telefone** (conexão por código, sem câmera).
 - Depois de conectar, o campo **Número** pode mudar para o número confirmado pelo WhatsApp.

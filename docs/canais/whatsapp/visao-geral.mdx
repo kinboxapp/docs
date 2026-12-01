@@ -5,20 +5,27 @@ keywords: [whatsapp oficial, qr code, api oficial, cloud api, coexistência, mod
 publico: humano
 tipo: conceito
 fontes:
+  - KIN-7568
+  - kinboxapp/kinbox-web#944
+  - kinboxapp/kinbox-api-v0#150
   - web:src/pages/settings/channels/AddChannelWhatsApp.tsx
   - web:src/pages/settings/channels/AddChannel.tsx
   - web:src/pages/settings/channels/whatsapp/AddWhatsApp.tsx
+  - web:src/pages/settings/channels/whatsapp/SyncZapHistoryModal.tsx
   - web:src/pages/settings/channels/whatsapp/embed/AddWhatsappEmbedded.tsx
   - web:src/pages/inbox/Chat/index.tsx
+  - api-v0:server/controllers/WppController.js
   - api-v0:server/modules
 codigo:
   - web:src/pages/settings/channels/AddChannelWhatsApp.tsx
   - web:src/pages/settings/channels/whatsapp/AddWhatsApp.tsx
+  - web:src/pages/settings/channels/whatsapp/SyncZapHistoryModal.tsx
   - web:src/pages/settings/channels/whatsapp/embed/**
   - web:src/pages/settings/channels/whatsappCloud/**
   - web:src/pages/inbox/Chat/index.tsx
+  - api-v0:server/controllers/WppController.js
   - api-v0:server/modules/**
-verificado_em: 2026-11-26
+verificado_em: 2026-11-30
 ---
 
 A Kinbox conecta o WhatsApp de duas formas:
@@ -44,7 +51,7 @@ Os dois tipos contam no mesmo limite de canais de WhatsApp do plano.
 ## O que saber antes de escolher o QR Code
 
 - O QR Code não envia botões, listas nem localização. Quando o contato manda esses itens, a Kinbox mostra o conteúdo na conversa.
-- A conexão **Express** não traz as conversas antigas do celular. A **Clássica** tem **Sincronizar histórico**.
+- Tanto a conexão **Express** quanto a **Clássica** têm **Sincronizar histórico**. Na **Express**, o recurso traz apenas as mensagens recentes que o celular enviou ao conectar (até 50 por conversa, sem mídia — fotos, áudios e arquivos aparecem como indisponíveis).
 - Para diminuir o risco de bloqueio, veja [Como evitar que o número seja bloqueado](/docs/canais/whatsapp/whatsapp-app/como-nao-ter-numero-bloqueado-whatsapp).
 
 ## Conexão Express × Clássica
@@ -52,7 +59,7 @@ Os dois tipos contam no mesmo limite de canais de WhatsApp do plano.
 No QR Code, a conexão padrão e recomendada é a **Express**. A **Clássica** é o modo antigo:
 
 - a criação do canal pode levar até 10 minutos;
-- tem **Sincronizar histórico** e atualização de versão.
+- tem atualização de versão do canal (além de **Sincronizar histórico**, disponível nas duas conexões).
 
 Um canal **Clássica** com **Versão** **Multidevice** pode passar para a **Express** pela ação **Recriar**, sem perder as conversas. Confira a **Versão** antes: sem o seletor **Tipo de conexão** na janela, o **Recriar** não troca o tipo. Veja [Migrar da conexão Clássica para a Express](/docs/canais/whatsapp/whatsapp-app/migracao-tipo-classico-para-alternativo).
 

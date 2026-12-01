@@ -5,21 +5,31 @@ keywords: [canais, conectar canal, adicionar canal, novo canal, excluir canal, m
 publico: humano
 tipo: conceito
 fontes:
+  - KIN-7901
+  - KIN-7568
+  - kinboxapp/kinbox-api-v0#161
+  - kinboxapp/kinbox-web#944
+  - kinboxapp/kinbox-api-v0#150
   - web:src/pages/settings/channels/index.tsx
   - web:src/pages/settings/channels/AddChannel.tsx
   - web:src/pages/settings/roles/permissionSections.tsx
   - api-v0:server/controllers/NewPaymentController.js
   - api-v0:server/modules/accessRestriction/rules.js
+  - api-v0:server/controllers/CallController.js
+  - api-v0:server/controllers/WppController.js
 codigo:
   - web:src/pages/settings/channels/index.tsx
   - web:src/pages/settings/channels/AddChannel.tsx
   - web:src/pages/settings/channels/channels.def.tsx
   - web:src/pages/settings/channels/whatsapp/ForwardZapModal.tsx
+  - web:src/pages/settings/channels/whatsapp/SyncZapHistoryModal.tsx
   - web:src/pages/settings/roles/permissionSections.tsx
   - api-v0:server/controllers/NewPaymentController.js
+  - api-v0:server/controllers/CallController.js
+  - api-v0:server/controllers/WppController.js
   - api-v0:server/routes/IntegrationsApiRoutes.js
   - api-v0:server/modules/accessRestriction/**
-verificado_em: 2026-11-26
+verificado_em: 2026-11-30
 ---
 
 Um canal é uma conta de mensagem ligada ao seu workspace. As conversas dos canais chegam na [Caixa de entrada](/docs/conversas/caixa-de-entrada-do-kinbox), onde a equipe responde.
@@ -83,7 +93,7 @@ No menu de três pontos da linha de um canal de WhatsApp:
 - **Excluir**: desliga o canal. As conversas não são apagadas. Se você conectar de novo o mesmo número no mesmo workspace, o canal antigo pode voltar, com as conversas.
 - **Migrar conversas**: leva as conversas para outro canal de WhatsApp do workspace. Veja abaixo.
 
-Nos canais por QR Code, o menu também tem **Desconectar**, **Reiniciar** e **Recriar** (e **Sincronizar histórico** na **Clássica**). Veja [Configurações do WhatsApp por QR Code](/docs/canais/whatsapp/whatsapp-app/configuracoes).
+Nos canais por QR Code (**Express** e **Clássica**), o menu também tem **Desconectar**, **Reiniciar**, **Recriar** e **Sincronizar histórico** (quando conectado; na **Express**, traz apenas as mensagens recentes que o celular enviou ao conectar, até 50 por conversa, sem mídia). Veja [Configurações do WhatsApp por QR Code](/docs/canais/whatsapp/whatsapp-app/configuracoes).
 
 Nos canais oficiais, o menu também tem **Atualizar registro**, que pede de novo à Meta o registro do número. Você normalmente não precisa dela: use só quando o suporte pedir, e não use em canais de coexistência. Veja [Configurações do WhatsApp oficial](/docs/canais/whatsapp/whatsapp-cloud-api/configuracoes).
 
@@ -95,7 +105,7 @@ Para abrir as configurações, clique no canal.
 
 - O processo pode levar algumas horas.
 - As conversas migradas parecem ter sido sempre do canal de destino.
-- Se o contato já tem conversa no canal de destino, a conversa dele não é migrada e fica no canal de origem.
+- Se o contato já tem conversa no canal de destino, o histórico dele no canal de origem é juntado à conversa do canal de destino (inclusive reconhecendo o mesmo número brasileiro com e sem o 9º dígito). Se esse contato ainda tiver uma conversa aberta no canal de origem, ele fica de fora: resolva a conversa e migre de novo.
 - Se o destino for um WhatsApp oficial, as conversas migradas só aceitam template até o contato escrever de novo, e as conversas de grupo não continuam como grupo.
 
 Confira o histórico nos dois canais antes de excluir o canal de origem.
