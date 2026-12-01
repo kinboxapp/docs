@@ -1,10 +1,11 @@
 ---
 title: "Iniciar conversa: canais aceitos, limite de números e erros"
 description: Regras do Enviar mensagem (chat ativo) da Kinbox, com canais aceitos, restrições de chat ativo, limite de números no WhatsApp por QR Code, template no oficial e mensagens de erro.
-keywords: [chat ativo, mensagem ativa, enviar mensagem, limite de números, mais de 10 números, apenas receptivo, em atendimento, campos obrigatórios no chat ativo, não é possível enviar mensagem para esse número]
+keywords: [chat ativo, mensagem ativa, enviar mensagem, limite de números, mais de 10 números, apenas receptivo, em atendimento, campos obrigatórios no chat ativo, não é possível enviar mensagem para esse número, número inválido, número não cadastrado no whatsapp, 13 dígitos]
 publico: llm
 tipo: referencia
 fontes:
+  - lacuna suporte-04-53
   - web:src/components-old/inbox/NewMessageModal/index.tsx
   - web:src/components-old/inbox/NewMessageModal/NewMessageTemplate.tsx
   - web:src/pages/inbox/Conversations/index.tsx
@@ -16,6 +17,7 @@ codigo:
   - web:src/pages/settings/workspace/index.tsx
   - web:src/pages/settings/channels/whatsapp/EditWhatsApp.tsx
   - api-v0:server/controllers/CallController.js
+  - api-v0:server/auxiliary/Utils.js
 verificado_em: 2026-11-26
 ---
 
@@ -60,15 +62,22 @@ Referência complementar de [Iniciar uma conversa com um contato](/docs/conversa
 
 ## Avisos e mensagens exatas
 
+- **Rótulos da janela:** botão **Enviar mensagem** (lápis no topo da lista) abre a janela **Enviar mensagem** com **Canal**, **Contato** (**Nome do contato (Opcional)**), **Número** (placeholder "Número com DDD" e seletor de país) e botão **Enviar** (sucesso genérico: "Mensagem enviada.").
+- **Formatação do número:** a Kinbox coloca o código do país (`+55` por padrão) antes de enviar; números de WhatsApp precisam ter entre 10 e 13 dígitos (sem DDD, o número não é reconhecido).
+- **Falhas ao enviar:** quando algum número falha, a janela continua aberta mostrando `"Os seguintes números tiveram erros ao enviar. Verifique se os números estão corretos:"` seguida de uma linha `<número> - <motivo> ❌` para cada falha (por exemplo, `+55 11 90000-0001 - Número não cadastrado no whatsapp`).
+
 | Situação | Mensagem exata |
 | --- | --- |
 | Envio para contato selecionado | "Mensagem enviada para {{name}}." + "Clique aqui" "para ir para a conversa." |
 | Envio para número digitado | "Mensagem enviada para o número {número}" |
 | Envio para e-mail | "Mensagem enviada para o e-mail {email}" |
-| Lista de falhas no envio múltiplo | "Os seguintes números tiveram erros ao enviar. Verifique se os números estão corretos:" |
-| Número inválido ou sem WhatsApp | "Não é possível enviar mensagem para esse número" |
+| Cabeçalho da lista de falhas | "Os seguintes números tiveram erros ao enviar. Verifique se os números estão corretos:" |
+| Número com menos de 10 ou mais de 13 dígitos | "Número de telefone inválido" |
+| Número sem WhatsApp (ou sem DDD) | "Número não cadastrado no whatsapp" |
+| Falha ao validar ou enviar para o número | "Não é possível enviar mensagem para esse número" |
+| Erro ao consultar o número no canal | "Falha ao consultar número" |
 | Fora do horário permitido | "Você não pode enviar mensagens esse horário" |
-| Canal bloqueado para ativo (API) | "Esse canal não tem permissão para chat ativo" |
-| Número em atendimento com outro membro | "{número} - Em atendimento" / "{número} - Em atendimento com {nome}" / "Você não tem permissão para realizar chat ativo para conversas em atendimento" |
+| Canal **Apenas Receptivo** (sem permissão para ativo) | "Esse canal não tem permissão para chat ativo" |
+| Número em atendimento com restrição de chat ativo | "{número} - Em atendimento" / "{número} - Em atendimento com {nome}" / "Você não tem permissão para realizar chat ativo para conversas em atendimento" |
 | QR Code com 4 a 10 números sem **Campanhas** | "Você não tem permissão para enviar mensagem ativa para mais de um número ao mesmo tempo. Necessário a permissão de Gerenciar campanhas." |
 | QR Code com mais de 10 números | "Proibido. Para enviar para mais de 10 números crie uma campanha." |

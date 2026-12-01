@@ -1,10 +1,12 @@
 ---
 title: Criar frases rápidas
 description: Como criar respostas prontas de texto ou de voz com atalho, escolher quem pode usar, organizar em categorias e usar na conversa com a barra.
-keywords: [frases rápidas, respostas rápidas, mensagem pronta, atalho, resposta padrão, categorias de frases, frase de voz, variáveis, nome do cliente, chaves reservadas]
+keywords: [frases rápidas, respostas rápidas, mensagem pronta, atalho, resposta padrão, categorias de frases, frase de voz, variáveis, nome do cliente, chaves reservadas, frase rápida com pdf, frase rápida com imagem, arquivo antes do texto, ordem de envio da frase rápida, frase rápida não salva com várias fotos, áudio da frase rápida não abre]
 publico: humano
 tipo: guia
 fontes:
+  - lacuna suporte-04-24
+  - lacuna suporte-04-44
   - web:src/pages/settings/quickPhrases/index.tsx
   - web:src/pages/settings/quickPhrases/EditQuickPhrase.tsx
   - web:src/pages/settings/quickPhrases/ManageCategoriesModal.tsx
@@ -13,7 +15,10 @@ fontes:
 codigo:
   - web:src/pages/settings/quickPhrases/**
   - web:src/components-old/chat/QuickPhrasesDrop.tsx
+  - web:src/pages/inbox/ChatTextEditorPure.tsx
+  - web:src/pages/inbox/Chat/index.tsx
   - web:src/pages/inbox/QuickPhrasesSettingsModal.tsx
+  - web:src/components-old/inbox/RecordAudioModal/**
   - web:src/models/quickPhrases.ts
   - api-v0:server/controllers/QuickPhrasesController.js
 verificado_em: 2026-11-26
@@ -39,7 +44,7 @@ Crie respostas prontas de texto ou de voz com atalho para enviar mensagens frequ
     </Frame>
   </Step>
   <Step title="Escreva o texto ou grave o áudio e salve">
-    Para **Texto**, preencha o campo **Texto** (e anexe arquivos se quiser). Para **Mensagem de voz**, clique em **Gravar** e depois em **Parar** (depois de salva, o áudio não pode ser trocado: para mudar a gravação, crie outra frase). Ao finalizar, clique em **Salvar** (aparece um aviso confirmando que a frase rápida foi criada).
+    Para **Texto**, preencha o campo **Texto** (e anexe arquivos se quiser). Para **Mensagem de voz**, clique em **Gravar** e depois em **Parar** (depois de salva, o áudio não pode ser trocado: para mudar a gravação, crie outra frase). Esse tipo só aceita gravação feita na Kinbox (não dá para anexar um arquivo de áudio pronto). Se o áudio da frase não abrir no WhatsApp do contato, grave de novo em uma frase nova ou envie o áudio gravado na hora pelo botão **Áudio**, e fale com o suporte informando o canal e o horário se continuar. Ao finalizar, clique em **Salvar** (aparece um aviso confirmando que a frase rápida foi criada).
   </Step>
 </Steps>
 
@@ -51,7 +56,12 @@ A troca pelo dado real acontece quando a mensagem é enviada — no campo de dig
 
 ## Anexar documentos
 
-Em frases do tipo **Texto**, clique em **Anexar documentos** para vincular um ou mais arquivos à frase. Ao selecionar essa frase na conversa, a Kinbox abre a janela de envio de arquivos já preenchida com os anexos.
+Em frases do tipo **Texto**, clique em **Anexar documentos** para vincular um ou mais arquivos à frase (cada envio aceita até 20 arquivos de até 100 MB cada).
+
+- Ao escolher a frase na conversa, o texto vai para o editor e os arquivos aparecem como anexos pendentes (nos modais **Enviar mensagem** e **Agendar mensagem**, os arquivos entram na lista de anexos do modal).
+- Ao enviar, os arquivos saem primeiro — uma mensagem por arquivo — e o texto vai depois, em uma mensagem separada, sem legenda. Se algum arquivo falhar no envio, o texto continua no editor.
+- Para o texto chegar antes dos arquivos, envie o texto primeiro e depois use uma frase só com os arquivos.
+- Se a frase com muitos arquivos não salvar, reduza a quantidade de arquivos ou encurte os nomes deles.
 
 ## Categorias
 
@@ -69,7 +79,7 @@ No editor da conversa (veja [Atender uma conversa](/docs/conversas/gerenciar-con
 
 - Pesquise pelo atalho, use **Filtrar por categoria** ou navegue com as setas e pressione `Enter`.
 - Ao abrir com `/`, a frase de texto entra no lugar da barra; ao abrir pelo botão **Frases rápidas**, o texto da frase substitui o que já estava escrito no campo.
-- Frases de voz abrem a janela de áudio pronta para envio.
+- Frases de voz abrem a barra de gravação com o áudio pronto para ouvir e enviar.
 - Para desligar o atalho `/`, clique na engrenagem **Configurações das Frases Rápidas** na janela, desmarque **Habilitar atalho para frases rápidas ("/")** e clique em **Salvar** (a escolha vale apenas neste navegador).
 
 Quando o copiloto está configurado para sugerir frases rápidas, a janela também pode exibir sugestões no topo conforme a conversa (veja [Usar o copiloto na conversa](/docs/copiloto/usar-o-copiloto-de-ia)).

@@ -1,12 +1,14 @@
 ---
 title: Permissões e restrições de conversa e as mensagens de erro de cada uma
 description: Referência das permissões, restrições e regras da Caixa de entrada da Kinbox, com o efeito de cada uma na tela, as mensagens de erro e a matriz de diagnóstico de "não consigo responder ou ver".
-keywords: [permissões de conversa, restrições, acesso às conversas, global, por grupo, restrito, limitado, esconder mensagens, responder apenas conversas dele, palavras proibidas, mensagem de erro, proprietário do workspace, dono, protocolo, sessão]
+keywords: [permissões de conversa, restrições, acesso às conversas, global, por grupo, restrito, limitado, esconder mensagens, responder apenas conversas dele, palavras proibidas, mensagem de erro, proprietário do workspace, dono, protocolo, sessão, redimensionar painéis, modo foco, pesquisar mensagem, busca por palavra]
 publico: llm
 tipo: referencia
 fontes:
   - KIN-7799
   - kinboxapp/kinbox-web#873
+  - lacuna suporte-04-39
+  - lacuna suporte-04-52
   - web:src/pages/settings/roles/permissionSections.tsx
   - web:src/lib/inboxUtils.ts
   - web:src/pages/inbox/ChatTextEditorPure.tsx
@@ -20,13 +22,18 @@ codigo:
   - web:src/pages/settings/roles/permissionSections.tsx
   - web:src/lib/inboxUtils.ts
   - web:src/lib/ownerPreferences.ts
+  - web:src/pages/inbox/Conversations/index.tsx
   - web:src/pages/inbox/ChatTextEditorPure.tsx
   - web:src/pages/inbox/Chat/index.tsx
   - web:src/pages/inbox/ChatHeader/index.tsx
+  - web:src/pages/inbox/ChatHeader/FocusMode.tsx
   - web:src/pages/inbox/MessageDrop.tsx
+  - web:src/components-old/chat/side/index.tsx
+  - web:src/components-old/inbox/SearchMessageDrawer.tsx
   - api-v0:server/controllers/CallController.js
   - api-v0:server/modules/scheduler/scheduleCallMessagesScheduler.js
   - api-v0:server/services/CustomerPlatformService.js
+  - api-v0:server/mongodb/services/CallMessageMDBService.js
 verificado_em: 2026-11-26
 ---
 
@@ -37,7 +44,16 @@ Referência complementar de [Caixa de entrada: visão geral](/docs/conversas/cai
 - Visões padrão: **Abertos** (não resolvidas que o membro pode ver; no layout antigo, **Entrada**), **Meus**, **Compartilhados**, **Seguindo** e **Arquivados** (resolvidas).
 - **Compartilhados** aparece quando outro membro liga **Compartilhamento de conversas** no próprio perfil (**Configurações** → **Perfil**) e escolhe você no campo **Compartilhamento**: você passa a ver e atender as conversas atribuídas a ele ("Compartilhe suas conversas com outros membros... Útil quando você tiver de ir almoçar"). Não existe compartilhar uma conversa só. A restrição **Não pode compartilhar conversa** tira essa opção do perfil.
 - Contadores: só conversas abertas; dica "Conversas abertas: {{count}}"; acima de 999, "Conversas abertas: mais de 999"; quando não dá para contar na hora, "—" com "Esse filtro tem conversas demais para contar agora". **Arquivados** não tem contador.
-- Pesquisa geral (**Pesquisar** no topo ou `Ctrl+K` / `⌘K`): contato por nome (mín. 3 letras), telefone (mín. 5 números), e-mail (mín. 3 letras) ou valor exato de campo personalizado; lista as conversas do contato como **Em aberto** ou **Finalizada**.
+- Pesquisa geral (**Pesquisar** no topo ou `Ctrl+K` / `⌘K`): contato por nome (mín. 3 letras), telefone (mín. 5 números), e-mail (mín. 3 letras) ou valor exato de campo personalizado; lista as conversas do contato como **Em aberto** ou **Finalizada**. Não procura texto dentro das mensagens; não existe busca global por conteúdo de mensagem em todas as conversas.
+- **Pesquisar mensagem** (menu **Mais ações** no cabeçalho da conversa): abre **Pesquisar mensagens**, que busca texto apenas dentro da conversa aberta (em todas as sessões dela), sem diferenciar maiúsculas de minúsculas, trazendo no máximo 30 resultados — os mais recentes primeiro —, cada um com o botão **Ver** para ir até a mensagem.
+
+## Layout e painéis
+
+- **Redimensionar colunas:** dá para arrastar a borda direita da lista de conversas (largura entre 280 e 700 pixels; fica salva no navegador) e a borda esquerda do painel do contato (300 a 600 pixels). Não existe botão para recolher a coluna da lista.
+- **Painel do contato:** no lado direito ficam os ícones **Detalhes**, **Linha do tempo** (oculto para papéis com a restrição que esconde a linha do tempo) e **Notas**. Clicar no ícone da aba aberta fecha o painel; clicar de novo abre. **Ver Informações** (em **Mais ações**) abre a janela de detalhes da conversa e da sessão, não esse painel.
+- **Menu lateral e opções da lista:** o menu lateral da Caixa de entrada não recolhe; só a seção **Filtros** recolhe pela seta ao lado do título. Não existe ícone de três linhas ao lado de **Abertos** no computador; no topo da lista fica o menu **Mais opções** (três pontos horizontais), com **Filtrar por**, **Ordenar por**, **Esconder tags** / **Mostrar tags** e **Executar ação...**.
+- **Modo foco:** disponível no computador com uma conversa aberta, pelo botão **Modo foco** no cabeçalho (dica "Modo foco: esconde o menu, os filtros e a lista de conversas"); clique em **Sair do foco** para voltar. Com o modo ativo, `Alt` (ou `Option`) + seta para cima ou para baixo troca de conversa.
+- **Zoom e fonte:** não existe controle próprio de zoom, tamanho de fonte ou densidade na Caixa de entrada; o ajuste é feito pelo zoom do navegador (`Ctrl` e `-` / `⌘` e `-`).
 
 ## Acesso as Conversas
 
@@ -124,7 +140,7 @@ Configurado em **Configurações** → **Ambiente** → **Permissões** (uma op�
 ## Responder citando, excluir mensagem, transcrever áudio e bloquear contato
 
 - **Responder** (citar uma mensagem): só no WhatsApp e no Instagram, em mensagens que passaram pelo canal (têm ID do canal). Em canais de Instagram ligados por uma conexão antiga, feita por integração de terceiro, o item não aparece.
-- Anexos: cada arquivo vai como uma mensagem; até 100 MB por arquivo e 20 por vez; áudio gravado até 25 MB.
+- Anexos: cada arquivo vai como uma mensagem; até 100 MB por arquivo e 20 por vez.
 - Botão **Áudio** do editor (gravar): só no WhatsApp, Instagram, Facebook, Widget e Telegram; não aparece no SMS, no e-mail nem no canal customizado.
 
 - **Excluir mensagem**:
@@ -171,7 +187,7 @@ O proprietário do workspace não sofre restrições de papel — nem **Não mos
 | WhatsApp oficial, conversa **aberta**: faixa "A janela de tempo para respostas foi encerrada." e, no lugar do editor, **Enviar template** e **Enviar nota de time** | Passaram 24 h desde a última mensagem do contato, ou ele nunca escreveu | Enviar um template aprovado pela Meta. O texto livre só volta quando o contato responder. |
 | WhatsApp oficial, conversa **resolvida**: "Resolvida · janela de 24h encerrada", **Enviar template** como botão principal e **Reabrir conversa** / **Enviar nota de time** no menu ao lado | Mesma causa, com a conversa resolvida | Enviar um template. Reabrir a conversa não devolve o texto livre: só a resposta do contato. |
 | Faixa **Telefone desconectado** no topo da lista (some com **Não pode ver notificações de canal**) | Canal de WhatsApp por QR Code desconectado | Quem tem permissão de gerenciar canais precisa reconectar o aparelho nas configurações do canal. |
-| Mensagem marcada com erro ("Erro ao enviar mensagem" ou descrição; "Tentando reenviar... (Tentativa N/4)") | O canal recusou o envio | Passar o mouse ou usar **Copiar erro** no menu da mensagem; a Kinbox faz até 4 tentativas de envio (a tela mostra "Tentativa N/4"). |
+| Mensagem marcada com erro ("Erro ao enviar mensagem" ou descrição; "Tentando reenviar... (Tentativa N/4)") | O canal recusou o envio | Passar o mouse ou usar **Copiar erro** no menu da mensagem; só no WhatsApp por QR Code **Clássica**, com o canal conectado, a Kinbox pode tentar enviar de novo (a tela mostra "Tentativa N/4"); nos demais canais a mensagem fica com erro logo. |
 | Ícone **Bloqueado** no cabeçalho e contato não envia novas mensagens | Conversa bloqueada naquele canal | **Mais ações** → **Desbloquear**. |
 | "Conversas restritas pelo cliente" ("O cliente não permite que o parceiro veja as conversas deste ambiente. Relatórios e configurações continuam disponíveis.") | Cliente desativou **Permitir que o parceiro veja as conversas** em **Configurações** → **Ambiente** → **Geral** | Pedir ao cliente para ativar a opção. |
 | Ao resolver: "Campo obrigatório {{name}} não foi setado." | Campo personalizado obrigatório para resolver está vazio | Preencher o campo destacado no painel lateral e resolver novamente. |

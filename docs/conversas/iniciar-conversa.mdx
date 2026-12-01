@@ -1,10 +1,11 @@
 ---
 title: Iniciar uma conversa com um contato
 description: Como mandar a primeira mensagem para um contato pela Kinbox, por WhatsApp, SMS ou e-mail, e o que muda no WhatsApp oficial e no WhatsApp por QR Code.
-keywords: [iniciar conversa, chat ativo, mensagem ativa, enviar mensagem, primeira mensagem, mandar mensagem para número, novo contato, enviar para vários números, template]
+keywords: [iniciar conversa, chat ativo, mensagem ativa, enviar mensagem, primeira mensagem, mandar mensagem para número, novo contato, enviar para vários números, template, número errado, número inválido, número não cadastrado no whatsapp, erro ao enviar mensagem para número, os seguintes números tiveram erros]
 publico: humano
 tipo: guia
 fontes:
+  - lacuna suporte-04-53
   - web:src/components-old/inbox/NewMessageModal/index.tsx
   - web:src/components-old/inbox/NewMessageModal/NewMessageTemplate.tsx
   - web:src/pages/inbox/Conversations/index.tsx
@@ -14,6 +15,7 @@ codigo:
   - web:src/pages/inbox/Conversations/index.tsx
   - web:src/pages/settings/workspace/index.tsx
   - api-v0:server/controllers/CallController.js
+  - api-v0:server/auxiliary/Utils.js
 verificado_em: 2026-11-26
 ---
 
@@ -80,6 +82,10 @@ Para falar com muitos contatos de uma vez, use **Campanhas** (WhatsApp e SMS): v
 
 - **O canal não aparece em Canal.** Confira se o canal é de WhatsApp, SMS ou e-mail, se a opção **Apenas Receptivo** não está ligada no canal (no WhatsApp por QR Code, ela fica nas [configurações do canal](/docs/canais/whatsapp/whatsapp-app/configuracoes)) e se o seu papel não tem a restrição **Limitar canais que pode responder**.
 - **Aparece "[número] - Em atendimento" ou "[número] - Em atendimento com [nome]".** O seu papel tem uma restrição de chat ativo que bloqueia o envio quando o número ou o contato já está em atendimento.
-- **Aparece "Não é possível enviar mensagem para esse número".** O número informado é inválido ou não existe no WhatsApp. Revise o código do país e o DDD.
+- **A janela mostra "Os seguintes números tiveram erros ao enviar. Verifique se os números estão corretos:"** (por exemplo, `+55 11 90000-0001 - Número não cadastrado no whatsapp`). Confira o motivo exibido ao lado do número:
+  - **Número de telefone inválido:** confira o código do país, o DDD e a quantidade de dígitos.
+  - **Número não cadastrado no whatsapp:** o número informado não tem WhatsApp (sem DDD, o número também pode não ser reconhecido).
+  - **Não é possível enviar mensagem para esse número** ou **Falha ao consultar número:** confira se o número está correto, atualize a página e tente novamente.
+  - **Esse canal não tem permissão para chat ativo:** o canal está configurado como **Apenas Receptivo** e não permite iniciar conversas.
 - **Não deixa enviar sem preencher campos extras.** O administrador ligou **Campos obrigatórios no chat ativo** nas configurações do ambiente; preencha os campos exibidos para concluir.
 - **Outro erro de permissão ou horário.** Consulte [Não consigo responder ou ver uma conversa](/docs/conversas/problemas-comuns).

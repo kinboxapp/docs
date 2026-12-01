@@ -1,10 +1,12 @@
 ---
 title: "Frases rápidas: voz, anexos, categorias, visibilidade e chaves reservadas"
 description: Referência das frases rápidas da Kinbox, com visibilidade e restrição de grupo, regras de categorias, uso na conversa, chaves reservadas e exportação.
-keywords: [frase rápida, visível para, restrição de grupo, gerenciar categorias, 50 caracteres, já existe uma categoria, chaves reservadas, first_name, protocolo, atalho barra, sugestão do copiloto, frase de voz, exportar frases]
+keywords: [frase rápida, visível para, restrição de grupo, gerenciar categorias, 50 caracteres, já existe uma categoria, chaves reservadas, first_name, protocolo, atalho barra, sugestão do copiloto, frase de voz, exportar frases, ordem de envio, arquivo antes do texto, imagem e texto separados, áudio da frase não abre]
 publico: llm
 tipo: referencia
 fontes:
+  - lacuna suporte-04-24
+  - lacuna suporte-04-44
   - web:src/pages/settings/quickPhrases/index.tsx
   - web:src/pages/settings/quickPhrases/EditQuickPhrase.tsx
   - web:src/pages/settings/quickPhrases/ManageCategoriesModal.tsx
@@ -21,7 +23,10 @@ codigo:
   - web:src/components-old/ui/PlaceholderDropSearch/index.tsx
   - web:src/components-old/chat/useQuickPhraseSuggestions.ts
   - web:src/pages/inbox/ChatTextEditorPure.tsx
+  - web:src/pages/inbox/Chat/index.tsx
+  - web:src/components-old/inbox/RecordAudioModal/**
   - api-v0:server/controllers/QuickPhrasesController.js
+  - api-v0:server/models/Workspace/QuickPhrase.js
 verificado_em: 2026-11-26
 ---
 
@@ -65,8 +70,8 @@ Referência complementar de [Criar frases rápidas](/docs/conversas/criar-frases
 - **Inserção no editor:**
   - Pelo atalho `/`: insere o texto da frase no lugar da barra `/`.
   - Pelo botão **Frases rápidas**: substitui todo o rascunho que já estava digitado no campo.
-  - Frase com anexos: abre a janela de envio de arquivos com os anexos carregados.
-  - Frase de voz: abre a janela de áudio com a gravação pronta para envio.
+  - Frase com anexos: na conversa, o texto vai para o editor e os arquivos entram como anexos pendentes (não abre janela separada). Ao enviar, os arquivos saem primeiro — uma mensagem por arquivo — e o texto vai depois, em mensagem separada, sem legenda; se algum arquivo falhar, o texto continua no editor (sem texto, saem só os arquivos). Nos modais **Enviar mensagem** e **Agendar mensagem**, os anexos entram na lista de arquivos do modal. Para enviar texto antes dos arquivos, mande o texto e depois use uma frase só com arquivos. Se a frase com muitos arquivos não salvar, reduza a quantidade ou encurte os nomes (cada upload aceita até 20 arquivos de até 100 MB cada).
+  - Frase de voz: só aceita gravação feita na Kinbox (não aceita anexar arquivo de áudio), grava em Ogg Opus e envia como mensagem de voz sem conversão (no WhatsApp oficial só sai como mensagem de voz em `ogg`, `oga` ou `opus`); depois de salva, não pode ser regravada. Na conversa, aparece com o rótulo **Mensagem de voz** e abre a barra de gravação com o áudio pronto para ouvir e enviar (**Excluir** na barra apenas fecha, sem apagar a frase).
 - **Desligar o atalho `/`:** engrenagem **Configurações das Frases Rápidas** → **Habilitar atalho para frases rápidas ("/")** → **Salvar** (aviso "Salvo"). Preferência salva por navegador.
 - **Sugestão do copiloto:** com **Sugerir frases rápidas** ativado nas configurações do copiloto, exibe até 3 frases sugeridas no topo da janela **Respostas Rápidas**. Só aparece quando a sugestão automática do copiloto está ligada, a conversa está no escopo do copiloto e o workspace tem saldo na carteira; consome saldo da carteira uma vez por mensagem nova (veja [Usar o copiloto na conversa](/docs/copiloto/usar-o-copiloto-de-ia)).
 
