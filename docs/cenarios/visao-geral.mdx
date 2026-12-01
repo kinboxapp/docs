@@ -5,6 +5,10 @@ keywords: [cenários, cenário, workflow, fluxo de integração, webhook, agenda
 publico: humano
 tipo: conceito
 fontes:
+  - KIN-7904
+  - kinboxapp/kinbox-api-v2#567
+  - kinboxapp/kinbox-web#923
+  - kinboxapp/kinbox-api-v0#143
   - web:src/pages/settings/index.tsx
   - web:src/pages/settings/workflows/index.tsx
   - web:src/pages/settings/workflows/actions/workflow.triggers.defs.ts
@@ -16,10 +20,10 @@ codigo:
   - web:src/pages/settings/index.tsx
   - web:src/pages/settings/roles/permissionSections.tsx
   - api:src/modules/workflows/**
-verificado_em: 2026-11-26
+verificado_em: 2026-12-01
 ---
 
-Um cenário é um fluxo de passos que começa sozinho quando algo acontece — outro sistema envia dados, uma campanha envia uma mensagem, começa uma sessão nova ou chega o horário marcado — e executa ações em contatos, conversas, negociações e produtos, ou chama outro sistema.
+Um cenário é um fluxo de passos que começa sozinho quando algo acontece — outro sistema envia dados, uma campanha envia uma mensagem, começa uma sessão nova, uma conversa é resolvida ou chega o horário marcado — e executa ações em contatos, conversas, negociações, produtos e tarefas, ou chama outro sistema.
 
 <Note>
   Ver, criar e editar cenários exige a permissão **Cenários** (ou ser o proprietário). Veja [Referência de permissões](/docs/administracao/referencia-de-permissoes). Os cenários não descontam [saldo da carteira](/docs/conceitos/saldo-e-creditos), exceto quando você usa o botão **Corrigir e formatar com IA** na **Requisição HTTP**.
@@ -46,13 +50,14 @@ O gatilho (cartão **Quando...**) define o evento que inicia o cenário. Um cen�
 | **Webhook recebido** | Quando outro sistema envia dados com **POST** e corpo em JSON para o endereço do campo **Endereço Url**. |
 | **Mensagem de campanha enviada** | A cada mensagem de [campanha](/docs/campanhas/campanhas-no-kinbox) enviada pelo canal escolhido. |
 | **Nova Sessão** | Quando começa uma [sessão nova](/docs/conceitos/conversas-e-sessoes) numa conversa nos canais escolhidos (ou em todos os canais, se nenhum for escolhido). |
+| **Conversa resolvida** | Quando uma conversa é resolvida nos canais escolhidos (ou em todos os canais, se nenhum for escolhido). |
 | **Agendamento cíclico** | No dia e horário escolhidos, de forma recorrente. |
 
 Veja o que configurar em cada gatilho em [Gatilhos e ações dos cenários](/docs/cenarios/gatilhos-e-acoes).
 
 ### Passos e saídas
 
-Os passos (ações) ficam ligados por caminhos em um quadro visual e estão divididos em grupos: conversa, contato, negociação (na tela, os rótulos dos passos usam **negócio**), produto e controle (**Requisição HTTP**, **Esperar um tempo**, **Decisão**, **Loop sobre itens da lista** e **Split**).
+Os passos (ações) ficam ligados por caminhos em um quadro visual e estão divididos em grupos: conversa, contato, negociação (na tela, os rótulos dos passos usam **negócio**), produto, tarefa e controle (**Requisição HTTP**, **Esperar um tempo**, **Decisão**, **Loop sobre itens da lista** e **Split**).
 
 Alguns passos têm uma saída extra para tratar exceções — por exemplo, **Não encontrado** nas buscas ou **Em caso de falha** ao criar conversa.
 
@@ -103,7 +108,7 @@ Além da tela da Kinbox, um assistente de IA externo também pode ler, criar e e
     Configure o gatilho Webhook recebido e mapeie os campos recebidos de outro sistema.
   </Card>
   <Card title="Gatilhos e ações dos cenários" href="/docs/cenarios/gatilhos-e-acoes">
-    Consulte os 4 gatilhos e todas as ações disponíveis no editor.
+    Consulte os 5 gatilhos e todas as ações disponíveis no editor.
   </Card>
   <Card title="Acompanhar as execuções" href="/docs/cenarios/execucoes">
     Veja status, detalhes de cada passo e como exportar o histórico no Analítico.

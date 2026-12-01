@@ -1,16 +1,23 @@
 ---
 title: "Gatilhos e ações dos cenários"
-description: Referência dos 4 gatilhos e de todas as ações dos cenários — o que cada uma faz, o que configurar e quais saídas tem.
-keywords: [gatilhos do cenário, ações do cenário, nova sessão, agendamento cíclico, webhook recebido, requisição http, loop, split, decisão, esperar um tempo, buscar contato, criar negócio]
+description: Referência dos 5 gatilhos e de todas as ações dos cenários — o que cada uma faz, o que configurar e quais saídas tem.
+keywords: [gatilhos do cenário, ações do cenário, nova sessão, conversa resolvida, agendamento cíclico, webhook recebido, requisição http, loop, split, decisão, esperar um tempo, buscar contato, criar negócio, criar tarefa, tarefa]
 publico: humano
 tipo: referencia
 fontes:
+  - KIN-7904
+  - kinboxapp/kinbox-api-v2#567
+  - kinboxapp/kinbox-web#923
+  - kinboxapp/kinbox-api-v0#143
   - web:src/pages/settings/workflows/actions/workflow.triggers.defs.ts
   - web:src/pages/settings/workflows/workflow.defs.tsx
   - web:src/pages/settings/workflows/entities/utils/make-request/MakeRequestModal.tsx
   - web:src/pages/settings/workflows/entities/utils/loop/Loop.action.tsx
+  - web:src/pages/settings/workflows/entities/tasks/task.workflow.def.tsx
+  - web:src/pages/settings/workflows/entities/tasks/create-task/CreateTask.action.tsx
   - api:src/modules/workflows/workflow.consumer.ts
   - api:src/modules/workflows/entities/utils.workflow.ts
+  - api:src/modules/workflows/entities/task.workflow.ts
 codigo:
   - web:src/pages/settings/workflows/**
   - web:src/components-old/forms/InputVariable/**
@@ -18,10 +25,12 @@ codigo:
   - api:src/modules/webhooks/**
   - api:src/modules/campaigns/**
   - api-v0:server/services/WorkflowService.js
-verificado_em: 2026-11-26
+  - api-v0:server/controllers/CallController.js
+  - api-v0:server/modules/EventsEmiter.js
+verificado_em: 2026-12-01
 ---
 
-Consulte aqui os 4 gatilhos e todas as ações disponíveis nos cenários da Kinbox, com o que cada item faz, o que configurar e quais saídas extras oferece.
+Consulte aqui os 5 gatilhos e todas as ações disponíveis nos cenários da Kinbox, com o que cada item faz, o que configurar e quais saídas extras oferece.
 
 <Note>
   Ver, criar e editar cenários exige a permissão **Cenários** (ou ser o proprietário). Um cenário só roda quando está **ligado e publicado** — no editor, o interruptor só vale depois de clicar em **Publicar**; na lista, grava na hora.
@@ -36,7 +45,15 @@ No cartão **Quando...**, clique em **Novo gatilho** para abrir a janela **Come�
 | **Webhook recebido** | Outros | Quando outro sistema envia dados com **POST** e corpo em JSON para o **Endereço Url**. | Copiar o **Endereço Url** e usar **Determinar estrutura** ([ver guia](/docs/cenarios/integrar-via-webhook-com-cenarios)). |
 | **Mensagem de campanha enviada** | Campanha | A cada mensagem de [campanha](/docs/campanhas/campanhas-no-kinbox) enviada pelo canal escolhido. | Selecionar o canal (obrigatório). |
 | **Nova Sessão** | Conversa | A cada [sessão nova](/docs/conceitos/conversas-e-sessoes) nos canais escolhidos (ou em todos, se você não escolher nenhum). | **Canais** (vários; deixe vazio para **Todos os canais**). |
+| **Conversa resolvida** | Conversa | Quando uma conversa é resolvida nos canais escolhidos (ou em todos, se você não escolher nenhum). | **Canais** (vários; deixe vazio para **Todos os canais**). |
 | **Agendamento cíclico** | Outros | No dia e horário definidos, repetindo na periodicidade escolhida. | **Periodicidade**, dia, **Horário de execução** ou **Expressão cron**. |
+
+### Conversa resolvida
+
+- **Canais:** deixe vazio (**Todos os canais**) para disparar em qualquer canal ou selecione um ou mais canais.
+- **Quem resolve:** dispara também quando a conversa é resolvida sem atendente, como por bot ou automação.
+- **Quando não dispara:** não dispara quando uma conversa que já foi reaberta é resolvida novamente, nem quando o cenário está desligado.
+- **Proteção contra repetição:** se a conversa foi resolvida por um cenário que tem o gatilho **Conversa resolvida**, nenhum cenário com esse gatilho dispara de novo. Além disso, o mesmo cenário não dispara duas vezes para a mesma sessão dentro de **10 minutos** (uma sessão nova da mesma conversa dispara normalmente).
 
 ### Agendamento cíclico
 
@@ -97,6 +114,24 @@ As ações usam os produtos cadastrados em [Cadastrar produtos](/docs/crm/criar-
 | **Buscar produto** | Localiza um produto cadastrado. | **ID** ou **ID Externo**. | **Não encontrado** |
 | **Criar produto** | Cadastra um novo produto. | **Nome** (obrigatório), **ID Externo**, **Descrição** e **Preço**. | — |
 | **Atualizar produto** | Altera dados de um produto cadastrado. | **Produto** (referência) e os campos a atualizar (**Nome**, **ID Externo**, **Preço** e campos personalizados; a **Descrição** não é alterada por este passo). | — |
+
+### Tarefa
+
+As tarefas criadas aparecem em **Tarefas** (veja [Criar e acompanhar tarefas](/docs/tarefas/criando-e-gerenciando-tarefas)).
+
+| Ação | O que faz | O que configurar | Saídas extras |
+| --- | --- | --- | --- |
+| **Criar tarefa** | Cria uma tarefa no CRM com título, prazo, responsável e vínculos com conversa, contato e negócio. | **Título** (obrigatório), **Descrição**, **Tipo**, **Responsável**, **Prazo** e **Unidade**, **Prazo por variável**, **Conversa**, **Contato** e **Negócio**. | — |
+
+#### Criar tarefa
+
+- **Título** (obrigatório; não aceita apenas espaços) e **Descrição** aceitam variáveis inseridas pelo botão `{...}` na sintaxe de uma chave `{tipo|caminho|ref|fallback}` — por exemplo, `Follow-up {conversation:json|$.contact.name|trigger|sem nome}` (a quarta parte é o texto usado quando o campo vier vazio). Se o título ficar vazio após resolver as variáveis, a ação falha.
+- **Tipo:** **Tarefa** (padrão), **Ligar**, **Reunião**, **Deadline**, **E-mail** ou **Almoço**.
+- **Responsável:** selecione um membro ou uma variável. Se ficar vazio, usa o responsável da conversa vinculada — no gatilho **Conversa resolvida**, usa o responsável da sessão que foi resolvida. Se o responsável informado não for um membro ativo do workspace (ou o valor não for um ID válido), a tarefa é criada sem responsável.
+- **Prazo** e **Unidade:** número (mínimo `0`, padrão **1**) em **Minutos**, **Horas** ou **Dias** (padrão **Dias**). Com prazo `0` ou vazio, a tarefa vence na hora.
+- **Prazo por variável:** data no formato ISO vinda de uma variável; quando preenchida, substitui o prazo relativo. Uma data inválida faz a ação falhar.
+- **Conversa**, **Contato** e **Negócio:** ligam a tarefa às referências de outros passos do cenário. Ao adicionar a ação, **Conversa** já vem vinculada ao gatilho apenas se todos os gatilhos do cenário trouxerem conversa (**Conversa resolvida** e/ou **Nova Sessão**). Com **Contato** vazio, usa o contato da conversa (ou do negócio). Se uma referência escolhida não for encontrada na execução, a ação falha.
+- **Lembrete e Analítico:** a tarefa nasce com duração de 5 minutos e lembrete 5 minutos antes do prazo (o responsável recebe apenas o lembrete perto do prazo, sem notificação no momento da criação). No **Analítico**, a execução mostra "A tarefa `<nome>` foi criada." com link para a tarefa.
 
 ### Controle
 
