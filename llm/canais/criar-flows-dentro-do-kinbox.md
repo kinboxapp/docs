@@ -1,10 +1,12 @@
 ---
 title: "WhatsApp Flows: regras e limites do editor"
 description: Limites, status, mensagens de erro e regras de publicação, requisição e resposta dos WhatsApp Flows na Kinbox.
-keywords: [flow inválido, limite de componentes, publicar flow erro, nome do flow duplicado, flow descontinuado, pendente credenciais, requisição flow, teste da requisição, importar json, exportar json, resposta do flow, flow token, imagem 1 mb]
+keywords: [flow inválido, limite de componentes, publicar flow erro, nome do flow duplicado, flow descontinuado, pendente credenciais, requisição flow, teste da requisição, importar json, exportar json, resposta do flow, flow token, imagem 1 mb, data exchange, bodyTemplate, custom_json, responseMapping, routeMode, conditions, variáveis json flow]
 publico: llm
 tipo: referencia
 fontes:
+  - KIN-7985
+  - lacuna 6b0e2ad27b8f44290f8937d7
   - web:src/pages/settings/whatsappApi/sections/FlowsSection.tsx
   - web:src/pages/settings/whatsappApi/sections/FlowCreateSection.tsx
   - web:src/pages/settings/whatsappApi/flow/WhatsappFlowEditor.tsx
@@ -13,6 +15,9 @@ fontes:
   - web:src/pages/settings/whatsappApi/hooks/domains/useWhatsappFlows.ts
   - web:src/pages/settings/whatsappApi/helpers/flowValidationRules.ts
   - web:src/pages/inbox/MessageContent.tsx
+  - api:src/modules/whatsapp-api/dto/flows.dto.ts
+  - api:src/modules/whatsapp-api/schemas/flow/whatsapp-flow-data-exchange-config.schema.ts
+  - api:src/modules/whatsapp-api/services/flow/whatsapp-flow-data-exchange.service.ts
   - api:src/modules/whatsapp-api/services/flow/whatsapp-flow-publications.service.ts
   - api:src/modules/whatsapp-api/services/flow/whatsapp-flow-builder.service.ts
   - api-v0:server/controllers/WbaCloudController.js
@@ -24,9 +29,11 @@ codigo:
   - web:src/pages/settings/whatsappApi/helpers/flows.ts
   - web:src/pages/settings/whatsappApi/helpers/flowJson.ts
   - web:src/pages/inbox/MessageContent.tsx
+  - api:src/modules/whatsapp-api/dto/flows.dto.ts
+  - api:src/modules/whatsapp-api/schemas/flow/**
   - api:src/modules/whatsapp-api/services/flow/**
   - api:src/modules/whatsapp-api/controllers/flow/**
-verificado_em: 2026-11-26
+verificado_em: 2026-12-01
 ---
 
 Regras, limites e mensagens dos WhatsApp Flows. Os passos estão em [Criar WhatsApp Flows (formulários no WhatsApp)](/docs/canais/criar-flows-dentro-do-kinbox).
@@ -113,6 +120,25 @@ Quando um texto contém variável dinâmica, a validação conta apenas o texto 
 - **Teste obrigatório**: **Testar** só funciona com o Flow já salvo (`"Salve o Flow antes de testar o Data Exchange."`). É obrigatório testar antes de salvar a configuração, e qualquer alteração exige um novo teste (`"Teste a chamada antes de salvar esta configuração."` / `"Teste a chamada para poder salvar."`). Sucesso: `"Chamada de teste executada."`; falha: `"Falha ao testar Data Exchange."`. Outros erros: `"Payload de teste precisa ser um JSON válido."`, `"Revise os campos obrigatórios antes de testar."`, `"JSON customizado inválido."`, `"Não foi possível identificar a integração. Feche e reabra a configuração."`, `"Salve o Flow antes de testar o Data Exchange."`.
 - **Saídas e falha**: na requisição do **Botão** da tela (ação **Requisição**), ao escolher o primeiro campo da resposta a Kinbox liga a tela a uma tela de **Sucesso** e a uma de **Erro**: cria as que faltam e aproveita a tela que já estiver ligada nessas saídas. A tela de erro criada assim já mostra a mensagem de erro. Se a chamada falhar (resposta diferente de 2xx, tempo esgotado ou URL inválida), o Flow segue pela saída de erro com a mensagem do sistema externo ou `"Falha ao executar Data Exchange."`. Sem tela ligada na saída, o simulador avisa `"Nenhuma tela conectada para essa saída."`.
 - **Atualizar ao selecionar**: disponível em campos de seleção (exceto **Aceitar**) e **Seletor de data**; envia todos os campos da tela (modo automático) ou campos customizados e atualiza a mesma tela sem criar saída no canvas. Sem requisição na tela, exibe `"Nenhuma integração criada nesta tela."`.
+
+### Data Exchange: abas, variáveis, `bodyTemplate`, `responseMapping` e `routeMode`
+
+- **Abas da janela Requisição**: **Requisição** (autenticação, timeout e headers), **Envio** (árvore **Dados da tela** à esquerda + prévia de **URL final** e **Body enviado** ou **Params enviados** no `GET`) e **Resposta** (payload de teste JSON, árvore **Resposta do endpoint**, lista **Dados disponíveis no Flow**, **Saídas da tela** e seção colapsável **Avançado**).
+- **Modo de envio (`sendMode` e `bodyTemplate`)**:
+  - Na tela, o modal usa sempre `custom_json`: uma requisição nova começa com `bodyTemplate` vazio (`{}`) e cada clique na árvore **Dados da tela** adiciona a chave correspondente (pelo último segmento do caminho, por exemplo selecionar `data.cep` gera `{ "cep": "${data.cep}" }`). Em `POST`, `PUT` e `PATCH`, o `bodyTemplate` vai no corpo JSON; em `GET`, vai como parâmetros na URL (**Params enviados**).
+  - Via API interna de configuração também existe o modo `screen_payload`, que envia o objeto `{ flowToken, exchangeId, screen, data }` sem as chaves internas de controle.
+- **Variáveis JSON (`${...}`)**:
+  - **Na tela do Flow (Flow JSON):** `${form.<campo>}` lê o valor digitado pelo contato na tela atual (usado no payload de envio e em **Visível quando** / **Habilitado quando**); `${data.<campo>}` lê dados vindos da tela anterior ou do `responseMapping` (usado em texto de componentes, **Preencher com dado da integração** e `data-source` dinâmico).
+  - **Na URL e no `bodyTemplate` da requisição externa:** aceita `${flowToken}`, `${exchangeId}`, `${screen}` e `${data.<campo>}`, com suporte a valor padrão usando `|`: `${data.cep|00000000}` (se o valor vier vazio, `null` ou indefinido, usa o fallback). Na URL, cada token aparece como chip editável (**Campo** e **Fallback**) e o valor substituído passa por `encodeURIComponent`; no `bodyTemplate`, o valor vai sem codificação de URL.
+- **Mapeamento de resposta (`responseMapping`)**:
+  - **Formato da resposta** (`responseMapping.mode` em **Avançado**): **Mapear resposta externa** (`mapped`, padrão no modal) ou **Contrato Kinbox** (`kinbox_contract`, espera `{ route, data, message }`).
+  - No modo `mapped`, você clica nos campos da árvore **Resposta do endpoint** (ou usa JSONPath como `$.cliente.nome`) para criar itens `{ target, sourcePath }` — cada `target` fica disponível nas próximas telas como `${data.<target>}` (suporta chaves aninhadas com ponto). O campo opcional **Mensagem (opcional)** (`messagePath`, ex. `$.message`) vira `${data.message}`.
+- **Decisão de saída (`responseMapping.routeMode` e `conditions`)**:
+  - **Saída fixa** (`fixed`, padrão): envia sempre para a rota definida em **Saída fixa** (`fixedRoute`, padrão `success`).
+  - **Campo da resposta** (`path`): lê o nome da rota no JSONPath de **Campo da saída** (`routePath`, padrão `$.route`, ex. `$.status`); se vazio, usa **Saída de fallback** (`fallbackRoute`, padrão `error`).
+  - **Condições** (`conditions`): avalia as regras de **Condições de saída** em ordem — a primeira verdadeira define a rota; se nenhuma bater, usa **Saída de fallback**. Cada condição tem rota, JSONPath, operador e valor. Operadores aceitos: **igual** (`equals`), **diferente** (`not_equals`), **existe** (`exists`), **vazio** (`empty`), **verdadeiro** (`truthy`) e **contém** (`contains`, em texto ou lista).
+  - Se a rota escolhida não existir em **Saídas da tela**, o Flow cai na saída `error` (quando configurada). Em **Atualizar ao selecionar**, a rota `success` permanece na mesma tela.
+- **Limites e revalidação do teste**: `bodyTemplate` até **64 KB**, `responseMapping` até **32 KB**, payload e resultado de teste até **64 KB**, identificador da requisição e nome de rota até **80 caracteres** (`[A-Za-z0-9_.:-]`). Alterar apenas `responseMapping` ou **Saídas da tela** não exige clicar em **Testar** de novo — apenas mudanças na URL, método, headers, `bodyTemplate`, timeout ou payload de teste invalidam o teste anterior.
 
 ## Navegação e botão (casos de borda)
 
