@@ -155,6 +155,7 @@ As perguntas e as variações são sempre reescritas. Nunca copie o texto de um 
 Permitidos: `Steps`/`Step`, `Note`, `Warning`, `Tip`, `Info`, `Frame`, `Accordion`/`AccordionGroup`, `Card`/`CardGroup`, `Tabs`/`Tab`, `Update` (só em `novidades.mdx`).
 
 - Nada de JSX próprio, `<script>`, `<style>` ou HTML solto dentro das páginas.
+  - Única exceção: a página inicial `docs/inicio.mdx` (`mode: custom`). Ela usa HTML, `Columns`, `Icon` e as classes `kb-*` de `style.css` para o layout de central de ajuda (busca no topo, bolhas de canais, grade de assuntos). Mantenha esse layout ao editar os cards e links dela. O `style.css` também ajusta o tema `luma` (largura da barra lateral e títulos de grupo sem maiúscula em cada palavra); não copie esses padrões para outras páginas.
 - `Warning` só para perda de dados, bloqueio de número ou ação irreversível. `Note` para quem pode usar e pré-requisitos. `Tip` para atalhos.
 - Links internos são absolutos e sem extensão: `/docs/canais/whatsapp-oficial`.
 - Só linke páginas que já existem na branch (ou que nascem no mesmo PR). O `mint broken-links` roda em todo PR. Link para uma página que ainda não existe vira "link a costurar": escreva a frase sem link e liste o par (página de origem → página de destino) na entrega; o PR da página de destino acrescenta o link de volta.
