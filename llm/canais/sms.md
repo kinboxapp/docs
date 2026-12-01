@@ -1,7 +1,7 @@
 ---
 title: "SMS: créditos, contador de caracteres, erros de envio e um canal por workspace"
 description: Regras do SMS na Kinbox, com o consumo de créditos, pacotes e liberação, contador de caracteres na conversa e na campanha, mensagens de erro de envio e de compra, e um canal por workspace.
-keywords: [sms sem créditos, sem créditos disponíveis, 160 caracteres, 70 caracteres acento, contador sms, limite de envio de sms por minuto, número inválido sms, compra de sms desabilitada, pacotes de sms, 100 mil créditos, liberar créditos, um canal de sms, sms emoji, você precisa configurar um canal de sms]
+keywords: [sms sem créditos, sem créditos disponíveis, 160 caracteres, 70 caracteres acento, contador sms, limite de envio de sms por minuto, número inválido sms, compra de sms desabilitada, pacotes de sms, 100 mil créditos, liberar créditos, um canal de sms, sms emoji, você precisa configurar um canal de sms, custo do sms, saldo de sms, menor pacote de créditos, comprar poucos créditos]
 publico: llm
 tipo: referencia
 fontes:
@@ -11,6 +11,7 @@ fontes:
   - web:src/lib/sms_counter.jsx
   - web:src/components-old/chat/side/DetailsTitle.tsx
   - api:src/modules/campaigns/campaigns.service.ts
+  - lacuna suporte-03-23
 codigo:
   - web:src/pages/settings/channels/sms/**
   - web:src/pages/settings/channels/AddChannel.tsx
@@ -41,7 +42,7 @@ Detalhes de referência da página [Usar SMS: criar o canal e comprar créditos]
 - **Dois caminhos de compra (mesmo saldo de créditos):**
   - **Pelo canal:** **Configurações** → **Chat** → **Canais** → linha **SMS** → **Comprar créditos** (se o botão aparecer). Se o botão **Comprar créditos** não aparecer, fale com quem gerencia o seu plano (ou, se a opção estiver disponível para você, compre pela **Assinatura**).
   - **Pela assinatura:** **Configurações** → **Assinatura** (seção **Carteira**) → **Adicionar crédito** (exige a permissão **Assinatura** ou ser proprietário). Veja [Adicionar saldo e créditos de SMS](/docs/assinatura/adicionar-saldo).
-- **Pacotes e pagamento:** pacotes de 1 mil a 1 milhão de créditos (1.000, 3.000, 5.000, 10.000, 15.000, 20.000, 30.000, 50.000, 75.000, 100.000, 500.000 e 1.000.000; padrão 1.000), pagos via **Pix** (**Comprar com PIX**). Com o painel aberto, a Kinbox confere o pagamento a cada 10 segundos e exibe **Pago** sobre o QR Code ao confirmar.
+- **Pacotes e pagamento:** pacotes de 1 mil a 1 milhão de créditos (1.000, 3.000, 5.000, 10.000, 15.000, 20.000, 30.000, 50.000, 75.000, 100.000, 500.000 e 1.000.000; o menor pacote é 1.000 créditos, também o padrão, e não existe pacote menor para teste), pagos via **Pix** (**Comprar com PIX**). Com o painel aberto, a Kinbox confere o pagamento a cada 10 segundos e exibe **Pago** sobre o QR Code ao confirmar.
 - **Acima de 100 mil créditos e liberação:** a lista vai até 1 milhão, mas o aviso do painel pede falar com o suporte em compras acima de 100 mil créditos. Após a confirmação do pagamento, os créditos podem levar até **1 dia útil** para liberar.
 - **Histórico pelo canal:** **Ver histórico** abre **Histórico de transações de SMS** com **Status** (como **Aguardando pagamento** e **Aprovada**), **Créditos**, **Valor**, **Data**, ação **Ver QRCode** no menu da linha e **Carregar mais**.
 - **Erro na compra:** se aparecer `"Compra de novas SMS's está desabilitada no momento"`, fale com o suporte.
@@ -89,9 +90,10 @@ O contador mostra `(tamanho/limite)` e fica vermelho quando o tamanho passa do l
 | `"Você atingiu o limite de envio de SMS por minuto"` | Muitos disparos de SMS em pouco tempo. | Aguarde um pouco e tente enviar novamente. |
 | `"Sem saldo de créditos SMS suficiente."` | Ao criar uma campanha num canal de SMS da Kinbox, o workspace não tem nenhum crédito de SMS disponível. A criação não confere se o saldo cobre a lista inteira. | Compre créditos de SMS antes de criar a campanha. |
 
-## Respostas
+## Respostas e campanhas
 
 - As respostas enviadas pelo contato chegam na mesma conversa de SMS na **Caixa de entrada**.
+- O canal de SMS aparece na lista de canais ao criar uma campanha (campanhas funcionam apenas em WhatsApp e SMS; veja [Criar uma campanha por SMS](/docs/campanhas/campanha-de-sms)).
 
 ## Número do WhatsApp
 

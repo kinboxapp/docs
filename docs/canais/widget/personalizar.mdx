@@ -1,7 +1,7 @@
 ---
 title: Personalizar a aparência, os textos e o formulário do widget
 description: Como mudar a cor, a posição, os textos, a mensagem inicial e o formulário antes do chat do widget da Kinbox, vendo o resultado na pré-visualização.
-keywords: [personalizar widget, cor do widget, tema, posição do chat, mensagem inicial, mensagem de boas-vindas, nome de exibição, mensagem de fora do expediente, descrição do time, formulário pré-chat, campos do formulário, pedir nome e email, mensagem automática, pré-visualização]
+keywords: [personalizar widget, cor do widget, tema, posição do chat, mensagem inicial, mensagem de boas-vindas, nome de exibição, mensagem de fora do expediente, descrição do time, formulário pré-chat, campos do formulário, pedir nome e email, mensagem automática, pré-visualização, bot logo após o formulário, palavra-chave no widget, mensagem automática do widget, iniciar bot widget]
 publico: humano
 tipo: guia
 fontes:
@@ -11,6 +11,7 @@ fontes:
   - web:src/pages/settings/widget/WidgetPreview.tsx
   - api:src/modules/channels/widget/widget.schema.ts
   - widget:src/chat/chat-header.tsx
+  - lacuna suporte-03-42
 codigo:
   - web:src/pages/settings/widget/Appearance.tsx
   - web:src/pages/settings/widget/ThemeColorButton.tsx
@@ -102,7 +103,11 @@ O formulário pré-chat pede dados ao visitante antes de ele começar a conversa
     Mude o nome do campo, que é o texto que o visitante vê (vazio impede salvar). Para exigir o preenchimento, marque a caixa à direita do campo (ao passar o mouse, aparece **Obrigatório**). Arraste pela alça à esquerda para mudar a ordem, ou clique na lixeira (**Remover**) para tirar o campo.
   </Step>
   <Step title="Ligue a mensagem automática, se quiser">
-    Ligue **Enviar mensagem automática ao enviar o formulário** e preencha **Mensagem** (obrigatória quando ligada). O widget manda essa mensagem em nome do visitante assim que ele clica em **Iniciar**: a conversa é criada na Kinbox na hora e o [bot](/docs/bot/aprender-a-usar-o-bot) do canal já pode começar o atendimento. Com ela desligada, a conversa só nasce quando o visitante escreve.
+    Ligue **Enviar mensagem automática ao enviar o formulário** e preencha **Mensagem** (obrigatória quando ligada). O widget manda o texto de **Mensagem** como a primeira mensagem do visitante assim que ele clica em **Iniciar**: a conversa é criada na Kinbox na hora e o [bot](/docs/bot/aprender-a-usar-o-bot) do canal já pode começar o atendimento. Se o seu bot espera uma palavra para começar (bloco **Palavra-chave**, veja [Blocos do bot](/docs/bot/blocos-do-bot)), escreva essa palavra em **Mensagem**. O widget precisa estar em **Canais que atende** do bot (ou o bot em **Atende todos os canais**). Com a opção desligada, a conversa só nasce quando o visitante escreve.
+
+    <Note>
+      O bot só começa quando abre uma sessão nova (veja [Bot: como funciona e quando inicia](/docs/bot/visao-geral)): nas mensagens seguintes da mesma conversa ele não recomeça. Em geral, para o bot começar logo, remova a **Mensagem inicial** no cartão **Textos** (ela aparece só na janela do visitante e não entra na conversa).
+    </Note>
   </Step>
   <Step title="Salve">
     Clique em **Salvar mudanças**.

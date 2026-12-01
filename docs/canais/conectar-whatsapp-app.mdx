@@ -1,7 +1,7 @@
 ---
 title: Conectar o WhatsApp pelo QR Code
 description: Passo a passo para conectar um número de WhatsApp à Kinbox lendo o QR Code ou digitando um código de conexão.
-keywords: [conectar whatsapp, adicionar whatsapp, escanear qr code, ler qr code, vincular whatsapp, código de conexão, conectar com número de telefone, whatsapp app, whatsapp business, whatsapp web, express, clássica]
+keywords: [conectar whatsapp, adicionar whatsapp, escanear qr code, ler qr code, vincular whatsapp, código de conexão, conectar com número de telefone, whatsapp app, whatsapp business, whatsapp web, express, clássica, trocar número do canal, alterar número do whatsapp, mudar o número, qr code não lê, não consigo conectar, erro sem internet ao escanear, qr code não aparece, passkey]
 publico: humano
 tipo: guia
 fontes:
@@ -10,6 +10,8 @@ fontes:
   - web:src/pages/settings/channels/whatsapp/WhatsappPairingCode.tsx
   - api-v0:server/controllers
   - motor-qr:apps/docs/webhooks/instance-status.mdx
+  - lacuna suporte-03-16
+  - lacuna suporte-03-28
 codigo:
   - web:src/pages/settings/channels/whatsapp/**
   - api-v0:server/controllers/**
@@ -89,13 +91,21 @@ Só na conexão **Express**, com o canal em **Necessário ler QR-Code**.
 ## Depois de conectar
 
 - O status muda para **Conectado**. Na **Express**, o campo **Número** passa a mostrar o número confirmado pelo WhatsApp.
-- Não dá para trocar o número de um canal. Para usar outro número, crie outro canal.
-- Se o número já teve um canal excluído no workspace, o canal antigo volta, com o mesmo ID e as conversas.
+- Se o número já teve um canal excluído no workspace, o canal antigo volta, com o mesmo ID e as conversas (isso vale apenas para o **mesmo** número).
 
 Ajuste as opções do canal em [Configurações do WhatsApp por QR Code](/docs/canais/whatsapp/whatsapp-app/configuracoes) e veja os tipos de mensagem em [O que funciona e o que não funciona no WhatsApp por QR Code](/docs/canais/whatsapp/whatsapp-app/o-que-funciona).
 
+## Trocar o número de um canal
+
+O campo **Número** não é editável. Para usar outro número:
+
+1. Crie um canal novo com o número novo seguindo o passo a passo acima.
+2. As conversas ficam no canal antigo (conversas em andamento não passam sozinhas para o número novo). Se quiser levá-las para o canal novo, use **Migrar conversas** no menu de três pontos do canal antigo **antes** de excluí-lo (veja [Migrar conversas](/docs/canais/visao-geral#migrar-conversas)).
+3. Se não for mais usar o número antigo, clique em **Excluir** no menu de três pontos do canal antigo. O limite do plano conta apenas canais de WhatsApp ativos (veja [Assinar ou mudar o plano](/docs/assinatura/assinar-ou-mudar-plano)); excluir o canal antigo libera a linha no plano.
+
 ## Problemas comuns
 
+- **O celular não conecta ou não lê o QR Code.** Confira se o status é **Necessário ler QR-Code** (na **Clássica**, o QR Code só aparece depois de **Criando...**, que pode levar até 10 minutos). Se o QR Code não aparecer, atualize a página e clique em **Reiniciar canal**. No celular, costuma ajudar atualizar o WhatsApp, remover aparelhos que você não usa mais em **Dispositivos conectados** e tentar **Conectar com número de telefone** (na **Express**) ou outro aparelho. Se o mesmo número também não conecta no WhatsApp Web, a limitação é do próprio WhatsApp. A conexão **Express** não aceita passkey: se o WhatsApp pedir passkey para conectar o aparelho, a conexão não conclui.
 - **O QR Code expirou.** Na **Express**, o QR Code fica disponível por cerca de 13 minutos. Depois disso, o canal fica **Desconectado** e o QR Code some. Clique em **Reiniciar canal** para gerar outro.
 - **Número inválido.** Na **Express**, o número precisa ter de 10 a 15 dígitos, contando o DDI.
 - **O canal já está ativo.** Já existe um canal ativo com esse número. Procure o canal na lista. Se não achar, fale com o suporte.

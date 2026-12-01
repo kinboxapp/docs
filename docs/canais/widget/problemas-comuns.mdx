@@ -1,7 +1,7 @@
 ---
 title: O chat não aparece no meu site
 description: O que fazer quando o widget da Kinbox não aparece no site, some no celular, não mostra Online, não recebe as conversas ou o visitante não consegue enviar arquivo.
-keywords: [widget não aparece, chat não aparece no site, widget sumiu, widget não carrega, widget não aparece no celular, domínio não permitido, domain not allowed, widget not found, não aparece online, mudanças não aparecem, visitante não recebe resposta, arquivo não envia widget, cartão widget não aparece]
+keywords: [widget não aparece, chat não aparece no site, widget sumiu, widget não carrega, widget não aparece no celular, domínio não permitido, domain not allowed, widget not found, não aparece online, mudanças não aparecem, visitante não recebe resposta, arquivo não envia widget, cartão widget não aparece, visitante não recebe mensagem, menu do bot não aparece no widget, bot do widget]
 publico: humano
 tipo: solucao-de-problema
 fontes:
@@ -10,6 +10,7 @@ fontes:
   - web:src/pages/settings/widget/index.tsx
   - web:src/pages/settings/widget/Tweaks.tsx
   - widget:src/upload.ts
+  - lacuna suporte-03-25
 codigo:
   - widget:src/widget.ts
   - widget:src/app.tsx
@@ -36,6 +37,7 @@ Use esta página quando o botão do chat não aparece no site, some no celular, 
 - O chat aparece no site, mas as conversas não chegam ou chegam no widget errado.
 - As mudanças feitas na Kinbox não aparecem no site, ou o topo não mostra "Online".
 - O visitante não vê a resposta da equipe ou não consegue enviar arquivo.
+- O visitante não recebe as mensagens da equipe ou o menu do bot.
 - Você não encontra o cartão **Widget**, a tela volta para **Canais** ou o botão **Salvar mudanças** não salva.
 
 ## Causas e soluções
@@ -94,6 +96,15 @@ Use esta página quando o botão do chat não aparece no site, some no celular, 
     O topo do chat mostra "Online" apenas com **Habilitar horário comercial** ligado, um horário escolhido em **Selecione o horário** e dentro desse horário **pelo relógio do aparelho do visitante**. Em qualquer outro caso (inclusive com a opção desligada), o topo mostra a **Mensagem de fora do expediente**.
 
     Abra o cartão **Ajustes**, confirme que **Habilitar horário comercial** está ligado com o horário certo selecionado (os horários vêm de **Configurações** → **Ambiente** → **Horários**) e confira o relógio do aparelho usado no teste.
+  </Accordion>
+
+  <Accordion title="O visitante não recebe a mensagem da equipe ou o menu do bot">
+    1. O chat do site recebe as mensagens em tempo real. Se a conexão do visitante cai, o chat mostra que está sem conexão e volta a receber ao reconectar; em geral, recarregar a página do site ajuda.
+    2. O bot só começa quando o visitante envia a mensagem que abre uma sessão nova em um canal atendido pelo bot. Se o formulário não tem a mensagem automática ligada, o menu do bot só aparece depois da primeira mensagem do visitante.
+    3. Confira se o widget está em **Canais que atende** do bot (ou se o bot está em **Atende todos os canais**).
+    4. Para o bot começar logo após o formulário, ligue **Enviar mensagem automática ao enviar o formulário** no cartão **Formulário** (veja [Personalizar a aparência, os textos e o formulário do widget](/docs/canais/widget/personalizar)) e clique em **Salvar mudanças**.
+
+    Se continuar acontecendo apenas com alguns visitantes, fale com o suporte da Kinbox informando o endereço do site, o navegador e o horário.
   </Accordion>
 
   <Accordion title="O visitante não vê a resposta">

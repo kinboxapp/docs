@@ -1,7 +1,7 @@
 ---
 title: Migrar da conexão Clássica para a Express
 description: Como trocar um canal de WhatsApp por QR Code da conexão Clássica para a Express sem perder conversas nem configurações.
-keywords: [migrar clássica para express, migração whatsapp, recriar canal, tipo de conexão, alternativo, alternativa, multidevice, v5, atualizar canal]
+keywords: [migrar clássica para express, migração whatsapp, recriar canal, tipo de conexão, alternativo, alternativa, multidevice, v5, atualizar canal, conversas no canal excluído, conversas antigas depois de migrar, grupos depois de migrar, chamada perdida na express]
 publico: humano
 tipo: guia
 fontes:
@@ -14,6 +14,7 @@ fontes:
   - api-v0:server/controllers/IntegrationsController.js
   - api-v0:server/controllers/WppController.js
   - api-v0:server/controllers
+  - lacuna suporte-03-26
 codigo:
   - web:src/pages/settings/channels/whatsapp/RecreateWhatsAppConfirm.tsx
   - web:src/pages/settings/channels/whatsapp/EditWhatsApp.tsx
@@ -80,6 +81,9 @@ Se o seletor **Tipo de conexão** não aparecer na janela, cancele e fale com o 
 - O canal ganha **Conectar com número de telefone** (conexão por código, sem câmera).
 - Depois de conectar, o campo **Número** pode mudar para o número confirmado pelo WhatsApp.
 - Não dá para usar canais **Express** e **Clássica** na mesma campanha.
+- Os grupos já marcados em **Permitir Grupos de WhatsApp** continuam funcionando.
+- Na **Express**, uma ligação perdida de contato individual aparece como aviso de chamada perdida na conversa, mas não dá para fazer nem atender ligações pela Kinbox no QR Code.
+- Se você não encontrar uma conversa antiga ligada a um canal excluído, abra o contato e clique no nome dele no topo da conversa: em **Informações da conversa**, a seção **Conversas** lista as conversas do contato por canal, e as de um canal excluído aparecem com **Canal excluído** riscado (clique para abrir). Para levar conversas de um canal da lista para outro canal de WhatsApp, veja [Migrar conversas](/docs/canais/visao-geral#migrar-conversas).
 
 ## Voltar para a Clássica
 
