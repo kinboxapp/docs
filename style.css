@@ -1,0 +1,94 @@
+/* Página inicial da central de ajuda: hero com conversas de vários canais */
+.kb-hero {
+  position: relative;
+  isolation: isolate;
+  margin: 0 auto;
+  padding: 96px 16px 56px;
+}
+.kb-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(60% 70% at 50% 0%, rgba(54, 127, 238, 0.16), transparent 70%),
+    radial-gradient(circle at 1px 1px, rgba(54, 127, 238, 0.22) 1px, transparent 0) 0 0 / 22px 22px;
+  -webkit-mask-image: radial-gradient(80% 100% at 50% 0%, #000 40%, transparent 100%);
+  mask-image: radial-gradient(80% 100% at 50% 0%, #000 40%, transparent 100%);
+}
+.dark .kb-hero::before {
+  background:
+    radial-gradient(60% 70% at 50% 0%, rgba(54, 127, 238, 0.28), transparent 70%),
+    radial-gradient(circle at 1px 1px, rgba(135, 171, 255, 0.18) 1px, transparent 0) 0 0 / 22px 22px;
+}
+
+.kb-bolha {
+  position: absolute;
+  z-index: -1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 190px;
+  padding: 10px 12px;
+  border-radius: 16px;
+  background: #fff;
+  border: 1px solid rgba(15, 23, 42, 0.06);
+  box-shadow: 0 10px 30px -12px rgba(30, 64, 175, 0.25), 0 2px 6px rgba(15, 23, 42, 0.05);
+  animation: kb-flutuar 7s ease-in-out infinite;
+}
+.dark .kb-bolha {
+  background: #111827;
+  border-color: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.6);
+}
+.kb-bolha-canal {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+}
+.kb-bolha-linhas { flex: 1; display: grid; gap: 6px; }
+.kb-bolha-linhas span { display: block; height: 7px; border-radius: 99px; background: #e5e7eb; }
+.kb-bolha-linhas span:last-child { width: 60%; background: #f1f5f9; }
+.dark .kb-bolha-linhas span { background: rgba(255, 255, 255, 0.14); }
+.dark .kb-bolha-linhas span:last-child { background: rgba(255, 255, 255, 0.07); }
+
+.kb-bolha-1 { top: 80px;  left: 0;     transform: rotate(-4deg); }
+.kb-bolha-2 { top: 220px; left: 40px;  transform: rotate(3deg);  animation-delay: -2s; }
+.kb-bolha-3 { top: 88px;  right: 0;    transform: rotate(4deg);  animation-delay: -4s; }
+.kb-bolha-4 { top: 228px; right: 32px; transform: rotate(-3deg); animation-delay: -1s; }
+
+@keyframes kb-flutuar {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kb-bolha { animation: none; }
+}
+/* Em telas menores as bolhas encostariam no texto: some com elas */
+@media (max-width: 1100px) {
+  .kb-bolha { display: none; }
+  .kb-hero { padding-top: 56px; }
+}
+
+/* O tema luma põe maiúscula em cada palavra dos títulos de grupo e do eyebrow
+   ("Automação E IA"). Em português isso fica errado: mantém o texto como escrito. */
+.sidebar-group-header,
+#sidebar-title,
+.eyebrow {
+  text-transform: none !important;
+}
+
+/* Barra lateral do luma mais larga: 224px (w-56) quebrava os títulos em 2–3 linhas.
+   O conteúdo é deslocado pela mesma medida, então os três valores andam juntos. */
+@media (min-width: 1024px) {
+  :root { --kb-sidebar: 17.5rem; }
+  #sidebar-content { width: var(--kb-sidebar) !important; }
+  .is-not-custom ~ #body-content { padding-left: var(--kb-sidebar) !important; }
+  /* Páginas da API centralizam o conteúdo com ml-auto abaixo de 1536px: não mexer nelas */
+  .is-not-custom ~ #body-content #content-area:not([class*="max-2xl:!ml-auto"]) {
+    margin-left: max(0px, calc(50vw - 348px - var(--kb-sidebar))) !important;
+  }
+}

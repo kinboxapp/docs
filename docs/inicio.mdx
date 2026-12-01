@@ -11,44 +11,88 @@ fontes:
 codigo:
   - web:src/layouts/BaseLayout.tsx
   - web:src/pages/settings/index.tsx
+mode: custom
 verificado_em: 2026-11-26
 ---
 
-Aqui você aprende a configurar e usar a Kinbox: conectar canais, atender pela **Caixa de entrada**, automatizar o atendimento, vender com os funis e acompanhar os resultados.
+export const abrirBusca = () => {
+  const desktop = document.getElementById("search-bar-entry");
+  const mobile = document.getElementById("search-bar-entry-mobile");
+  (desktop && desktop.offsetParent ? desktop : mobile || desktop)?.click();
+};
 
-<Tip>Começando agora? Siga a trilha de primeiros passos a partir de [Criar sua conta e o workspace](/docs/primeiros-passos/criar-seu-workspace-no-kinbox).</Tip>
+<div className="px-4 pb-24 max-w-5xl mx-auto">
 
-## Problemas mais comuns
+<div className="kb-hero">
+  <div className="kb-bolha kb-bolha-1" aria-hidden="true">
+    <span className="kb-bolha-canal" style={{ background: "#25D366" }}><Icon icon="whatsapp" iconType="brands" color="#ffffff" size={16} /></span>
+    <span className="kb-bolha-linhas"><span /><span /></span>
+  </div>
+  <div className="kb-bolha kb-bolha-2" aria-hidden="true">
+    <span className="kb-bolha-canal" style={{ background: "linear-gradient(45deg, #F58529, #DD2A7B 50%, #8134AF)" }}><Icon icon="instagram" iconType="brands" color="#ffffff" size={16} /></span>
+    <span className="kb-bolha-linhas"><span /><span /></span>
+  </div>
+  <div className="kb-bolha kb-bolha-3" aria-hidden="true">
+    <span className="kb-bolha-canal" style={{ background: "#367fee" }}><Icon icon="robot" color="#ffffff" size={15} /></span>
+    <span className="kb-bolha-linhas"><span /><span /></span>
+  </div>
+  <div className="kb-bolha kb-bolha-4" aria-hidden="true">
+    <span className="kb-bolha-canal" style={{ background: "#64748b" }}><Icon icon="envelope" color="#ffffff" size={15} /></span>
+    <span className="kb-bolha-linhas"><span /><span /></span>
+  </div>
 
-- [Meu WhatsApp desconectou](/docs/canais/whatsapp/whatsapp-app/como-evitar-que-o-celular-desconecte)
-- [Meu número foi bloqueado](/docs/canais/whatsapp/whatsapp-app/o-que-fazer-se-meu-numero-foi-bloqueado)
-- [Meu template foi rejeitado, pausado ou desativado](/docs/canais/whatsapp/whatsapp-templates/template-rejeitado)
-- [Não consigo entrar na Kinbox](/docs/conta/problemas-de-acesso)
-- [Minha assinatura venceu ou o pagamento falhou](/docs/assinatura/assinatura-vencida)
-- [Não recebo notificações](/docs/conta/notificacoes#problemas-comuns)
-- [Não consigo responder ou ver uma conversa](/docs/conversas/problemas-comuns)
-- [Não consigo ligar ou a ligação caiu](/docs/canais/ligacoes/problemas-comuns)
+<div className="text-center max-w-2xl mx-auto">
+  <h1 className="text-4xl font-semibold tracking-tight text-gray-900 dark:text-gray-100">Como podemos ajudar?</h1>
+  <p className="mt-4 text-lg text-gray-600 dark:text-gray-400">Guias para configurar canais, atender pela Caixa de entrada, automatizar com IA e vender com os funis.</p>
 
-## Assuntos
+  <button type="button" onClick={abrirBusca} className="mt-8 w-full max-w-md mx-auto flex items-center gap-3 h-12 px-4 rounded-full bg-gray-100 dark:bg-white/5 text-gray-500 dark:text-gray-400 text-left hover:bg-gray-200/70 dark:hover:bg-white/10 transition cursor-pointer">
+    <Icon icon="magnifying-glass" size={16} />
+    <span className="flex-1">Buscar artigos</span>
+    <kbd className="text-xs font-mono">⌘K</kbd>
+  </button>
+</div>
 
-<CardGroup cols={2}>
-  <Card title="Primeiros passos" icon="rocket" href="/docs/primeiros-passos/criar-seu-workspace-no-kinbox">
-    Crie o workspace, convide a equipe, conecte o primeiro canal e atenda a primeira conversa.
+<div className="mt-6 flex flex-wrap justify-center items-center gap-2 text-sm">
+  <span className="text-gray-500 dark:text-gray-400 mr-1">Problemas comuns:</span>
+  <a href="/docs/canais/whatsapp/whatsapp-app/como-evitar-que-o-celular-desconecte" className="px-3 py-1 rounded-full border border-gray-200 dark:border-white/10 text-gray-700 dark:text-gray-300 hover:border-primary hover:text-primary">WhatsApp desconectou</a>
+  <a href="/docs/canais/whatsapp/whatsapp-app/o-que-fazer-se-meu-numero-foi-bloqueado" className="px-3 py-1 rounded-full border border-gray-200 dark:border-white/10 text-gray-700 dark:text-gray-300 hover:border-primary hover:text-primary">Número bloqueado</a>
+  <a href="/docs/canais/whatsapp/whatsapp-templates/template-rejeitado" className="px-3 py-1 rounded-full border border-gray-200 dark:border-white/10 text-gray-700 dark:text-gray-300 hover:border-primary hover:text-primary">Template rejeitado</a>
+  <a href="/docs/conta/problemas-de-acesso" className="px-3 py-1 rounded-full border border-gray-200 dark:border-white/10 text-gray-700 dark:text-gray-300 hover:border-primary hover:text-primary">Não consigo entrar</a>
+  <a href="/docs/assinatura/assinatura-vencida" className="px-3 py-1 rounded-full border border-gray-200 dark:border-white/10 text-gray-700 dark:text-gray-300 hover:border-primary hover:text-primary">Assinatura vencida</a>
+</div>
+
+</div>
+
+<h2 className="mt-16 mb-4 text-base font-semibold text-gray-900 dark:text-gray-100">Para começar</h2>
+
+<Columns cols={3}>
+  <Card title="Primeiros passos" icon="rocket" horizontal href="/docs/primeiros-passos/criar-seu-workspace-no-kinbox">
+    Workspace, equipe, primeiro canal e primeira conversa.
   </Card>
-  <Card title="Conceitos" icon="lightbulb" href="/docs/conceitos/visao-geral">
+  <Card title="Como a Kinbox funciona" icon="lightbulb" horizontal href="/docs/conceitos/visao-geral">
     As peças da Kinbox e como elas se ligam.
   </Card>
+  <Card title="Academia e vídeos" icon="circle-play" horizontal href="/docs/primeiros-passos/videos-para-comecar">
+    Aprenda vendo, no seu ritmo.
+  </Card>
+</Columns>
+
+<div className="mt-12 pt-12 border-t border-gray-200 dark:border-white/10" />
+
+<h2 className="mb-4 text-base font-semibold text-gray-900 dark:text-gray-100">Todos os assuntos</h2>
+
+<Columns cols={3}>
   <Card title="Canais" icon="tower-broadcast" href="/docs/canais/visao-geral">
-    WhatsApp, Instagram, Facebook, e-mail, chat do site, ligações e outros canais.
+    WhatsApp, Instagram, Facebook, e-mail, chat do site e ligações.
   </Card>
   <Card title="Atendimento" icon="inbox" href="/docs/conversas/caixa-de-entrada-do-kinbox">
-    Caixa de entrada, grupos, distribuição das conversas, horários, tags e salas.
+    Caixa de entrada, grupos, distribuição, horários e tags.
   </Card>
   <Card title="Automação e IA" icon="robot" href="/docs/conceitos/automacao-e-ia">
     Agentes de IA, bot, automações, cenários e copiloto.
   </Card>
   <Card title="CRM e vendas" icon="handshake" href="/docs/conceitos/contatos-e-negocios">
-    Contatos, organizações, funis, negociações, tarefas, metas e Kinbox Agenda.
+    Contatos, funis, negociações, tarefas, metas e Agenda.
   </Card>
   <Card title="Campanhas e marketing" icon="bullhorn" href="/docs/campanhas/visao-geral">
     Campanhas de WhatsApp e SMS, anúncios e rastreamento.
@@ -57,15 +101,34 @@ Aqui você aprende a configurar e usar a Kinbox: conectar canais, atender pela *
     Relatórios de atendimento, dashboards e consumo.
   </Card>
   <Card title="Integrações e API" icon="puzzle-piece" href="/docs/integracoes/visao-geral">
-    Apps, CRMs, sistemas de gestão, tokens de API e recursos para desenvolvedores.
+    Apps, CRMs, sistemas de gestão e tokens de API.
   </Card>
   <Card title="Administração" icon="gear" href="/docs/configuracoes-no-workspace/gerenciar-membros">
-    Membros, papéis, configurações do workspace e assinatura.
+    Membros, papéis, workspace e assinatura.
   </Card>
   <Card title="Sua conta e app" icon="user" href="/docs/configuracoes-no-workspace/configurar-o-perfil-do-usuario">
-    Perfil, disponibilidade, notificações, senha e o app para celular.
+    Perfil, notificações, senha e app para celular.
   </Card>
-  <Card title="Parceiros" icon="handshake-angle" href="/docs/programa-de-parceiros/visao-geral">
-    Painel do parceiro, clientes indicados e comissões.
+</Columns>
+
+<div className="mt-12 pt-12 border-t border-gray-200 dark:border-white/10" />
+
+<h2 className="mb-4 text-base font-semibold text-gray-900 dark:text-gray-100">Para desenvolvedores</h2>
+
+<Columns cols={3}>
+  <Card title="Referência da API" icon="code" horizontal href="/api-reference/authentication">
+    Endpoints da API pública, com exemplos e teste no navegador.
   </Card>
-</CardGroup>
+  <Card title="Tokens e integrações" icon="key" horizontal href="/docs/desenvolvedor/visao-geral">
+    Tokens de API, plugins, webhooks e canal customizado.
+  </Card>
+  <Card title="Agentes de IA (MCP)" icon="plug" horizontal href="/docs/desenvolvedor/mcp">
+    Conecte o Claude, o ChatGPT ou o Cursor ao seu workspace.
+  </Card>
+</Columns>
+
+<div className="mt-12 text-center text-sm text-gray-500 dark:text-gray-400">
+  É parceiro Kinbox? Veja o <a href="/docs/programa-de-parceiros/visao-geral" className="text-primary dark:text-primary-light">painel do parceiro</a>. Não achou o que procurava? <a href="https://api.whatsapp.com/send?text=Oi%20preciso%20de%20ajuda&phone=%2B558001151777&type=phone_number&app_absent=0" className="text-primary dark:text-primary-light">Fale com o suporte</a>.
+</div>
+
+</div>
