@@ -1,15 +1,20 @@
 ---
 title: "Cenários: limites de loop e split, busca de negócios, logs de 60 dias e operações"
 description: Detalhes dos cenários para consulta — limites do Loop, do Split e da busca de negócios, respostas do webhook de entrada, variáveis, mensagens de erro das execuções, operações e retenção de 60 dias.
-keywords: [limite de iterações, limite de loop excedido, split, buscar negócio 500, variáveis do cenário, erro no cenário, operações consumidas, histórico 60 dias, webhook resposta 404]
+keywords: [limite de iterações, limite de loop excedido, split, buscar negócio 500, variáveis do cenário, erro no cenário, operações consumidas, histórico 60 dias, webhook resposta 404, conversa resolvida, criar tarefa]
 publico: llm
 tipo: referencia
 fontes:
+  - KIN-7904
+  - kinboxapp/kinbox-api-v2#567
+  - kinboxapp/kinbox-web#923
+  - kinboxapp/kinbox-api-v0#143
   - lacuna suporte-05-20
   - lacuna suporte-05-44
   - api:src/modules/workflows/workflow.consumer.ts
   - api:src/modules/workflows/entities/utils.workflow.ts
   - api:src/modules/workflows/entities/deal/deal.workflow.ts
+  - api:src/modules/workflows/entities/task.workflow.ts
   - api:src/modules/workflows/executions/workflow-log.schema.ts
   - api:src/modules/webhooks/webhooks.service.ts
   - web:src/pages/settings/workflows/workflow.defs.tsx
@@ -20,7 +25,9 @@ codigo:
   - api:src/modules/webhooks/**
   - api:src/modules/campaigns/**
   - api-v0:server/services/WorkflowService.js
-verificado_em: 2026-11-26
+  - api-v0:server/controllers/CallController.js
+  - api-v0:server/modules/EventsEmiter.js
+verificado_em: 2026-12-01
 ---
 
 Complemento técnico de [Gatilhos e ações dos cenários](/docs/cenarios/gatilhos-e-acoes). Ver, criar e editar cenários exige a permissão **Cenários** (ou ser o proprietário).
@@ -80,10 +87,11 @@ Complemento técnico de [Gatilhos e ações dos cenários](/docs/cenarios/gatilh
 - O agendamento só existe enquanto o cenário está ligado e publicado; desligar remove o próximo disparo.
 - Variáveis do grupo **Agendamento cíclico**: **Data do disparo**, **Periodicidade**, **Hora configurada**, **Minuto configurado**, **Dia da semana**, **Dia do mês**, **Expressão cron**.
 
-## Mensagem de campanha enviada e Nova Sessão
+## Mensagem de campanha enviada, Nova Sessão e Conversa resolvida
 
 - **Mensagem de campanha enviada**: dispara uma execução por destinatário para cada mensagem de campanha enviada pelo canal escolhido (canal obrigatório). Variáveis do grupo **Campanha**: **Telefone do lead**, **ID** (da campanha), **Texto** (da mensagem).
 - **Nova Sessão**: dispara a cada sessão nova nos canais escolhidos (se **Canais** ficar vazio, vale para **Todos os canais**). Usa o mesmo evento de nova conversa ou sessão das **Automações** e entrega a referência **Conversa #trigger**.
+- **Conversa resolvida**: dispara quando uma conversa é resolvida nos canais escolhidos (vazio = **Todos os canais**), inclusive quando resolvida sem atendente (como por bot ou automação), e entrega a referência **Conversa #trigger**. Não dispara quando uma conversa reaberta é resolvida novamente, nem quando o cenário está desligado. Proteção contra repetição em duas camadas: (1) uma conversa resolvida por um cenário que possui o gatilho **Conversa resolvida** não dispara nenhum cenário com esse gatilho novamente; (2) o mesmo cenário não dispara duas vezes para a mesma sessão dentro de **10 minutos** (uma sessão nova da mesma conversa dispara normalmente).
 
 ## Saídas não ligadas
 
@@ -149,6 +157,17 @@ As ações de produto usam o cadastro de produtos (veja [Cadastrar produtos](/do
 - **Criar produto**: **Nome** obrigatório (`"Necessário informar nome do produto."`); grava **Nome**, **ID Externo**, **Descrição** e **Preço**.
 - **Atualizar produto**: altera **Nome**, **ID Externo**, **Preço** e campos personalizados. O campo **Descrição** aparece na lista de **Campos**, mas este passo não altera a descrição do produto. Sem produto referenciado: `"Produto não encontrado."`.
 
+### Tarefa
+
+- **Criar tarefa**:
+  - Campos na ordem da tela: **Título** (obrigatório; não aceita só espaços), **Descrição**, **Tipo** (**Tarefa** padrão, **Ligar**, **Reunião**, **Deadline**, **E-mail**, **Almoço** — não há agendamento nem iniciar bot), **Responsável**, **Prazo** (número mínimo `0`, padrão `1`) + **Unidade** (**Minutos**, **Horas**, **Dias** padrão), **Prazo por variável** (data ISO que substitui o prazo relativo), **Conversa**, **Contato** e **Negócio**.
+  - Padrões ao adicionar o nó: **Tipo** = **Tarefa**, **Prazo** = `1` **Dias**, e **Conversa** vinculada ao gatilho somente se todos os gatilhos do cenário trazem conversa (**Conversa resolvida** e/ou **Nova Sessão**).
+  - Variáveis: sintaxe de uma chave `{tipo|caminho|ref|fallback}` (4ª parte = fallback), ex.: `Follow-up {conversation:json|$.contact.name|trigger|sem nome}`.
+  - Responsável: vazio usa o responsável da conversa vinculada (no gatilho **Conversa resolvida**, o da sessão que foi resolvida). Valor `0`, não inteiro positivo ou membro que não é ativo no workspace resulta em tarefa sem responsável (com aviso no log da execução).
+  - Prazo: **Prazo por variável** preenchido prevalece sobre o relativo (data inválida faz falhar); prazo `0` ou vazio faz vencer na hora; unidade inválida assume **Dias**.
+  - Vínculos: **Conversa** vincula à conversa e ao protocolo; **Contato** vazio usa o da conversa (ou do negócio); **Negócio** vincula a negociação. Referência escolhida sem resultado faz a ação falhar.
+  - Duração e lembrete: nasce com duração de **5 minutos** e lembrete **5 minutos antes** do prazo, com autor do tipo cenário. O responsável recebe apenas o lembrete perto do prazo (sem notificação de atribuição na criação). No **Analítico**, registra `"A tarefa <nome> foi criada."` com link para a tarefa.
+
 ### Controle
 
 - **Requisição HTTP**: use um endereço `https://` (a tela orienta: "Apenas links https são permitidos"). Tamanho máximo da resposta: **50 MB**. Se o sistema externo responder com erro ou não responder, o cenário **segue** para o próximo passo sem os campos da resposta (a execução não falha por isso). Erros que fazem falhar: `"URL ou método não setado."` e `"Erro ao parsear o corpo da requisição."` (quando o JSON do **Body** fica inválido após a substituição das variáveis).
@@ -207,3 +226,8 @@ As ações de produto usam o cadastro de produtos (veja [Cadastrar produtos](/do
 | `Erro ao parsear o corpo da requisição.` | **Body** da **Requisição HTTP** gerou JSON inválido após substituir variáveis. |
 | `Duração ou unidade não setada.` | **Esperar um tempo** sem **Duração** ou **Unidade**. |
 | `Faltando campo ou operador.` | **Decisão** sem **Campo** ou **Operador**. |
+| `Necessário informar o título da tarefa.` | **Criar tarefa** com **Título** vazio após resolver variáveis. |
+| `Prazo da tarefa inválido: "<valor>".` | **Criar tarefa** com data inválida em **Prazo por variável**. |
+| `Referência de conversa #<n> não encontrada.` | **Criar tarefa** com referência de conversa sem resultado na execução. |
+| `Referência de contato #<n> não encontrada.` | **Criar tarefa** com referência de contato sem resultado na execução. |
+| `Referência de negócio #<n> não é um negócio único.` | **Criar tarefa** com referência de negócio inexistente ou que retornou uma lista. |

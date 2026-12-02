@@ -400,6 +400,7 @@
                 "group": "Membros e permissões",
                 "pages": [
                   "docs/configuracoes-no-workspace/gerenciar-membros",
+                  "docs/configuracoes-no-workspace/escala-de-acesso",
                   "docs/configuracoes-no-workspace/configurar-permissoes-dos-usuarios",
                   "docs/administracao/licencas-e-propriedade",
                   "docs/administracao/referencia-de-permissoes",

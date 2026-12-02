@@ -7,6 +7,10 @@ tipo: guia
 fontes:
   - KIN-7799
   - kinboxapp/kinbox-web#873
+  - KIN-7953
+  - kinboxapp/kinbox-web#969
+  - kinboxapp/kinbox-api-v2#620
+  - kinboxapp/kinbox-api-v0#174
   - web:src/pages/settings/profile/Profile.tsx
   - web:src/pages/settings/profile/LanguagePreference.tsx
   - web:src/pages/settings/ChatWallpaperSettings.tsx
@@ -15,11 +19,13 @@ fontes:
 codigo:
   - web:src/pages/settings/profile/**
   - web:src/lib/ownerPreferences.ts
+  - web:src/lib/supervision.ts
   - web:src/pages/settings/ChatWallpaperSettings.tsx
   - web:src/components-old/forms/ImageUploader/index.tsx
+  - api:src/modules/operators/**
   - api-v0:server/routes/OperatorsApiRoutes.js
   - api-v0:server/controllers/OperatorController.js
-verificado_em: 2026-11-26
+verificado_em: 2026-12-01
 ---
 
 O **Perfil** guarda os seus dados pessoais e preferências na Kinbox, não as configurações do workspace (na tela, **ambiente**).
@@ -67,7 +73,7 @@ O **Compartilhamento de conversas** vale só para o workspace aberto e deixa os 
 
 Quem recebe o compartilhamento vê suas conversas na visão **Compartilhados** da [Caixa de entrada](/docs/conversas/caixa-de-entrada-do-kinbox) e pode interagir com os contatos.
 
-Para encerrar o compartilhamento, abra **Editar Compartilhamento** de novo, retire o membro da lista e salve.
+Para encerrar o compartilhamento, abra **Editar Compartilhamento** de novo, retire o membro da lista e salve. Se um gestor acompanha suas conversas por definição de um administrador em **Configurações** → **Ambiente** → **Membros** (veja [Gerenciar membros](/docs/configuracoes-no-workspace/gerenciar-membros)), ele não aparece em **Compartilhamento de conversas** e você não consegue removê-lo.
 
 ## Senha e verificação em duas etapas
 
