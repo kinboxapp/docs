@@ -8,10 +8,11 @@ fontes:
   - web:src/pages/settings/workspace/DeleteWorkspaceModal.tsx
   - web:src/pages/settings/audit/Audit.tsx
   - api-v0:server/controllers/WorkspaceController.js
+  - lacuna politica-comercial-23
 codigo:
   - web:src/pages/settings/workspace/**
   - web:src/pages/settings/audit/**
-verificado_em: 2026-11-26
+verificado_em: 2026-12-02
 ---
 
 ## Pergunta
@@ -30,7 +31,7 @@ Dentro do seu workspace (na tela, **ambiente**), você conta com controles diret
 - **Histórico de alterações:** acompanhe quem criou, alterou ou excluiu itens nos últimos 30 dias (ações de parceiro pelo MCP ficam guardadas por mais tempo) em [Ver o histórico de alterações (Auditoria)](/docs/administracao/auditoria) (precisa da permissão **Auditoria** no papel ou ser o proprietário).
 - **Acesso de um parceiro às conversas:** se o seu workspace for ligado a um parceiro que pode inspecioná-lo, o cartão **Parceria** em **Configurações** → **Ambiente** → **Geral** traz a opção **Permitir que o parceiro veja as conversas** (precisa da permissão **Workspace** no papel ou ser o proprietário). Veja o que muda em [Controlar o que o parceiro vê no seu workspace](/docs/administracao/acesso-do-parceiro).
 
-Sobre encerrar o workspace na tela (só o proprietário), veja [Excluir o workspace](/docs/administracao/excluir-workspace). Para pedir que os dados do workspace sejam apagados de vez ou para dúvidas jurídicas sobre LGPD, fale com o suporte da Kinbox.
+Sobre encerrar o workspace na tela (só o proprietário), veja [Excluir o workspace](/docs/administracao/excluir-workspace). Para fazer um pedido formal de exportação ou exclusão de dados pela LGPD (ou tirar dúvidas jurídicas sobre LGPD), solicite pelo próprio atendimento da Kinbox (o canal em que você já fala com a Kinbox). Depois que uma pessoa do time confirmar quais dados entram no pedido, você recebe em até **48 horas** o prazo final para a conclusão.
 
 ## Variações
 

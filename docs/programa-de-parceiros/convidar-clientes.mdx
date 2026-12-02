@@ -9,13 +9,14 @@ fontes:
   - web:src/pages/auth/register/Register.tsx
   - web:src/hooks/useInit.tsx
   - api-v0:server/controllers/**
+  - lacuna politica-comercial-13
 codigo:
   - web:src/pages/partner/PartnerInvite.tsx
   - web:src/pages/auth/register/**
   - web:src/pages/auth/SelectWorkspace.tsx
   - web:src/hooks/useInit.tsx
   - web:src/pages/partner/ApplyTemplate/ApplyTemplateModal.tsx
-verificado_em: 2026-11-26
+verificado_em: 2026-12-02
 ---
 
 O link de convite gerado em **Parceria** → **Convidar cliente** adiciona automaticamente o novo workspace do cliente (na tela, **ambiente**) à sua carteira de clientes assim que ele se cadastrar.
@@ -53,5 +54,5 @@ Se você incluiu um template de workspace no convite, no primeiro acesso o clien
 
 ## Problemas comuns
 
-- **O cliente se cadastrou, mas não apareceu em Clientes.** Pode ser que o cliente tenha criado o workspace sem abrir o seu link de convite, ou que o workspace já existisse antes do convite. Não há opção no painel para vincular um workspace que já existe: para ligar um workspace já criado, fale com a Kinbox.
+- **O cliente se cadastrou, mas não apareceu em Clientes.** Pode ser que o cliente tenha criado o workspace sem abrir o seu link de convite, ou que o workspace já existisse antes do convite. Sem o link de convite, o workspace não se vincula sozinho e não há opção no painel para vincular um workspace já existente: envie ao suporte o ID do workspace, o nome do workspace ou o e-mail do proprietário para fazer o vínculo. Para desvincular um workspace da carteira ou reaproveitar um workspace (excluir e criar outro), é necessária autorização formal do time comercial.
 - **O cliente não viu ou cancelou o template do convite.** A janela **Aplicar template** só aparece uma vez no primeiro acesso. Se a opção **Aplicar template** aparecer no menu **⋯** do cliente em **Parceria** → **Clientes**, aplique o modelo por lá (veja [Criar e aplicar templates de workspace](/docs/programa-de-parceiros/templates)); se não aparecer, a sua parceria naquele cliente é só de indicação ou o seu papel não tem permissão para inspecionar clientes.

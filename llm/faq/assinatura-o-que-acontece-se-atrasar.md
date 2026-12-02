@@ -9,6 +9,7 @@ fontes:
   - web:src/stores/sessionStore.jsx
   - api-v0:server/controllers/NewPaymentController.js
   - api-v0:server/modules/scheduler/deleteChannelsScheduler.js
+  - lacuna politica-comercial-06
 codigo:
   - web:src/hooks/useInit.tsx
   - web:src/stores/sessionStore.jsx
@@ -17,7 +18,7 @@ codigo:
   - api-v0:server/controllers/NewPaymentController.js
   - api-v0:server/modules/scheduler/deleteChannelsScheduler.js
   - api-v0:server/services/WorkspacePlatformService.js
-verificado_em: 2026-11-26
+verificado_em: 2026-12-02
 ---
 
 ## Pergunta
@@ -32,6 +33,7 @@ Depois do vencimento há **3 dias** de carência; a partir do 4º dia, o campo d
 - A Kinbox não envia e-mail avisando que a assinatura venceu; o aviso aparece na faixa no topo do app.
 - Se a cobrança no cartão falhou, a Kinbox não tenta cobrar de novo sozinha. Se a opção **Tentar pagar novamente** aparecer na fatura, use-a; se não aparecer, fale com o suporte.
 - A saída da lista depois de 7 dias vale só para canais de WhatsApp por QR Code; o WhatsApp oficial não entra nessa regra. Depois de regularizar o pagamento, conecte o número de novo em [Conectar o WhatsApp pelo QR Code](/docs/canais/conectar-whatsapp-app).
+- **Desativação e exclusão dos dados:** pela política da Kinbox, sem pagamento o workspace é desativado **30 dias** depois e, **6 meses** depois da data de expiração, todos os dados do workspace são apagados. Antes de encerrar, você pode exportar contatos, organizações, negociações e conversas separadamente.
 
 Veja como regularizar em [Minha assinatura venceu ou o pagamento falhou](/docs/assinatura/assinatura-vencida).
 

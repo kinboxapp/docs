@@ -10,6 +10,8 @@ fontes:
   - api-v0:server/controllers/NewPaymentController.js
   - api-v0:server/config/constants.js
   - lacuna suporte-01-19
+  - lacuna politica-comercial-02
+  - lacuna politica-comercial-26
 codigo:
   - web:src/pages/settings/billing/BillingV2.tsx
   - web:src/pages/settings/billing/v2/Checkout.tsx
@@ -18,7 +20,7 @@ codigo:
   - api-v0:server/controllers/NewPaymentController.js
   - api-v0:server/controllers/WorkspaceController.js
   - api-v0:server/config/constants.js
-verificado_em: 2026-11-26
+verificado_em: 2026-12-02
 ---
 
 ## Pergunta
@@ -29,7 +31,7 @@ Quanto custa a Kinbox?
 
 O preço da Kinbox depende das unidades que o seu workspace contrata — licenças de membro, linhas de WhatsApp, canais de Instagram Direct, SMS mensais e, opcionalmente, um plano de Ligações WhatsApp — com cobrança mensal; os valores atualizados estão na [página de planos da Kinbox](https://www.kinbox.com.br/pricing/).
 
-Não existem planos com nome fixo (como Básico ou Enterprise): você monta o plano conforme o que precisa. A contratação pela tela é mensal; para plano anual, fale com o comercial.
+Não existem planos com nome fixo (como Básico ou Enterprise): você monta o plano conforme o que precisa, sem fidelidade no plano padrão. A contratação pela tela é mensal; para plano anual, demonstração ou conversa com o comercial sobre os seus objetivos e o melhor caminho, peça pelo WhatsApp oficial da Kinbox.
 
 O valor mensal é a soma das unidades contratadas de licenças de membro, linhas de WhatsApp, canais de Instagram Direct, SMS mensais e, se houver, plano de Ligações WhatsApp. Telegram, e-mail, widget, Facebook e canal customizado não entram na cobrança do plano, e o bot não é item do plano; recursos de IA e ligações usam o saldo da carteira (veja [Saldo da carteira e créditos: o que consome](/docs/conceitos/saldo-e-creditos)). O proprietário e todo membro ativo ocupam uma licença, e a mesma pessoa em dois workspaces ocupa uma licença em cada workspace. Para proposta personalizada ou plano anual, fale com o comercial.
 
