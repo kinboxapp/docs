@@ -5,6 +5,8 @@ keywords: [o que funciona, limitações, botões, listas, template, localizaçã
 publico: humano
 tipo: referencia
 fontes:
+  - KIN-8020
+  - kinboxapp/kinbox-api-v0#194
   - KIN-7568
   - kinboxapp/kinbox-web#944
   - kinboxapp/kinbox-api-v0#150
@@ -24,7 +26,7 @@ codigo:
   - web:src/pages/inbox/ChatHeader/index.tsx
   - motor-qr:apps/docs/resources/limitations.mdx
   - motor-qr:apps/engine/internal/wa/**
-verificado_em: 2026-11-30
+verificado_em: 2026-12-02
 ---
 
 Esta página vale para o WhatsApp por QR Code na conexão **Express** (o padrão). Da **Clássica**, só o histórico é tratado aqui.
@@ -83,7 +85,7 @@ Na conversa de grupo, o contato é o próprio grupo, sem telefone. Quem escreveu
 
 ## Conversas antigas
 
-- **Express**: tem **Sincronizar histórico** na lista de canais, na tela do canal (exige canal **Conectado** e permissão **Gerenciar Canais**; veja [Configurações do WhatsApp por QR Code](/docs/canais/whatsapp/whatsapp-app/configuracoes)) e no menu de três pontos dentro da conversa (exceto com a restrição **Não pode sincronizar histórico**). Importa apenas as mensagens recentes que o celular enviou ao conectar (até **50 por conversa**), sem mídia (fotos, áudios e arquivos aparecem com um texto avisando que a mídia está indisponível). Na sincronização do canal inteiro, conversas que já existem na Kinbox são puladas — para completar uma delas, use **Sincronizar histórico** dentro da conversa. Logo depois de conectar, aguarde alguns minutos antes de sincronizar; canais conectados antes desse recurso precisam ser reconectados.
+- **Express**: tem **Sincronizar histórico** na lista de canais, na tela do canal (exige canal **Conectado** e permissão **Gerenciar Canais**; veja [Configurações do WhatsApp por QR Code](/docs/canais/whatsapp/whatsapp-app/configuracoes)) e no menu de três pontos dentro da conversa (exceto com a restrição **Não pode sincronizar histórico**). Importa apenas as mensagens recentes que o celular enviou ao conectar (até **50 por conversa**), sem mídia (fotos, áudios e arquivos aparecem com um texto avisando que a mídia está indisponível). Na sincronização do canal inteiro, conversas que já existem na Kinbox são puladas — para completar uma delas, use **Sincronizar histórico** dentro da conversa. Na conexão **Express**, as conversas importadas no canal inteiro aparecem em **Abertos** da mais recente para a mais antiga, com a prévia e a data da última mensagem. Logo depois de conectar, aguarde alguns minutos antes de sincronizar; canais conectados antes desse recurso precisam ser reconectados.
 - **Clássica**: tem **Sincronizar histórico** (com o canal conectado, no canal ou no menu da conversa). Ele pode não trazer todo o histórico.
 
 ## Ligações
