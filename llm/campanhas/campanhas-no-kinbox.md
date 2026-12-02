@@ -5,6 +5,8 @@ keywords: [campanha regras, fila de campanha, aguardando outra campanha, mistura
 publico: llm
 tipo: referencia
 fontes:
+  - KIN-8006
+  - kinboxapp/kinbox-web#1008
   - lacuna suporte-09-08
   - lacuna suporte-09-23
   - lacuna suporte-09-35
@@ -34,7 +36,7 @@ codigo:
   - api-v0:server/controllers/CampaignController.js
   - api-v0:server/controllers/**
   - api-v0:server/modules/**
-verificado_em: 2026-11-26
+verificado_em: 2026-12-02
 ---
 
 Referência complementar de [Criar uma campanha](/docs/campanhas/campanhas-no-kinbox), [Criar uma campanha por SMS](/docs/campanhas/campanha-de-sms), [Acompanhar os resultados da campanha](/docs/campanhas/acompanhar-resultados) e [Minha campanha não envia ou parou](/docs/campanhas/problemas-comuns).
@@ -179,7 +181,7 @@ Bloquear um contato na Kinbox não tira o número de uma lista de campanha envia
 | `"Sem créditos disponíveis"` | Em **Detalhes** de um contato (só nos canais de SMS da Kinbox), quando os créditos acabam durante o disparo. |
 | `"Mensagem inválida, número inválido ou você não tem permissão para enviar SMS para este número"` | Em **Detalhes** de um contato (só no SMS). |
 | `"Você atingiu o limite de envio de SMS por minuto"` | Em **Detalhes** de um contato (só no SMS). |
-| `"{código} - {mensagem da Meta}"` ou `"Falha interna ao enviar a mensagem"` | Em **Detalhes** de um contato (só no WhatsApp oficial), quando a Meta recusa o envio ou há falha interna. Veja [Problemas ao conectar ou enviar pelo WhatsApp oficial](/docs/canais/whatsapp/whatsapp-cloud-api/problemas-comuns). |
+| Mensagem traduzida da Meta (com orientação curta, quando houver), `"Erro da Meta (código X)"` (quando a Kinbox não tem tradução para o código) ou `"Falha interna ao enviar a mensagem"` | Em **Detalhes** de um contato (só no **WhatsApp oficial**), quando a Meta recusa o envio ou há falha interna. Ao passar o mouse na célula, a dica mostra **Código da Meta** e o texto original devolvido pela Meta (nos formatos `<código> - <mensagem>` ou `(<código> <tipo>) <detalhe>`). Veja [Problemas ao conectar ou enviar pelo WhatsApp oficial](/docs/canais/whatsapp/whatsapp-cloud-api/problemas-comuns). |
 
 ## API pública
 

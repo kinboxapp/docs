@@ -5,6 +5,8 @@ keywords: [resultado da campanha, relatório da campanha, quem recebeu, quem leu
 publico: humano
 tipo: guia
 fontes:
+  - KIN-8006
+  - kinboxapp/kinbox-web#1008
   - web:src/pages/crm/campaigns/index.tsx
   - web:src/pages/crm/campaigns/ViewCampaign.tsx
   - web:src/pages/crm/campaigns/ChunkLeadsDrawer.tsx
@@ -22,7 +24,7 @@ codigo:
   - api:src/modules/campaigns/campaigns.service.ts
   - api:src/modules/campaigns/campaign-inbox-content.helper.ts
   - api:src/modules/reports/session-summary/session-summary.consumer.ts
-verificado_em: 2026-11-26
+verificado_em: 2026-12-02
 ---
 
 Acompanhe o andamento das campanhas na Kinbox, veja quem recebeu, leu, respondeu ou teve falha no envio e controle a execução pausando, retomando ou excluindo disparos.
@@ -76,9 +78,9 @@ Na seção **Detalhes**, você consulta uma prévia da mensagem, **Canais** (pri
 
 - **Lista sem filtro de status:** clique no cartão **Enviados** para abrir os contatos da lista com o status de cada um.
 - **Listas filtradas:** clique em **Recebidos** (recebidos, lidos e respondidos), **Lidos** (lidos e respondidos) ou **Falhas** para abrir só esses contatos.
-- **Colunas das listas:** busca e as colunas **Número**, **Status**, **Data de envio**, **Detalhes** (com o motivo da falha), **Canal** (o canal que enviou) e as colunas do arquivo.
+- **Colunas das listas:** busca e as colunas **Número**, **Status**, **Data de envio**, **Detalhes** (com o motivo da falha), **Canal** (o canal que enviou) e as colunas do arquivo. Nas falhas do **WhatsApp oficial**, **Detalhes** mostra o motivo em português com uma orientação curta. Ao passar o mouse sobre a célula, aparecem o código e o texto original da Meta.
   - As colunas extras do arquivo aparecem a partir da segunda coluna: **Coluna 1** na tela corresponde à segunda coluna da sua planilha (porque a primeira está em **Número**).
-  - Clique em **Exportar** para baixar a lista em CSV ou planilha do Excel.
+  - Clique em **Exportar** para baixar a lista da campanha em CSV ou planilha do Excel; o arquivo inclui a coluna **Detalhes**.
 - **Respostas:** clicar no cartão **Respondido** abre as **sessões** de conversa ligadas à campanha (em vez da lista de contatos). A Kinbox contabiliza em **Respondido** as respostas que abrem uma **sessão nova** pelo **canal principal** da campanha em até **96 horas** após o início do lote daquele contato.
 
 <Note>Em campanhas muito grandes, o painel pode mostrar resultados parciais: as listas e o gráfico carregam só parte dos contatos.</Note>
