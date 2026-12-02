@@ -9,13 +9,15 @@ fontes:
   - api-v0:server/controllers/NewPaymentController.js
   - api-v0:server/modules/scheduler/deleteChannelsScheduler.js
   - lacuna suporte-01-12
+  - lacuna politica-comercial-02
+  - lacuna politica-comercial-06
 codigo:
   - web:src/pages/settings/billing/BillingV2.tsx
   - web:src/stores/sessionStore.jsx
   - api-v0:server/controllers/NewPaymentController.js
   - api-v0:server/modules/scheduler/NewPaymentScheduler.js
   - api-v0:server/modules/scheduler/deleteChannelsScheduler.js
-verificado_em: 2026-11-26
+verificado_em: 2026-12-02
 ---
 
 Cancele a assinatura quando quiser interromper a renovação mensal do seu workspace (na tela, **ambiente**).
@@ -42,7 +44,7 @@ Cancele a assinatura quando quiser interromper a renovação mensal do seu works
 - **Nenhuma nova cobrança:** a Kinbox para de gerar faturas mensais e não faz novas cobranças no cartão de crédito.
 - **Confirmação por e-mail:** um e-mail de cancelamento é enviado para os **E-mails de cobrança** cadastrados.
 - **Acesso até o vencimento e a carência:** logo após cancelar, a página **Assinatura** exibe o aviso "Sua assinatura foi cancelada. Atualize seu plano para voltar a usar o sistema.", mas o acesso continua até a data em **Expira em** mais **3 dias** de carência. Depois desse prazo, valem as restrições descritas em [Minha assinatura venceu ou o pagamento falhou](/docs/assinatura/assinatura-vencida).
-- **O workspace não é excluído:** cancelar a assinatura não apaga o workspace nem os dados cadastrados. Excluir o workspace é uma ação separada do cancelamento.
+- **O workspace não é excluído na hora:** cancelar a assinatura não apaga o workspace nem os dados imediatamente. Pela política da Kinbox, após cancelar ou deixar de pagar, o workspace é desativado **30 dias** depois e, **6 meses** depois da data de expiração, todos os dados do workspace são apagados. Se quiser guardar uma cópia antes de encerrar, exporte seus contatos, organizações, negociações e conversas. Para excluir o workspace por conta própria, veja [Excluir o workspace](/docs/administracao/excluir-workspace).
 
 ## Voltar a assinar
 
@@ -50,6 +52,7 @@ Para reativar o plano, vá em **Configurações** → **Assinatura**, clique em 
 
 ## Perguntas comuns
 
+- **Há fidelidade ou multa por cancelamento?** Na assinatura padrão (pré-paga), não há fidelidade, multa por cancelamento nem reajuste anual. Contratos com fidelidade só existem quando negociados em condições especiais com o time comercial.
 - **Deixar de pagar cancela a assinatura?** Não. Sem clicar em **Cancelar assinatura**, o plano continua **PRO** com status **Expirado** depois do vencimento e só passa para **Cancelado** quando você confirma o cancelamento.
 - **Pago pelo mês usado ou pelo próximo mês?** A mensalidade é paga antes de usar o período: a fatura sai 5 dias antes de **Expira em** e, paga, estende o acesso por mais um mês.
 - **Continuo sendo cobrado depois de cancelar?** Não. Conforme descrito em **O que acontece depois**, após cancelar não saem novas faturas nem cobranças no cartão de crédito.

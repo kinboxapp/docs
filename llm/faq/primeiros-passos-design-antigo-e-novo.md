@@ -6,12 +6,13 @@ publico: llm
 tipo: faq
 fontes:
   - lacuna suporte-09-22
+  - lacuna politica-comercial-20
   - web:src/components-old/header/UserDrop.tsx
   - web:src/hooks/useAldeia.ts
 codigo:
   - web:src/components-old/header/UserDrop.tsx
   - web:src/hooks/useAldeia.ts
-verificado_em: 2026-12-01
+verificado_em: 2026-12-02
 ---
 
 ## Pergunta
@@ -24,7 +25,7 @@ Clique na sua foto de perfil, no canto superior direito, e escolha **Voltar ao d
 
 Se a opção aparecer (ela aparece no design novo, fora do app de agentes), o clique leva você para o endereço `go.kinbox.com.br`, na mesma página em que você estava. Quando você estiver no design antigo (`go.kinbox.com.br`), o menu da foto mostra **Ir para o novo design**, que leva para `app.kinbox.com.br` mantendo a mesma página.
 
-O design exibido vem do endereço acessado: se um link salvo ou favorito aponta para `go.kinbox.com.br`, ele abre o design antigo. Para abrir sempre no novo design, salve o favorito com o endereço `app.kinbox.com.br`. Se você ainda vê o design antigo e quer abrir o novo, use **Ir para o novo design** ou acesse `app.kinbox.com.br`.
+O design exibido vem do endereço acessado: `app.kinbox.com.br` é o endereço normal (que a maioria deve usar), `go.kinbox.com.br` é a versão antiga (legada) e `insider.kinbox.com.br` é a versão beta, para testar novidades antes de todo mundo. Toda a equipe deve usar o mesmo endereço. Se um link salvo ou favorito aponta para `go.kinbox.com.br`, ele abre o design antigo — para abrir sempre no novo design, salve o favorito com `app.kinbox.com.br`. Se você ainda vê o design antigo e quer abrir o novo, use **Ir para o novo design** ou acesse `app.kinbox.com.br`.
 
 Veja também [Visão geral do aplicativo](/docs/app/visao-geral).
 

@@ -10,11 +10,12 @@ fontes:
   - api:src/modules/agents/flow/actions/googlecalendar-create-event.action.ts
   - api:src/modules/agents/flow/actions/agenda.helper.ts
   - lacuna suporte-08-24
+  - lacuna politica-comercial-19
 codigo:
   - web:src/pages/settings/agendas/**
   - web:src/components-old/common/BigCalendar/**
   - api:src/modules/agenda/**
-verificado_em: 2026-11-26
+verificado_em: 2026-12-02
 ---
 
 ## Pergunta
@@ -25,7 +26,9 @@ A Agenda sincroniza com o Google Calendar?
 
 Não. Os serviços e agendamentos do **Kinbox Agenda** não vão para o Google Calendar, e eventos do Google Calendar não entram na Agenda. A Agenda também não exporta arquivos `.ics` (iCal) nem gera link público para o cliente marcar horários sozinho.
 
-Na Kinbox, o Google Calendar existe apenas como ferramenta do agente de IA (na aba **Apps** do seletor de ferramentas e nos blocos do fluxograma, conectando uma conta Google no próprio agente), separado da Agenda: um mesmo agente pode usar os dois, mas um não atualiza o outro.
+Na Kinbox, o Google Agenda (Google Calendar) existe apenas como ferramenta do agente de IA (na aba **Apps** do seletor de ferramentas e nos blocos do fluxograma, conectando uma conta Google no próprio agente), separado da Agenda: um mesmo agente pode usar os dois, mas um não atualiza o outro.
+
+- **Custo e liberação:** usar o Google Agenda no agente de IA **não tem custo adicional**. O suporte da Kinbox libera a integração no workspace e agenda uma conversa para ajudar na configuração.
 
 **Como conectar:** na janela **Selecione uma ferramenta**, abra a aba **Apps** e escolha **Google Calendar** (no editor de fluxo, o grupo **Google Calendar** traz as ações **Criar evento no Google Calendar** e **Criar evento rápido no Google Calendar**). Abra a ação, clique em **Adicionar conta** em **Conexão** e entre com a conta Google na janela de login (permita pop-ups no navegador). As ferramentas existem apenas no agente de texto e não ficam visíveis em agentes **Gerenciado pelo parceiro** — veja [Dar ferramentas ao agente: Agenda, Google Calendar e HubSpot](/docs/agente-de-ia/ferramentas).
 

@@ -2487,5 +2487,110 @@
       "llm/faq/navegador-tela-cortada-ou-novo-layout"
     ],
     "tipo": "faq"
+  },
+  {
+    "pergunta": "Contratei semana passada e me arrependi, consigo o reembolso?",
+    "esperado": [
+      "llm/faq/assinatura-reembolso"
+    ],
+    "tipo": "faq"
+  },
+  {
+    "pergunta": "A Kinbox tem multa se eu cancelar antes de um ano?",
+    "esperado": [
+      "llm/faq/assinatura-fidelidade-multa-reajuste"
+    ],
+    "tipo": "faq"
+  },
+  {
+    "pergunta": "Quanto de desconto eu tenho se pagar o ano inteiro?",
+    "esperado": [
+      "llm/faq/assinatura-plano-anual-e-descontos"
+    ],
+    "tipo": "faq"
+  },
+  {
+    "pergunta": "Se eu parar de pagar vocês apagam minhas conversas?",
+    "esperado": [
+      "llm/faq/assinatura-dados-apos-cancelar-ou-vencer"
+    ],
+    "tipo": "faq"
+  },
+  {
+    "pergunta": "Minha assinatura venceu, dá pra liberar mais uns dias até eu pagar?",
+    "esperado": [
+      "llm/faq/assinatura-prorrogar-acesso-vencido"
+    ],
+    "tipo": "faq"
+  },
+  {
+    "pergunta": "Em quantos dias chega a nota fiscal depois que eu pago o boleto?",
+    "esperado": [
+      "llm/faq/assinatura-nota-fiscal"
+    ],
+    "tipo": "faq"
+  },
+  {
+    "pergunta": "Quanto custa o minuto de ligação pelo telefone da Kinbox?",
+    "esperado": [
+      "llm/faq/ligacoes-voip-custo-por-minuto"
+    ],
+    "tipo": "faq"
+  },
+  {
+    "pergunta": "Qual a diferença entre o go.kinbox e o insider.kinbox?",
+    "esperado": [
+      "llm/faq/interface-endereco-de-acesso"
+    ],
+    "tipo": "faq"
+  },
+  {
+    "pergunta": "Como agendo um treinamento pro meu time novo?",
+    "esperado": [
+      "llm/faq/treinamento-ao-vivo"
+    ],
+    "tipo": "faq"
+  },
+  {
+    "pergunta": "Vocês configuram o sistema pra mim? Tem implantação?",
+    "esperado": [
+      "llm/faq/comercial-implantacao"
+    ],
+    "tipo": "faq"
+  },
+  {
+    "pergunta": "Tem integração com a Yampi pra carrinho abandonado?",
+    "esperado": [
+      "llm/faq/integracao-yampi"
+    ],
+    "tipo": "faq"
+  },
+  {
+    "pergunta": "A Kinbox faz pentest?",
+    "esperado": [
+      "llm/faq/seguranca-avaliacoes"
+    ],
+    "tipo": "faq"
+  },
+  {
+    "pergunta": "Sou parceiro e meu cliente já tinha conta, como coloco ele na minha carteira?",
+    "esperado": [
+      "llm/faq/parceiro-vincular-cliente-existente"
+    ],
+    "tipo": "faq"
+  },
+  {
+    "pergunta": "O desconto de parceiro vale pro saldo da IA?",
+    "esperado": [
+      "llm/faq/parceiro-desconto"
+    ],
+    "tipo": "faq"
+  },
+  {
+    "pergunta": "Como envio conversão pra Meta sem colocar token no bot?",
+    "esperado": [
+      "llm/faq/marketing-meta-conversions-api"
+    ],
+    "tipo": "faq"
   }
 ]

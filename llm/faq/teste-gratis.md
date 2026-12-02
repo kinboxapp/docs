@@ -10,12 +10,14 @@ fontes:
   - api-v0:server/controllers/NewPaymentController.js
   - web:src/hooks/useInit.tsx
   - web:src/pages/settings/billing/BillingV2.tsx
+  - KIN-7716
+  - lacuna politica-comercial-11
 codigo:
   - api-v0:server/config/constants.js
   - api-v0:server/modules/accessRestriction/**
   - web:src/stores/sessionStore.jsx
   - web:src/hooks/useInit.tsx
-verificado_em: 2026-11-26
+verificado_em: 2026-12-02
 ---
 
 ## Pergunta
@@ -30,7 +32,7 @@ Como funciona o teste grátis da Kinbox?
 - **Saldo para testar a IA:** todo workspace novo recebe um saldo inicial de cortesia na carteira — veja [Saldo da carteira e créditos: o que consome](/docs/conceitos/saldo-e-creditos).
 - **Avisos:** nos últimos dias, aparece no topo a faixa "Faltam N dias para acabar sua degustação." com **Assine agora!** para quem cuida da assinatura. Em **Configurações** → **Assinatura**, aparece "Trial" com o tempo restante e o botão **Assinar um plano**.
 - **Quando acaba sem assinar:** o bloqueio vem alguns dias depois do fim do teste. Com o teste vencido há mais de 3 dias, aparece a faixa "Sua assinatura expirou..." e o editor de mensagens some (não dá para responder conversas). Depois que o teste termina sem assinatura, adicionar canais e convidar membros também fica bloqueado. Escolher um plano libera o acesso — veja [Assinar ou mudar o plano](/docs/assinatura/assinar-ou-mudar-plano) e [Minha assinatura venceu ou o pagamento falhou](/docs/assinatura/assinatura-vencida).
-- **Estender o teste:** não há botão no aplicativo para estender o período; fale com o suporte (ou com o parceiro, se o workspace estiver ligado a um).
+- **Estender o teste:** não há botão no aplicativo para estender o período; o time comercial pode estender o teste a pedido — peça a uma pessoa do time comercial da Kinbox (ou fale com o parceiro, se o workspace estiver ligado a um).
 - **Outro workspace:** cada workspace novo criado pela mesma pessoa começa o próprio teste grátis de 7 dias.
 
 Veja o passo a passo do cadastro em [Criar sua conta e o workspace](/docs/primeiros-passos/criar-seu-workspace-no-kinbox).
