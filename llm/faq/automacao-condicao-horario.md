@@ -1,10 +1,12 @@
 ---
-title: Por que a automação com condição de horário dispara fora do esperado?
-description: Limitação da condição Horário nas automações em relação ao fuso do workspace e como garantir o disparo no horário correto.
-keywords: [automação horário errado, condição horário automação, mensagem fora do horário dentro do horário, fuso horário automação, está fora de sempre dispara, follow-up de madrugada]
+title: Como a condição Horário da automação usa o fuso do workspace?
+description: Como a condição Horário nas automações usa o fuso horário do workspace, quando vale o fuso padrão de Brasília e o prazo de cache ao trocar o fuso.
+keywords: [automação horário errado, condição horário automação, mensagem fora do horário dentro do horário, fuso horário automação, está dentro de, está fora de, mudar fuso horário automação]
 publico: llm
 tipo: faq
 fontes:
+  - KIN-8002
+  - kinboxapp/kinbox-api-v0#196
   - lacuna suporte-05-28
   - web:src/components-old/forms/ConditionsInput/index.tsx
   - web:src/pages/settings/workspace/index.tsx
@@ -16,31 +18,28 @@ codigo:
   - api-v0:server/controllers/AutomationEventsController.js
   - api-v0:server/controllers/ConditionProcessorController.js
   - api-v0:server/modules/conditionProcessor.js
-verificado_em: 2026-12-01
+verificado_em: 2026-12-03
 ---
 
 ## Pergunta
 
-Por que a automação com condição de horário dispara fora do esperado?
+Como a condição Horário da automação usa o fuso do workspace?
 
 ## Resposta
 
-Em **Automações**, a condição **Horário** (grupo **Contexto**, operadores **está dentro de** e **está fora de**) usa o fuso horário do workspace apenas quando a mesma automação também tem uma condição de **Canal** ou **Tipo de canal**.
+Em **Automações**, a condição **Horário** (grupo **Contexto**, operadores **está dentro de** e **está fora de**) usa sempre o fuso horário do workspace, com ou sem condição de **Canal** ou **Tipo de canal** na automação.
 
-Sem uma condição de **Canal** ou **Tipo de canal** na mesma automação, o operador **está fora de** pode valer sempre (enviando avisos fora do horário durante o expediente ou disparando na madrugada) e **está dentro de** pode usar outro fuso.
-
-**Como resolver:**
-
-- **Para uma regra de horário confiável:** prefira mover a regra para o bloco **Decisão** do bot com a condição **Horário**, que sempre usa o fuso horário do workspace, ou use a **Mensagem quando fora do horário comercial** em **Configurações** → **Ambiente** → **Geral** ([Mensagens automáticas e regras da caixa de entrada](/docs/administracao/mensagens-automaticas)).
-- **Onde fica o fuso:** não existe campo de fuso horário na condição nem no cadastro do horário comercial. O fuso é único para todo o workspace em **Configurações** → **Ambiente** → **Geral** → **Fuso horário**. As ações **Agendar mensagem** e **Executar bot** agendada das automações também usam esse fuso.
+- **Operadores espelhados:** **está fora de** é o contrário exato de **está dentro de**, usando o mesmo fuso e o mesmo dia da semana.
+- **Fuso padrão:** sem um fuso horário válido configurado no workspace, vale o fuso de Brasília (`-3`).
+- **Onde fica o fuso:** não existe campo de fuso horário na condição nem no cadastro do horário comercial. O fuso é único para todo o workspace em **Configurações** → **Ambiente** → **Geral** → **Fuso horário**. As ações **Agendar mensagem** e **Executar bot** agendada das automações e o bloco **Decisão** do bot com **Horário** também usam esse fuso.
+- **Ao mudar o fuso:** depois de alterar o fuso horário do workspace, automações com canal podem levar até 24 horas para usar o novo fuso por causa do cache do canal.
 
 Veja [Gatilhos, condições e ações das automações](/docs/automacao/gatilhos-e-acoes).
 
 ## Variações
 
-- aviso fora do horário comercial disparando dentro do expediente
-- automação de follow-up enviando mensagem de madrugada
 - onde configuro o fuso horário na condição de horário da automação
-- reatribuição por horário na automação não dispara no horário certo
+- a condição horário na automação usa o fuso do workspace
+- mudei o fuso horário e a automação ainda dispara no horário antigo
+- automação com está fora de e está dentro de usa qual fuso
 - diferença entre condição horário no bot e na automação
-- automação com está fora de disparando o tempo todo

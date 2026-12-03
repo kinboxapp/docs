@@ -5,6 +5,8 @@ keywords: [exemplo de automação, follow-up automático, lembrete automático, 
 publico: humano
 tipo: guia
 fontes:
+  - KIN-8002
+  - kinboxapp/kinbox-api-v0#196
   - lacuna suporte-05-12
   - lacuna suporte-05-28
   - web:src/pages/settings/automations/EditAutomations.tsx
@@ -20,7 +22,7 @@ codigo:
   - api-v0:server/controllers/AutomationController.js
   - api-v0:server/controllers/AutomationEventsController.js
   - api-v0:server/modules/EventsEnum.js
-verificado_em: 2026-11-26
+verificado_em: 2026-12-03
 ---
 
 Use estes modelos prontos como base para montar suas primeiras automações na Kinbox. Todas elas são criadas em **Configurações** → **Automação** → **Automações** (exige a permissão **Automações** ou ser o proprietário), seguindo o passo a passo de [Criar uma automação](/docs/automacao/configurando-automacoes).
@@ -119,7 +121,7 @@ Use estes modelos prontos como base para montar suas primeiras automações na K
 **O que acontece:** sempre que um contato envia uma mensagem abrindo uma nova sessão fora do horário **Atendimento da loja**, a Kinbox responde automaticamente na própria conversa.
 
 <Note>
-  Em **Automações**, a condição **Horário** usa o fuso horário do workspace apenas se a mesma automação também tiver uma condição de **Canal** ou **Tipo de canal**. Para uma regra de horário confiável, use a **Decisão** do bot ou a **Mensagem quando fora do horário comercial** em **Configurações** → **Ambiente** → **Geral** ([Mensagens automáticas e regras da caixa de entrada](/docs/administracao/mensagens-automaticas)).
+  A condição **Horário** usa sempre o fuso horário do workspace, configurado em **Configurações** → **Ambiente** → **Geral** → **Fuso horário** (se não houver fuso válido configurado, vale o de Brasília). Ao alterar o fuso do workspace, automações com canal podem levar até 24 horas para usar o novo fuso.
 </Note>
 
 **Cuidados:**
