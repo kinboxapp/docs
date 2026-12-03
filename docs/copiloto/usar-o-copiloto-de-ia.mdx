@@ -5,6 +5,9 @@ keywords: [usar copiloto, menu do copiloto, ícone de estrelas, resumir sessão,
 publico: humano
 tipo: guia
 fontes:
+  - KIN-7996
+  - kinboxapp/kinbox-web#991
+  - kinboxapp/kinbox-api-v2#639
   - KIN-7799
   - kinboxapp/kinbox-web#873
   - web:src/pages/settings/copilot/CopilotChatDrop.tsx
@@ -34,7 +37,7 @@ codigo:
   - api:src/modules/copilot/**
   - api:src/modules/signals/**
   - api:src/modules/assist/assist.service.ts
-verificado_em: 2026-11-26
+verificado_em: 2026-12-02
 ---
 
 Use o copiloto dentro da conversa na [Caixa de entrada](/docs/conversas/caixa-de-entrada-do-kinbox) para ajustar ou gerar textos no editor, resumir a sessão, receber sugestões de resposta e conferir avisos antes de enviar ou resolver. O copiloto não envia nem agenda nada sozinho: você sempre revisa o texto antes de confirmar.
@@ -94,7 +97,7 @@ O bloco **Sugestões** aparece acima do editor quando todas as condições abaix
   <img src="/images/ajuda/copiloto/botao-sugestoes.webp" alt="Botão Sugestões com ícone de estrelas acima do editor de mensagem da conversa" />
 </Frame>
 
-- **Automáticas:** com a função **Sugestões automáticas** adicionada, o copiloto gera as sugestões sozinho ao abrir a conversa (mostra "Gerando sugestões" e depois a lista, conforme a **Quantidade de sugestões** configurada).
+- **Automáticas:** com a função **Sugestões automáticas** adicionada, o copiloto gera as sugestões sozinho ao abrir a conversa (mostra "Gerando sugestões" e depois a lista, conforme a **Quantidade de sugestões** configurada). Se a geração das sugestões falhar, aparece "Não foi possível gerar sugestões." — clique em **Tentar novamente** para gerar de novo.
 - **Sob demanda:** mesmo sem **Sugestões automáticas** adicionada, o botão **Sugestões** aparece nas mesmas condições acima e gera as sugestões quando você clica nele. Gerar sob demanda também consome saldo da carteira.
 
 Clique em **Sugestões** para abrir ou esconder a lista. Clicar em uma sugestão coloca o texto no editor para você ajustar e enviar.

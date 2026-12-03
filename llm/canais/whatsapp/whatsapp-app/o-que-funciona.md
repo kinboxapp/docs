@@ -5,6 +5,8 @@ keywords: [aviso na conversa, mensagem não pode ser exibida, cobrança pix, enq
 publico: llm
 tipo: referencia
 fontes:
+  - KIN-8020
+  - kinboxapp/kinbox-api-v0#194
   - KIN-7568
   - kinboxapp/kinbox-web#944
   - kinboxapp/kinbox-api-v0#150
@@ -22,7 +24,7 @@ codigo:
   - web:src/pages/inbox/ChatHeader/index.tsx
   - motor-qr:apps/docs/resources/limitations.mdx
   - motor-qr:apps/engine/internal/wa/**
-verificado_em: 2026-11-30
+verificado_em: 2026-12-02
 ---
 
 Detalhes completos de referência da página humana [O que funciona e o que não funciona no WhatsApp por QR Code](/docs/canais/whatsapp/whatsapp-app/o-que-funciona). Escopo: conexão **Express**.
@@ -87,3 +89,4 @@ Os limites de 16 MB e 100 MB são do motor do WhatsApp por QR Code no envio. Nã
 - **Mídia:** imagem, vídeo, áudio, documento e figurinha não são baixados e entram como um texto avisando que a mídia está indisponível.
 - **Canal inteiro × uma conversa:** no canal inteiro, conversas que já existem na Kinbox (inclusive com e sem o 9º dígito), contatos sem número, newsletters, status e grupos não liberados em **Permitir Grupos de WhatsApp** são pulados. Para completar uma conversa já existente, use **Sincronizar histórico** dentro da conversa (descarta mensagens já presentes e grava apenas as novas).
 - **Pré-requisitos de conexão:** aguarde alguns minutos depois de conectar antes de sincronizar; canais conectados antes desse recurso precisam ser reconectados. Conversas sem atividade recente podem vir vazias.
+- **Ordem na lista:** só na conexão **Express**, ao sincronizar o canal inteiro, a Kinbox importa as conversas escolhidas da mais antiga para a mais recente; como a lista de **Abertos** ordena pela última mensagem gravada, as conversas importadas aparecem da mais recente para a mais antiga entre si, e a prévia e a data de cada conversa mostram a última mensagem dela. Conversas importadas antes dessa mudança não são reordenadas.

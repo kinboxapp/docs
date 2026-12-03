@@ -5,6 +5,9 @@ keywords: [base de conhecimento, tipos de arquivo aceitos, 5 mb, limite de 20 ba
 publico: llm
 tipo: referencia
 fontes:
+  - KIN-7996
+  - kinboxapp/kinbox-web#991
+  - kinboxapp/kinbox-api-v2#639
   - web:src/pages/settings/knowledgeBases/index.tsx
   - web:src/pages/settings/knowledgeBases/EditKnowledgeBase.tsx
   - web:src/pages/settings/copilot/AutoSuggestionSettings.tsx
@@ -21,7 +24,7 @@ codigo:
   - api:src/modules/copilot/copilot.service.ts
   - api:src/modules/agents/agent.runner.ts
   - api-v0:server/modules/chat/**
-verificado_em: 2026-11-26
+verificado_em: 2026-12-02
 ---
 
 Detalhes de referência da página [Base de conhecimento do bot e do copiloto](/docs/copiloto/base-de-conhecimento).
@@ -74,7 +77,7 @@ Detalhes de referência da página [Base de conhecimento do bot e do copiloto](/
   - no copiloto e no bloco **Agente de IA** com agente, as respostas continuam saindo **sem** o conteúdo da base;
   - em blocos **Agente de IA** antigos sem agente, a etapa falha e o bot sai por **Erro**.
   - Sempre troque a base no copiloto e nos blocos do bot antes de excluir.
-- **Base em status diferente de Pronto:** os seletores do copiloto e do bloco **Agente de IA** listam bases em qualquer status, mas bases em **Aguardando processamento**, **Processando** ou **Erro** não retornam trechos — o copiloto e o bot respondem sem o conteúdo dela e sem aviso. Escolha sempre uma base em **Pronto**.
+- **Base em status diferente de Pronto:** apenas nos seletores das **Sugestões automáticas** do copiloto (no padrão e em **Personalizar por grupo**), bases que não estão em **Pronto** aparecem desativadas com o sufixo **(Processando)**, **(Pendente)** ou **(Com erro)** e não podem ser escolhidas. O seletor do bloco **Agente de IA** do bot continua listando bases em qualquer status, mas bases em **Aguardando processamento**, **Processando** ou **Erro** não retornam trechos — o bot responde sem o conteúdo dela e sem aviso. Escolha sempre uma base em **Pronto**.
 
 ## Saldo
 

@@ -5,6 +5,8 @@ keywords: [template não aparece, template aprovado não aparece, 800 templates,
 publico: llm
 tipo: referencia
 fontes:
+  - KIN-8006
+  - kinboxapp/kinbox-web#1008
   - lacuna suporte-02-20
   - web:src/components-old/inbox/NewMessageModal/index.tsx
   - web:src/components-old/inbox/NewMessageModal/NewMessageTemplate.tsx
@@ -26,7 +28,7 @@ codigo:
   - api-v0:server/controllers/WbaCloudController.js
   - api-v0:server/controllers/CallController.js
   - api-v0:server/controllers/CampaignController.js
-verificado_em: 2026-11-26
+verificado_em: 2026-12-02
 ---
 
 Detalhes do envio de templates aprovados do WhatsApp oficial. O passo a passo está em [Enviar um template aprovado](/docs/canais/whatsapp/whatsapp-templates/enviar-template).
@@ -121,7 +123,7 @@ Vários números separados por vírgula na janela **Enviar mensagem**: o limite 
 
 ## Campanhas, automações, bot e canal Apenas Receptivo
 
-- **Campanhas**: usa um único canal oficial por campanha. Quando a Meta recusa o disparo de um destinatário, a coluna **Detalhes** exibe o motivo retornado pela Meta ou `"Falha interna ao enviar a mensagem"`. A conversa só é criada quando o contato responde, já trazendo o balão do template disparado.
+- **Campanhas**: usa um único canal oficial por campanha. Quando a Meta recusa o disparo de um destinatário pelo **WhatsApp oficial**, a coluna **Detalhes** exibe o motivo traduzido em português (com orientação curta, ou `"Erro da Meta (código X)"` quando a Kinbox não tem tradução para o código), com **Código da Meta** e o texto original da Meta ao passar o mouse; em falha interna da Kinbox, mostra `"Falha interna ao enviar a mensagem"`. A conversa só é criada quando o contato responde, já trazendo o balão do template disparado.
 - **Automações**: nas ações **Agendar mensagem template** e **Iniciar conversa**, use templates sem mídia no cabeçalho (veja [Gatilhos, condições e ações das automações](/docs/automacao/gatilhos-e-acoes)). Validações de configuração: `"Informe o template"` e `"Informe a mensagem (ou o template no canal oficial)"`.
 - **Bot (bloco Notificar)**: com carrossel exige canal e template (`"Template e canal são obrigatórios para notificação de carrossel"`). O envio registra a nota `"Template [nome] enviado"` na conversa.
 - **Canal Apenas Receptivo**: não aparece na lista de canais de **Enviar mensagem** e o envio é recusado com `"Esse canal não tem permissão para chat ativo"`. Em uma conversa desse canal com a janela de 24 horas fechada, não é possível enviar template.
