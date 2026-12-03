@@ -5,6 +5,11 @@ keywords: [efeito das permissões, papel padrão, administrador, supervisor, ate
 publico: llm
 tipo: referencia
 fontes:
+  - KIN-8004
+  - kinboxapp/kinbox-web#1002
+  - KIN-6705
+  - kinboxapp/kinbox-web#857
+  - kinboxapp/kinbox-api-v2#486
   - KIN-7799
   - kinboxapp/kinbox-web#873
   - KIN-7875
@@ -28,6 +33,7 @@ codigo:
   - web:src/pages/settings/index.tsx
   - web:src/layouts/BaseLayout.tsx
   - web:src/lib/helper.tsx
+  - web:src/hooks/useConversationTransfer.ts
   - web:src/lib/ownerPreferences.ts
   - web:src/hooks/useToggleAvaliable.ts
   - web:src/hooks/useBusinessHoursAccessLock.ts
@@ -41,7 +47,7 @@ codigo:
   - api-v0:server/middlewares/MiddlewaresService.js
   - web:src/pages/reports/useReports.tsx
   - web:src/pages/reports/ReportOverview/IndividualSummaries.tsx
-verificado_em: 2026-12-01
+verificado_em: 2026-12-03
 ---
 
 Referência complementar de [Gerenciar membros](/docs/configuracoes-no-workspace/gerenciar-membros), [Criar papéis e permissões](/docs/configuracoes-no-workspace/configurar-permissoes-dos-usuarios), [Licenças, desativar membros e transferir a propriedade](/docs/administracao/licencas-e-propriedade), [Referência de permissões](/docs/administracao/referencia-de-permissoes), [O convite não chegou ou o membro não consegue entrar](/docs/administracao/problemas-com-membros) e [Workspace, membros e papéis](/docs/conceitos/workspace-membros-e-papeis).
@@ -64,7 +70,7 @@ Um workspace (na tela, **ambiente**) novo vem com papéis prontos definidos pela
 - **Papel novo já vem marcado com:** **Global**, **Responder**, **Iniciar chat ativo**, **Resolver**, **Enviar notas privadas**, **Reabrir**, **Categorizar**, **Atribuir**, **Mover para grupo**, **Iniciar Bot**, **Agendar mensagem**, **Alterar propriedades do contato** e **Mesclar contatos**.
 - **Restrições:** ficam com marca vermelha quando ligadas. Dentro de **Conversas** e de **Outros**, um quadro chamado **Restrições** agrupa restrições adicionais. O proprietário passa em todas as permissões e não sofre restrições de papel — inclusive **Não mostrar sugestões de respostas** (seção **Copiloto**) e **Não marca como lido ao abrir uma conversa** não valem mais pelo papel para ele. Para não marcar conversas como lidas ao abrir no navegador, o proprietário usa a opção pessoal **Não marca como lido ao abrir uma conversa** em **Configurações** → **Perfil** ([Editar seu perfil](/docs/configuracoes-no-workspace/configurar-o-perfil-do-usuario)).
 - **Opções mutuamente exclusivas:** as 6 opções de **Acesso as Conversas** (sempre fica uma marcada); **Restringir relatórios aos grupos do membro** × **Restringir relatórios ao membro** (ambas podem ficar desmarcadas); **Pode inspecionar clientes (Básico)** × **Pode inspecionar clientes (Avançado)**.
-- **Opções que abrem campo extra:** **Limitar horário que pode responder**, **Limitar horário de acesso ao ambiente** e **Limitar horário que pode ficar disponível** (escolhem um horário de **Horários**); **Limitar canais que pode responder** (canais); **Impedir envio de palavras proibidas** (lista de palavras); **Limitar ambientes que pode visualizar** (ambientes).
+- **Opções que abrem campo extra:** **Limitar horário que pode responder**, **Limitar horário de acesso ao ambiente** e **Limitar horário que pode ficar disponível** (escolhem um horário de **Horários**); **Limitar canais que pode responder** (canais); **Impedir envio de palavras proibidas** (lista de palavras); **Não pode remover tags específicas** (tags, pelo seletor **Selecione as tags**); **Limitar ambientes que pode visualizar** (ambientes).
 - **Permissão exclusiva do proprietário para marcar:** só o proprietário pode marcar **Pode resetar senha de membros**.
 - **Avisos do editor:**
   - Fechar sem salvar: `"Fechar sem salvar?"` / `"Você vai perder as alterações se não salvar primeiro."` / **Prosseguir**.
@@ -84,14 +90,23 @@ Uma opção por papel (padrão em papel novo: **Global**; padrão do **Atendente
 | **Por Grupo ou sem Grupo** | "Pode ver as conversas de seus grupos ou sem grupo ou atribuídas a ele." | As conversas dos grupos dele, as sem grupo e as atribuídas a ele | Ana vê as de Vendas, as sem grupo e as dela em qualquer grupo; não vê as outras de Suporte |
 | **Por Grupo** | "Pode ver apenas as conversas de seus grupos ou atribuídas a ele." | As conversas dos grupos dele e as atribuídas a ele, mesmo em outro grupo ou sem grupo | Ana vê as de Vendas e as atribuídas a ela; não vê as outras sem grupo nem as outras de Suporte |
 | **Por Grupo Limitado** | "Pode ver apenas as conversas de seus grupos atribuídas a ele ou sem atribuição." | As atribuídas a ele (mesmo fora dos grupos dele) e as sem responsável dos grupos dele | Ana vê as dela e as de Vendas sem responsável; não vê as de Vendas atribuídas a Bruno |
-| **Limitado** | "Ver apenas as conversas atribuídas a ele ou seguindo ou sem atribuição." | As atribuídas a ele e as sem responsável, desde que sem grupo ou de um grupo dele | Ana vê as dela e as sem responsável de Vendas ou sem grupo; não vê nada de Suporte, nem as dela que estejam em Suporte |
-| **Restrito** | "Pode ver apenas as conversas atribuídas a ele ou seguindo." | Só as atribuídas a ele | Ana vê só as dela |
+| **Limitado** | "Pode ver apenas as conversas atribuídas a ele ou sem atribuição." | As atribuídas a ele e as sem responsável, desde que sem grupo ou de um grupo dele | Ana vê as dela e as sem responsável de Vendas ou sem grupo; não vê nada de Suporte, nem as dela que estejam em Suporte |
+| **Restrito** | "Pode ver apenas as conversas atribuídas a ele." | Só as atribuídas a ele | Ana vê só as dela |
 
-- Seguir uma conversa não a traz para a lista (mesmo que as descrições de **Limitado** e **Restrito** falem em "seguindo").
+- Seguir uma conversa não a traz para a lista dos papéis **Limitado** e **Restrito**.
 - Abrir uma conversa por link, notificação ou pesquisa também vale para as conversas que o membro segue e as compartilhadas com ele; o proprietário e quem tem **Global** abrem todas. Fora disso, aparece `"Você não tem permissão para ver essa conversa"`.
 - Para as demais regras, permissões, restrições e mensagens da seção **Conversas**, veja [Caixa de entrada: visão geral](/docs/conversas/caixa-de-entrada-do-kinbox) e a referência de permissões e restrições de conversa que acompanha essa página.
 
 ## Efeito de cada opção
+
+### Conversas (remoção de tags)
+
+As duas restrições abaixo ficam em **Conversas** → quadro **Restrições** e valem apenas para tags de conversas (não afetam tags de negócios). O proprietário do workspace não é restringido, e bots, automações, cenários e agentes de IA continuam removendo qualquer tag.
+
+| Opção | Efeito na tela | Mensagem |
+| --- | --- | --- |
+| **Não pode remover tags** *(Restrições)* | Permite colocar tags, mas impede remover tags de conversas; para quem tem essa restrição, **Remover Tag** some das ações em lote. | — |
+| **Não pode remover tags específicas** *(Restrições)* | `"Não consegue remover da conversa as tags selecionadas. As demais tags podem ser removidas."` Escolhidas no seletor **Selecione as tags**. Vale no rodapé da conversa, no menu da tag, no botão de categorizar, nas ações em lote e nos plugins da lateral. Nas ações em lote (**Remover Tag**), as tags protegidas aparecem desabilitadas. Quando uma tag é excluída do workspace, ela some da lista do papel. Não aparece nos papéis modelo de **Padrões de ambiente**; ao aplicar template de parceiro, as tags equivalentes vêm junto. | `"A tag {nome} é protegida e não pode ser removida."` (e nas ações em lote: `"Esta tag é protegida e não pode ser removida."`) |
 
 ### Negociações
 

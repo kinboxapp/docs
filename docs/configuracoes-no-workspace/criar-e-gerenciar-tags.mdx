@@ -5,6 +5,9 @@ keywords: [tags, etiquetas, criar tag, categorizar conversa, adicionar tag na co
 publico: humano
 tipo: guia
 fontes:
+  - KIN-6705
+  - kinboxapp/kinbox-web#857
+  - kinboxapp/kinbox-api-v2#486
   - web:src/pages/settings/tags/index.tsx
   - web:src/pages/settings/tags/EditTag.tsx
   - web:src/components-old/ui/PrivacyField/index.tsx
@@ -14,16 +17,17 @@ codigo:
   - web:src/pages/settings/tags/**
   - web:src/components-old/ui/PrivacyField/**
   - web:src/hooks/usePrivacy.ts
+  - web:src/lib/helper.tsx
   - web:src/pages/inbox/Chat/ChatFooter.tsx
   - web:src/components-old/ui/TagDropSearchConversation/index.tsx
   - api:src/modules/tags/**
-verificado_em: 2026-11-26
+verificado_em: 2026-12-03
 ---
 
 Crie tags para categorizar conversas e negociações, facilitando a identificação, a busca, os filtros e os relatórios no workspace (na tela, **ambiente**). Na conversa, a tag vale para a **sessão** em que foi colocada (veja [Conversas, sessões e status](/docs/conceitos/conversas-e-sessoes)).
 
 <Note>
-  Quem pode: criar, editar e excluir tags exige ser o proprietário ou ter a opção **Tags** ("Adicionar, editar e excluir tags.") na seção **Gerenciamento do Ambiente** do papel (na tela, **Permissão**). Qualquer membro que abre a conversa pode colocar e tirar tags, respeitando as restrições do papel **Não pode remover tags** e **Esconder tags se não for atribuido** (veja [Referência de permissões](/docs/administracao/referencia-de-permissoes)). Se **Tags** não aparecer em **Configurações** → **Ambiente**, peça ao proprietário ou a quem administra o workspace para liberar essa permissão.
+  Quem pode: criar, editar e excluir tags exige ser o proprietário ou ter a opção **Tags** ("Adicionar, editar e excluir tags.") na seção **Gerenciamento do Ambiente** do papel (na tela, **Permissão**). Qualquer membro que abre a conversa pode colocar e tirar tags, respeitando as restrições do papel **Não pode remover tags**, **Não pode remover tags específicas** e **Esconder tags se não for atribuido** (exceto o proprietário do workspace; veja [Referência de permissões](/docs/administracao/referencia-de-permissoes)). Se **Tags** não aparecer em **Configurações** → **Ambiente**, peça ao proprietário ou a quem administra o workspace para liberar essa permissão.
 </Note>
 
 ## Onde fica
@@ -71,7 +75,7 @@ No rodapé da conversa, abaixo do campo de mensagem, aparecem as tags da sessão
   <img src="/images/ajuda/atendimento/tag-na-conversa.webp" alt="Menu Categorizar aberto na conversa com campo Pesquisar... e cinco tags listadas, estando Orçamento marcada" />
 </Frame>
 
-Duas restrições do papel mudam o uso na conversa: com **Não pode remover tags**, o membro só consegue colocar tags (tentar remover exibe "Não tem permissão para remover tags."); com **Esconder tags se não for atribuido**, o rodapé de tags desaparece para quem não é o responsável pela conversa.
+Três restrições do papel mudam o uso na conversa (o proprietário do workspace não sofre restrições de papel; veja [Referência de permissões](/docs/administracao/referencia-de-permissoes)): com **Não pode remover tags**, o membro só consegue colocar tags (tentar remover exibe "Não tem permissão para remover tags." e **Remover Tag** some das ações em lote); com **Não pode remover tags específicas**, o membro não consegue tirar da conversa as tags escolhidas no papel ("A tag {nome} é protegida e não pode ser removida.", e nas ações em lote elas aparecem desabilitadas — as demais tags saem normalmente, e bots, automações, cenários e agentes de IA removem qualquer tag); com **Esconder tags se não for atribuido**, o rodapé de tags desaparece para quem não é o responsável pela conversa. As restrições de remoção valem apenas para tags de conversas.
 
 Para colocar ou tirar tags em várias conversas de uma vez, use **Executar ação...** → **Adicionar Tag** ou **Remover Tag**; veja [Ações em lote e exportar conversas](/docs/conversas/acoes-em-lote-e-exportar).
 

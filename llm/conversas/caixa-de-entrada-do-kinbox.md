@@ -5,6 +5,11 @@ keywords: [permissões de conversa, restrições, acesso às conversas, global, 
 publico: llm
 tipo: referencia
 fontes:
+  - KIN-8004
+  - kinboxapp/kinbox-web#1002
+  - KIN-6705
+  - kinboxapp/kinbox-web#857
+  - kinboxapp/kinbox-api-v2#486
   - KIN-7799
   - kinboxapp/kinbox-web#873
   - lacuna suporte-04-39
@@ -21,6 +26,8 @@ fontes:
 codigo:
   - web:src/pages/settings/roles/permissionSections.tsx
   - web:src/lib/inboxUtils.ts
+  - web:src/lib/helper.tsx
+  - web:src/hooks/useConversationTransfer.ts
   - web:src/lib/ownerPreferences.ts
   - web:src/pages/inbox/Conversations/index.tsx
   - web:src/pages/inbox/ChatTextEditorPure.tsx
@@ -34,7 +41,7 @@ codigo:
   - api-v0:server/modules/scheduler/scheduleCallMessagesScheduler.js
   - api-v0:server/services/CustomerPlatformService.js
   - api-v0:server/mongodb/services/CallMessageMDBService.js
-verificado_em: 2026-11-26
+verificado_em: 2026-12-03
 ---
 
 Referência complementar de [Caixa de entrada: visão geral](/docs/conversas/caixa-de-entrada-do-kinbox), [Atender uma conversa: responder, notas, resolver e reabrir](/docs/conversas/gerenciar-conversas), [Atribuir, mover para um grupo ou transferir uma conversa](/docs/conversas/atribuir-e-transferir), [Agendar uma mensagem](/docs/conversas/agendar-mensagem), [Não consigo responder ou ver uma conversa](/docs/conversas/problemas-comuns).
@@ -68,7 +75,11 @@ Configurado em **Configurações** → **Ambiente** → **Permissões** (uma op�
 | **Limitado** | As atribuídas a ele e as sem responsável, desde que sem grupo ou de um grupo dele | Ana vê as dela e as sem responsável de Vendas ou sem grupo; não vê nada de Suporte, nem as dela que estejam em Suporte |
 | **Restrito** | Só as atribuídas a ele | Ana vê só as dela |
 
-- Seguir uma conversa **não** a traz para a lista: as descrições da tela de **Limitado** e **Restrito** falam em "seguindo", mas o que vale é a tabela acima. A visão **Seguindo** mostra só as conversas seguidas que o membro já vê pelo acesso dele.
+- Seguir uma conversa **não** a traz para a lista nos papéis **Limitado** e **Restrito**. A visão **Seguindo** mostra só as conversas seguidas que o membro já vê pelo acesso dele.
+- Quando a conversa aberta sai da visão do membro (em papéis **Limitado** ou **Restrito**; **Global** e proprietário não são afetados):
+  - Se o próprio membro transfere a conversa e perde o acesso, a conversa fecha com `"Conversa transferida para {nome}."` ou `"Conversa movida para o grupo {nome}."`. Se a transferência falhar, a conversa continua aberta e aparece o erro.
+  - Se outra pessoa ou uma automação reatribui a conversa e ela sai da visão do membro, a tela volta para a lista com o aviso `"Esta conversa foi transferida e saiu da sua visualização."`.
+  - No CRM (no painel lateral da conversa do negócio), só o painel da conversa fecha.
 - Abrir uma conversa (por link, notificação ou pesquisa): o membro abre as conversas que o acesso do papel mostra na lista, as que ele segue, as compartilhadas com ele e as atribuídas a ele em qualquer grupo. O proprietário e quem tem **Global** abrem tudo. Fora disso, a conversa fecha com "Você não tem permissão para ver essa conversa".
 - Proprietário do workspace: tem todas as permissões e não é afetado pelas restrições da seção, inclusive **Não mostrar sugestões de respostas** e **Não marca como lido ao abrir uma conversa** não valem mais pelo papel para ele. Para não marcar conversas como lidas ao abrir no navegador, o proprietário usa a opção pessoal **Não marca como lido ao abrir uma conversa** em **Configurações** → **Perfil** (só o proprietário vê; enquanto ele nunca alterar a opção no **Perfil**, herda o valor que o papel antigo tinha; no app do celular a conversa continua sendo marcada como lida). Para os demais membros, a restrição continua no papel (veja [Editar seu perfil](/docs/configuracoes-no-workspace/configurar-o-perfil-do-usuario) e [Referência de permissões](/docs/administracao/referencia-de-permissoes)).
 - Página de conceito sobre papéis: [Workspace, membros e papéis](/docs/conceitos/workspace-membros-e-papeis).
@@ -108,7 +119,8 @@ Configurado em **Configurações** → **Ambiente** → **Permissões** (uma op�
 | **Esconder mensagens se não atribuído.** | Esconde o histórico se a conversa não for do membro (sem botão de aceitar) e impede resolver. | "Necessário ser atribuído à conversa para visualizar as mensagens" / "Você só pode resolver essa conversa se for o atendente responsável." |
 | **Esconder mensagens se não atribuído, com botão de aceitar.** | Esconde o histórico e exibe sempre o botão **Aceitar conversa**. Se a conversa já tem responsável, o clique mostra "Já existe um membro atendendo esse contato."; sem responsável, atribui a conversa ao membro. | "Necessário ser atribuído à conversa para visualizar as mensagens" / "Já existe um membro atendendo esse contato." |
 | **Esconder tags se não for atribuido** | Oculta as tags da conversa até o membro ser atribuído. | — |
-| **Não pode remover tags** | Permite adicionar tags na conversa, mas não remover. | — |
+| **Não pode remover tags** | Permite adicionar tags na conversa, mas não remover (**Remover Tag** some das ações em lote para quem tem essa restrição; o proprietário não é restringido). | — |
+| **Não pode remover tags específicas** | Permite adicionar tags e remover as demais, mas impede remover da conversa as tags escolhidas no seletor **Selecione as tags** do papel (vale no rodapé da conversa, no menu da tag, no botão de categorizar, nas ações em lote e nos plugins da lateral; só para tags de conversas, não de negócios; o proprietário não é restringido, e bots, automações, cenários e agentes de IA continuam removendo qualquer tag; nas ações em lote, as tags protegidas ficam desabilitadas). | `"A tag {nome} é protegida e não pode ser removida."` (e nas ações em lote: `"Esta tag é protegida e não pode ser removida."`) |
 | **Não pode executar ações em lote** | Desativa **Executar ação...** no menu **Mais opções** da lista. | — |
 | **Não pode compartilhar conversa** | Tira a opção **Compartilhamento de conversas** do perfil do membro. | — |
 | **Não pode bloquear conversa** | Desativa **Bloquear** em **Mais ações**. | — |
