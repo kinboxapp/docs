@@ -8,6 +8,32 @@ Aqui ficam as mudanças que você percebe ao usar a Kinbox: funcionalidades nova
 
 Para receber as novidades, assine o feed RSS pelo botão no topo da página.
 
+<Update label="3 de dezembro de 2026" tags={["Atendimento", "Permissões", "Automações", "Conversas", "Exportação"]} rss={{ date: "2026-12-03" }}>
+  ### Permissões: bloquear remoção de tags específicas na conversa
+
+  Agora você pode escolher tags protegidas no papel para impedir que membros as removam das conversas, sem bloquear a remoção das demais tags. [Saiba mais](/docs/administracao/referencia-de-permissoes)
+
+  ### Permissões: seguir uma conversa não amplia o acesso
+
+  Nos papéis **Limitado** e **Restrito**, seguir uma conversa não dá acesso a ela nas listas, e conversas que saem da sua visão fecham com um aviso. [Saiba mais](/docs/administracao/referencia-de-permissoes)
+
+  ### Atendimento: rodízio de grupo segue a fila sem recomeçar
+
+  Nas regras de rodízio por membro de um grupo, a fila segue a ordem dos IDs e continua de onde parou se o último ficou indisponível ou offline. [Saiba mais](/docs/atendimento/estrategias-de-atribuicao)
+
+  ### Automações: condição Horário usa sempre o fuso do workspace
+
+  A condição **Horário** das automações passou a respeitar o fuso horário do workspace em qualquer regra, mesmo sem condição de **Canal** ou **Tipo de canal**. [Saiba mais](/docs/automacao/problemas-comuns)
+
+  ### Conversas: conversão automática de áudios gravados fora de Ogg
+
+  Áudios gravados na conversa em formatos que não são Ogg, como no navegador do celular, agora são convertidos para Ogg Opus antes do envio. [Saiba mais](/docs/conversas/problemas-comuns)
+
+  ### Exportação: exportações param com erro se a busca falhar
+
+  Quando a busca falha, exportações mostram aviso de erro em vez de baixar arquivo vazio, e ações em massa e exclusão de membro não prosseguem. [Saiba mais](/docs/clientes/exportar-contatos)
+</Update>
+
 <Update label="2 de dezembro de 2026" tags={["Campanhas", "WhatsApp"]} rss={{ date: "2026-12-02" }}>
   ### Campanhas: erros da Meta traduzidos na coluna Detalhes
 
