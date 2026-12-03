@@ -5,6 +5,8 @@ keywords: [atribuição automática detalhes, regra não atribui, nenhum operado
 publico: llm
 tipo: referencia
 fontes:
+  - KIN-8010
+  - kinboxapp/kinbox-api-v0#190
   - api-v0:server/services/AssignmentService.js
   - api-v0:server/controllers/AssignmentController.js
   - api-v0:server/modules/chat/auxiliary/sendMessageByClient.js
@@ -13,6 +15,7 @@ fontes:
   - web:src/pages/settings/assignmentRules/EditAssignmentRule.tsx
 codigo:
   - api-v0:server/services/AssignmentService.js
+  - api-v0:server/auxiliary/roundRobin.js
   - api-v0:server/controllers/AssignmentController.js
   - api-v0:server/auxiliary/AssignmentEnum.js
   - api-v0:server/modules/chat/auxiliary/sendMessageByClient.js
@@ -20,7 +23,7 @@ codigo:
   - api-v0:server/mongodb/services/SessionSummaryService.js
   - api-v0:server/services/GeoLocationService.js
   - web:src/pages/settings/assignmentRules/**
-verificado_em: 2026-11-26
+verificado_em: 2026-12-03
 ---
 
 Referência complementar de [Distribuir as conversas automaticamente](/docs/configuracoes-no-workspace/criar-atribuicoes-automaticas), [Estratégias de atribuição automática](/docs/atendimento/estrategias-de-atribuicao) e [As conversas não chegam para mim ou para a equipe](/docs/atendimento/problemas-comuns).
@@ -52,8 +55,8 @@ Nas estratégias de "menos atendimentos", **atendimentos** significa o número d
 | **Atribuir a um grupo que o membro participa** | Nenhum | O primeiro grupo do membro que já é responsável pela sessão aberta (só grupo) | Primeiro da lista de grupos do membro | Sessão sem responsável, ou responsável que não está em nenhum grupo: não atribui; mostra `"{regra}: Nenhum operador ou grupo disponível [1]"` |
 | **Atribuir ciclicamente para um membro** | Nenhum | Membros disponíveis do workspace inteiro (inclusive convidados que ainda não entraram) | Rodízio compartilhado por todas as regras desse tipo; ordem dentro da rodada não é definida; quando todos já receberam, a rodada recomeça | Não atribui; mostra `"{regra}: Nenhum operador ou grupo disponível [1]"` |
 | **Atribuir ciclicamente para um grupo** | **Grupos participantes** (vazio = todos os grupos) | Grupos da lista (só grupo), sem olhar membros | Rodízio pela ordem da lista, com ponteiro próprio por regra | Sem grupos no workspace: não atribui; mostra `"{regra}: Nenhum operador ou grupo disponível [1]"` |
-| **Atribuir ciclicamente para um membro de um grupo** | **Grupo** (obrigatório) | Membros disponíveis do grupo (grava só o membro; o grupo não é gravado na conversa) | Rodízio por ordem fixa dos membros, com ponteiro próprio por regra | Não atribui; mostra `"{regra}: Nenhum operador ou grupo disponível [1]"` |
-| **Atribuir ciclicamente para um membro online de um grupo** | **Grupo** (obrigatório) | Membros online do grupo (grava só o membro) | Rodízio por ordem fixa dos membros, com ponteiro próprio por regra | Não atribui; mostra `"{regra}: Nenhum operador ou grupo disponível [1]"` |
+| **Atribuir ciclicamente para um membro de um grupo** | **Grupo** (obrigatório) | Membros disponíveis do grupo (grava só o membro; o grupo não é gravado na conversa) | Rodízio pela ordem numérica dos IDs dos membros, com ponteiro próprio por regra; continua de onde parou (se quem recebeu por último ficou indisponível, vai para o próximo ID maior da fila, não para o primeiro; depois do último, volta ao menor ID; sem histórico, começa pelo menor ID) | Não atribui; mostra `"{regra}: Nenhum operador ou grupo disponível [1]"` |
+| **Atribuir ciclicamente para um membro online de um grupo** | **Grupo** (obrigatório) | Membros online do grupo (grava só o membro) | Rodízio pela ordem numérica dos IDs dos membros, com ponteiro próprio por regra; continua de onde parou (se quem recebeu por último ficou offline ou indisponível, vai para o próximo ID maior da fila, não para o primeiro; depois do último, volta ao menor ID; sem histórico, começa pelo menor ID) | Não atribui; mostra `"{regra}: Nenhum operador ou grupo disponível [1]"` |
 | **Atribuir ciclicamente entre membros de grupos** | **Grupo** múltiplo (vazio = todos os grupos) | Membros disponíveis do grupo da vez (só membro) | Avança para o próximo grupo da lista a cada conversa (avança mesmo sem atribuir) e faz rodízio entre os membros disponíveis desse grupo | Ninguém disponível no workspace: mostra `"{regra}: Nenhum operador ou grupo disponível [1]"`. Há membros disponíveis, mas nenhum no grupo da vez: não tenta outro grupo e mostra `"{regra}: Nenhum operador disponível para o grupo [{grupo}]"` |
 | **Atribuir ciclicamente entre membros online de grupos** | **Grupo** múltiplo (vazio = todos os grupos) | Membros online de qualquer grupo da lista, juntos (só membro) | Escolhe quem recebeu menos conversas por esta regra hoje (contador zera à meia-noite), com sorteio em empate; não alterna entre grupos | Ninguém online no workspace: mostra `"{regra}: Nenhum operador ou grupo disponível [1]"`. Há gente online, mas fora dos grupos da lista: `"Atribuição [{regra}]: Nenhum operador disponível para o grupo"`. Workspace sem grupos: `"Atribuição [{regra}]: Nenhum grupo disponível"` |
 | **Atribuir para o membro que tem menos atendimentos** | Nenhum | Membros disponíveis do workspace (só membro) | Menos atendimentos abertos na hora; quem tem zero vem primeiro | Ninguém disponível: não atribui; mostra `"{regra}: Nenhum operador ou grupo disponível [2]"` |

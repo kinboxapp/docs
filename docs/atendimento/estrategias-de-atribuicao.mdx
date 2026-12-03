@@ -5,6 +5,8 @@ keywords: [estratégias de atribuição, atribuir ciclicamente, menos atendiment
 publico: humano
 tipo: referencia
 fontes:
+  - KIN-8010
+  - kinboxapp/kinbox-api-v0#190
   - web:src/pages/settings/assignmentRules/EditAssignmentRule.tsx
   - api-v0:server/services/AssignmentService.js
   - api-v0:server/services/OperatorWorkspaceService.js
@@ -12,10 +14,11 @@ fontes:
 codigo:
   - web:src/pages/settings/assignmentRules/EditAssignmentRule.tsx
   - api-v0:server/services/AssignmentService.js
+  - api-v0:server/auxiliary/roundRobin.js
   - api-v0:server/services/OperatorWorkspaceService.js
   - api-v0:server/mongodb/services/SessionSummaryService.js
   - api-v0:server/services/GeoLocationService.js
-verificado_em: 2026-11-26
+verificado_em: 2026-12-03
 ---
 
 Referência das 20 opções do campo **Atribuir para** em **Configurações** → **Automação** → **Atribuição automática** (acessível ao proprietário ou a quem tem a opção **Atribuição automática** na seção **Gerenciamento do Ambiente** do papel, chamado na tela de **Permissão**). Para criar e ligar uma regra, veja [Distribuir as conversas automaticamente](/docs/configuracoes-no-workspace/criar-atribuicoes-automaticas).
@@ -40,8 +43,8 @@ A regra grava o membro como responsável da sessão; se a conversa estava num gr
 | --- | --- | --- | --- |
 | **Atribuir para um membro** | Atribui sempre ao membro escolhido (só membro), sem olhar se está ativo, disponível ou online. | **Membro** (obrigatório) | Nada |
 | **Atribuir ciclicamente para um membro** | Faz rodízio entre todos os membros disponíveis do workspace (só membro); quando todos já receberam, a rodada recomeça. | Nenhum | Membro disponível |
-| **Atribuir ciclicamente para um membro de um grupo** | Faz rodízio entre os membros disponíveis do grupo escolhido (grava só o membro, não o grupo). | **Grupo** (obrigatório) | Membro disponível no grupo |
-| **Atribuir ciclicamente para um membro online de um grupo** | Faz rodízio entre os membros online do grupo escolhido (grava só o membro, não o grupo). | **Grupo** (obrigatório) | Membro online no grupo |
+| **Atribuir ciclicamente para um membro de um grupo** | Faz rodízio entre os membros disponíveis do grupo escolhido pela ordem dos IDs dos membros e continua de onde parou (grava só o membro, não o grupo): se quem recebeu por último ficou indisponível, a próxima conversa vai para o membro seguinte da fila, não para o primeiro; depois do último da fila, volta ao primeiro. | **Grupo** (obrigatório) | Membro disponível no grupo |
+| **Atribuir ciclicamente para um membro online de um grupo** | Faz rodízio entre os membros online do grupo escolhido pela ordem dos IDs dos membros e continua de onde parou (grava só o membro, não o grupo): se quem recebeu por último ficou offline ou indisponível, a próxima conversa vai para o membro seguinte da fila, não para o primeiro; depois do último da fila, volta ao primeiro. | **Grupo** (obrigatório) | Membro online no grupo |
 | **Atribuir ciclicamente entre membros de grupos** | Avança para o próximo grupo da lista a cada conversa e faz rodízio entre os membros disponíveis do grupo da vez (só membro); se o grupo da vez não tiver ninguém disponível, não tenta outro grupo. | **Grupo** múltiplo (vazio = todos os grupos) | Membro disponível no grupo da vez |
 | **Atribuir ciclicamente entre membros online de grupos** | Escolhe, entre os membros online de todos os grupos da lista, quem recebeu menos conversas por esta regra hoje, com sorteio em empate (só membro; não alterna entre grupos). | **Grupo** múltiplo (vazio = todos os grupos) | Membro online em algum dos grupos |
 | **Atribuir para o membro que tem menos atendimentos** | Escolhe o membro disponível do workspace com menos atendimentos abertos na hora (só membro). | Nenhum | Membro disponível |
