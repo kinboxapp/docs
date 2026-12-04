@@ -2592,5 +2592,82 @@
       "llm/faq/marketing-meta-conversions-api"
     ],
     "tipo": "faq"
+  },
+  {
+    "pergunta": "Consigo mandar mensagem automática no aniversário do contato usando um campo de data?",
+    "esperado": [
+      "llm/faq/automacao-mensagem-na-data-de-campo"
+    ],
+    "tipo": "faq"
+  },
+  {
+    "pergunta": "Tem automação que dispara no dia do vencimento salvo num campo personalizado?",
+    "esperado": [
+      "llm/faq/automacao-mensagem-na-data-de-campo"
+    ],
+    "tipo": "faq"
+  },
+  {
+    "pergunta": "O agente de IA cria a reunião no Google Calendar com link do Meet?",
+    "esperado": [
+      "llm/faq/agente-de-ia-google-calendar-link-meet"
+    ],
+    "tipo": "faq"
+  },
+  {
+    "pergunta": "Como gerar link de videochamada do Google Meet no evento criado pelo agente?",
+    "esperado": [
+      "llm/faq/agente-de-ia-google-calendar-link-meet"
+    ],
+    "tipo": "faq"
+  },
+  {
+    "pergunta": "Como rodar uma regra de atribuição automática pela API ao mandar mensagem?",
+    "esperado": [
+      "llm/faq/api-aplicar-regra-de-atribuicao"
+    ],
+    "tipo": "faq"
+  },
+  {
+    "pergunta": "Dá para atribuir a conversa por regra de atribuição pela API sem enviar mensagem?",
+    "esperado": [
+      "llm/faq/api-aplicar-regra-de-atribuicao"
+    ],
+    "tipo": "faq"
+  },
+  {
+    "pergunta": "Onde ficam as novidades da Kinbox dentro do sistema?",
+    "esperado": [
+      "llm/faq/interface-onde-ver-novidades"
+    ],
+    "tipo": "faq"
+  },
+  {
+    "pergunta": "Sumiu o ícone de novidades do topo da tela, onde vejo as atualizações?",
+    "esperado": [
+      "llm/faq/interface-onde-ver-novidades"
+    ],
+    "tipo": "faq"
+  },
+  {
+    "pergunta": "Se eu mudar a negociação de funil eu perco os campos personalizados?",
+    "esperado": [
+      "llm/faq/funil-campos-ao-mudar-de-funil"
+    ],
+    "tipo": "faq"
+  },
+  {
+    "pergunta": "Como copiar os campos de uma negociação para outra em outro funil automaticamente?",
+    "esperado": [
+      "llm/faq/funil-campos-ao-mudar-de-funil"
+    ],
+    "tipo": "faq"
+  },
+  {
+    "pergunta": "No bloco antigo da Meta Conversão, como mando valor e moeda da compra?",
+    "esperado": [
+      "llm/faq/marketing-meta-conversions-api"
+    ],
+    "tipo": "faq"
   }
 ]
