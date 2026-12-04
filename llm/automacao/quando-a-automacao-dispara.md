@@ -5,6 +5,8 @@ keywords: [automação conflita com bot, automação dispara bot, executar bot, 
 publico: llm
 tipo: referencia
 fontes:
+  - KIN-8002
+  - kinboxapp/kinbox-api-v0#196
   - lacuna suporte-05-12
   - lacuna suporte-05-16
   - lacuna suporte-05-27
@@ -19,7 +21,7 @@ codigo:
   - api-v0:server/controllers/ConditionProcessorController.js
   - api-v0:server/modules/conditionProcessor.js
   - api-v0:server/modules/chat/botFlowV2.js
-verificado_em: 2026-12-01
+verificado_em: 2026-12-03
 ---
 
 Referência complementar de [Gatilhos, condições e ações das automações](/docs/automacao/gatilhos-e-acoes) e [O bot não ativa, travou ou repete mensagens](/docs/bot/problemas-comuns).
@@ -87,8 +89,9 @@ Cada evento fora dos gatilhos de tempo executa no máximo **10 ações** somadas
 ## Condição Horário na automação
 
 - A condição **Horário** (grupo **Contexto**, operadores **está dentro de** e **está fora de**) compara o momento atual com um horário comercial cadastrado. Não existe campo de fuso horário na condição nem no cadastro do horário: o fuso é único por workspace, definido em **Configurações** → **Ambiente** → **Geral** → **Fuso horário**.
-- Em **Automações**, a condição **Horário** usa o fuso horário do workspace apenas quando a mesma automação também possui uma condição de **Canal** ou **Tipo de canal**. Sem uma dessas condições na automação, o resultado pode não respeitar o fuso do workspace: **está fora de** pode valer sempre e **está dentro de** pode usar outro fuso.
-- **Alternativa confiável:** use o bloco **Decisão** com **Horário** no bot (que sempre usa o fuso do workspace) ou a **Mensagem quando fora do horário comercial** em **Configurações** → **Ambiente** → **Geral**. As ações **Agendar mensagem** e **Executar bot** agendada das automações também usam o fuso do workspace.
+- Em **Automações**, a condição **Horário** usa sempre o fuso horário do workspace, com ou sem condição de **Canal** ou **Tipo de canal**. O operador **está fora de** é o contrário exato de **está dentro de** (com o mesmo fuso e o mesmo dia da semana). Sem fuso horário válido configurado no workspace, vale o fuso de Brasília (`-3`).
+- Ao mudar o fuso horário do workspace, automações com canal podem levar até 24 horas para passar a usar o novo fuso por causa do cache do canal.
+- Outras opções que também usam o fuso do workspace: o bloco **Decisão** com **Horário** no bot, a **Mensagem quando fora do horário comercial** em **Configurações** → **Ambiente** → **Geral** e as ações **Agendar mensagem** e **Executar bot** agendada das automações.
 
 ## Pedidos que a automação não suporta
 

@@ -5,6 +5,8 @@ keywords: [mensagens só aparecem depois de atualizar, mensagem não aparece, f5
 publico: llm
 tipo: solucao-de-problema
 fontes:
+  - KIN-8001
+  - kinboxapp/kinbox-web#999
   - lacuna suporte-04-01
   - lacuna suporte-04-02
   - lacuna suporte-04-07
@@ -23,13 +25,14 @@ codigo:
   - web:src/pages/inbox/ChatTextEditorPure.tsx
   - web:src/components/base/mic/**
   - web:src/components/base/audio/**
+  - web:src/lib/audio/recordedAudioFile.ts
   - web:src/components-old/header/index.tsx
   - web:src/components/feedback/ReloadPrompt.tsx
   - web:src/components-old/inbox/RecordAudioModal/**
   - api-v0:server/controllers/WbaCloudController.js
   - api-v0:server/modules/chat/**
   - api-v0:server/modules/audioConverter.js
-verificado_em: 2026-12-01
+verificado_em: 2026-12-03
 ---
 
 Referência complementar de [Não consigo responder ou ver uma conversa](/docs/conversas/problemas-comuns).
@@ -70,6 +73,7 @@ Mensagens só aparecem depois de atualizar a página ou somem da tela, o áudio 
 ### Áudio que chega mudo ou não suportado e áudio recebido que não toca
 
 - **Áudio enviado que chega mudo ou como não suportado:** não existe configuração de modelo ou parâmetro de áudio nas configurações do canal. O único ajuste para quem grava no navegador é **Tipo de gravação** (**Tipo A**, **Tipo B**, **Tipo C**), e no WhatsApp oficial vale sempre Ogg Opus.
+  - **Formato e conversão na gravação:** o áudio gravado na conversa sobe com a extensão do formato real (`.ogg`, `.mp3`, `.webm`, `.m4a`, `.wav`; tipo desconhecido continua `.ogg`). Áudios que não são Ogg — como os gravados no navegador do celular e nos tipos de gravação **Tipo B** e **Tipo C** — são convertidos para Ogg Opus antes do envio, em qualquer workspace (áudio Ogg gravado no computador com **Tipo A** não passa por conversão). Se o áudio ainda chegar mudo, as demais causas abaixo continuam valendo.
   - **WhatsApp oficial:** aceita áudios nos formatos `aac`, `mp4`, `mpeg`, `amr` e `ogg`, até 16 MB; sai como mensagem de voz apenas em `ogg`, `oga` ou `opus` (MP3 sai como arquivo de áudio).
   - **WhatsApp por QR Code (Express):** sai como mensagem de voz; legenda em áudio não é suportada, então o texto vai em mensagem separada, depois do áudio.
   - **WhatsApp por QR Code (Clássica):** o áudio sai marcado como gravado.
