@@ -5,6 +5,8 @@ keywords: [trocar senha, alterar senha, mudar senha, esqueci a senha, esqueceu a
 publico: humano
 tipo: guia
 fontes:
+  - KIN-7998
+  - kinboxapp/kinbox-api-v0#195
   - web:src/pages/settings/profile/Profile.tsx
   - web:src/pages/auth/Forgot.tsx
   - web:src/pages/auth/Reset.tsx
@@ -22,7 +24,7 @@ codigo:
   - api-v0:server/controllers/OperatorController.js
   - api-v0:server/auxiliary/Utils.js
   - api:src/modules/events/events.gateway.ts
-verificado_em: 2026-11-26
+verificado_em: 2026-12-05
 ---
 
 Veja como alterar sua senha, criar uma nova pela tela de entrada, sair da Kinbox com segurança e liberar um login quando atingir o limite de acessos abertos.
@@ -51,7 +53,9 @@ A nova senha precisa ter no mínimo **8 caracteres**, com pelo menos **uma letra
   </Step>
 </Steps>
 
-Se a senha atual estiver errada, a Kinbox avisa que a senha está incorreta ("Senha incorreta"). Se a nova senha não cumprir os requisitos, a troca é recusada informando o que faltou.
+Trocar a senha encerra todos os acessos abertos da sua conta em todos os workspaces, inclusive este navegador. Em até 30 segundos, na próxima ação, cada um volta para a tela de entrada e só entra com a senha nova.
+
+Se a senha atual estiver errada, a Kinbox avisa que a senha está incorreta ("Senha incorreta"). Se a nova senha não cumprir os requisitos, a troca é recusada informando o que faltou. Se aparecer "Não foi possível salvar a senha agora. Tente novamente em instantes.", a troca não foi concluída e a senha antiga continua valendo.
 
 ## Esqueci a senha
 
@@ -71,6 +75,7 @@ Se você não está logado ou não lembra sua senha, crie uma nova pela tela de 
 
 - A tela mostra **Confira seu e-mail** mesmo se o endereço digitado não tiver conta. Se nada chegar, confira o e-mail da sua conta, procure na caixa de spam e peça de novo.
 - Se o link tiver vencido ou já tiver sido usado, aparece "Token inválido ou expirado." — volte a **Esqueceu a senha?** e peça outro link.
+- Criar a senha nova pelo link também encerra todos os acessos abertos da conta em todos os workspaces: em até 30 segundos, na próxima ação, cada um volta para a tela de entrada e só entra com a senha nova.
 - Redefinir a senha não desativa a [verificação em duas etapas](/docs/conta/verificacao-em-duas-etapas).
 
 ## Sair da Kinbox
@@ -102,16 +107,16 @@ Se você participa de outros workspaces, também pode usar o botão do ambiente 
 
 ## Se você acha que alguém entrou na sua conta
 
-Fora da tela de limite de acessos, não há uma tela para listar ou encerrar seus outros acessos abertos. Se suspeitar de acesso indevido, faça nesta ordem:
+Fora da tela de limite de acessos, não há uma tela para listar seus outros acessos abertos, mas trocar a senha encerra todos eles. Se suspeitar de acesso indevido, faça nesta ordem:
 
-1. Troque sua senha (veja [Trocar a senha](#trocar-a-senha), acima).
+1. Troque sua senha (veja [Trocar a senha](#trocar-a-senha), acima). Isso encerra todos os acessos abertos da conta em todos os workspaces — inclusive o seu e o de quem entrou sem permissão — em até 30 segundos, na próxima ação; depois, entre de novo com a senha nova.
 2. Ative a [verificação em duas etapas](/docs/conta/verificacao-em-duas-etapas).
 3. Peça a quem administra os membros do workspace para usar **Desconectar** na sua linha (veja [Gerenciar membros](/docs/configuracoes-no-workspace/gerenciar-membros)). A opção só fica ativa enquanto você está **Online** e fica desativada para o proprietário.
 4. Fale com o suporte pela sua foto → **Ajuda e documentação** → **Falar com o suporte no WhatsApp**.
 
 ## Quem administra pode mandar uma senha nova
 
-Quem tem a permissão **Pode resetar senha de membros** (ou o proprietário) pode gerar uma senha nova e enviá-la por e-mail para um membro, desde que o membro esteja ativo, já tenha aceitado o convite, não seja o proprietário e não tenha vínculo com outro workspace, nem mesmo inativo (veja [Gerenciar membros](/docs/configuracoes-no-workspace/gerenciar-membros)). Fora dessas condições, use **Esqueceu a senha?**.
+Quem tem a permissão **Pode resetar senha de membros** (ou o proprietário) pode gerar uma senha nova e enviá-la por e-mail para um membro, desde que o membro esteja ativo, já tenha aceitado o convite, não seja o proprietário e não tenha vínculo com outro workspace, nem mesmo inativo (veja [Gerenciar membros](/docs/configuracoes-no-workspace/gerenciar-membros)). Fora dessas condições, use **Esqueceu a senha?**. A senha nova enviada por quem administra, pelo parceiro ou pelo suporte também encerra todos os acessos abertos do membro em até 30 segundos, na próxima ação, e ele só entra com a senha nova.
 
 ## Quando a Kinbox tira você da conta
 

@@ -1,12 +1,16 @@
 ---
 title: "Painel do parceiro: visão geral"
 description: O que é o painel Parceria da Kinbox, quem tem acesso, o que mostram a lista de clientes, os cartões de previsão e a evolução da carteira.
-keywords: [parceiro, parceria, painel do parceiro, programa de parceiros, revenda, indicação, carteira de clientes, clientes do parceiro, previsão de comissão, previsão de faturamento, expirando, trial, evolução da carteira]
+keywords: [parceiro, parceria, painel do parceiro, programa de parceiros, revenda, indicação, carteira de clientes, clientes do parceiro, previsão de comissão, previsão de faturamento, expirando, trial, evolução da carteira, desvincular cliente, filtrar por status]
 publico: humano
 tipo: conceito
 fontes:
+  - KIN-7920
+  - kinboxapp/kinbox-api-v2#596
+  - kinboxapp/kinbox-web#941
   - web:src/pages/partner/index.tsx
   - web:src/pages/partner/PartnerWorkspaces/index.tsx
+  - web:src/pages/partner/PartnerWorkspaces/UnlinkClientModal.tsx
   - web:src/pages/partner/PartnerWorkspaces/EditWorkspacePartner.tsx
   - web:src/pages/partner/PartnerCharts/index.tsx
   - web:src/layouts/BaseLayout.tsx
@@ -19,7 +23,7 @@ codigo:
   - web:src/models/partnerWorkspaces.ts
   - web:src/layouts/BaseLayout.tsx
   - web:src/routes/partner.routes.ts
-verificado_em: 2026-11-26
+verificado_em: 2026-12-05
 ---
 
 O painel **Parceria** reúne, no seu workspace de parceiro, os workspaces dos clientes (na tela, **ambientes**) ligados à sua conta, as comissões, o link de convite, a evolução da carteira e os templates de workspace. Ao abrir o painel, você cai direto na tela **Clientes**.
@@ -57,7 +61,9 @@ Quem tem acesso ao painel vê os cinco itens no menu interno de **Parceria**:
 
 ## A tela Clientes
 
-No topo de **Clientes**, você pode buscar clientes pelo nome e acompanhar cinco cartões de resumo:
+No topo de **Clientes**, você pode buscar clientes pelo nome, filtrar pelo status da assinatura e acompanhar cinco cartões de resumo.
+
+Ao lado da busca fica o campo **Todos os status**, com múltipla escolha e seis opções (as mesmas da coluna **Assinatura**): **Ativo**, **Em trial**, **Trial expirada**, **Expirado**, **Cancelado** e **Sem assinatura**. A lista mostra os clientes de qualquer um dos status escolhidos. Os cartões do topo continuam mostrando a carteira inteira, sem mudar com o filtro.
 
 | Cartão | O que mostra |
 | --- | --- |
@@ -79,10 +85,31 @@ No menu **⋯** de cada cliente, as ações disponíveis dependem do seu tipo de
 - **Inspecionar Ambiente**: abre o workspace do cliente em uma nova aba, se a opção aparecer no menu do cliente (disponível apenas para parceiro que cuida dos clientes, com a permissão **Pode inspecionar clientes (Básico)** ou **(Avançado)**; veja [Inspecionar o workspace de um cliente](/docs/programa-de-parceiros/inspecionar-cliente)).
 - **Aplicar template**: aplica um template de workspace no cliente, se a opção aparecer no menu do cliente (mesmas condições de **Inspecionar Ambiente**; veja [Criar e aplicar templates de workspace](/docs/programa-de-parceiros/templates)).
 - **Resetar senha**: aparece apenas para parceiro que cuida dos clientes, com a permissão **Pode resetar senha de membros** e quando o cliente não restringiu as conversas (veja [Inspecionar o workspace de um cliente](/docs/programa-de-parceiros/inspecionar-cliente)).
+- **Desvincular**: tira o cliente da sua carteira, se o botão aparecer no fim do menu (disponível em qualquer tipo de parceria para quem tem acesso ao painel de parceiro e não tem a restrição de ver só parte dos clientes; o proprietário sempre vê essa opção). Se **Desvincular** não aparecer, peça a quem administra o workspace de parceiro (veja [Desvincular um cliente](#desvincular-um-cliente)).
 
 Se **Inspecionar Ambiente**, **Aplicar template** ou **Resetar senha** não aparecerem no menu do cliente, a sua parceria naquele cliente é só de indicação ou o seu papel não tem a permissão necessária (no caso de **Resetar senha**, o cliente também pode ter restringido as conversas).
 
 No menu **⋯** no canto superior direito da tela **Clientes**, você pode clicar em **Esconder valores** (útil para ocultar números ao mostrar a tela a alguém), **Copiar e-mails** e **Exportar** para baixar os dados da carteira.
+
+## Desvincular um cliente
+
+Você pode tirar um cliente da sua carteira em qualquer tipo de parceria, se o botão **Desvincular** aparecer no menu **⋯** da linha. Ele aparece para quem tem acesso ao painel de parceiro e não tem a restrição de ver só parte dos clientes (o proprietário sempre vê essa opção). Se **Desvincular** não aparecer, peça a quem administra o workspace de parceiro.
+
+<Steps>
+  <Step title="Abra a confirmação">
+    Em **Clientes**, abra o menu **⋯** da linha do cliente e clique em **Desvincular** (em vermelho, no fim do menu).
+  </Step>
+  <Step title="Confirme na janela">
+    Leia o aviso da janela ("Desvincular [nome]?") e clique em **Desvincular** (ou em **Cancelar** para desistir).
+  </Step>
+</Steps>
+
+Depois de confirmar, aparece o aviso "Cliente desvinculado." e o cliente sai da lista:
+
+- O ambiente e os dados do cliente não são excluídos.
+- Você deixa de receber comissão por esse cliente e perde o acesso de inspeção.
+- Apenas o vínculo com o seu workspace de parceiro é removido; vínculos do cliente com outros parceiros continuam.
+- Para vincular o cliente de novo, só falando com o suporte.
 
 ## Evolução da carteira
 

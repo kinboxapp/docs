@@ -5,6 +5,9 @@ keywords: [resultado da campanha, relatório da campanha, quem recebeu, quem leu
 publico: humano
 tipo: guia
 fontes:
+  - KIN-7942
+  - kinboxapp/kinbox-api-v2#616
+  - kinboxapp/kinbox-web#964
   - KIN-8006
   - kinboxapp/kinbox-web#1008
   - web:src/pages/crm/campaigns/index.tsx
@@ -24,7 +27,7 @@ codigo:
   - api:src/modules/campaigns/campaigns.service.ts
   - api:src/modules/campaigns/campaign-inbox-content.helper.ts
   - api:src/modules/reports/session-summary/session-summary.consumer.ts
-verificado_em: 2026-12-02
+verificado_em: 2026-12-05
 ---
 
 Acompanhe o andamento das campanhas na Kinbox, veja quem recebeu, leu, respondeu ou teve falha no envio e controle a execução pausando, retomando ou excluindo disparos.
@@ -64,11 +67,13 @@ Clique na linha da campanha (ou no menu **...** → **Visualizar**) para abrir o
 
 | Cartão | O que contabiliza |
 | --- | --- |
-| **Enviados** | Total de contatos para os quais foi tentado enviar a mensagem (inclui tentativas que falharam), com a porcentagem sobre o total. |
-| **Recebidos** | Total de contatos com recebimento confirmado (conta recebidos, lidos e respondidos). |
-| **Lidos** | Total de contatos com leitura confirmada (conta lidos e respondidos). |
+| **Enviados** | Total de contatos para os quais a mensagem foi enviada. Falhas não entram. Mostra também a porcentagem sobre o total de contatos. |
+| **Recebidos** | Total de contatos com recebimento confirmado (conta recebidos e lidos; um contato que respondeu continua contando aqui). |
+| **Lidos** | Total de contatos com leitura confirmada (um contato que respondeu continua contando aqui). |
 | **Falhas** | Total de contatos cujo envio falhou. |
-| **Respondido** | Total de contatos que responderam à campanha, com a porcentagem sobre os enviados. |
+| **Respondido** | Total de contatos que responderam à campanha, contados à parte, com a porcentagem sobre os enviados. Um contato com falha que responde conta em **Falhas** e **Respondido**, e não em **Enviados**. |
+
+<Note>A lista e o detalhe mostram os mesmos números. Campanhas criadas antes de 05/12/2026 passam para a regra nova na primeira atualização de entrega ou resposta que receberem; até lá, mostram os números de antes.</Note>
 
 Abaixo dos cartões, o gráfico mostra um ponto por mensagem no horário do envio, colorido pelo status; passe o mouse sobre um ponto para ver **Data**, **Envios restantes**, **Status** e **Número**. Logo abaixo fica a barra de progresso.
 
@@ -77,7 +82,7 @@ Na seção **Detalhes**, você consulta uma prévia da mensagem, **Canais** (pri
 ## Ver quem recebeu, falhou ou respondeu
 
 - **Lista sem filtro de status:** clique no cartão **Enviados** para abrir os contatos da lista com o status de cada um.
-- **Listas filtradas:** clique em **Recebidos** (recebidos, lidos e respondidos), **Lidos** (lidos e respondidos) ou **Falhas** para abrir só esses contatos.
+- **Listas filtradas:** clique em **Recebidos** (recebidos e lidos), **Lidos** ou **Falhas** para abrir só esses contatos.
 - **Colunas das listas:** busca e as colunas **Número**, **Status**, **Data de envio**, **Detalhes** (com o motivo da falha), **Canal** (o canal que enviou) e as colunas do arquivo. Nas falhas do **WhatsApp oficial**, **Detalhes** mostra o motivo em português com uma orientação curta. Ao passar o mouse sobre a célula, aparecem o código e o texto original da Meta.
   - As colunas extras do arquivo aparecem a partir da segunda coluna: **Coluna 1** na tela corresponde à segunda coluna da sua planilha (porque a primeira está em **Número**).
   - Clique em **Exportar** para baixar a lista da campanha em CSV ou planilha do Excel; o arquivo inclui a coluna **Detalhes**.

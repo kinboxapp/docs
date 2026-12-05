@@ -5,6 +5,8 @@ keywords: [membros, convidar membro, adicionar usuário, adicionar atendente, ad
 publico: humano
 tipo: guia
 fontes:
+  - KIN-7998
+  - kinboxapp/kinbox-api-v0#195
   - KIN-7799
   - kinboxapp/kinbox-web#873
   - KIN-7612
@@ -30,7 +32,7 @@ codigo:
   - api-v0:server/controllers/OperatorController.js
   - api-v0:server/routes/OperatorsApiRoutes.js
   - api-v0:server/services/CallService.js
-verificado_em: 2026-12-01
+verificado_em: 2026-12-05
 ---
 
 Convide pessoas para o workspace (na tela, **ambiente**), defina o papel de cada membro e gerencie quem tem acesso à Kinbox. Nesta central, **papel** é o conjunto de permissões dado a um membro. Na tela, esse conjunto se chama **Permissão**.
@@ -162,6 +164,8 @@ O reset só funciona quando o membro atende às quatro condições ao mesmo temp
     Clique em **Resetar senha**. A Kinbox cria uma senha nova e envia para o e-mail do membro, com o assunto "[Kinbox] - Redefinição de senha". Você não precisa preencher **Nova senha**.
   </Step>
 </Steps>
+
+O membro sai de todos os acessos abertos em até 30 segundos (na próxima ação) e passa a entrar com a senha nova recebida por e-mail.
 
 ## Exportar a lista de membros
 
