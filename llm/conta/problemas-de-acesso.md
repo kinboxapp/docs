@@ -5,6 +5,8 @@ keywords: [verifique suas credenciais, token inválido ou expirado, nenhum ambie
 publico: llm
 tipo: solucao-de-problema
 fontes:
+  - KIN-7998
+  - kinboxapp/kinbox-api-v0#195
   - lacuna suporte-07-04
   - lacuna suporte-07-12
   - lacuna suporte-07-28
@@ -25,7 +27,7 @@ codigo:
   - api-v0:server/controllers/OperatorController.js
   - api-v0:server/security/loginBruteForceGuard.js
   - api:src/modules/events/events.gateway.ts
-verificado_em: 2026-11-26
+verificado_em: 2026-12-05
 ---
 
 Referência complementar de [Não consigo entrar na Kinbox](/docs/conta/problemas-de-acesso) e [Trocar a senha, recuperar o acesso e sair da conta](/docs/conta/senha-e-sessoes).
@@ -48,12 +50,14 @@ Na interface da Kinbox, o workspace aparece como **ambiente**.
 | E-mail de **Esqueci a senha** não chega | E-mail digitado é diferente do da conta (a tela confirma igual) ou caiu no spam | Conferir o e-mail da conta, procurar "[Kinbox] - Reset de senha" no spam e pedir novamente |
 | "Token inválido ou expirado." ao redefinir a senha | Link de redefinição tem mais de 2 horas ou já foi usado | Pedir outro link em **Esqueceu a senha?** |
 | Nova senha recusada | Fora da regra (mínimo de 8 caracteres, uma letra e um número) | Cumprir os requisitos exibidos na tela **Resetar senha** |
+| "Não foi possível salvar a senha agora. Tente novamente em instantes." ao trocar ou redefinir a senha | A troca não foi concluída e a senha antiga continua valendo | Tentar de novo em instantes |
 | Recebeu convite e não consegue entrar | Ainda não concluiu o cadastro pelo link do convite (tela **Complete seu cadastro**) | Abrir o link do e-mail "Convite para se juntar ao workspace [nome]" (o link não expira) ou pedir **Reenviar convite** a quem convidou |
 | Tela **Nenhum ambiente ativo** depois de entrar | Foi desativado ou removido de todos os workspaces da conta, ou o próprio workspace foi desativado | Pedir a quem administra o workspace para reativar ou convidar novamente; não criar um workspace novo achando que recupera o antigo |
 | Workspace não aparece em **Escolha um ambiente** | Foi desativado naquele workspace, o próprio workspace foi desativado ou o convite foi para outro e-mail | Falar com quem administra aquele workspace |
 | Entrou, mas não vê o ambiente esperado | Conta com mais de um workspace (abriu outro ambiente) ou acesso desativado no workspace esperado; plano vencido não bloqueia o login | Escolher o ambiente certo em **Escolha um ambiente** (ou pelo botão do ambiente no topo da tela); a lista mostra só os ambientes em que o membro está ativo |
 | "Você não tem permissão para acessar este workspace." e sai | Foi desativado nesse workspace enquanto estava com a Kinbox aberta | Falar com quem administra o workspace |
 | "Você foi deslogado por um gestor..." (sai em 3 segundos) | Alguém com a permissão **Membros** usou **Desconectar** na sua linha | Entrar novamente |
+| Voltou para a tela de entrada sem aviso depois de uma troca de senha da conta (por você, por quem administra os membros, pelo parceiro ou pelo suporte) | Toda troca de senha encerra todos os acessos abertos da conta em todos os workspaces em até 30 segundos, na próxima ação (inclusive o acesso de quem trocou) | Entrar com a senha nova |
 | Voltou para a tela de entrada sem aviso (ou sem mensagem depois de editar o papel) | O acesso deixou de valer — por exemplo, quando o papel (na tela, **Permissão**) do membro foi editado ou trocado depois que ele entrou (o proprietário não é afetado) ou o acesso expirou | Entrar novamente; se acontecer toda vez, falar com o suporte |
 | Tela em branco, só carregando ou loop de login | Cache ou cookies do navegador ou problema no navegador atual | Abrir em aba anônima; se funcionar, limpar cache e cookies do navegador; testar no Google Chrome ou em outro navegador, entrando pelo endereço de sempre; se continuar, falar com o suporte informando o navegador, se ocorre em aba anônima e o horário |
 | "Sem contato com o servidor" | Falha de rede ou conexão instável (o app tenta de novo duas vezes em consultas antes de mostrar o aviso) | Conferir a conexão com a internet e tentar novamente |
@@ -79,7 +83,7 @@ Na interface da Kinbox, o workspace aparece como **ambiente**.
 - Cada navegador ou app para celular conta como um acesso aberto; abas do mesmo navegador contam juntas como um único acesso.
 - Clicar em **Sair** encerra o acesso e libera a vaga; apenas fechar a aba sem clicar em **Sair** pode manter o acesso listado.
 - Quando o limite é atingido, a tela lista os acessos abertos (data e hora de início, navegador e computador ou celular) com o botão **Desconectar** em cada um. Ao desconectar um acesso antigo, ele recebe "Você foi deslogado por outra sessão..." e o navegador atual passa a funcionar. Com mais de um workspace, a tela também permite escolher outro workspace.
-- Fora da tela de limite, não existe página para listar ou encerrar acessos abertos nem opção de sair de todos os aparelhos. Em suspeita de acesso indevido: trocar a senha, ativar a verificação em duas etapas, pedir a quem administra os membros para usar **Desconectar** na sua linha (só fica ativo com o membro **Online** e fica desativado para o proprietário) e falar com o suporte.
+- Fora da tela de limite, não existe página para listar acessos abertos, mas trocar a senha encerra todos os acessos abertos da conta em todos os workspaces em até 30 segundos, na próxima ação (inclusive o acesso de quem trocou). Em suspeita de acesso indevido: trocar a senha, ativar a verificação em duas etapas, pedir a quem administra os membros para usar **Desconectar** na sua linha (só fica ativo com o membro **Online** e fica desativado para o proprietário) e falar com o suporte.
 
 ## O e-mail da conta não muda pela tela
 
