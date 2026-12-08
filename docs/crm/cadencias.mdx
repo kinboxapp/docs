@@ -1,10 +1,14 @@
 ---
 title: "Cadências: tarefas automáticas por etapa"
-description: Como configurar a cadência de um funil na Kinbox para criar tarefas automaticamente quando a negociação entra numa etapa, com prazo, responsável, tarefa obrigatória e bot.
-keywords: [cadência, cadências, tarefas automáticas, follow-up, tarefa por etapa, modelo de tarefa, ao entrar, dias depois, todo mês, tarefa obrigatória, obrigatória para avançar, iniciar bot, executar o bot sozinho, bots em fila, criar conversa se não houver, responsável do negócio, lembrete de tarefa, follow-up não dispara, bot da cadência não rodou, cadência não executa o bot, atribuição sumiu depois do bot]
+description: Como configurar a cadência de um funil na Kinbox para criar tarefas automaticamente quando a negociação entra numa etapa, com prazo, horário comercial, responsável, tarefa obrigatória e bot.
+keywords: [cadência, cadências, tarefas automáticas, follow-up, tarefa por etapa, modelo de tarefa, ao entrar, dias depois, todo mês, horário comercial, só em horário comercial, fora do horário, fim de semana, tarefa obrigatória, obrigatória para avançar, iniciar bot, executar o bot sozinho, bots em fila, criar conversa se não houver, responsável do negócio, lembrete de tarefa, follow-up não dispara, bot da cadência não rodou, cadência não executa o bot, atribuição sumiu depois do bot]
 publico: humano
 tipo: guia
 fontes:
+  - KIN-5923
+  - kinboxapp/kinbox-web#993
+  - kinboxapp/kinbox-web#303
+  - kinboxapp/kinbox-api-v2#154
   - KIN-5743
   - kinboxapp/kinbox-api-v2#607
   - web:src/pages/settings/pipelines/PipelineCadenceBoard.tsx
@@ -24,16 +28,17 @@ codigo:
   - api:src/modules/pipelines/cadence.service.ts
   - api:src/modules/pipelines/cadence-month-day.service.ts
   - api:src/modules/pipelines/cadence-schedule.helper.ts
+  - api:src/modules/tasks/business-hours-schedule.helper.ts
   - api:src/modules/tasks/cadence.consumer.ts
   - api:src/modules/tasks/tasks-create.consumer.ts
   - api:src/modules/deals/**
-verificado_em: 2026-12-01
+verificado_em: 2026-12-08
 ---
 
 A cadência é uma lista de **modelos de tarefa** por etapa do funil: quando uma negociação entra naquela etapa, a Kinbox cria automaticamente as tarefas configuradas (na hora, dias depois ou todo mês), que aparecem em **Tarefas** como as demais (veja [Criar e acompanhar tarefas](/docs/tarefas/criando-e-gerenciando-tarefas)). Se ela sair e voltar, as tarefas de **Ao entrar** e **Dias depois** que já recebeu ali não são criadas de novo. Ela funciona no **Funil Comercial** e no **Funil Operacional** (no operacional, o passo chama-se **Cadência operacional** e os textos usam "ticket").
 
 <Note>
-  Quem pode: membros com a permissão **Funis** (na seção **Gerenciamento do Ambiente**) ou o proprietário do workspace (na tela, **ambiente**). Se **Configurações** → **CRM** não aparecer, peça ao proprietário a permissão **Funis**. Quem tem a restrição **Proibir excluir tarefas** não vê as opções para excluir modelos da cadência.
+  Quem pode: membros com a permissão **Funis** (na seção **Gerenciamento do Ambiente**) ou o proprietário do workspace (na tela, **ambiente**). Se **Configurações** → **CRM** não aparecer, peça ao proprietário a permissão **Funis**. Quem tem a restrição **Proibir excluir tarefas** não vê as opções para excluir modelos da cadência. Para cadastrar ou editar horários comerciais em **Configurações** → **Ambiente** → **Horários**, é preciso ter a permissão **Horários** (ou ser o proprietário); quem tem **Funis** consegue escolher um horário já cadastrado no modelo.
 </Note>
 
 ## Onde fica
@@ -53,10 +58,10 @@ Os botões **Adicionar à etapa** e **Salvar modelo** guardam o modelo apenas na
     Na janela **Modelo de tarefa**, preencha os campos:
 
     1. **Tipo da tarefa:** clique no tipo acima do nome (padrão **Tarefa**; há também **Ligar**, **Reunião**, **Deadline**, **Almoço**, **E-mail** e **Iniciar bot**). Apenas **Iniciar bot** executa uma ação automaticamente; os outros tipos servem para identificar a tarefa.
-    2. **Nome:** escreva o nome da tarefa (único campo obrigatório).
-    3. **Quando:** escolha entre **Ao entrar**, **Dias depois** ou **Todo mês** e ajuste o prazo. A janela exibe uma frase de exemplo mostrando quando a tarefa venceria se uma negociação entrasse agora.
+    2. **Nome:** escreva o nome da tarefa (campo obrigatório; quando **Só em horário comercial** está ligada, o **Horário comercial** também é obrigatório).
+    3. **Quando:** escolha entre **Ao entrar**, **Dias depois** ou **Todo mês** e ajuste o prazo. A janela exibe uma frase de exemplo mostrando quando a tarefa venceria se uma negociação entrasse agora — esse exemplo mostra a data original e não considera a regra **Só em horário comercial**.
     4. **Propriedades abaixo de Quando:** escolha o **Responsável** (padrão **Responsável do negócio** — no **Funil Operacional**, **Responsável do ticket**), a **Prioridade** (padrão **Sem prioridade**), a **Duração** (padrão **5 min**, define o fim da tarefa) e o **Lembrete** (aparece apenas com **Num horário fixo** e sem **Bots em fila**; envia notificação na Kinbox para o responsável antes do prazo). Com **Responsável do negócio**, a tarefa vai para quem é o responsável da negociação no momento em que ela é criada — inclusive se mudou depois da entrada na etapa (se a negociação estiver sem responsável, mantém o responsável da hora da entrada). Com um membro específico escolhido, a tarefa vai sempre para esse membro — tanto na entrada quanto nas tarefas criadas depois (**Alguns minutos depois**, **Dias depois** e **Todo mês**) —, mesmo que o responsável da negociação mude.
-    5. **Descrição e Regras:** se quiser, adicione uma descrição e ligue **Obrigatória para avançar** (e, no tipo **Iniciar bot**, as opções do bot).
+    5. **Descrição e Regras:** se quiser, adicione uma descrição e ligue **Obrigatória para avançar**, **Só em horário comercial** (desligada por padrão; ao ligar, escolha o **Horário comercial** clicando no valor exibido abaixo da regra para abrir a lista com **Buscar horário**) e, no tipo **Iniciar bot**, as opções do bot. Com **Só em horário comercial** ligada e nenhum horário selecionado, aparece "Selecione um horário comercial." e o botão **Adicionar à etapa** (ou **Salvar modelo**) fica desabilitado; desligar a regra limpa o horário escolhido.
 
     <Frame caption="Janela Modelo de tarefa com tipo, nome, cartão Quando, responsável, duração e regras">
       <img src="/images/ajuda/funis/modelo-de-tarefa.webp" alt="Janela Modelo de tarefa da cadência mostrando o tipo Tarefa, campo de nome, cartão Quando com Ao entrar, Dias depois e Todo mês, chips Responsável do negócio, Prioridade e 5 min, seção Regras com Obrigatória para avançar e botão Adicionar à etapa" />
@@ -80,11 +85,19 @@ Os botões **Adicionar à etapa** e **Salvar modelo** guardam o modelo apenas na
 
 Regras importantes sobre a criação das tarefas:
 
-- **Dias corridos e fuso:** a contagem é sempre em dias corridos (sábados, domingos e feriados contam), e os horários seguem o fuso configurado no workspace.
+- **Dias corridos e fuso:** a contagem é sempre em dias corridos (sábados, domingos e feriados contam), e os horários seguem o fuso configurado no workspace. Para evitar que uma tarefa caia fora do expediente, use **Só em horário comercial** abaixo.
 - **Qualquer entrada na etapa:** a cadência vale para toda negociação que entra na etapa — inclusive as criadas na etapa inicial, importadas por planilha, movidas em lote ou movidas pela ação **Mudar etapa da negociação** de uma [automação](/docs/automacao/gatilhos-e-acoes).
 - **Saída da etapa:** se a negociação sair da etapa antes do dia previsto, a tarefa agendada não nasce. As tarefas pendentes criadas pelos modelos da etapa que ela deixou são **concluídas automaticamente**.
 - **Voltar para a etapa:** se a negociação sair e voltar para a mesma etapa, ela não recebe de novo as tarefas de **Ao entrar** ou **Dias depois** que já recebeu ali (modelos **Todo mês** continuam criando uma tarefa por mês enquanto ela estiver na etapa).
 - **Alterações na cadência:** como avisa o rodapé da janela, `"Vale só para os próximos negócios que entrarem na etapa. Tarefas já criadas não mudam."` (modelos **Todo mês** também se aplicam às negociações que já estão na etapa). Se você trocar o membro escolhido como **Responsável** no modelo, a alteração vale para tarefas agendadas que ainda não foram criadas.
+
+## Horário comercial na cadência
+
+Em **Regras**, a opção **Só em horário comercial** vale para todos os tipos de tarefa, no **Funil Comercial** e no **Funil Operacional**. Se o prazo calculado da tarefa cair fora do **Horário comercial** escolhido, a tarefa é agendada para o próximo horário disponível.
+
+- **Onde cadastrar um horário:** os horários usados na lista vêm de **Configurações** → **Ambiente** → **Horários** (exige a permissão **Horários** ou ser o proprietário; veja [Definir os horários de atendimento](/docs/configuracoes-no-workspace/criar-e-gerenciar-horarios)). Se não houver nenhum horário cadastrado, a lista mostra "Nenhum horário comercial cadastrado".
+- **Como a data é ajustada:** a regra só adia a tarefa — nunca antecipa. Quando a data é empurrada, o término da tarefa, o **Lembrete** (em modelos com **Num horário fixo** e sem **Bots em fila**) e a execução automática do bot acompanham a nova data.
+- **Vale só para tarefas novas:** alterações na regra valem apenas para as tarefas criadas depois; tarefas já criadas não mudam.
 
 ## Tarefa obrigatória
 
@@ -94,11 +107,11 @@ Com **Obrigatória para avançar** ligado, a tarefa criada impede a mudança de 
 
 Para acionar um bot pela cadência, escolha o tipo **Iniciar bot** e selecione o bot em **Bot** (veja [Bot: visão geral](/docs/bot/visao-geral)). Sem **Executar o bot sozinho**, o modelo cria apenas uma tarefa para o membro iniciar o bot manualmente.
 
-Com **Executar o bot sozinho** ligado, a Kinbox executa o bot no prazo da tarefa e marca a tarefa como concluída automaticamente:
+Com **Executar o bot sozinho** ligado, a Kinbox executa o bot no prazo da tarefa (já ajustado pelo horário comercial, quando **Só em horário comercial** está ligada) e marca a tarefa como concluída automaticamente:
 
 - **Conversa usada:** o bot roda na conversa associada à negociação no momento em que a tarefa nasceu.
 - **Criar conversa se não houver:** se a negociação não tiver conversa associada, o bot não roda, a menos que você ligue **Criar conversa se não houver** e escolha um **Canal** de **WhatsApp** ou **SMS** (dos grupos que você vê). Se o contato tiver telefone válido, a Kinbox abre a conversa nesse canal, associa à negociação e inicia o bot.
-- **Bots em fila:** quando ligada, os bots do funil rodam um de cada vez, separados pelo intervalo escolhido em **Quando** (padrão 5 minutos). Com **Bots em fila** ligada, o modo **Todo mês** fica indisponível.
+- **Bots em fila:** quando ligada, os bots do funil rodam um de cada vez, separados pelo intervalo escolhido em **Quando** (padrão 5 minutos), contado a partir do prazo já ajustado. Com **Bots em fila** ligada, o modo **Todo mês** fica indisponível. Sem **Bots em fila**, tarefas com **Executar o bot sozinho** e **Só em horário comercial** que caem no mesmo horário dentro do funil são espaçadas de 1 em 1 minuto.
 
 ### Se o bot da cadência não rodou
 
