@@ -1,10 +1,13 @@
 ---
 title: "Verificação em duas etapas: apps aceitos, códigos de recuperação, tempos, erros e quem pode desativar"
 description: Regras da verificação em duas etapas da Kinbox para responder dúvidas de login, com formato dos códigos, validade das telas, mensagens de erro, e-mails de aviso e o que fazer sem o celular.
-keywords: [2fa, código inválido, a verificação expirou, a configuração expirou, muitas tentativas, código de recuperação, xxxx-xxxx, google authenticator, totp, redefinir verificação, suporte, perdi o celular, obrigar 2fa]
+keywords: [2fa, código inválido, a verificação expirou, a configuração expirou, muitas tentativas, código de recuperação, xxxx-xxxx, google authenticator, totp, redefinir verificação, suporte, perdi o celular, obrigar 2fa, passkey, usar passkey]
 publico: llm
 tipo: referencia
 fontes:
+  - KIN-7783
+  - kinboxapp/kinbox-api-v2#499
+  - kinboxapp/kinbox-web#878
   - web:src/lib/twoFactor.ts
   - web:src/pages/settings/profile/TwoFactorModals.tsx
   - api:src/modules/operators/two-factor/two-factor.service.ts
@@ -12,11 +15,15 @@ fontes:
   - api:src/modules/operators/two-factor/two-factor.email.ts
 codigo:
   - web:src/pages/settings/profile/TwoFactor*.tsx
+  - web:src/pages/settings/profile/Passkey*.tsx
+  - web:src/lib/passkeys.ts
   - web:src/components/twoFactor/**
   - web:src/lib/twoFactor.ts
+  - web:src/pages/auth/Login.tsx
   - web:src/pages/auth/TwoFactorStep.tsx
   - api:src/modules/operators/two-factor/**
-verificado_em: 2026-11-26
+  - api:src/modules/operators/passkeys/**
+verificado_em: 2026-12-08
 ---
 
 Referência complementar de [Ativar a verificação em duas etapas](/docs/conta/verificacao-em-duas-etapas).
@@ -26,6 +33,7 @@ Referência complementar de [Ativar a verificação em duas etapas](/docs/conta/
 - A verificação em duas etapas (2FA) exige um código TOTP de **6 dígitos** gerado por um app autenticador no celular (como Google Authenticator, Microsoft Authenticator, 1Password ou outro compatível). Não usa SMS nem e-mail como segundo fator.
 - Vale para a conta toda, em todos os workspaces, no navegador e no app para celular.
 - Também é exigida depois do login com **Continuar com o Google** e, no app para iPhone, com **Continuar com Apple**.
+- **Passkeys:** entrar pelo botão **Entrar com passkey** (ou sugestão no campo **E-mail**) substitui a senha e o código da 2FA. Na tela **Verificação em duas etapas** (depois de senha, Google ou Apple), o botão **Usar passkey** aparece abaixo de **Verificar** apenas se a conta tiver passkey cadastrada neste endereço e o navegador for compatível, substituindo o código do app para a conta informada no login. Com a 2FA ativa, cadastrar uma nova passkey no perfil pede um código do app autenticador ou um código de recuperação (renomear e remover não pedem). Cadastrar, usar ou remover passkey não ativa nem desativa a 2FA, e desativar a 2FA não remove passkeys. Veja [Entrar com passkey (digital, Face ID ou PIN)](/docs/conta/passkeys).
 - Redefinir a senha não desativa a verificação em duas etapas.
 - Além de **Configurações** → **Perfil** → **Segurança**, quem entra por convite pode ativar ao concluir o cadastro, na tela **Proteja sua conta** (**Ativar agora** / **Agora não**).
 
@@ -47,8 +55,8 @@ Referência complementar de [Ativar a verificação em duas etapas](/docs/conta/
 ## Tempos de validade e bloqueio
 
 - **QR code e chave de ativação:** valem **15 minutos**.
-- **Tela de verificação no login:** vale **5 minutos** (ou até várias tentativas erradas na mesma tela).
-- **Muitos códigos errados seguidos:** bloqueio temporário de **15 minutos**.
+- **Tela de verificação no login:** vale **5 minutos** (ou até 5 tentativas na mesma tela, contando códigos e **Usar passkey**).
+- **Muitos códigos errados seguidos:** bloqueio temporário de **15 minutos**. Durante esse bloqueio, o botão **Usar passkey** na tela **Verificação em duas etapas** também fica bloqueado, mas o botão **Entrar com passkey** na tela **Entrar** continua funcionando normalmente para quem tem passkey cadastrada neste endereço.
 
 ## Mensagens de erro
 
@@ -73,8 +81,9 @@ Referência complementar de [Ativar a verificação em duas etapas](/docs/conta/
 
 ## Perda do celular e dos códigos de recuperação
 
-- Sem o app autenticador e sem nenhum código de recuperação, o membro não consegue entrar nem desativar a verificação sozinho.
+- Quem tem uma [passkey](/docs/conta/passkeys) cadastrada neste endereço ainda consegue entrar pela passkey (pelo botão **Entrar com passkey** na tela **Entrar** ou por **Usar passkey** na tela **Verificação em duas etapas**), mas ainda precisa do código do app ou de recuperação (ou da redefinição pelo suporte) para desativar a verificação em duas etapas ou gerar novos códigos.
+- Sem o app autenticador, sem nenhum código de recuperação e sem passkey cadastrada neste endereço, o membro não consegue entrar nem desativar a verificação sozinho.
 - Quem administra o workspace (mesmo o proprietário) também não consegue redefinir a verificação de um membro.
 - Apenas o suporte da Kinbox pode redefinir a verificação em duas etapas. Se o membro não consegue entrar na Kinbox, deve pedir a um colega do workspace ou ao proprietário para acionar o suporte. Após a redefinição, o membro recebe o e-mail de aviso e volta a entrar só com a senha.
 
-Veja os guias [Ativar a verificação em duas etapas](/docs/conta/verificacao-em-duas-etapas) e [Não consigo entrar na Kinbox](/docs/conta/problemas-de-acesso).
+Veja os guias [Ativar a verificação em duas etapas](/docs/conta/verificacao-em-duas-etapas), [Entrar com passkey (digital, Face ID ou PIN)](/docs/conta/passkeys) e [Não consigo entrar na Kinbox](/docs/conta/problemas-de-acesso).

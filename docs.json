@@ -442,6 +442,7 @@
                   "docs/conta/disponibilidade",
                   "docs/conta/notificacoes",
                   "docs/conta/verificacao-em-duas-etapas",
+                  "docs/conta/passkeys",
                   "docs/conta/senha-e-sessoes",
                   "docs/conta/trocar-de-workspace",
                   "docs/conta/problemas-de-acesso"

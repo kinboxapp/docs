@@ -1,10 +1,13 @@
 ---
 title: Ativar a verificação em duas etapas
 description: Como proteger sua conta com um código do app autenticador, guardar os códigos de recuperação, entrar com o código e desativar ou gerar códigos novos.
-keywords: [verificação em duas etapas, 2fa, autenticação de dois fatores, dois fatores, google authenticator, microsoft authenticator, app autenticador, código de 6 dígitos, códigos de recuperação, segurança da conta, perdi o celular]
+keywords: [verificação em duas etapas, 2fa, autenticação de dois fatores, dois fatores, google authenticator, microsoft authenticator, app autenticador, código de 6 dígitos, códigos de recuperação, segurança da conta, perdi o celular, passkey, usar passkey]
 publico: humano
 tipo: guia
 fontes:
+  - KIN-7783
+  - kinboxapp/kinbox-api-v2#499
+  - kinboxapp/kinbox-web#878
   - web:src/pages/settings/profile/TwoFactorPreference.tsx
   - web:src/pages/settings/profile/TwoFactorModals.tsx
   - web:src/components/twoFactor/TwoFactorConnect.tsx
@@ -12,14 +15,16 @@ fontes:
   - api:src/modules/operators/two-factor/two-factor.service.ts
 codigo:
   - web:src/pages/settings/profile/TwoFactor*.tsx
+  - web:src/pages/settings/profile/Passkey*.tsx
   - web:src/components/twoFactor/**
   - web:src/lib/twoFactor.ts
   - web:src/pages/auth/TwoFactorStep.tsx
   - api:src/modules/operators/two-factor/**
-verificado_em: 2026-11-26
+  - api:src/modules/operators/passkeys/**
+verificado_em: 2026-12-08
 ---
 
-A verificação em duas etapas (2FA) protege sua conta pedindo um código de 6 dígitos de um app autenticador no celular depois da sua senha, do login com o Google ou, no app para iPhone, do login com a Apple. A proteção vale para a conta toda, em todos os workspaces.
+A verificação em duas etapas (2FA) protege sua conta pedindo um código de 6 dígitos de um app autenticador no celular depois da sua senha, do login com o Google ou, no app para iPhone, do login com a Apple. A proteção vale para a conta toda, em todos os workspaces. Se você tiver uma [passkey](/docs/conta/passkeys) cadastrada neste endereço, pode usá-la no lugar do código (pelo botão **Entrar com passkey** na tela de entrada ou por **Usar passkey** na tela do código).
 
 <Note>
   Quem pode: cada membro ativa a própria verificação em **Configurações** → **Perfil**. Com a restrição **Não pode mudar informação de perfil** no seu papel, os botões **Ativar** e **Gerenciar** ficam desativados — fale com quem administra o workspace. Essa restrição não vale para o proprietário. Ninguém do workspace ativa, desativa ou exige a verificação de outro membro.
@@ -66,6 +71,7 @@ A verificação em duas etapas (2FA) protege sua conta pedindo um código de 6 d
 - A linha **Verificação em duas etapas** no cartão **Segurança** passa a mostrar **Ativada**, a data da ativação, quantos dos 10 códigos de recuperação restam e o botão **Gerenciar**.
 - Você recebe o e-mail "Verificação em duas etapas ativada". Se não tiver sido você, troque sua senha (veja [Trocar a senha, recuperar o acesso e sair da conta](/docs/conta/senha-e-sessoes)) e fale com o suporte: sua foto, no canto superior direito → **Ajuda e documentação** → **Falar com o suporte no WhatsApp**.
 - Quem entra na Kinbox por convite também pode ativar a verificação ao terminar o cadastro, na tela **Proteja sua conta** (**Ativar agora** ou **Agora não**).
+- Com a verificação em duas etapas ativa, cadastrar uma nova [passkey](/docs/conta/passkeys) no perfil passa a pedir um código do app autenticador (ou um código de recuperação).
 
 ## Entrar na Kinbox com o código
 
@@ -74,6 +80,7 @@ Depois de informar e-mail e senha, usar **Continuar com o Google** ou, no app pa
 - Digite o código de 6 dígitos do app autenticador (ao completar os 6 números, o envio é automático, ou clique em **Verificar**).
 - Cada código do app só vale uma vez: se você acabou de usá-lo, espere o próximo código. Se todos os códigos forem recusados, confira se a hora do celular está configurada no automático.
 - Sem o app autenticador por perto, clique em **Usar um código de recuperação** e digite um dos códigos guardados (formato `xxxx-xxxx`). Cada código de recuperação deixa de funcionar depois de usado.
+- Se o botão **Usar passkey** aparecer abaixo de **Verificar**, clique nele para confirmar com sua [passkey](/docs/conta/passkeys) no lugar do código. Esse botão só aparece para quem tem passkey cadastrada neste endereço e usa um navegador compatível; se ele não aparecer, digite o código do app autenticador ou use um código de recuperação. Quem entra direto pelo botão **Entrar com passkey** na tela **Entrar** não passa por esta tela.
 - Redefinir a senha não desativa a verificação em duas etapas. Se o código for recusado ou a tela expirar, veja [Não consigo entrar na Kinbox](/docs/conta/problemas-de-acesso).
 
 ## Gerar novos códigos ou desativar
@@ -84,17 +91,17 @@ Depois de informar e-mail e senha, usar **Continuar com o Google** ou, no app pa
   </Step>
   <Step title="Escolha a ação e confirme com um código">
     - **Gerar novos códigos de recuperação:** digite um código atual do app autenticador (ou clique em **Usar um código de recuperação**), clique em **Gerar códigos**, salve a nova lista na janela **Seus novos códigos de recuperação** e clique em **Concluir**. Os códigos anteriores deixam de funcionar.
-    - **Desativar:** na janela **Desativar verificação em duas etapas**, confirme com um código do app (ou de recuperação) e clique em **Desativar**. Aparece "Verificação em duas etapas desativada." e você recebe um e-mail de aviso.
+    - **Desativar:** na janela **Desativar verificação em duas etapas**, confirme com um código do app (ou de recuperação) e clique em **Desativar**. Aparece "Verificação em duas etapas desativada." e você recebe um e-mail de aviso. Desativar a verificação em duas etapas não remove suas [passkeys](/docs/conta/passkeys).
   </Step>
 </Steps>
 
 ## Perdi o celular
 
 <Warning>
-  Sem o app autenticador e sem nenhum código de recuperação, você não consegue entrar nem desativar a verificação sozinho, e quem administra o workspace também não consegue redefini-la. Só o suporte da Kinbox pode redefinir a verificação em duas etapas.
+  Sem o app autenticador e sem nenhum código de recuperação, você não consegue desativar a verificação nem gerar códigos novos sozinho — e, se também não tiver uma [passkey](/docs/conta/passkeys) cadastrada neste endereço, não consegue entrar na Kinbox. Quem administra o workspace também não consegue redefini-la: só o suporte da Kinbox pode redefinir a verificação em duas etapas.
 </Warning>
 
-Como você não conseguirá entrar na Kinbox para abrir o suporte, peça a um colega do workspace ou ao proprietário que acione o suporte pela foto no canto superior direito → **Ajuda e documentação** → **Falar com o suporte no WhatsApp**.
+Quem tem uma [passkey](/docs/conta/passkeys) cadastrada neste endereço ainda consegue entrar pela passkey (pelo botão **Entrar com passkey** na tela **Entrar** ou por **Usar passkey** na tela do código) e abrir o suporte pela foto no canto superior direito → **Ajuda e documentação** → **Falar com o suporte no WhatsApp**. Se você não tem passkey e não conseguir entrar na Kinbox, peça a um colega do workspace ou ao proprietário para acionar o suporte.
 
 Depois da redefinição, você recebe o e-mail "Verificação em duas etapas redefinida pelo suporte", entra com sua senha e pode ativar a verificação novamente em [Editar seu perfil](/docs/configuracoes-no-workspace/configurar-o-perfil-do-usuario).
 

@@ -1,0 +1,87 @@
+---
+title: Entrar com passkey (digital, Face ID ou PIN)
+description: Como cadastrar uma passkey no perfil e entrar na Kinbox com a digital, o Face ID ou o PIN do aparelho, sem digitar a senha.
+keywords: [passkey, chave de acesso, digital, impressão digital, touch id, face id, pin, entrar sem senha, login sem senha, biometria, segurança da conta]
+publico: humano
+tipo: guia
+fontes:
+  - KIN-7783
+  - kinboxapp/kinbox-api-v2#499
+  - kinboxapp/kinbox-web#878
+  - web:src/pages/settings/profile/PasskeysPreference.tsx
+  - web:src/pages/settings/profile/PasskeyModals.tsx
+  - web:src/pages/auth/Login.tsx
+  - web:src/pages/auth/TwoFactorStep.tsx
+codigo:
+  - web:src/pages/settings/profile/Passkey*.tsx
+  - web:src/lib/passkeys.ts
+  - web:src/pages/auth/Login.tsx
+  - web:src/pages/auth/TwoFactorStep.tsx
+  - api:src/modules/operators/passkeys/**
+verificado_em: 2026-12-08
+---
+
+Cadastre uma passkey no seu perfil para entrar na Kinbox com a digital, o Face ID ou o PIN do aparelho, sem digitar a senha nem o código da [verificação em duas etapas](/docs/conta/verificacao-em-duas-etapas). Ao entrar por passkey, você vai direto para o seu workspace (ou para a tela de escolha, se participar de mais de um).
+
+<Note>
+  Quem pode: cada membro cadastra, renomeia e remove as próprias passkeys em **Configurações** → **Perfil**. Elas pertencem à sua conta e valem em todos os workspaces. Com a restrição **Não pode mudar informação de perfil** no seu papel, o botão **Adicionar** e o menu de opções das passkeys ficam desativados — fale com quem administra o workspace. Essa restrição não vale para o proprietário.
+</Note>
+
+## Antes de começar
+
+- Use um navegador e um aparelho compatíveis com passkeys (com digital, Face ID ou PIN configurados). Em navegadores sem compatibilidade, o botão **Adicionar** fica desativado com a dica "Este navegador não é compatível com passkeys.".
+- A passkey só funciona no endereço da Kinbox em que foi criada e nos seus subdomínios — por exemplo, uma passkey criada em `kinbox.com.br` não funciona em `aldeia.so`, e vice-versa.
+- No app para celular não há opção de passkey.
+
+## Cadastrar uma passkey
+
+<Steps>
+  <Step title="Abra a linha Passkeys no seu perfil">
+    Vá em **Configurações** → **Perfil**, role até o cartão **Segurança** e clique em **Adicionar** na linha **Passkeys**, logo abaixo de **Verificação em duas etapas**. Se o botão aparecer desativado, confira se o navegador é compatível ou se o seu papel tem a restrição **Não pode mudar informação de perfil**.
+  </Step>
+  <Step title="Confirme no navegador">
+    - **Sem verificação em duas etapas ativa:** o navegador pede a digital, o Face ID ou o PIN do aparelho na hora (não pede senha nem outra confirmação).
+    - **Com a verificação em duas etapas ativa:** abre a janela **Adicionar passkey** pedindo um código do app autenticador — o campo também aceita um código de recuperação (`xxxx-xxxx`). Ao completar o código, o envio acontece sozinho (ou clique em **Continuar**) e o navegador pede sua digital, Face ID ou PIN. Se você cancelar o pedido no navegador depois de enviar o código, esse código já foi gasto: aparece "Pedido cancelado. Digite um novo código para tentar de novo." e você precisa digitar um novo código.
+  </Step>
+  <Step title="Confira a passkey cadastrada">
+    Quando o cadastro termina, aparece "Passkey adicionada." e a passkey entra na lista de **Passkeys** com nome automático, data de cadastro, último uso e, quando o gerenciador sincroniza entre aparelhos, a indicação "Sincronizada entre aparelhos".
+  </Step>
+</Steps>
+
+## Entrar com passkey
+
+Na tela **Entrar**, se o botão **Entrar com passkey** aparecer, clique nele e confirme com a digital, o Face ID ou o PIN do aparelho. O botão só aparece em navegadores compatíveis com passkeys — se ele não aparecer, entre com e-mail e senha (ou com o Google, quando disponível) ou use um navegador compatível.
+
+Em navegadores que oferecem preenchimento automático de passkeys, você também pode clicar no campo **E-mail** e escolher sua passkey na sugestão, sem clicar no botão.
+
+Entrar pelo botão **Entrar com passkey** ou pela sugestão no campo **E-mail** leva você direto para a Kinbox, sem pedir senha nem código da verificação em duas etapas. Se você fechar ou cancelar o pedido do navegador, nada muda e nenhum erro aparece.
+
+## Usar passkey na verificação em duas etapas
+
+Se você entrar com e-mail e senha (ou com o Google ou a Apple) e tiver a [verificação em duas etapas](/docs/conta/verificacao-em-duas-etapas) ativa, aparece a tela **Verificação em duas etapas**.
+
+Se o botão **Usar passkey** aparecer abaixo de **Verificar**, clique nele para confirmar com a passkey no lugar do código de 6 dígitos. O botão **Usar passkey** só aparece quando sua conta tem passkey cadastrada neste endereço e o navegador é compatível; se não aparecer, digite o código do app autenticador ou clique em **Usar um código de recuperação**.
+
+Cadastrar, usar ou remover uma passkey não ativa, não desativa e não altera a verificação em duas etapas.
+
+## Renomear ou remover uma passkey
+
+Em **Configurações** → **Perfil** → cartão **Segurança** → **Passkeys**, clique no menu de três pontos (`⋯`) ao lado da passkey. Se o menu estiver desativado, seu papel tem a restrição **Não pode mudar informação de perfil**.
+
+- **Renomear:** clique em **Renomear**. Na janela **Renomear passkey**, preencha o campo **Nome** e clique em **Salvar**. A janela fecha e a lista atualiza.
+- **Remover:** clique em **Remover**. Na janela de confirmação (`Remover a passkey "..."?`), clique em **Remover** (não pede senha nem código). A janela fecha e a passkey sai da lista.
+
+Remover uma passkey na Kinbox impede o acesso com ela, mas não a apaga do aparelho. Para que ela deixe de aparecer nas sugestões ao entrar, remova-a também no gerenciador de senhas do seu aparelho.
+
+## E-mails de aviso e segurança
+
+Sempre que você cadastra ou remove uma passkey, a Kinbox envia um e-mail de aviso para o e-mail da sua conta (**Nova passkey cadastrada** ou **Passkey removida**). Renomear uma passkey ou entrar por passkey não envia e-mail.
+
+Trocar ou redefinir a senha não remove as passkeys cadastradas. Se você receber um aviso que não reconhece ou suspeitar de acesso indevido, troque a senha e remova as passkeys que não reconhece em **Configurações** → **Perfil** → **Segurança** → **Passkeys**. Veja o passo a passo completo em [Trocar a senha, recuperar o acesso e sair da conta](/docs/conta/senha-e-sessoes).
+
+## Problemas comuns
+
+- **"Essa passkey não está cadastrada. Entre com sua senha e cadastre de novo em Configurações > Perfil."** A passkey foi removida na Kinbox (e ainda está no gerenciador de senhas do aparelho), pertence a outra conta ou foi criada em outro endereço. Entre com sua senha, cadastre novamente se precisar e apague a passkey antiga no gerenciador de senhas do aparelho.
+- **"O pedido da passkey expirou. Tente de novo."** O pedido passou da validade ou já foi usado. Clique novamente no botão e confirme em seguida.
+- **"Passkeys não estão disponíveis neste endereço."** O endereço em que você abriu a Kinbox não tem suporte a passkeys ou não usa conexão segura (`https`). Entre com e-mail e senha.
+- **"Você chegou ao limite de passkeys. Remova uma antes de adicionar outra."** Cada conta pode ter até 20 passkeys cadastradas no total. Remova uma passkey antiga em **Configurações** → **Perfil** → **Segurança** → **Passkeys** antes de adicionar outra.
