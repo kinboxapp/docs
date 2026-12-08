@@ -1,10 +1,13 @@
 ---
 title: "Copiloto: cada recurso, onde atua, saldo mínimo e tempo para a mudança valer"
 description: Regras do copiloto da Kinbox para responder dúvidas, com o que cada função faz e quando roda, os limites, o saldo mínimo, as descrições no extrato, as restrições de papel e as mensagens de erro.
-keywords: [copiloto não aparece, seus créditos acabaram, saldo insuficiente, escreva um texto para usar essa ação do assistente, sugestões não aparecem, botão sugestões, 60 segundos, onde o copiloto atua, aguardando, sem saldo, analisando, avaliando, já é cliente, revise antes de enviar, ficou algo em aberto, uso do copilot, não mostrar sugestões de respostas, esconder sentimento, esconder lead score, tópico da conversa, aba tópicos, deixar a ia criar opções novas, lista congelada, em alta, outros]
+keywords: [copiloto não aparece, seus créditos acabaram, saldo insuficiente, escreva um texto para usar essa ação do assistente, sugestões não aparecem, botão sugestões, chave ativar, selo desativado, desativado, 60 segundos, onde o copiloto atua, aguardando, sem saldo, analisando, avaliando, já é cliente, revise antes de enviar, ficou algo em aberto, uso do copilot, não mostrar sugestões de respostas, esconder sentimento, esconder lead score, tópico da conversa, aba tópicos, deixar a ia criar opções novas, lista congelada, em alta, outros]
 publico: llm
 tipo: referencia
 fontes:
+  - KIN-8096
+  - kinboxapp/kinbox-api-v2#681
+  - kinboxapp/kinbox-web#1055
   - KIN-7799
   - KIN-7794
   - kinboxapp/kinbox-web#873
@@ -43,23 +46,34 @@ codigo:
   - api:src/modules/wallet/micro-debit.service.ts
   - api-v0:server/services/**
   - api-v0:server/modules/chat/**
-verificado_em: 2026-11-30
+verificado_em: 2026-12-08
 ---
 
 Detalhes de referência das páginas [Configurações do copiloto](/docs/copiloto/configuracoes-de-copiloto) e [Usar o copiloto na conversa](/docs/copiloto/usar-o-copiloto-de-ia).
 
-## Salvar e tempo para valer
+## Salvar, chave Ativar e tempo para valer
 
-- Todas as funções começam desligadas em **Configurações** → **Automação** → **Copiloto** (acesso com permissão **Copiloto** na seção **Gerenciamento do Ambiente** ou proprietário). As configurações valem para o workspace inteiro.
-- **Adicionar**, **Concluir** e **Excluir** alteram apenas a tela atual. Nada entra em vigor antes de clicar em **Salvar mudanças** na barra inferior (**Cancelar** desfaz).
-- Ao salvar, aparece `"Configurações salvas. As mudanças podem levar até 60 segundos para fazer efeito."`.
+- Todas as funções começam desligadas em **Configurações** → **Ambiente** → **Copiloto** no visual Kinbox (ou **Configurações** → **Automação** → **Copiloto** no visual Aldeia). O acesso exige a permissão **Copiloto** (na seção **Gerenciar Ambiente** no visual Kinbox ou **Gerenciamento do Ambiente** no visual Aldeia) ou ser o proprietário do workspace. As configurações valem para o workspace inteiro.
+- **Chave Ativar e selo Desativado:** 11 funções têm a chave **Ativar** na primeira linha da janela (`"Desligada, a função continua aqui, mas o copiloto deixa de executá-la."`): **Onde o copiloto atua**, **Sugestões automáticas**, **Comandos de chat**, **Análise de sentimento**, **Revisor de mensagens**, **Aviso ao resolver**, **Sugestão de retorno**, **Não reabrir por agradecimento**, **Cliente preso no bot**, **Classificação de intenção** e **Lead score**. Desligar **Ativar** mantém o cartão na tela com o selo **Desativado** e preserva as opções preenchidas, mas o copiloto deixa de executar a função no workspace inteiro. **Desativado** é apenas um selo informativo — para religar, abra o cartão, ligue **Ativar**, clique em **Concluir** e depois em **Salvar mudanças**. Também é possível adicionar uma função já desligada ao desligar **Ativar** antes de clicar em **Adicionar**.
+- **Avaliadores:** não tem a chave **Ativar** nem o selo **Desativado**. Para pausar um avaliador, usa-se a chave individual dentro de cada avaliador; **Excluir** apaga todos os avaliadores configurados.
+- **Diferença entre desligar Ativar e Excluir:** desligar **Ativar** mantém o cartão na tela com **Desativado**; **Excluir** tira o cartão da tela e devolve a função para a galeria **Escolha uma função...** (nas 11 funções com **Ativar**, as opções preenchidas são mantidas se a função voltar a ser adicionada; em **Avaliadores**, a lista é apagada).
+- **O que cada função deixa de fazer quando desligada:**
+  - **Sugestões automáticas:** o bloco **Sugestões** não aparece na conversa nem gera sugestões sob demanda (mesmo em abas abertas antes da alteração, o bloco some sem exibir mensagem de erro), e a sugestão de frases rápidas ao abrir **Frases rápidas** para de rodar. Conversas de treino da Academia continuam mostrando o botão **Sugestões**.
+  - **Comandos de chat:** o ícone e o menu do copiloto somem do editor.
+  - **Análise de sentimento**, **Lead score**, **Classificação de intenção**, **Cliente preso no bot** e **Sugestão de retorno:** deixam de ser lidas a cada mensagem.
+  - **Revisor de mensagens:** nenhum aviso antes de enviar.
+  - **Aviso ao resolver:** a janela **Ficou algo em aberto?** deixa de aparecer.
+  - **Não reabrir por agradecimento:** conversas resolvidas voltam a reabrir normalmente quando o contato envia agradecimento.
+  - **Onde o copiloto atua:** o copiloto passa a atuar em todas as conversas do workspace (igual a excluir), mantendo **Canais** e **Grupos** guardados.
+- **Adicionar**, **Concluir**, **Excluir** e a chave **Ativar** alteram apenas a tela atual. Nada entra em vigor antes de clicar em **Salvar mudanças** na barra inferior (**Cancelar** desfaz).
+- Ao salvar, aparece `"Configurações salvas. As mudanças podem levar até 60 segundos para fazer efeito."`. Durante esse intervalo, o comportamento anterior ainda pode valer; se necessário, atualize a página após aguardar até 60 segundos.
 - O salvamento aplica apenas o que foi alterado na sessão aberta sobre o que já estava salvo, evitando sobrescrever mudanças salvas por outra pessoa ao mesmo tempo.
-- Fechar uma função com alterações pendentes mostra **Sair sem salvar?** (`"As alterações nesta função serão descartadas."`, botões **Sair** e **Continuar editando**). Sair da página sem salvar exibe `"Você tem mudanças não salvas, tem certeza que deseja sair?"`.
+- Fechar uma função com alterações pendentes (inclusive na chave **Ativar**) mostra **Sair sem salvar?** (`"As alterações nesta função serão descartadas."`, botões **Sair** e **Continuar editando**). Sair da página sem salvar exibe `"Você tem mudanças não salvas, tem certeza que deseja sair?"`.
 - Excluir uma função pede confirmação: `"Excluir esta função? O copiloto deixa de fazer isso."`. Para **Avaliadores**, o aviso é `"Excluir os avaliadores? Todos os avaliadores configurados serão removidos."`.
 
 ## Escopo (**Onde o copiloto atua**)
 
-- Função desligada ou **Canais** e **Grupos** vazios: todas as conversas do workspace.
+- Função não adicionada, com a chave **Ativar** desligada, ou **Canais** e **Grupos** vazios: todas as conversas do workspace. Desligar **Ativar** não apaga os **Canais** e **Grupos** escolhidos — religar restaura a restrição.
 - Só **Canais** preenchido: conversas desses canais, em qualquer grupo ou sem grupo.
 - Só **Grupos** preenchido: apenas conversas em um desses grupos; conversas sem grupo (por exemplo, ainda no bot) ficam de fora.
 - **Canais** e **Grupos** preenchidos: a conversa precisa atender aos dois critérios (canal **e** grupo).
@@ -70,9 +84,9 @@ Detalhes de referência das páginas [Configurações do copiloto](/docs/copilot
 | Função / recurso | Onde aparece | Condições extras | Descrição no **Extrato do saldo** |
 | --- | --- | --- | --- |
 | **Onde o copiloto atua** | Limita todas as funções | — | Não gera cobrança |
-| **Sugestões automáticas** | Bloco **Sugestões** acima do editor | Última mensagem do contato, conversa aberta, sem bot, no escopo, saldo acima de R$ 0,20 | `"Uso do copilot"` (e `"Transcrição de áudio"` ao transcrever áudios) |
-| Frases rápidas sugeridas (opção **Sugerir frases rápidas**) | Topo da janela **Frases rápidas** | **Sugestões automáticas** e **Sugerir frases rápidas** ligadas, frases cadastradas, conversa no escopo, saldo acima de R$ 0,20 | `"Uso do copilot"` |
-| **Comandos de chat** | Ícone de estrelas (**Copiloto**) no editor de conversas e de campanhas por WhatsApp por QR Code ou SMS | Função adicionada; nas conversas, a conversa precisa estar no escopo | `"Uso do copilot"` |
+| **Sugestões automáticas** | Bloco **Sugestões** acima do editor | **Sugestões automáticas** adicionada e com **Ativar** ligada, última mensagem do contato, conversa aberta, sem bot, no escopo, saldo acima de R$ 0,20 | `"Uso do copilot"` (e `"Transcrição de áudio"` ao transcrever áudios) |
+| Frases rápidas sugeridas (opção **Sugerir frases rápidas**) | Topo da janela **Frases rápidas** | **Sugestões automáticas** (com **Ativar** ligada) e **Sugerir frases rápidas** ligadas, frases cadastradas, conversa no escopo, saldo acima de R$ 0,20 | `"Uso do copilot"` |
+| **Comandos de chat** | Ícone de estrelas (**Copiloto**) no editor de conversas e de campanhas por WhatsApp por QR Code ou SMS | Função adicionada e com **Ativar** ligada; nas conversas, a conversa precisa estar no escopo | `"Uso do copilot"` |
 | **Análise de sentimento** | Cartão **Sessão** e lista de conversas abertas (só Irritado/Impaciente) | Mensagem do contato, conversa aberta, no escopo | `"Análise de sentimento"` |
 | **Avaliadores** | Campo personalizado da sessão/contato e tags da conversa | Até 10 avaliadores; campo ativo; campo de contato exige contato; em seleção única pode ligar **Deixar a IA criar opções novas** | `"Avaliadores do copiloto"` (inclui cada chamada da IA que cria ou reaproveita opção) |
 | **Revisor de mensagens** | Janela **Revise antes de enviar** | Resposta de texto com 12+ caracteres (não nota interna), no escopo, ao menos 1 categoria/regra ativa | `"Revisor de mensagens"` |
@@ -86,7 +100,7 @@ Detalhes de referência das páginas [Configurações do copiloto](/docs/copilot
 
 ## Menu do copiloto (**Comandos de chat**)
 
-- Só aparece com **Comandos de chat** adicionada: no editor das conversas (nas conversas, a conversa precisa estar no escopo de **Onde o copiloto atua**) e no campo **Mensagem** das [campanhas](/docs/campanhas/campanhas-no-kinbox) por WhatsApp por QR Code ou SMS.
+- Só aparece com **Comandos de chat** adicionada e com a chave **Ativar** ligada: no editor das conversas (nas conversas, a conversa precisa estar no escopo de **Onde o copiloto atua**) e no campo **Mensagem** das [campanhas](/docs/campanhas/campanhas-no-kinbox) por WhatsApp por QR Code ou SMS.
 - Estrutura: título **Copiloto**, ícone `?` (**Central de ajuda**), busca **Pesquisar ação** (filtra pelo nome; sem resultado mostra `"Nada encontrado"`), navegação por setas e `Enter`, e grupos **Personalizado**, **Conversa**, **Mudar texto**, **Mudar tom para** e **Gerar texto**.
 - Enquanto um comando está em execução, o botão não abre outro.
 - **Resumir sessão** (grupo **Conversa**): não precisa de texto no editor; lê até as **100 mensagens** mais recentes da sessão atual; se não houver mensagem de texto na sessão, mostra `"Nenhuma mensagem encontrada"`.
@@ -107,9 +121,9 @@ Detalhes de referência das páginas [Configurações do copiloto](/docs/copilot
 
 ## Sugestões de resposta e frases rápidas
 
-- **Quando o bloco Sugestões aparece:** última mensagem (de texto/mídia, sem contar notas e eventos) é do contato, conversa não está resolvida, bot não está atendendo, conversa está em **Onde o copiloto atua** e, para membros que não são o proprietário, o papel não tem a restrição **Não mostrar sugestões de respostas** (para o proprietário, o bloco aparece sempre que o copiloto está habilitado).
-- **Com Sugestões automáticas ligada:** as sugestões são geradas ao abrir a conversa. Com saldo de R$ 0,20 ou menos, nada é gerado e o bloco **Sugestões** não aparece.
-- **Sob demanda:** mesmo sem **Sugestões automáticas** adicionada, o botão **Sugestões** aparece nas mesmas condições acima e gera sugestões ao clicar. Gerar uma nova sugestão consome saldo; a sugestão já gerada para a mesma última mensagem é reaproveitada sem nova cobrança. Com saldo de R$ 0,20 ou menos, o botão pode continuar aparecendo, mas o clique não gera sugestões. Para escondê-lo, use a restrição **Não mostrar sugestões de respostas** no papel ou restrinja **Onde o copiloto atua**.
+- **Quando o bloco Sugestões aparece:** **Sugestões automáticas** adicionada, com a chave **Ativar** ligada e salva (conversas de treino da Academia continuam mostrando o botão **Sugestões** mesmo com a função desligada ou excluída), última mensagem (de texto/mídia, sem contar notas e eventos) é do contato, conversa não está resolvida, bot não está atendendo, conversa está em **Onde o copiloto atua** e, para membros que não são o proprietário, o papel não tem a restrição **Não mostrar sugestões de respostas** (para o proprietário, a restrição de papel não se aplica, mas **Sugestões automáticas** ainda precisa estar ligada).
+- **Com Sugestões automáticas ligada:** as sugestões são geradas ao abrir a conversa. A sugestão já gerada para a mesma última mensagem é reaproveitada sem nova cobrança. Com saldo de R$ 0,20 ou menos, nada é gerado e o bloco **Sugestões** não aparece.
+- **Com Sugestões automáticas desligada ou excluída:** o botão **Sugestões** não aparece na conversa nem gera sugestões sob demanda (mesmo numa aba aberta antes da mudança, o bloco some sem exibir mensagem de erro). Para esconder o botão para o workspace inteiro, desligue **Ativar** ou exclua **Sugestões automáticas** e clique em **Salvar mudanças**; para esconder apenas para certos membros ou conversas, use a restrição **Não mostrar sugestões de respostas** no papel ou restrinja **Onde o copiloto atua**.
 - **O que lê:** até **100 mensagens** da sessão atual (contato, membros e bot).
   - **Processar imagens** (padrão ligado): analisa apenas imagens enviadas pelo contato.
   - **Transcrever áudios** (padrão ligado): transcreve os áudios presentes entre as **5 mensagens mais recentes** (inclusive de membros), mostra `"Transcrevendo áudios"` e salva a transcrição na mensagem.
@@ -245,19 +259,19 @@ Uma recarga ou o fim do saldo pode levar até **30 segundos** para refletir nas 
 
 ## Restrições de papel
 
-- **Não mostrar sugestões de respostas** (seção **Copiloto** do papel; texto da tela: `"Não aparecer sugestões de respostas no chat e nem o botão para sugerir respostas."`). Vale apenas para membros que não são o proprietário do workspace (para o proprietário, as sugestões aparecem sempre que o copiloto está habilitado).
-- O menu de comandos depende da função **Comandos de chat**.
+- **Não mostrar sugestões de respostas** (seção **Copiloto** do papel; texto da tela: `"Não aparecer sugestões de respostas no chat e nem o botão para sugerir respostas."`). Vale apenas para membros que não são o proprietário do workspace (para o proprietário, a restrição de papel não se aplica; as sugestões aparecem quando **Sugestões automáticas** está ligada e as demais condições são atendidas).
+- O menu de comandos depende da função **Comandos de chat** adicionada e com a chave **Ativar** ligada.
 - **Esconder sentimento do cliente** e **Esconder lead score** (quadro **Restrições** da seção **Conversas** do papel). Veja [Criar papéis e permissões](/docs/configuracoes-no-workspace/configurar-permissoes-dos-usuarios).
 
 ## Problemas comuns
 
 | Sintoma | Causas mais comuns |
 | --- | --- |
-| Botão do copiloto não aparece no editor | Função **Comandos de chat** não adicionada/salva, conversa fora de **Onde o copiloto atua**, ou a mudança foi salva há menos de 60 segundos. |
+| Botão do copiloto não aparece no editor | Função **Comandos de chat** não adicionada, com a chave **Ativar** desligada (selo **Desativado**) ou não salva, conversa fora de **Onde o copiloto atua**, ou a mudança foi salva há menos de 60 segundos. |
 | Menu mostra **Seus créditos acabaram** | Saldo da carteira em R$ 0,10 ou menos. |
 | Comando mostra `"Saldo insuficiente."` | Saldo da carteira em R$ 0,20 ou menos. |
 | Comando mostra `"Escreva um texto para usar essa ação do assistente."` | Editor vazio ao acionar um comando de **Mudar texto**, **Mudar tom para** ou **Personalizado**. |
-| Bloco **Sugestões** não aparece | Última mensagem é de membro, conversa resolvida, bot atendendo, conversa fora de **Onde o copiloto atua**, restrição **Não mostrar sugestões de respostas** no papel (apenas para membros que não são o proprietário) ou, com **Sugestões automáticas** ligada, saldo em R$ 0,20 ou menos. |
+| Bloco **Sugestões** não aparece | Função **Sugestões automáticas** não adicionada, com a chave **Ativar** desligada (selo **Desativado**) ou excluída (ou salva há menos de 60 segundos), última mensagem é de membro, conversa resolvida, bot atendendo, conversa fora de **Onde o copiloto atua**, restrição **Não mostrar sugestões de respostas** no papel (apenas para membros que não são o proprietário) ou saldo em R$ 0,20 ou menos. |
 | Botão **Sugestões** aparece, mas o clique não gera nada | Saldo da carteira em R$ 0,20 ou menos. |
 | Sugestões pararam de aparecer numa conversa com áudio | Saldo da carteira entre R$ 0,11 e R$ 0,90 com **Transcrever áudios** ligado: o áudio recente não é transcrito e as sugestões daquela conversa param, sem aviso. Adicione saldo ou desligue **Transcrever áudios**. |
 | Sugestão ignora a base de conhecimento | Base em status diferente de **Pronto** (ver [Base de conhecimento do bot e do copiloto](/docs/copiloto/base-de-conhecimento)), interruptor desligado ou regra de **Personalizar por grupo** apontando para outra base. |
