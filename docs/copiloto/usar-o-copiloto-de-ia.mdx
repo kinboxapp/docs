@@ -5,6 +5,9 @@ keywords: [usar copiloto, menu do copiloto, ícone de estrelas, resumir sessão,
 publico: humano
 tipo: guia
 fontes:
+  - KIN-8096
+  - kinboxapp/kinbox-api-v2#681
+  - kinboxapp/kinbox-web#1055
   - KIN-7996
   - kinboxapp/kinbox-web#991
   - kinboxapp/kinbox-api-v2#639
@@ -19,6 +22,7 @@ fontes:
   - web:src/pages/inbox/Chat/ScheduleSuggestion.tsx
   - api:src/modules/copilot/copilot.service.ts
 codigo:
+  - web:src/pages/settings/copilot/**
   - web:src/pages/settings/copilot/CopilotChatDrop.tsx
   - web:src/pages/settings/copilot/chatCommands.ts
   - web:src/pages/settings/copilot/copilot.helper.ts
@@ -37,18 +41,18 @@ codigo:
   - api:src/modules/copilot/**
   - api:src/modules/signals/**
   - api:src/modules/assist/assist.service.ts
-verificado_em: 2026-12-02
+verificado_em: 2026-12-08
 ---
 
 Use o copiloto dentro da conversa na [Caixa de entrada](/docs/conversas/caixa-de-entrada-do-kinbox) para ajustar ou gerar textos no editor, resumir a sessão, receber sugestões de resposta e conferir avisos antes de enviar ou resolver. O copiloto não envia nem agenda nada sozinho: você sempre revisa o texto antes de confirmar.
 
 <Note>
-  Condições de uso: a maioria dos recursos só aparece se a função estiver adicionada e salva em **Configurações** → **Automação** → **Copiloto** (por alguém com a permissão **Copiloto** ou pelo proprietário do workspace), se a conversa estiver em **Onde o copiloto atua** e se o workspace tiver saldo na carteira. As exceções são o botão **Sugestões**, que aparece e gera sugestões ao ser clicado mesmo sem **Sugestões automáticas** (gerar uma nova sugestão consome saldo), e **Criar com Copiloto** nos editores do WhatsApp oficial, que não depende da tela do Copiloto. Se o botão do copiloto não aparecer no editor, peça a quem administra o workspace para ativar **Comandos de chat**.
+  Condições de uso: os recursos da conversa só aparecem se a função estiver adicionada, com a chave **Ativar** ligada e salva em **Configurações** → **Ambiente** → **Copiloto** no visual Kinbox (ou **Configurações** → **Automação** → **Copiloto** no visual Aldeia), por alguém com a permissão **Copiloto** ou pelo proprietário do workspace (na tela, **ambiente**), se a conversa estiver em **Onde o copiloto atua** e se o workspace tiver saldo na carteira. A exceção é **Criar com Copiloto** nos editores do WhatsApp oficial, que não depende da tela do Copiloto. Se o botão do copiloto não aparecer no editor, peça a quem administra o workspace para adicionar e ligar **Comandos de chat**.
 </Note>
 
 ## Mudar ou criar o texto com o menu do copiloto
 
-O menu do copiloto aparece no editor quando a função **Comandos de chat** está adicionada e a conversa está dentro de **Onde o copiloto atua**.
+O menu do copiloto aparece no editor quando a função **Comandos de chat** está adicionada e com a chave **Ativar** ligada, e a conversa está dentro de **Onde o copiloto atua**.
 
 <Steps>
   <Step title="Escreva o texto no editor">
@@ -80,25 +84,25 @@ O menu do copiloto aparece no editor quando a função **Comandos de chat** est�
 - **Traduzir:** abre a janela **Traduzir texto** ("Traduzir para qual lingua?") para você digitar qualquer idioma e clicar em **Traduzir**.
 - **Gerar texto:** abre a janela **Gerar texto promocional**, **Gerar texto de desculpas** ou **Gerar texto de felicitação** pedindo o contexto, com o botão **Gerar texto**.
 
-O mesmo menu de comandos também aparece no campo **Mensagem** ao [criar uma campanha](/docs/campanhas/campanhas-no-kinbox) por WhatsApp por QR Code ou SMS, quando **Comandos de chat** está adicionado.
+O mesmo menu de comandos também aparece no campo **Mensagem** ao [criar uma campanha](/docs/campanhas/campanhas-no-kinbox) por WhatsApp por QR Code ou SMS, quando **Comandos de chat** está adicionada e com a chave **Ativar** ligada.
 
 ## Sugestões de resposta
 
 O bloco **Sugestões** aparece acima do editor quando todas as condições abaixo são verdadeiras:
 
+- a função **Sugestões automáticas** está adicionada, com a chave **Ativar** ligada e salva (nas conversas de treino da Academia, o botão **Sugestões** continua aparecendo mesmo sem a função ligada);
 - a última mensagem da conversa é do contato (notas internas e eventos não contam);
 - a conversa não está resolvida;
 - nenhum bot está atendendo a conversa;
 - a conversa está em **Onde o copiloto atua**;
 - para membros que não são o proprietário do workspace, o papel não tem a restrição **Não mostrar sugestões de respostas** (seção **Copiloto** do papel; essa restrição não vale para o proprietário);
-- com **Sugestões automáticas** ligada, o workspace tem saldo na carteira.
+- o workspace tem saldo na carteira.
 
 <Frame caption="Botão Sugestões exibido acima do editor da conversa">
   <img src="/images/ajuda/copiloto/botao-sugestoes.webp" alt="Botão Sugestões com ícone de estrelas acima do editor de mensagem da conversa" />
 </Frame>
 
-- **Automáticas:** com a função **Sugestões automáticas** adicionada, o copiloto gera as sugestões sozinho ao abrir a conversa (mostra "Gerando sugestões" e depois a lista, conforme a **Quantidade de sugestões** configurada). Se a geração das sugestões falhar, aparece "Não foi possível gerar sugestões." — clique em **Tentar novamente** para gerar de novo.
-- **Sob demanda:** mesmo sem **Sugestões automáticas** adicionada, o botão **Sugestões** aparece nas mesmas condições acima e gera as sugestões quando você clica nele. Gerar sob demanda também consome saldo da carteira.
+Com a função **Sugestões automáticas** adicionada e com **Ativar** ligada, o copiloto gera as sugestões ao abrir a conversa (mostra "Gerando sugestões" e, quando há áudio, "Transcrevendo áudios", exibindo a lista conforme a **Quantidade de sugestões** configurada). Se a geração das sugestões falhar, aparece "Não foi possível gerar sugestões." — clique em **Tentar novamente** para gerar de novo. Com **Sugestões automáticas** desligada ou excluída, o botão **Sugestões** não aparece na conversa.
 
 Clique em **Sugestões** para abrir ou esconder a lista. Clicar em uma sugestão coloca o texto no editor para você ajustar e enviar.
 
@@ -130,7 +134,7 @@ Quando o saldo acaba, o menu do copiloto mostra **Seus créditos acabaram** com 
 
 ## Problemas comuns
 
-- **O botão do copiloto não aparece no editor.** A função **Comandos de chat** pode não estar adicionada e salva, ou a conversa pode estar fora de **Onde o copiloto atua**. Peça a quem administra o workspace para conferir [Configurações do copiloto](/docs/copiloto/configuracoes-de-copiloto).
+- **O botão do copiloto não aparece no editor.** A função **Comandos de chat** pode não estar adicionada, estar desligada (cartão com o selo **Desativado**) ou não ter sido salva, ou a conversa pode estar fora de **Onde o copiloto atua**. Peça a quem administra o workspace para conferir [Configurações do copiloto](/docs/copiloto/configuracoes-de-copiloto).
 - **Aparece "Escreva um texto para usar essa ação do assistente.".** Comandos de **Mudar texto**, **Mudar tom para** e **Personalizado** exigem algum texto no editor antes de clicar na ação.
 - **Aparece "Saldo insuficiente." ou "Seus créditos acabaram".** O saldo da carteira está baixo ou zerado. Peça a quem tem acesso ao financeiro para [adicionar saldo](/docs/assinatura/adicionar-saldo).
-- **O bloco Sugestões não aparece.** Confira se a última mensagem é do contato, se a conversa não está resolvida, se não há bot atendendo, se a conversa está em **Onde o copiloto atua**, se o seu papel não tem **Não mostrar sugestões de respostas** (essa restrição vale apenas para membros que não são o proprietário) e se o workspace tem saldo.
+- **O bloco Sugestões não aparece.** Confira se **Sugestões automáticas** está adicionada, com a chave **Ativar** ligada (sem o selo **Desativado**) e salva, se a última mensagem é do contato, se a conversa não está resolvida, se não há bot atendendo, se a conversa está em **Onde o copiloto atua**, se o seu papel não tem **Não mostrar sugestões de respostas** (essa restrição vale apenas para membros que não são o proprietário) e se o workspace tem saldo.

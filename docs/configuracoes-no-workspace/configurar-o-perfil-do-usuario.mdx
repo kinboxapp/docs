@@ -1,10 +1,13 @@
 ---
 title: Editar seu perfil
 description: Como trocar sua foto, nome e celular, compartilhar suas conversas com colegas e ajustar idioma, preferências do proprietário, tema e fundo das conversas em Configurações → Perfil.
-keywords: [perfil, meu perfil, foto de perfil, trocar foto, nome, celular, trocar e-mail, compartilhar conversas, compartilhamento, idioma, inglês, preferências, não marca como lido, proprietário, tema, modo escuro, fundo da conversa, papel de parede, configurações da conta, usuário]
+keywords: [perfil, meu perfil, foto de perfil, trocar foto, nome, celular, trocar e-mail, compartilhar conversas, compartilhamento, idioma, inglês, preferências, não marca como lido, proprietário, tema, modo escuro, fundo da conversa, papel de parede, configurações da conta, usuário, passkey, passkeys]
 publico: humano
 tipo: guia
 fontes:
+  - KIN-7783
+  - kinboxapp/kinbox-api-v2#499
+  - kinboxapp/kinbox-web#878
   - KIN-7799
   - kinboxapp/kinbox-web#873
   - KIN-7953
@@ -18,6 +21,9 @@ fontes:
   - api-v0:server/controllers/OperatorController.js
 codigo:
   - web:src/pages/settings/profile/**
+  - web:src/lib/passkeys.ts
+  - web:src/pages/auth/Login.tsx
+  - web:src/pages/auth/TwoFactorStep.tsx
   - web:src/lib/ownerPreferences.ts
   - web:src/lib/supervision.ts
   - web:src/pages/settings/ChatWallpaperSettings.tsx
@@ -25,13 +31,13 @@ codigo:
   - api:src/modules/operators/**
   - api-v0:server/routes/OperatorsApiRoutes.js
   - api-v0:server/controllers/OperatorController.js
-verificado_em: 2026-12-01
+verificado_em: 2026-12-08
 ---
 
 O **Perfil** guarda os seus dados pessoais e preferências na Kinbox, não as configurações do workspace (na tela, **ambiente**).
 
 <Note>
-  Quem pode: todo membro tem acesso ao próprio perfil, sem precisar de permissão. Com a restrição **Não pode mudar informação de perfil** no seu papel, aparece um aviso no topo da tela e você não edita foto, nome, celular, compartilhamento de conversas, senha nem verificação em duas etapas — **Idioma** e **Aparência** continuam livres. Se tiver dúvida sobre o que o seu papel permite, fale com o administrador do workspace. As restrições do papel ficam em [Criar papéis e permissões](/docs/configuracoes-no-workspace/configurar-permissoes-dos-usuarios).
+  Quem pode: todo membro tem acesso ao próprio perfil, sem precisar de permissão. Com a restrição **Não pode mudar informação de perfil** no seu papel, aparece um aviso no topo da tela e você não edita foto, nome, celular, compartilhamento de conversas, senha, verificação em duas etapas nem passkeys (não é possível adicionar, renomear nem remover) — **Idioma** e **Aparência** continuam livres. Se tiver dúvida sobre o que o seu papel permite, fale com o administrador do workspace. As restrições do papel ficam em [Criar papéis e permissões](/docs/configuracoes-no-workspace/configurar-permissoes-dos-usuarios).
 </Note>
 
 ## Onde fica
@@ -75,11 +81,11 @@ Quem recebe o compartilhamento vê suas conversas na visão **Compartilhados** d
 
 Para encerrar o compartilhamento, abra **Editar Compartilhamento** de novo, retire o membro da lista e salve. Se um gestor acompanha suas conversas por definição de um administrador em **Configurações** → **Ambiente** → **Membros** (veja [Gerenciar membros](/docs/configuracoes-no-workspace/gerenciar-membros)), ele não aparece em **Compartilhamento de conversas** e você não consegue removê-lo.
 
-## Senha e verificação em duas etapas
+## Senha, verificação em duas etapas e passkeys
 
-No cartão **Segurança**, você altera sua senha e ativa a verificação em duas etapas (2FA) para proteger o acesso em todos os workspaces.
+No cartão **Segurança**, você altera sua senha, ativa a verificação em duas etapas (2FA) e gerencia a linha **Passkeys** para proteger o acesso em todos os workspaces.
 
-Veja o passo a passo em [Trocar a senha, recuperar o acesso e sair da conta](/docs/conta/senha-e-sessoes) e [Ativar a verificação em duas etapas](/docs/conta/verificacao-em-duas-etapas).
+Veja o passo a passo em [Trocar a senha, recuperar o acesso e sair da conta](/docs/conta/senha-e-sessoes), [Ativar a verificação em duas etapas](/docs/conta/verificacao-em-duas-etapas) e [Entrar com passkey (digital, Face ID ou PIN)](/docs/conta/passkeys).
 
 ## Idioma e preferências
 

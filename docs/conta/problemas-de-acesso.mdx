@@ -1,10 +1,13 @@
 ---
 title: Não consigo entrar na Kinbox
 description: O que fazer quando a Kinbox recusa sua senha, pede um código que você não tem, mostra que nenhum ambiente está ativo ou tira você da conta sem aviso.
-keywords: [não consigo entrar, não consigo logar, login, senha incorreta, credenciais, esqueci a senha, código inválido, perdi o celular, verificação expirou, muitas tentativas, nenhum ambiente ativo, deslogado, saiu sozinho, limite de sessões, convite, conta bloqueada, senha nova não funciona, mesmo com a senha redefinida, tela branca, tela em branco, volta para a tela de login, loop de login, aba anônima, limpar cache, ambiente errado, conta antiga, ambiente expirado, senha salva no navegador]
+keywords: [não consigo entrar, não consigo logar, login, senha incorreta, credenciais, esqueci a senha, código inválido, perdi o celular, verificação expirou, muitas tentativas, nenhum ambiente ativo, deslogado, saiu sozinho, limite de sessões, convite, conta bloqueada, senha nova não funciona, mesmo com a senha redefinida, tela branca, tela em branco, volta para a tela de login, loop de login, aba anônima, limpar cache, ambiente errado, conta antiga, ambiente expirado, senha salva no navegador, passkey, entrar com passkey, essa passkey não está cadastrada, passkeys não estão disponíveis neste endereço]
 publico: humano
 tipo: solucao-de-problema
 fontes:
+  - KIN-7783
+  - kinboxapp/kinbox-api-v2#499
+  - kinboxapp/kinbox-web#878
   - lacuna suporte-07-04
   - lacuna suporte-07-12
   - lacuna suporte-07-28
@@ -18,6 +21,8 @@ fontes:
   - api:src/modules/operators/two-factor/two-factor.service.ts
 codigo:
   - web:src/pages/auth/**
+  - web:src/pages/settings/profile/Passkey*.tsx
+  - web:src/lib/passkeys.ts
   - web:src/components-old/SessionLimitReached.tsx
   - web:src/components/feedback/BusinessHoursAccessLocked.tsx
   - web:src/hooks/useSocket.tsx
@@ -25,8 +30,9 @@ codigo:
   - api-v0:server/controllers/OperatorController.js
   - api-v0:server/security/loginBruteForceGuard.js
   - api:src/modules/operators/two-factor/**
+  - api:src/modules/operators/passkeys/**
   - api:src/modules/events/events.gateway.ts
-verificado_em: 2026-11-26
+verificado_em: 2026-12-08
 ---
 
 ## Sintoma
@@ -49,17 +55,26 @@ Você tenta entrar na Kinbox e sua senha é recusada, o login com o Google pede 
     - **Nova senha recusada:** a senha precisa ter no mínimo **8 caracteres**, com pelo menos **uma letra** e **um número**. Siga a lista de requisitos que fica verde na tela **Resetar senha** (veja [Trocar a senha, recuperar o acesso e sair da conta](/docs/conta/senha-e-sessoes)).
   </Accordion>
 
+  <Accordion title="Problema ao entrar com passkey">
+    - **O botão Entrar com passkey não aparece na tela Entrar:** ele só aparece em navegadores compatíveis com passkeys. Entre com e-mail e senha (ou com o Google, quando disponível) ou abra a Kinbox em um navegador compatível.
+    - **"Essa passkey não está cadastrada. Entre com sua senha e cadastre de novo em Configurações > Perfil.":** a passkey foi removida na Kinbox (mas continua no gerenciador de senhas do aparelho), pertence a outra conta ou foi criada em outro endereço da Kinbox (uma passkey criada em `kinbox.com.br` não vale em `aldeia.so`, e vice-versa). Entre com sua senha, cadastre a passkey de novo em **Configurações** → **Perfil** → **Segurança** → **Passkeys** se precisar e remova a passkey antiga no gerenciador de senhas do aparelho.
+    - **"Passkeys não estão disponíveis neste endereço.":** o endereço aberto não tem suporte a passkeys ou não usa conexão segura (`https`). Entre com e-mail e senha.
+    - **"O pedido da passkey expirou. Tente de novo.":** o pedido vale por 5 minutos e só pode ser usado uma vez. Clique novamente no botão e confirme no aparelho em seguida.
+
+    Veja como cadastrar e usar em [Entrar com passkey (digital, Face ID ou PIN)](/docs/conta/passkeys).
+  </Accordion>
+
   <Accordion title="Problema com o código da verificação em duas etapas">
-    - **A Kinbox pede um código de 6 dígitos:** a verificação em duas etapas (2FA) está ativa na sua conta. Abra o app autenticador no celular ou clique em **Usar um código de recuperação**.
+    - **A Kinbox pede um código de 6 dígitos:** a verificação em duas etapas (2FA) está ativa na sua conta. Abra o app autenticador no celular, clique em **Usar um código de recuperação** ou, se o botão **Usar passkey** aparecer abaixo de **Verificar** (só para quem tem passkey cadastrada neste endereço e usa navegador compatível), confirme com sua [passkey](/docs/conta/passkeys).
     - **"Código inválido. Tente novamente.":** o código foi digitado errado, acabou de ser usado (cada código só vale uma vez) ou o relógio do celular está diferente da hora certa. Espere o próximo código e confira se a hora do celular está configurada no automático.
     - **"A verificação expirou. Entre novamente.":** a tela do código passou de **5 minutos** ou teve várias tentativas erradas. Entre com e-mail e senha novamente.
-    - **"Muitas tentativas. Aguarde 15 minutos e tente novamente.":** muitos códigos errados seguidos bloqueiam o acesso por **15 minutos**. Aguarde 15 minutos e tente de novo. Veja mais em [Ativar a verificação em duas etapas](/docs/conta/verificacao-em-duas-etapas).
+    - **"Muitas tentativas. Aguarde 15 minutos e tente novamente.":** muitos códigos errados seguidos bloqueiam o acesso por **15 minutos**. Aguarde 15 minutos e tente de novo (quem tem passkey cadastrada neste endereço ainda consegue entrar pelo botão **Entrar com passkey** na tela **Entrar**). Veja mais em [Ativar a verificação em duas etapas](/docs/conta/verificacao-em-duas-etapas).
   </Accordion>
 
   <Accordion title="Perdi o celular e não tenho os códigos de recuperação">
-    Sem o app autenticador e sem nenhum código de recuperação, você não consegue entrar nem desativar a verificação sozinho, e quem administra o workspace também não consegue redefini-la.
+    Sem o app autenticador e sem nenhum código de recuperação, você não consegue desativar a verificação sozinho — e, se também não tiver uma [passkey](/docs/conta/passkeys) cadastrada neste endereço, não consegue entrar na Kinbox. Quem administra o workspace também não consegue redefinir a verificação.
 
-    Peça a um colega do workspace ou ao proprietário para acionar o suporte da Kinbox e pedir a redefinição (veja [Ativar a verificação em duas etapas](/docs/conta/verificacao-em-duas-etapas)).
+    Quem tem passkey cadastrada neste endereço ainda entra por ela (**Entrar com passkey** na tela **Entrar** ou **Usar passkey** na tela do código) para acionar o suporte. Sem passkey, peça a um colega do workspace ou ao proprietário para acionar o suporte da Kinbox e pedir a redefinição (veja [Ativar a verificação em duas etapas](/docs/conta/verificacao-em-duas-etapas)).
   </Accordion>
 
   <Accordion title="Recebi um convite e não consigo entrar">

@@ -1,10 +1,13 @@
 ---
 title: Configurações do copiloto
-description: Referência de cada função da tela do Copiloto, com o que faz, onde atua, as opções e os valores padrão, e como adicionar, mudar, excluir e salvar.
-keywords: [configurações do copiloto, configurar copiloto, adicionar função, onde o copiloto atua, sugestões automáticas, personalizar instruções, criatividade, quantidade de sugestões, personalizar por grupo, revisor de mensagens, não reabrir por agradecimento, salvar mudanças, 60 segundos]
+description: Referência de cada função da tela do Copiloto, com o que faz, onde atua, as opções e os valores padrão, e como adicionar, ligar, desligar, mudar, excluir e salvar.
+keywords: [configurações do copiloto, configurar copiloto, adicionar função, ativar, desativado, onde o copiloto atua, sugestões automáticas, personalizar instruções, criatividade, quantidade de sugestões, personalizar por grupo, revisor de mensagens, não reabrir por agradecimento, salvar mudanças, 60 segundos]
 publico: humano
 tipo: referencia
 fontes:
+  - KIN-8096
+  - kinboxapp/kinbox-api-v2#681
+  - kinboxapp/kinbox-web#1055
   - web:src/pages/settings/copilot/index.tsx
   - web:src/pages/settings/copilot/CopilotGallery.tsx
   - web:src/pages/settings/copilot/ScopeSettings.tsx
@@ -15,6 +18,7 @@ fontes:
   - web:src/lib/copilotChecks.tsx
 codigo:
   - web:src/pages/settings/copilot/**
+  - web:src/pages/inbox/Chat/CopilotAutoSuggest.tsx
   - web:src/lib/copilotChecks.tsx
   - web:src/lib/messageReview.ts
   - web:src/lib/signals.ts
@@ -22,28 +26,29 @@ codigo:
   - api:src/modules/signals/**
   - api-v0:server/services/**
   - api-v0:server/modules/chat/**
-verificado_em: 2026-11-26
+verificado_em: 2026-12-08
 ---
 
-Todas as funções do copiloto são configuradas em **Configurações** → **Automação** → **Copiloto**.
+Todas as funções do copiloto são configuradas em **Configurações** → **Ambiente** → **Copiloto** no visual Kinbox (ou **Configurações** → **Automação** → **Copiloto** no visual Aldeia).
 
 <Note>
-  Quem pode: membros com a permissão **Copiloto** ou o proprietário do workspace (veja [Referência de permissões](/docs/administracao/referencia-de-permissoes)). As configurações valem para o workspace inteiro e todas as funções começam desligadas.
+  Quem pode: membros com a permissão **Copiloto** ou o proprietário do workspace (na tela, **ambiente**; veja [Referência de permissões](/docs/administracao/referencia-de-permissoes)). As configurações valem para o workspace inteiro e todas as funções começam desligadas.
 </Note>
 
-## Adicionar, mudar e excluir uma função
+## Adicionar, ligar, desligar, mudar e excluir uma função
 
 - **Adicionar:** clique em **Adicionar função**, escolha a função na janela **Escolha uma função...** (use **Pesquisar** para filtrar), ajuste as opções e clique em **Adicionar**.
 - **Mudar:** clique no cartão de uma função já adicionada, faça os ajustes e clique em **Concluir**.
-- **Excluir (desligar):** abra o cartão da função, clique em **Excluir** e confirme ("Excluir esta função? O copiloto deixa de fazer isso.").
-- **Salvar:** nenhuma alteração passa a valer até você clicar em **Salvar mudanças** na barra inferior (**Cancelar** desfaz). Ao salvar, a tela mostra "Configurações salvas. As mudanças podem levar até 60 segundos para fazer efeito.". Fechar a janela de uma função ou sair da tela com mudanças pendentes pede confirmação.
+- **Ligar ou desligar (chave Ativar):** abra o cartão da função e alterne a chave **Ativar** na primeira linha ("Desligada, a função continua aqui, mas o copiloto deixa de executá-la."). Com a chave desligada, o cartão continua na tela com o selo **Desativado**, mantendo as opções preenchidas, e o copiloto deixa de executar a função no workspace inteiro. O selo **Desativado** não é um botão: para religar, abra o cartão, ligue **Ativar** e clique em **Concluir**. A função **Avaliadores** não tem a chave **Ativar** nem o selo **Desativado**.
+- **Excluir:** abra o cartão da função, clique em **Excluir** e confirme ("Excluir esta função? O copiloto deixa de fazer isso."). Diferente de desligar **Ativar**, excluir tira o cartão da tela e devolve a função para a galeria **Escolha uma função...**.
+- **Salvar:** **Adicionar**, **Concluir**, **Excluir** e a chave **Ativar** não salvam sozinhos — nenhuma alteração passa a valer até você clicar em **Salvar mudanças** na barra inferior (**Cancelar** desfaz). Ao salvar, a tela mostra "Configurações salvas. As mudanças podem levar até 60 segundos para fazer efeito.". Fechar a janela de uma função ou sair da tela com mudanças pendentes pede confirmação.
 
 <Frame caption="Janela Escolha uma função... aberta ao clicar em Adicionar função">
   <img src="/images/ajuda/copiloto/galeria.webp" alt="Janela Escolha uma função... com o campo Pesquisar e os cartões Onde o copiloto atua, Avaliadores, Revisor de mensagens e Sugestão de retorno" />
 </Frame>
 
 <Warning>
-  Excluir a função **Avaliadores** remove todos os avaliadores configurados no workspace. Para pausar um avaliador sem apagá-lo, desligue a chave dele dentro da função.
+  A função **Avaliadores** não tem a chave **Ativar**. Excluir **Avaliadores** remove todos os avaliadores configurados no workspace. Para pausar um avaliador sem apagá-lo, desligue a chave dele dentro da função.
 </Warning>
 
 ## Funções do copiloto
@@ -51,7 +56,7 @@ Todas as funções do copiloto são configuradas em **Configurações** → **Au
 | Função | O que faz | Onde atua / quem vê | Opções (padrão) | Guia |
 | --- | --- | --- | --- | --- |
 | **Onde o copiloto atua** | Limita todas as funções a canais e grupos | Todas as funções | **Canais**, **Grupos** (vazio = todos) | [Nesta página](#onde-o-copiloto-atua) |
-| **Sugestões automáticas** | Sugere respostas ao abrir a conversa | Bloco **Sugestões** acima do editor | Ver [Sugestões automáticas](#sugestões-automáticas) abaixo | [Usar o copiloto na conversa](/docs/copiloto/usar-o-copiloto-de-ia) |
+| **Sugestões automáticas** | Sugere respostas ao abrir a conversa | Bloco **Sugestões** acima do editor (só aparece com a função ligada) | Ver [Sugestões automáticas](#sugestões-automáticas) abaixo | [Usar o copiloto na conversa](/docs/copiloto/usar-o-copiloto-de-ia) |
 | **Comandos de chat** | Abre o menu do copiloto no editor | Ícone de estrelas no editor (conversas e campanhas por WhatsApp por QR Code ou SMS) | **Comandos padrão** (todos ligados), **Comandos personalizados** (desligado) | [Usar o copiloto na conversa](/docs/copiloto/usar-o-copiloto-de-ia) e [Criar comandos personalizados](/docs/copiloto/comandos-personalizados) |
 | **Análise de sentimento** | Avalia o sentimento do contato a cada mensagem | Cartão **Sessão** e lista (só Irritado/Impaciente) | Sem opções | [Analisar conversas com IA](/docs/copiloto/analises-de-ia) |
 | **Avaliadores** | Avaliações próprias salvas em campo ou tags | Campos da sessão/contato e tags | Até 10 avaliadores | [Analisar conversas com IA](/docs/copiloto/analises-de-ia) |
@@ -69,7 +74,7 @@ Restringe todas as funções do copiloto (sugestões, comandos, revisor, avisos,
 
 | Configuração | Onde o copiloto atua |
 | --- | --- |
-| Função não adicionada, ou **Canais** e **Grupos** vazios | Todas as conversas do workspace. |
+| Função não adicionada, com a chave **Ativar** desligada, ou **Canais** e **Grupos** vazios | Todas as conversas do workspace. Ao desligar **Ativar**, os canais e grupos escolhidos ficam guardados para quando você religar. |
 | Só **Canais** selecionados | Todas as conversas desses canais, em qualquer grupo ou sem grupo. |
 | Só **Grupos** selecionados | Apenas conversas em um desses grupos. Conversas sem grupo (por exemplo, ainda no bot) ficam de fora. |
 | **Canais** e **Grupos** selecionados | Apenas conversas que estejam em um dos canais **e** em um dos grupos selecionados. |
@@ -118,4 +123,4 @@ Quando a conversa é mantida resolvida, a mensagem entra no histórico seguida d
 
 ## Saldo
 
-As funções gastam [saldo da carteira](/docs/conceitos/saldo-e-creditos) quando estão ligadas e rodam; sem saldo, a função para. As exceções são o botão **Sugestões**, que gera sugestões sob demanda ao ser clicado mesmo sem **Sugestões automáticas** (gerar uma nova sugestão consome saldo), e **Criar com Copiloto** nos editores do WhatsApp oficial, que não depende deste painel. Para recarregar, veja [Adicionar saldo e créditos de SMS](/docs/assinatura/adicionar-saldo).
+As funções gastam [saldo da carteira](/docs/conceitos/saldo-e-creditos) quando estão ligadas e rodam; sem saldo, a função para. A exceção é **Criar com Copiloto** nos editores do WhatsApp oficial, que não depende deste painel. Para recarregar, veja [Adicionar saldo e créditos de SMS](/docs/assinatura/adicionar-saldo).
