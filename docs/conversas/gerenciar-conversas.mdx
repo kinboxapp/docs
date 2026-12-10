@@ -5,6 +5,9 @@ keywords: [responder conversa, nota interna, nota pro time, anexar arquivo, grav
 publico: humano
 tipo: guia
 fontes:
+  - KIN-7721
+  - kinboxapp/kinbox-api-v0#184
+  - kinboxapp/kinbox-api-v0#129
   - KIN-7807
   - KIN-7568
   - kinboxapp/kinbox-api-v2#497
@@ -34,7 +37,7 @@ codigo:
   - api-v0:server/controllers/CustomerController.js
   - api-v0:server/controllers/WppController.js
   - api-v0:server/modules/chat/auxiliary/sendMessageByClient.js
-verificado_em: 2026-11-30
+verificado_em: 2026-12-09
 ---
 
 Na conversa aberta você responde o contato, troca notas internas com o time, usa o menu de cada mensagem e resolve ou reabre a conversa.
@@ -103,7 +106,7 @@ Para voltar a atender, clique em **Reabrir** no cabeçalho ou em **Reabrir conve
 - **Agendar mensagem**: veja [Agendar uma mensagem](/docs/conversas/agendar-mensagem).
 - **Sincronizar histórico** (só no WhatsApp por QR Code, conexões **Express** e **Clássica**; na **Express**, importa apenas as mensagens recentes enviadas pelo celular ao conectar, até 50, sem mídia): veja [Configurações do WhatsApp por QR Code](/docs/canais/whatsapp/whatsapp-app/configuracoes).
 - **Transferir para outro canal**: veja [Atribuir, mover para um grupo ou transferir uma conversa](/docs/conversas/atribuir-e-transferir).
-- **Bloquear** / **Desbloquear**: a Kinbox deixa de receber mensagens desse contato naquele canal, e o ícone **Bloqueado** aparece ao lado do nome. Desbloquear volta a receber.
+- **Bloquear** / **Desbloquear**: pede confirmação e, ao confirmar, a Kinbox deixa de receber mensagens desse contato naquele canal, com o ícone **Bloqueado** ao lado do nome (desbloquear volta a receber). No WhatsApp por QR Code na conexão **Express**, bloquear ou desbloquear também vale no WhatsApp do número do canal: o contato só é marcado na Kinbox se o WhatsApp confirmar; em caso de falha, o estado não muda e aparece o aviso "Não foi possível bloquear o contato no WhatsApp. Confira se o canal está conectado." (ou a mensagem equivalente ao desbloquear).
 - **Exportar para CSV**: veja [Ações em lote e exportar conversas](/docs/conversas/acoes-em-lote-e-exportar).
 - **Pesquisar mensagem** e **Ver Informações**.
 
@@ -111,7 +114,7 @@ Para voltar a atender, clique em **Reabrir** no cabeçalho ou em **Reabrir conve
 
 - **Responder**: cita a mensagem.
 - **Fixar** / **Desafixar**: destaca uma nota interna.
-- **Encaminhar**: envia a mensagem para outra conversa.
+- **Encaminhar**: abre a janela **Encaminhar para...** para escolher a conversa de destino e confirmar o envio; a cópia aparece marcada como **Encaminhada** e a Kinbox abre a conversa de destino. No WhatsApp por QR Code na conexão **Express**, a mensagem também chega com o selo **Encaminhada** no WhatsApp do destinatário e figurinhas encaminhadas saem como figurinha.
 - **Ver histórico de edições**: aparece quando o contato editou a mensagem.
 - **Conversar com** + número: numa conversa de grupo, abre a conversa com o participante.
 - **Baixar áudio** e **Transcrever** (transforma o áudio em texto e usa o saldo da carteira).

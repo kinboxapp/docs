@@ -1,12 +1,16 @@
 ---
 title: O que funciona e o que não funciona no WhatsApp por QR Code
 description: Tipos de mensagem que dá para enviar e receber, grupos, histórico, ligações e uso do celular no WhatsApp por QR Code (Express).
-keywords: [o que funciona, limitações, botões, listas, template, localização, figurinha, áudio, grupos, histórico, ligações, enquete, pix, editar mensagem, apagar mensagem, tamanho máximo, celular junto, pdf não envia, vídeo não envia, legenda some, formato de vídeo, chamada perdida]
+keywords: [o que funciona, limitações, botões, listas, template, localização, figurinha, áudio, grupos, histórico, ligações, enquete, pix, editar mensagem, apagar mensagem, tamanho máximo, celular junto, pdf não envia, vídeo não envia, legenda some, formato de vídeo, chamada perdida, bloquear contato, foto do contato, encaminhar mensagem]
 publico: humano
 tipo: referencia
 fontes:
   - KIN-8020
   - kinboxapp/kinbox-api-v0#194
+  - kinboxapp/kinbox-api-v0#220
+  - KIN-7721
+  - kinboxapp/kinbox-api-v0#184
+  - kinboxapp/kinbox-api-v0#129
   - KIN-7568
   - kinboxapp/kinbox-web#944
   - kinboxapp/kinbox-api-v0#150
@@ -26,7 +30,7 @@ codigo:
   - web:src/pages/inbox/ChatHeader/index.tsx
   - motor-qr:apps/docs/resources/limitations.mdx
   - motor-qr:apps/engine/internal/wa/**
-verificado_em: 2026-12-02
+verificado_em: 2026-12-09
 ---
 
 Esta página vale para o WhatsApp por QR Code na conexão **Express** (o padrão). Da **Clássica**, só o histórico é tratado aqui.
@@ -39,7 +43,7 @@ Esta página vale para o WhatsApp por QR Code na conexão **Express** (o padrão
 | Imagem e vídeo, com legenda | Sim |
 | Documento, com legenda | Sim |
 | Áudio (sai como mensagem de voz) | Sim. Se tiver texto junto, o texto vai numa mensagem logo depois. |
-| Figurinha | Sim |
+| Figurinha | Sim (ao encaminhar na conexão **Express**, também sai como figurinha) |
 | Contato | Sim |
 | Reação | Sim |
 | Responder citando uma mensagem | Sim |
@@ -85,8 +89,16 @@ Na conversa de grupo, o contato é o próprio grupo, sem telefone. Quem escreveu
 
 ## Conversas antigas
 
-- **Express**: tem **Sincronizar histórico** na lista de canais, na tela do canal (exige canal **Conectado** e permissão **Gerenciar Canais**; veja [Configurações do WhatsApp por QR Code](/docs/canais/whatsapp/whatsapp-app/configuracoes)) e no menu de três pontos dentro da conversa (exceto com a restrição **Não pode sincronizar histórico**). Importa apenas as mensagens recentes que o celular enviou ao conectar (até **50 por conversa**), sem mídia (fotos, áudios e arquivos aparecem com um texto avisando que a mídia está indisponível). Na sincronização do canal inteiro, conversas que já existem na Kinbox são puladas — para completar uma delas, use **Sincronizar histórico** dentro da conversa. Na conexão **Express**, as conversas importadas no canal inteiro aparecem em **Abertos** da mais recente para a mais antiga, com a prévia e a data da última mensagem. Logo depois de conectar, aguarde alguns minutos antes de sincronizar; canais conectados antes desse recurso precisam ser reconectados.
+- **Express**: tem **Sincronizar histórico** na lista de canais, na tela do canal (exige canal **Conectado** e permissão **Gerenciar Canais**; veja [Configurações do WhatsApp por QR Code](/docs/canais/whatsapp/whatsapp-app/configuracoes)) e no menu de três pontos dentro da conversa (exceto com a restrição **Não pode sincronizar histórico**). Importa apenas as mensagens recentes que o celular enviou ao conectar (até **50 por conversa**), sem mídia (fotos, áudios e arquivos aparecem com um texto avisando que a mídia está indisponível). Na sincronização do canal inteiro, conversas que já existem na Kinbox são puladas — para completar uma delas, use **Sincronizar histórico** dentro da conversa. Na conexão **Express**, as conversas importadas na mesma rodada no canal inteiro aparecem em **Abertos** da mais recente para a mais antiga entre si, com a prévia da última mensagem de cada uma, e cada canal executa apenas uma sincronização do canal inteiro por vez (aguarde terminar antes de iniciar outra; sincronizar dentro de uma conversa continua liberado). Logo depois de conectar, aguarde alguns minutos antes de sincronizar; canais conectados antes desse recurso precisam ser reconectados.
 - **Clássica**: tem **Sincronizar histórico** (com o canal conectado, no canal ou no menu da conversa). Ele pode não trazer todo o histórico.
+
+## Ações na conversa (Express)
+
+Na conexão **Express**, alguns recursos da [Caixa de entrada](/docs/conversas/gerenciar-conversas) também atuam direto no WhatsApp do número:
+
+- **Bloquear e desbloquear:** **Mais ações** → **Bloquear** (ou **Desbloquear**) também bloqueia ou desbloqueia o contato no WhatsApp; se o WhatsApp não confirmar, o bloqueio não é marcado na Kinbox e aparece um aviso de erro.
+- **Foto do contato:** a foto do contato (e de grupos) é preenchida automaticamente em conversas novas ou quando uma conversa reabre com o contato ainda sem foto (contatos sem foto ou que ocultam a foto ficam com as iniciais; trocas de foto depois não são atualizadas automaticamente).
+- **Encaminhar e ordem de mensagens:** mensagens encaminhadas na **Express** chegam com o selo **Encaminhada** no WhatsApp do destinatário (e figurinhas saem como figurinha). Se uma mensagem antiga do contato chegar depois de outra mais recente já registrada, ela é gravada na conversa sem reabrir uma conversa resolvida.
 
 ## Ligações
 
