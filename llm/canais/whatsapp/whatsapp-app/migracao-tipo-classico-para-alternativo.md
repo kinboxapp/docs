@@ -5,6 +5,9 @@ keywords: [clássica, multidevice, sincronizar histórico, atualizar canal, atua
 publico: llm
 tipo: referencia
 fontes:
+  - KIN-8020
+  - kinboxapp/kinbox-api-v0#194
+  - kinboxapp/kinbox-api-v0#220
   - KIN-7568
   - kinboxapp/kinbox-web#944
   - kinboxapp/kinbox-api-v0#150
@@ -26,7 +29,7 @@ codigo:
   - api-v0:server/controllers/IntegrationsController.js
   - api-v0:server/controllers/WppController.js
   - api-v0:server/controllers/**
-verificado_em: 2026-11-30
+verificado_em: 2026-12-09
 ---
 
 Detalhes de referência sobre a conexão **Clássica** e sobre **Sincronizar histórico** nas conexões **Express** e **Clássica**, complementares à página humana [Migrar da conexão Clássica para a Express](/docs/canais/whatsapp/whatsapp-app/migracao-tipo-classico-para-alternativo).
@@ -47,9 +50,10 @@ Detalhes de referência sobre a conexão **Clássica** e sobre **Sincronizar his
   - Importa apenas as mensagens recentes que o celular enviou ao conectar (até **50 por conversa**); não busca mensagens mais antigas e conversas sem atividade recente podem vir vazias.
   - Aguarde alguns minutos depois de conectar antes de sincronizar. Canais conectados antes desse recurso precisam ser reconectados para ter histórico disponível.
   - Mídia (imagem, vídeo, áudio, documento e figurinha) não é baixada: aparece como um texto avisando que a mídia está indisponível. Entram texto, resposta de botão/lista, legenda de mídia, contato e localização; não entram reações, edições, mensagens apagadas/notificações, newsletters e mensagens aguardando.
-  - No canal inteiro, pula conversas que já existem na Kinbox (inclusive reconhecendo o mesmo número com e sem o 9º dígito), contatos sem número de telefone, canais/newsletters, status e grupos não liberados em **Permitir Grupos de WhatsApp**. Rodar o canal inteiro novamente é seguro (conversas existentes são puladas), e falha em uma conversa não interrompe as demais.
+  - No canal inteiro, escolhe até a **Quantidade de conversas** selecionada (começando pelas que o celular lista primeiro) e pula conversas que já existem na Kinbox (inclusive reconhecendo o mesmo número com e sem o 9º dígito), contatos sem número de telefone, canais/newsletters, status e grupos não liberados em **Permitir Grupos de WhatsApp** — as conversas puladas por já existirem contam dentro do limite escolhido. Entre as conversas importadas na mesma rodada na **Express**, a de mensagem mais recente fica à frente das mais antigas em **Abertos**, com a última mensagem na prévia (a posição em relação a conversas que já estavam em **Abertos** depende da última mensagem de cada uma; conversas importadas antes dessa mudança não são reordenadas). Depois que uma rodada termina, rodar o canal inteiro novamente é seguro (conversas existentes são puladas), e falha em uma conversa não interrompe as demais.
+  - **Uma sincronização por vez por canal (só na Express):** cada canal **Express** executa apenas uma sincronização do canal inteiro por vez (outro canal do mesmo workspace pode sincronizar ao mesmo tempo). Um novo clique enquanto há uma rodada em andamento exibe o aviso vermelho de erro e mantém a janela **Sincronizar histórico** aberta. A trava é liberada ao terminar a rodada (quando o aviso de progresso some e aparece `"Conversas sincronizadas."`) ou se a sincronização falhar antes de começar; se algo travar sem andamento, tente de novo depois de alguns minutos. A trava não vale para **Sincronizar histórico** dentro de uma conversa nem para a conexão **Clássica**.
   - Dentro da conversa, a confirmação mostra `"O histórico da sua conversa será sincronizado com o Kinbox. Deseja continuar?"` seguida de `"Serão importadas só as mensagens que o celular enviou ao conectar (até 50, sem mídia)."`, e ao confirmar mostra `"Sincronizando mensagens... 0%"`. Busca pelo número (tentando também a variação com ou sem 9º dígito), descarta mensagens já existentes na conversa (comparando pela própria conversa) e grava apenas as novas no atendimento atual, preservando horário original e remetente.
-  - Avisos de erro possíveis na **Express**: `"Conecte o canal para sincronizar o histórico"`, `"Nenhuma conversa para sincronizar"`, `"Não há histórico do pareamento para esta conversa"` (quando o celular não enviou histórico para aquela conversa ao conectar), `"Não há mensagens novas para sincronizar"`, `"Canal não encontrado"`.
+  - Avisos de erro possíveis na **Express**: `"Conecte o canal para sincronizar o histórico"`, `"Já existe uma sincronização de histórico em andamento neste canal. Aguarde terminar para sincronizar de novo."` (sempre em português; mantém a janela **Sincronizar histórico** aberta), `"Nenhuma conversa para sincronizar"`, `"Não há histórico do pareamento para esta conversa"` (quando o celular não enviou histórico para aquela conversa ao conectar), `"Não há mensagens novas para sincronizar"`, `"Canal não encontrado"`.
 - **Na Clássica:** aceita `20` (padrão) ou `40` mensagens por conversa, exige canal **Conectado** e pode não trazer todo o histórico.
 
 ## Atualizar canal (somente Clássica)

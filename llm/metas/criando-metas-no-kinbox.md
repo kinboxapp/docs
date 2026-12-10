@@ -1,10 +1,12 @@
 ---
 title: "Metas: assistente, participantes, Meta atual e mensagens"
-description: Regras detalhadas das metas da Kinbox — permissão, passos e validações do assistente Criar Meta, participantes (Todos, Membros específicos, Grupo), milestones, quem vê o ícone Meta atual, Modo tela cheia, edição, exclusão e mensagens da tela.
-keywords: [metas regras, assistente criar meta, milestone valor mínimo, milestone sem valor alvo, nome da meta obrigatório, sair do assistente, mudanças não salvas, meta atual, ícone meta atual, quem vê a meta, participantes grupo sem grupo, membros específicos vazio, modo tela cheia meta, editar meta, excluir meta, permissão metas, nova negociação ganha]
+description: Regras detalhadas das metas da Kinbox — permissão, passos e validações do assistente Criar Meta, participantes (Todos, Membros específicos, Grupo), milestones, quem vê o ícone Meta atual, Modo tela cheia, clonagem, edição, exclusão e mensagens da tela.
+keywords: [metas regras, assistente criar meta, milestone valor mínimo, milestone sem valor alvo, nome da meta obrigatório, sair do assistente, mudanças não salvas, meta atual, ícone meta atual, quem vê a meta, participantes grupo sem grupo, membros específicos vazio, modo tela cheia meta, clonar meta, copiar meta, duplicar meta, editar meta, excluir meta, permissão metas, nova negociação ganha]
 publico: llm
 tipo: referencia
 fontes:
+  - KIN-7979
+  - kinboxapp/kinbox-web#986
   - web:src/pages/crm/goals/index.tsx
   - web:src/pages/crm/goals/AddGoal2/index.tsx
   - web:src/pages/crm/goals/ViewGoal/index.tsx
@@ -17,20 +19,20 @@ codigo:
   - web:src/components-old/header/GoalHeaderItem.tsx
   - web:src/layouts/BaseLayout.tsx
   - api:src/modules/goals/**
-verificado_em: 2026-11-26
+verificado_em: 2026-12-09
 ---
 
 Detalhes de referência de [Criar metas para a equipe](/docs/metas/criando-metas-no-kinbox). Regras de cálculo em [Como as metas são calculadas](/docs/metas/como-as-metas-sao-calculadas).
 
 ## Permissão
 
-- **Metas** (seção **Gerenciamento do Ambiente** do papel, em **Configurações** → **Ambiente** → **Permissões**): "Ver, adicionar, editar e excluir metas." Libera o item **Metas** no menu lateral e criar, editar e excluir metas. O proprietário sempre pode. Veja [Referência de permissões](/docs/administracao/referencia-de-permissoes).
+- **Metas** (seção **Gerenciamento do Ambiente** do papel, em **Configurações** → **Ambiente** → **Permissões**): "Ver, adicionar, editar e excluir metas." Libera o item **Metas** no menu lateral e criar, clonar, editar e excluir metas (não há permissão separada para clonar). O proprietário sempre pode. Veja [Referência de permissões](/docs/administracao/referencia-de-permissoes).
 - Sem a permissão **Metas**, o item **Metas** não aparece no menu lateral, e abrir o endereço da página exibe `"Você não tem permissão para acessar essa página"`.
 
 ## Lista de metas
 
 - Campo **Pesquisar**, botão **Nova meta** e 20 metas por página.
-- Colunas: **Nome**, **Status** (`"{{count}} dias restantes"`; com menos de 24 horas restantes ou com a meta já terminada, só um ✓ verde), **Valor alvo** (valor na moeda do workspace ou quantidade de produtos) e menu **⋯** (**Visualizar** e **Excluir**).
+- Colunas: **Nome**, **Status** (`"{{count}} dias restantes"`; com menos de 24 horas restantes ou com a meta já terminada, só um ✓ verde), **Valor alvo** (valor na moeda do workspace ou quantidade de produtos) e menu **⋯** (**Visualizar**, **Clonar** e **Excluir**).
 - Lista vazia: `"Parece que você ainda não criou nenhuma meta..."` com o botão **Criar nova meta**.
 
 ## Assistente Criar Meta
@@ -87,9 +89,24 @@ O ícone abre a meta numa gaveta, sem o menu **⋯**. Com mais de uma meta, o bo
 - **Atualização:** com a aba aberta, os números atualizam sozinhos a cada 5 minutos. Quando entra uma nova negociação ganha, a tela comemora com confete e som e mostra `"Nova negociação ganha!"` (ou `"{{count}} novos negócios ganhos!"`).
 - **Analítico:** clicar num participante na aba **Ranking** ou num grupo na aba **Grupos** abre a gaveta filtrada, com o título **Negócios de** e o nome.
 
-## Editar e excluir
+## Clonar, editar e excluir
 
-- **Editar:** **⋯** → **Editar** abre a gaveta **Editar Meta** com o mesmo assistente; todos os campos podem mudar, inclusive tipo e período (no passo do período aparecem **De** e **Até**; confira as datas antes de salvar). Confirmação: `"Meta atualizada"`.
+- **Clonar:** disponível apenas na lista de **Metas**, no menu **⋯** da linha da meta (não aparece no menu **⋯** dentro da meta aberta). Exige apenas a permissão **Metas**. Ao clicar em **Clonar**, a Kinbox abre diretamente a criação de uma meta nova (sem confirmação) já preenchida com os dados da original e o nome alterado para `"Cópia de <nome original>"` (editável). Nada é criado até você salvar, sair sem salvar descarta a cópia sem criar nada, e a meta original não é alterada. Ao salvar, a nova meta abre diretamente, sem mensagem de sucesso separada.
+
+| Dado da meta original | Copiado ao clonar? |
+| --- | --- |
+| Tipo (**Valor do negócio** ou **Quantidade de produto**) | Sim |
+| Valor alvo ou **Quantidade** | Sim |
+| **Produtos** | Sim |
+| **Nome** | Sim, com o prefixo `"Cópia de "` (editável) |
+| **Descrição** | Sim |
+| Participantes (**Todos**, **Membros específicos** / **Membros** ou **Grupo** / **Grupos**) | Sim |
+| **Milestones** | Sim |
+| **Condições** | Sim |
+| Período (datas de início e término) | Não — começa vazio e precisa ser escolhido antes de salvar |
+| Ranking, progresso e resultados acumulados | Não — a nova meta começa do zero e calcula os resultados para o período escolhido |
+
+- **Editar:** dentro da meta aberta, **⋯** → **Editar** abre a gaveta **Editar Meta** com o mesmo assistente; todos os campos podem mudar, inclusive tipo e período (no passo do período aparecem **De** e **Até**; confira as datas antes de salvar). Confirmação: `"Meta atualizada"`.
 - **Excluir:** na lista de **Metas**, **⋯** → **Excluir** abre `"Por favor, confirme"` com `"Tem certeza que deseja excluir essa meta? Essa operação não poderá ser desfeita."`; clique em **Excluir**. As negociações não são apagadas.
 
 ## Mensagens da tela

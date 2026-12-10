@@ -5,6 +5,9 @@ keywords: [não consigo responder, não consigo enviar mensagem, sem permissão,
 publico: humano
 tipo: solucao-de-problema
 fontes:
+  - KIN-7721
+  - kinboxapp/kinbox-api-v0#184
+  - kinboxapp/kinbox-api-v0#129
   - lacuna suporte-04-01
   - lacuna suporte-04-02
   - lacuna suporte-04-07
@@ -27,7 +30,7 @@ codigo:
   - web:src/components/feedback/ReloadPrompt.tsx
   - web:src/lib/inboxUtils.ts
   - web:src/components/feedback/PartnerConversationsBlocked.tsx
-verificado_em: 2026-11-26
+verificado_em: 2026-12-09
 ---
 
 ## Sintoma
@@ -104,9 +107,9 @@ Você tenta responder uma conversa e o campo de mensagem não aparece, mostra um
   </Accordion>
 
   <Accordion title="O contato está bloqueado ou faltam botões como Resolver e Enviar mensagem">
-    **Causa:** a conversa foi bloqueada naquele canal (ícone **Bloqueado** no cabeçalho), ou o seu papel não tem a permissão correspondente (**Resolver**, **Iniciar chat ativo** ou as permissões dos itens de **Mais ações**) ou possui uma restrição ativa.
+    **Causa:** a conversa foi bloqueada naquele canal (ícone **Bloqueado** no cabeçalho; no WhatsApp por QR Code na conexão **Express**, o bloqueio também vale no WhatsApp do número), ou o seu papel não tem a permissão correspondente (**Resolver**, **Iniciar chat ativo** ou as permissões dos itens de **Mais ações**) ou possui uma restrição ativa.
 
-    **Como confirmar e resolver:** para voltar a receber mensagens de um contato bloqueado, abra **Mais ações** → **Desbloquear**. Para botões ausentes ou desativados, peça ao administrador do workspace para revisar as permissões do seu papel.
+    **Como confirmar e resolver:** para voltar a receber mensagens de um contato bloqueado, abra **Mais ações** → **Desbloquear** (na conexão **Express**, isso também desbloqueia o contato no WhatsApp). Se aparecer "Não foi possível bloquear o contato no WhatsApp. Confira se o canal está conectado." ou "Não foi possível desbloquear o contato no WhatsApp. Confira se o canal está conectado.", o estado do contato não mudou: confira se o canal **Express** está **Conectado** e tente novamente. Para botões ausentes ou desativados, peça ao administrador do workspace para revisar as permissões do seu papel.
   </Accordion>
 
   <Accordion title="Não consigo resolver a conversa">

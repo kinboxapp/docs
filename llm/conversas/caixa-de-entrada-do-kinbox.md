@@ -1,10 +1,16 @@
 ---
 title: Permissões e restrições de conversa e as mensagens de erro de cada uma
 description: Referência das permissões, restrições e regras da Caixa de entrada da Kinbox, com o efeito de cada uma na tela, as mensagens de erro e a matriz de diagnóstico de "não consigo responder ou ver".
-keywords: [permissões de conversa, restrições, acesso às conversas, global, por grupo, restrito, limitado, esconder mensagens, responder apenas conversas dele, palavras proibidas, mensagem de erro, proprietário do workspace, dono, protocolo, sessão, redimensionar painéis, modo foco, pesquisar mensagem, busca por palavra]
+keywords: [permissões de conversa, restrições, acesso às conversas, global, por grupo, restrito, limitado, esconder mensagens, responder apenas conversas dele, palavras proibidas, mensagem de erro, proprietário do workspace, dono, protocolo, sessão, redimensionar painéis, modo foco, pesquisar mensagem, busca por palavra, bloquear contato, encaminhar mensagem, sincronizar histórico]
 publico: llm
 tipo: referencia
 fontes:
+  - KIN-8020
+  - kinboxapp/kinbox-api-v0#194
+  - kinboxapp/kinbox-api-v0#220
+  - KIN-7721
+  - kinboxapp/kinbox-api-v0#184
+  - kinboxapp/kinbox-api-v0#129
   - KIN-8004
   - kinboxapp/kinbox-web#1002
   - KIN-6705
@@ -41,7 +47,7 @@ codigo:
   - api-v0:server/modules/scheduler/scheduleCallMessagesScheduler.js
   - api-v0:server/services/CustomerPlatformService.js
   - api-v0:server/mongodb/services/CallMessageMDBService.js
-verificado_em: 2026-12-03
+verificado_em: 2026-12-09
 ---
 
 Referência complementar de [Caixa de entrada: visão geral](/docs/conversas/caixa-de-entrada-do-kinbox), [Atender uma conversa: responder, notas, resolver e reabrir](/docs/conversas/gerenciar-conversas), [Atribuir, mover para um grupo ou transferir uma conversa](/docs/conversas/atribuir-e-transferir), [Agendar uma mensagem](/docs/conversas/agendar-mensagem), [Não consigo responder ou ver uma conversa](/docs/conversas/problemas-comuns).
@@ -124,7 +130,7 @@ Configurado em **Configurações** → **Ambiente** → **Permissões** (uma op�
 | **Não pode executar ações em lote** | Desativa **Executar ação...** no menu **Mais opções** da lista. | — |
 | **Não pode compartilhar conversa** | Tira a opção **Compartilhamento de conversas** do perfil do membro. | — |
 | **Não pode bloquear conversa** | Desativa **Bloquear** em **Mais ações**. | — |
-| **Não pode sincronizar histórico** | Impede usar **Sincronizar histórico** (disponível apenas no WhatsApp por QR Code na conexão Clássica). | — |
+| **Não pode sincronizar histórico** | Impede usar **Sincronizar histórico** dentro da conversa (disponível no WhatsApp por QR Code, conexões **Express** e **Clássica**). | — |
 | **Não pode exportar para CSV** | Desativa **Exportar para CSV** na conversa e impede **Exportar conversas** em lote. | "Seu perfil não pode exportar conversas." |
 | **Não pode transcrever áudio** | O membro não transcreve áudios. | — |
 | **Esconder notas do contato**, **Esconder informações do contato**, **Esconder informações da sessão**, **Esconder linha do tempo**, **Esconder informações de integração** | Ocultam as respectivas seções do painel lateral da conversa. | — |
@@ -149,11 +155,16 @@ Configurado em **Configurações** → **Ambiente** → **Permissões** (uma op�
 - **Tempo de tolerância ao resolver conversa** (**Configurações** → **Ambiente** → **Geral**, em minutos): se o contato enviar nova mensagem antes do prazo definido, a Kinbox reabre a sessão anterior em vez de criar uma nova sessão.
 - Visão **Arquivados**: a dica (tooltip) na barra lateral mostra o texto incorreto "Seguindo - Conversas que foram resolvidas.", mas a visão exibe todas as conversas resolvidas que o membro pode ver (não apenas as seguidas).
 
-## Responder citando, excluir mensagem, transcrever áudio e bloquear contato
+## Responder citando, encaminhar, excluir mensagem, transcrever áudio e bloquear contato
 
 - **Responder** (citar uma mensagem): só no WhatsApp e no Instagram, em mensagens que passaram pelo canal (têm ID do canal). Em canais de Instagram ligados por uma conexão antiga, feita por integração de terceiro, o item não aparece.
 - Anexos: cada arquivo vai como uma mensagem; até 100 MB por arquivo e 20 por vez.
 - Botão **Áudio** do editor (gravar): só no WhatsApp, Instagram, Facebook, Widget e Telegram; não aparece no SMS, no e-mail nem no canal customizado.
+- **Encaminhar mensagem**:
+  - Menu da mensagem → **Encaminhar** → janela **Encaminhar para...** → escolha a conversa → confirmação `"Deseja encaminhar a mensagem para {{name}}?"` (botão **Encaminhar**). Em caso de sucesso, exibe `"Mensagem encaminhada para {{name}}."` e abre a conversa de destino.
+  - Na conversa da Kinbox, a cópia mostra **Encaminhada** acima da mensagem. No WhatsApp por QR Code na conexão **Express**, o WhatsApp do destinatário também exibe o selo **Encaminhada** (inclusive em texto enviado junto de áudio; não se aplica a reações), figurinhas encaminhadas saem como figurinha (imagens `.webp` sem legenda saem como figurinha; com legenda, como imagem), e encaminhar novamente uma mensagem já encaminhada funciona normalmente.
+  - Na conexão **Clássica**, o encaminhamento pode exigir canal atualizado (`"Atualize o canal para poder utilizar esse recurso"`); na **Express**, isso não é exigido.
+  - Erros possíveis: canal de destino inativo (`"O canal dessa conversa não está mais ativo."`), mensagem inexistente ou de outro workspace (`"Mensagem não encontrada"`), canal de destino desconectado ou bloqueado (a cópia aparece na conversa com erro de envio, sem reenvio automático); se a gravação da cópia falhar, ela não fica como enviada e o erro aparece na tela.
 
 - **Excluir mensagem**:
   - WhatsApp por QR Code: o item **Excluir** aparece no menu da mensagem para mensagens enviadas por membro ou bot; exige permissão (**Deletar própria mensagem** ou **Deletar mensagens de outros membros**) e que a mensagem tenha chegado ao canal (possua ID externo).
@@ -164,10 +175,13 @@ Configurado em **Configurações** → **Ambiente** → **Permissões** (uma op�
   - Sem saldo suficiente, a transcrição não é feita (hoje a tela não mostra aviso).
   - Restrição: com **Não pode transcrever áudio**, o membro não transcreve áudios.
 - **Bloquear contato**:
-  - **Mais ações** → **Bloquear** / **Desbloquear**.
+  - **Mais ações** → **Bloquear** / **Desbloquear** (desativado com a restrição **Não pode bloquear conversa**).
   - Confirmação ao bloquear: "Tem certeza que deseja bloquear essa conversa? Seu ambiente não receberá novas mensagens dessa conversa." → aviso "Você bloqueou essa conversa.".
   - Confirmação ao desbloquear: "Tem certeza que deseja desbloquear essa conversa? Seu ambiente voltará a receber novas mensagens dessa conversa." → aviso "Você desbloqueou essa conversa.".
-  - Efeito: vale por canal — novas mensagens recebidas desse contato naquele canal são descartadas pela Kinbox. Não afirmar que bloqueia o contato no WhatsApp do celular.
+  - Efeito por canal:
+    - Em todos os canais: o bloqueio vale para aquele canal, exibe o ícone **Bloqueado** no cabeçalho e faz a Kinbox descartar novas mensagens recebidas desse contato naquele canal.
+    - **WhatsApp por QR Code — conexão Express:** a Kinbox envia o bloqueio (ou desbloqueio) também ao WhatsApp do número do canal e só marca o contato como bloqueado (ou liberado) na Kinbox se o WhatsApp confirmar. Em caso de falha por qualquer motivo, o estado na Kinbox não muda e aparece o aviso vermelho `"Não foi possível bloquear o contato no WhatsApp. Confira se o canal está conectado."` (ou `"Não foi possível desbloquear o contato no WhatsApp. Confira se o canal está conectado."`).
+    - **WhatsApp por QR Code — conexão Clássica:** a Kinbox marca o contato, mas não confirma o bloqueio no WhatsApp e não exibe o aviso de falha acima.
 
 ## Agendamento de mensagens
 
@@ -200,7 +214,8 @@ O proprietário do workspace não sofre restrições de papel — nem **Não mos
 | WhatsApp oficial, conversa **resolvida**: "Resolvida · janela de 24h encerrada", **Enviar template** como botão principal e **Reabrir conversa** / **Enviar nota de time** no menu ao lado | Mesma causa, com a conversa resolvida | Enviar um template. Reabrir a conversa não devolve o texto livre: só a resposta do contato. |
 | Faixa **Telefone desconectado** no topo da lista (some com **Não pode ver notificações de canal**) | Canal de WhatsApp por QR Code desconectado | Quem tem permissão de gerenciar canais precisa reconectar o aparelho nas configurações do canal. |
 | Mensagem marcada com erro ("Erro ao enviar mensagem" ou descrição; "Tentando reenviar... (Tentativa N/4)") | O canal recusou o envio | Passar o mouse ou usar **Copiar erro** no menu da mensagem; só no WhatsApp por QR Code **Clássica**, com o canal conectado, a Kinbox pode tentar enviar de novo (a tela mostra "Tentativa N/4"); nos demais canais a mensagem fica com erro logo. |
-| Ícone **Bloqueado** no cabeçalho e contato não envia novas mensagens | Conversa bloqueada naquele canal | **Mais ações** → **Desbloquear**. |
+| Ícone **Bloqueado** no cabeçalho e contato não envia novas mensagens | Conversa bloqueada naquele canal (no WhatsApp por QR Code na conexão **Express**, também bloqueada no WhatsApp do número) | **Mais ações** → **Desbloquear** (na **Express**, também desbloqueia no WhatsApp; se falhar, aparece `"Não foi possível desbloquear o contato no WhatsApp. Confira se o canal está conectado."`). |
+| `"Não foi possível bloquear o contato no WhatsApp. Confira se o canal está conectado."` (ou `"...desbloquear..."`) | Falha ao enviar o bloqueio ou desbloqueio ao WhatsApp na conexão **Express** (qualquer falha exibe a mesma mensagem e o estado na Kinbox não muda) | Conferir se o canal **Express** está **Conectado** e tentar novamente. |
 | "Conversas restritas pelo cliente" ("O cliente não permite que o parceiro veja as conversas deste ambiente. Relatórios e configurações continuam disponíveis.") | Cliente desativou **Permitir que o parceiro veja as conversas** em **Configurações** → **Ambiente** → **Geral** | Pedir ao cliente para ativar a opção. |
 | Ao resolver: "Campo obrigatório {{name}} não foi setado." | Campo personalizado obrigatório para resolver está vazio | Preencher o campo destacado no painel lateral e resolver novamente. |
 | Ao resolver: "Você só pode resolver essa conversa se for o atendente responsável." | Restrição **Esconder mensagens se não atribuído.** em conversa de outra pessoa | Pedir a atribuição da conversa. |

@@ -5,6 +5,9 @@ keywords: [blocos do bot, mensagem, menu, entrada de dados, decisão, palavra-ch
 publico: humano
 tipo: referencia
 fontes:
+  - KIN-8105
+  - kinboxapp/kinbox-web#1067
+  - kinboxapp/kinbox-api-v0#214
   - lacuna suporte-05-23
   - lacuna suporte-05-34
   - lacuna suporte-05-39
@@ -24,7 +27,7 @@ codigo:
   - web:src/components-old/forms/ConditionsInput/index.tsx
   - api-v0:server/modules/chat/botFlowV2.js
   - widget:src/chat/chat-message.tsx
-verificado_em: 2026-11-26
+verificado_em: 2026-12-09
 ---
 
 Referência dos 17 blocos disponíveis no editor de bot, o que cada um faz e quais saídas ele possui.
@@ -50,7 +53,7 @@ Referência dos 17 blocos disponíveis no editor de bot, o que cada um faz e qua
 | **Mensagem** | Envia texto (ou nota interna com **Enviar como nota de time**) e pode anexar cartão de contato ou gerar texto com **Usar prompt**. | 1 saída |
 | **Agente de IA** | Coloca um agente de IA para conversar com o contato naquele ponto do fluxo (gasta saldo). | **Sem saldo**, **Erro**, até 5 **Condições de saída** e **Saída normal** (com **Executar somente uma vez**) |
 | **Mídia** | Envia um arquivo (imagem, áudio, vídeo ou documento) ao contato; opção **Enviar como figurinha**. | 1 saída |
-| **Entrada de dados** | Faz uma pergunta, espera a resposta do contato e grava em um campo de **Contato**, **Sessão** ou **Negócio**. | 1 saída |
+| **Entrada de dados** | Faz uma pergunta, espera a resposta do contato e grava em um campo de **Contato**, **Sessão** ou **Negócio**. | 1 saída + saída extra de tempo (se **Esperar tempo** estiver ligado; não aparece em **Avaliação de atendimento**) |
 | **Definir campo** | Grava um valor em um campo de **Contato** ou **Sessão** (inclusive **Checkpoint**) sem perguntar ao contato. | 1 saída |
 | **Adicionar tag** | Adiciona e/ou remove tags da sessão atual, incluindo a opção **Todas as tags** (no fluxo aparece como **Tags**; na gaveta, **Adicionar tags**). | 1 saída |
 | **Atendimento** | Atribui a conversa a um **Membro**, **Grupo** ou regra de **Atribuição automática**, sem tirar o bot da conversa (diferente de um membro atribuir pela conversa; veja [Atribuir e transferir](/docs/conversas/atribuir-e-transferir)). | 1 saída |
@@ -83,12 +86,12 @@ Escolhe um agente do workspace (**Agente de IA** obrigatório) para responder ca
 
 ### Entrada de dados
 
-Faz uma **Pergunta**, espera a resposta e grava no campo escolhido em **Tipo da resposta** (do contato, da sessão ou da negociação); com **Validar resposta**, confere o formato antes de gravar e repete a pergunta com a **Mensagem se resposta for inválida:**. Exemplos:
+Faz uma **Pergunta**, espera a resposta e grava no campo escolhido em **Tipo da resposta** (do contato, da sessão ou da negociação). Com **Validar resposta**, confere o formato antes de gravar e repete a pergunta com a **Mensagem se resposta for inválida:** (e, com **Esperar tempo** ligado, o prazo recomeça do zero a cada resposta inválida). Exemplos:
 
 - Perguntar "Qual seu e-mail?" e gravar em **Email**, com **Validar resposta** ligado.
 - Pedir o CPF e gravar num [campo personalizado](/docs/configuracoes-no-workspace/campos-personalizados-no-kinbox) do contato, com o **Tipo de validação** **CPF**.
 
-Este bloco não tem tempo limite próprio: para encerrar quando o contato não responde, use **Expirar Sessão** nas configurações do bot.
+Ligue o cartão **Esperar tempo** (o mesmo do **Menu**) para definir **Duração** e **Unidade** (**Segundos**, **Minutos**, **Horas** ou **Dias**, até 7 dias) e criar uma saída extra de tempo (etiqueta **Esperar um tempo**) no rodapé do bloco. Se o contato não responder no prazo e essa saída estiver ligada a outro bloco, o fluxo segue por ela sem enviar mensagem automática; se ficar sem ligação, o bot espera sem prazo. O cartão **Esperar tempo** não aparece quando o **Tipo da resposta** é **Avaliação de atendimento** — nesse caso, vale apenas **Expirar Sessão** nas configurações do bot.
 
 ### Menu
 
@@ -111,7 +114,7 @@ Não existe texto diferente por canal dentro do mesmo **Menu**: para mandar text
 
 - **Recursos extras:**
   - **Validar similaridade** aceita respostas parecidas com uma opção.
-  - **Esperar tempo** cria uma saída extra se o contato não responder no prazo (até 7 dias).
+  - **Esperar tempo** cria uma saída extra de tempo (etiqueta **Esperar um tempo**) se o contato não responder no prazo em **Segundos**, **Minutos**, **Horas** ou **Dias** (até 7 dias), desde que a saída esteja ligada a um bloco; cada resposta inválida reinicia a contagem do zero.
   - **Transcrever áudio** transcreve áudios enviados pelo contato para comparar com as opções (gasta saldo).
   - **Considerar última mensagem do contato** usa a mensagem enviada antes do menu como resposta, sem enviar o texto do menu.
 
