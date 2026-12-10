@@ -5,6 +5,9 @@ keywords: [saídas do bloco, sem saldo, erro, timeout, tempo esgotado, resposta 
 publico: llm
 tipo: referencia
 fontes:
+  - KIN-8105
+  - kinboxapp/kinbox-web#1067
+  - kinboxapp/kinbox-api-v0#214
   - lacuna suporte-05-03
   - lacuna suporte-05-04
   - lacuna suporte-05-10
@@ -28,7 +31,7 @@ codigo:
   - web:src/components-old/forms/ConditionsInput/index.tsx
   - api-v0:server/modules/chat/botFlowV2.js
   - widget:src/chat/chat-message.tsx
-verificado_em: 2026-11-26
+verificado_em: 2026-12-09
 ---
 
 Detalhes técnicos de campos, valores padrão, saídas, limites e regras de borda dos blocos descritos em [Blocos do bot](/docs/bot/blocos-do-bot) e [Criar e publicar um bot](/docs/bot/aprender-a-usar-o-bot).
@@ -84,8 +87,8 @@ Detalhes técnicos de campos, valores padrão, saídas, limites e regras de bord
 
 ### Entrada de dados
 
-- **Campos:** **Pergunta**, **Tipo da resposta** (campo de destino: **Contato** — **Nome**, **Email**, **Celular**, **Notas** e campos personalizados; **Sessão** — **Checkpoint**, **Avaliação de atendimento**, **Motivo da avaliação** e campos personalizados; **Negócio** — campos personalizados de negociação), **Validar resposta**, **Tipo de validação** (**Celular**, **Email**, **CPF**, **Máscara**, **Expressão regular** para campos de texto), **Mensagem se resposta for inválida:** (padrão `"Resposta inválida. Tente novamente."`). Para campos de escolha e **Avaliação de atendimento**: **Opções**, **Validar similaridade** (padrão 20%, de 0 a 100%) e **Esconder opções**.
-- **Saídas:** 1 saída.
+- **Campos:** **Pergunta**, **Tipo da resposta** (campo de destino: **Contato** — **Nome**, **Email**, **Celular**, **Notas** e campos personalizados; **Sessão** — **Checkpoint**, **Avaliação de atendimento**, **Motivo da avaliação** e campos personalizados; **Negócio** — campos personalizados de negociação), **Validar resposta**, **Tipo de validação** (**Celular**, **Email**, **CPF**, **Máscara**, **Expressão regular** para campos de texto), **Mensagem se resposta for inválida:** (padrão `"Resposta inválida. Tente novamente."`; se vier vazia, o bot envia `"Dado inválido, por favor tente novamente"`), **Esperar tempo** (desligado por padrão; com o interruptor ligado, exibe **Duração** — padrão `10`, número inteiro a partir de `1` — e **Unidade** — **Segundos**, **Minutos**, **Horas** ou **Dias**, padrão **Segundos**, máximo de 7 dias = 604.800 s, 10.080 min, 168 h ou 7 dias; mensagens de validação `"Obrigatório."` e `"Máximo permitido: {{max}}."`; não aparece quando **Tipo da resposta** é **Avaliação de atendimento**). Para campos de escolha e **Avaliação de atendimento**: **Opções**, **Validar similaridade** (padrão 20%, de 0 a 100%) e **Esconder opções**.
+- **Saídas:** 1 saída principal + saída extra de tempo no rodapé do bloco (etiqueta **Esperar um tempo · {duração} {unidade}**, quando **Esperar tempo** está ligado; não existe em **Avaliação de atendimento**).
 - **Regras de validação:**
   - **Email:** contém `@` e `.`, mais de 5 e menos de 100 caracteres.
   - **Celular:** somente dígitos (sem espaço, traço ou parênteses), de 10 a 13 dígitos.
@@ -93,8 +96,16 @@ Detalhes técnicos de campos, valores padrão, saídas, limites e regras de bord
   - **Nome:** 2 a 127 caracteres.
   - Sem tipo específico: 1 a 512 caracteres. Campo personalizado com validação própria aplica sua validação.
   - Sem **Validar resposta**, qualquer mensagem é gravada (arquivos são gravados como link).
-- **Avaliação de atendimento:** grava apenas uma nota por sessão (a segunda é ignorada) e somente se a sessão teve um membro responsável; resposta fora das opções encerra o bloco sem gravar.
-- **Regras de borda:** não possui tempo limite próprio (depende de **Expirar Sessão**). Uma **Palavra-chave** do bot desvia o fluxo antes da validação. Mais de 15 respostas inválidas seguidas encerram o bot com `"Número máximo de respostas inválidas excedido"`.
+- **Avaliação de atendimento:** grava apenas uma nota por sessão (a segunda é ignorada) e somente se a sessão teve um membro responsável; resposta fora das opções encerra o bloco sem gravar. Não exibe o cartão **Esperar tempo** nem a saída de tempo (depende apenas de **Expirar Sessão**).
+- **Esperar tempo (Entrada de dados):**
+  - Nasce desligado em blocos novos e em blocos já existentes; ao ligar, inicia com `10` **Segundos**. Desligar o interruptor ou trocar o **Tipo da resposta** para **Avaliação de atendimento** remove a ligação da saída de tempo sem mexer nas demais ligações.
+  - A contagem começa depois que o bot envia a **Pergunta** (sem **Pergunta** preenchida o bloco não executa) e só é agendada se a saída de tempo estiver ligada a um bloco. Sem ligação, o bot espera a resposta sem prazo, sem aviso de falta de ligação.
+  - Qualquer mensagem enviada pelo contato cancela a contagem em andamento (não considera indicador de "digitando" nem leitura). Em resposta válida, o dado é gravado e o fluxo segue pela saída principal (se só a saída de tempo estiver ligada e não houver saída principal, o bot encerra ao receber resposta válida).
+  - Em resposta inválida (com **Validar resposta** ligado ou validação própria do campo personalizado), o bot envia a **Mensagem se resposta for inválida:** e reinicia a contagem do zero para uma nova espera completa.
+  - O limite de 15 respostas inválidas seguidas (compartilhado com **Menu**) continua valendo: na 16ª resposta inválida seguida, o bot envia o aviso, registra `"Número máximo de respostas inválidas excedido"` e encerra sem reiniciar o tempo. O tempo esgotado não conta como resposta inválida e não zera o contador (o contador só zera em resposta válida ou ao casar uma **Palavra-chave**).
+  - Quando o tempo esgota e o bot ainda está esperando nesse bloco, o fluxo segue pela saída de tempo sem enviar mensagem automática, e o bloco seguinte começa do zero (se for outro **Menu** ou **Entrada de dados**, ou o mesmo bloco, faz a pergunta normalmente). Se a conversa já foi resolvida ou outro bot assumiu antes do prazo, a execução é cancelada (`"Execução do bot cancelada, conversa já resolvida"` ou `"Execução do bot cancelada, outro bot já está em execução"`).
+  - No simulador (**Testar bot** / **Simular bot**), **Esperar tempo** também é respeitado e reinicia a contagem após resposta inválida.
+- **Regras de borda:** uma **Palavra-chave** do bot desvia o fluxo antes da validação. Mais de 15 respostas inválidas seguidas encerram o bot com `"Número máximo de respostas inválidas excedido"`.
 
 ### Definir campo
 
@@ -140,7 +151,7 @@ Detalhes técnicos de campos, valores padrão, saídas, limites e regras de bord
 - **Valores especiais e regras:**
   - O valor `timeout` é reservado (`"Valor reservado para rota de timeout."`).
   - O valor `*` funciona como coringa: qualquer resposta que não corresponda a outra opção segue por ela sem enviar mensagem de resposta inválida, e a opção `*` não aparece na lista enviada.
-  - **Esperar tempo:** só agenda se a saída de tempo estiver ligada a um bloco; resposta do contato cancela a contagem. Ligar a saída de tempo de volta ao mesmo **Menu** reenvia a pergunta a cada ciclo.
+  - **Esperar tempo:** só agenda se a saída de tempo (etiqueta **Esperar um tempo · {duração} {unidade}**) estiver ligada a um bloco (sem ligação, o bot espera sem prazo). Qualquer mensagem do contato cancela a contagem; após uma resposta inválida, o bot envia o aviso e reinicia a contagem do zero (exceto na 16ª resposta inválida seguida, quando o bot encerra sem reiniciar o tempo, ou ao casar a opção coringa `*`, que segue o fluxo). O tempo esgotado não conta como resposta inválida e não zera o contador. Ligar a saída de tempo de volta ao mesmo **Menu** reenvia a pergunta a cada ciclo.
   - **Transcrever áudio:** consome saldo; sem saldo (ou desligado), o áudio não é transcrito e conta como resposta inválida.
   - **Considerar última mensagem do contato:** avalia a mensagem anterior do contato como resposta do menu, sem enviar o texto do menu (se não casar com nenhuma opção, envia o aviso de resposta inválida).
   - **Usar prompt:** consome saldo; sem saldo, envia o texto padrão.
