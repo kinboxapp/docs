@@ -1,10 +1,12 @@
 ---
 title: Criar metas para a equipe
-description: Como criar uma meta de valor ou de quantidade de produto na Kinbox, escolher o período, os participantes, os milestones e as condições, acompanhar o ranking e editar ou excluir a meta.
-keywords: [metas, criar meta, nova meta, meta de vendas, meta da equipe, meta por vendedor, valor do negócio, quantidade de produto, meta por produto, período da meta, participantes, milestones, marcos, condições da meta, ranking, acompanhar meta, modo tela cheia, meta atual, editar meta, excluir meta, gamificação]
+description: Como criar uma meta de valor ou de quantidade de produto na Kinbox, escolher o período, os participantes, os milestones e as condições, acompanhar o ranking e clonar, editar ou excluir a meta.
+keywords: [metas, criar meta, nova meta, meta de vendas, meta da equipe, meta por vendedor, valor do negócio, quantidade de produto, meta por produto, período da meta, participantes, milestones, marcos, condições da meta, ranking, acompanhar meta, modo tela cheia, meta atual, clonar meta, copiar meta, duplicar meta, editar meta, excluir meta, gamificação]
 publico: humano
 tipo: guia
 fontes:
+  - KIN-7979
+  - kinboxapp/kinbox-web#986
   - web:src/pages/crm/goals/index.tsx
   - web:src/pages/crm/goals/AddGoal2/index.tsx
   - web:src/pages/crm/goals/AddGoal/GoalConditions.tsx
@@ -18,7 +20,7 @@ codigo:
   - web:src/components-old/header/GoalHeaderItem.tsx
   - web:src/layouts/BaseLayout.tsx
   - api:src/modules/goals/**
-verificado_em: 2026-11-26
+verificado_em: 2026-12-09
 ---
 
 Use **Metas** para definir quanto a equipe precisa vender em um período — um valor em negociações ganhas ou uma quantidade de produtos vendidos — com participantes, milestones (marcos), condições e ranking.
@@ -29,7 +31,7 @@ Use **Metas** para definir quanto a equipe precisa vender em um período — um 
 
 ## Onde ficam as metas
 
-Clique no ícone **Metas** no menu lateral (o nome aparece ao passar o mouse). A lista mostra o campo **Pesquisar**, o botão **Nova meta** e as colunas **Nome**, **Status** (quantos dias faltam; quando faltam menos de 24 horas ou a meta já terminou, aparece um ✓ verde), **Valor alvo** (valor monetário ou quantidade de produtos) e o menu **⋯** (**Visualizar** e **Excluir**).
+Clique no ícone **Metas** no menu lateral (o nome aparece ao passar o mouse). A lista mostra o campo **Pesquisar**, o botão **Nova meta** e as colunas **Nome**, **Status** (quantos dias faltam; quando faltam menos de 24 horas ou a meta já terminou, aparece um ✓ verde), **Valor alvo** (valor monetário ou quantidade de produtos) e o menu **⋯** (**Visualizar**, **Clonar** e **Excluir**).
 
 Enquanto uma meta está em andamento, o ícone **Meta atual** aparece no topo da tela para os participantes e para quem criou a meta (numa meta de **Membros específicos** sem nenhum membro escolhido, para todos). Ele abre a meta em uma gaveta, com opção de alternar entre metas quando há mais de uma.
 
@@ -39,7 +41,7 @@ Enquanto uma meta está em andamento, o ícone **Meta atual** aparece no topo da
 
 ## Criar uma meta
 
-Em toda meta, só contam negociações **ganhas** com **data de ganho dentro do período** escolhido, pelo **responsável atual** da negociação.
+Em toda meta, só contam negociações **ganhas** com **data de ganho dentro do período** escolhido, pelo **responsável atual** da negociação. Para reaproveitar os dados de uma meta existente, você também pode usar **⋯** → **Clonar** na lista de **Metas** (veja [Clonar, editar ou excluir](#clonar-editar-ou-excluir)).
 
 <Steps>
   <Step title="Escolha o tipo de meta">
@@ -95,9 +97,10 @@ Clique na meta na lista (ou em **⋯** → **Visualizar**) para abrir o acompanh
 - **Modo tela cheia:** no menu **⋯** do topo, clique em **Modo tela cheia** para exibir a meta em TV ou reunião (clique de novo ou pressione `Esc` para sair).
 - **Atualização e comemoração:** com a aba aberta, a tela atualiza sozinha a cada 5 minutos e, quando entra uma nova negociação ganha, comemora com confete, som e o aviso "Nova negociação ganha!" (ou o total de novos negócios ganhos).
 
-## Editar ou excluir
+## Clonar, editar ou excluir
 
-- **Editar:** dentro da meta, clique em **⋯** → **Editar** para abrir a gaveta **Editar Meta** com o mesmo assistente. Você pode alterar todos os campos, inclusive tipo, participantes, condições e período (no passo do período aparecem os campos **De** e **Até**; ao editar, confira **De** e **Até** antes de salvar). Como o resultado é calculado na hora em que a meta é aberta, editar período, participantes, produtos ou condições muda o resultado imediatamente, inclusive para trás.
+- **Clonar:** na lista de **Metas**, clique em **⋯** na linha da meta e escolha **Clonar** (a opção existe apenas na lista, não dentro da meta aberta). A Kinbox abre a criação de uma meta nova já preenchida com os dados da original (tipo, valor alvo, produtos, descrição, participantes, milestones e condições) e o nome como "Cópia de ..." para você ajustar. O período não é copiado e precisa ser escolhido de novo. A cópia começa sem resultados acumulados, nada é criado até você salvar e a meta original não muda.
+- **Editar:** dentro da meta aberta, clique em **⋯** → **Editar** para abrir a gaveta **Editar Meta** com o mesmo assistente. Você pode alterar todos os campos, inclusive tipo, participantes, condições e período (no passo do período aparecem os campos **De** e **Até**; ao editar, confira **De** e **Até** antes de salvar). Como o resultado é calculado na hora em que a meta é aberta, editar período, participantes, produtos ou condições muda o resultado imediatamente, inclusive para trás.
 - **Excluir:** na lista de **Metas**, clique em **⋯** na linha da meta, escolha **Excluir** e confirme em **Excluir**.
 
 <Warning>
