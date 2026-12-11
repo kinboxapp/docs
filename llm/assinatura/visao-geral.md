@@ -1,10 +1,13 @@
 ---
 title: "Assinatura: unidades, teste grátis, carência de 3 dias, faixas de aviso e erros de plano"
 description: Regras detalhadas da assinatura da Kinbox para responder dúvidas de cobrança, com teste grátis, mudança de plano, faturas, carteira, alerta de saldo, vencimento, bloqueio e mensagens de erro.
-keywords: [assinatura expirada, número limite de operadores atingido, você precisa remover canais, cupom, pro-rata, falha ao pagar, tentar pagar novamente, alerta de saldo, créditos de sms, carência, bloqueio, canais excluídos]
+keywords: [assinatura expirada, número limite de operadores atingido, você precisa remover canais, cupom, pro-rata, falha ao pagar, tentar pagar novamente, pagar com saldo, saldo insuficiente, alerta de saldo, créditos de sms, carência, bloqueio, canais excluídos]
 publico: llm
 tipo: referencia
 fontes:
+  - KIN-7936
+  - kinboxapp/kinbox-api-v0#165
+  - kinboxapp/kinbox-web#950
   - web:src/pages/settings/billing/BillingV2.tsx
   - web:src/pages/settings/billing/v2/Checkout.tsx
   - web:src/pages/settings/billing/v2/CheckoutModal.tsx
@@ -24,13 +27,14 @@ codigo:
   - api-v0:server/routes/NewPaymentRoutes.js
   - api-v0:server/modules/scheduler/NewPaymentScheduler.js
   - api-v0:server/modules/scheduler/deleteChannelsScheduler.js
+  - api-v0:server/modules/payment/**
   - api-v0:server/services/WorkspacePlatformService.js
   - api:src/modules/wallet-alerts/**
-verificado_em: 2026-11-26
+verificado_em: 2026-12-11
 ---
 
 
-Detalhes de referência da seção Assinatura. Páginas para pessoas: [Assinatura: como o plano é montado](/docs/assinatura/visao-geral), [Assinar ou mudar o plano](/docs/assinatura/assinar-ou-mudar-plano), [Adicionar saldo e créditos de SMS](/docs/assinatura/adicionar-saldo), [Configurar o alerta de saldo](/docs/assinatura/alerta-de-saldo), [Faturas, boletos e nota fiscal](/docs/assinatura/faturas), [Cancelar a assinatura](/docs/assinatura/cancelar) e [Minha assinatura venceu ou o pagamento falhou](/docs/assinatura/assinatura-vencida).
+Detalhes de referência da seção Assinatura. Páginas para pessoas: [Assinatura: como o plano é montado](/docs/assinatura/visao-geral), [Assinar ou mudar o plano](/docs/assinatura/assinar-ou-mudar-plano), [Adicionar saldo e créditos de SMS](/docs/assinatura/adicionar-saldo), [Pagar a mensalidade com o saldo da carteira](/docs/assinatura/pagar-com-saldo), [Configurar o alerta de saldo](/docs/assinatura/alerta-de-saldo), [Faturas, boletos e nota fiscal](/docs/assinatura/faturas), [Cancelar a assinatura](/docs/assinatura/cancelar) e [Minha assinatura venceu ou o pagamento falhou](/docs/assinatura/assinatura-vencida).
 
 ## Quem pode acessar e alterar
 
@@ -128,11 +132,11 @@ A faixa da carência da assinatura **PRO** não aparece para membros com a restr
 ## Faturas
 
 - **Onde:** a seção **Faturas** da página **Assinatura** mostra as 3 mensalidades mais recentes. **Ver tudo** abre a lista completa, com as abas **Tudo**, **Pago** e **Não pago** e a busca por ID. Não aparece no teste grátis. Recargas de saldo ficam no **Histórico de recargas**; compras de SMS, no **Histórico SMS**.
-- **Status:** **Pago**, **Não pago**, **Falha ao pagar** e **Cancelado**. Enquanto a assinatura está cancelada, toda fatura não paga aparece como **Cancelado**.
+- **Status e formas de pagamento:** status **Pago**, **Não pago**, **Falha ao pagar** e **Cancelado**. Enquanto a assinatura está cancelada, toda fatura não paga aparece como **Cancelado**. Fatura paga com saldo da carteira aparece com forma de pagamento **Saldo** e ícone de carteira na seção **Faturas**.
 - **Erro do cartão:** clicar em **Falha ao pagar** abre a janela com "Erro retornado ao gerar a cobrança:" e o motivo, ou "Não foi possível identificar a mensagem de erro desta cobrança.".
 - **Abrir a fatura:** **Ver** aparece ao passar o mouse na linha da fatura, na página **Assinatura**; na lista de **Faturas**, clique na linha. A fatura abre numa aba nova e pode ser vista ou impressa, inclusive quando ainda não foi paga (o campo **Valor pago** mostra um traço). Use como comprovante de pagamento só quando constar como **Pago**.
-- **Menu ...:** só aparece quando a fatura tem boleto, Pix, nota fiscal ou a opção de nova tentativa. Opções possíveis: **Ver fatura**, **Ver Boleto** (abre o boleto; quando o boleto ainda não foi gerado, a opção é **Visualizar boleto**), **Copiar código do boleto**, **Ver QR code**, **Baixar nota fiscal** e **Tentar pagar novamente**. Fatura paga no cartão e sem nota fiscal não tem esse menu, só **Ver**.
-- **Nota fiscal:** a opção **Baixar nota fiscal** aparece na fatura quando o PDF estiver disponível. Quando não aparecer, fale com o suporte para pedir a nota fiscal.
+- **Menu ...:** só aparece quando a fatura tem boleto, Pix, nota fiscal, nova tentativa de pagamento ou **Pagar com saldo**. Opções possíveis: **Ver fatura**, **Ver Boleto** (abre o boleto; quando o boleto ainda não foi gerado, a opção é **Visualizar boleto**), **Copiar código do boleto**, **Ver QR code**, **Baixar nota fiscal**, **Tentar pagar novamente** e **Pagar com saldo** (desabilitada com `(saldo insuficiente)` quando o saldo é menor que o valor da mensalidade). Na página **Faturas**, para boleto ou Pix em aberto elegível e com saldo suficiente, o link **Pagar com saldo** também aparece na coluna **Data de pagamento**. Fatura paga no cartão e sem nota fiscal não tem esse menu, só **Ver**.
+- **Nota fiscal:** a opção **Baixar nota fiscal** aparece na fatura quando o PDF estiver disponível. Quando não aparecer, fale com o suporte para pedir a nota fiscal. Fatura paga com saldo não gera nova nota fiscal (a nota corresponde à compra do saldo).
 - **Geração:** a mensalidade é gerada 5 dias antes de **Expira em**, para assinatura **PRO** não cancelada. No cartão de crédito, a cobrança é feita nesse momento (5 dias antes de **Expira em**). Paga a fatura, **Expira em** avança um mês a partir do vencimento anterior, não da data do pagamento (exceto quando o acesso ficou bloqueado há mais de 30 dias, caso em que o período conta da data do pagamento). As regras de datas e o diagnóstico detalhado estão em "Assinatura: pagamento, vencimento e faturas, regras e diagnóstico".
 - **Vencimento do Pix da mensalidade:** 6 dias depois do vencimento da assinatura. As restrições de assinatura vencida começam no 4º dia depois do vencimento, então pagar o Pix perto da data de vencimento dele pode deixar o workspace alguns dias sem responder conversas.
 - **Gerar boleto agora** / **Pagar agora:** aparecem na seção **Faturas** só quando a assinatura **PRO** não está cancelada, é no boleto ou no Pix, a data em **Expira em** está entre 4 dias atrás e 1 mês à frente, e não há fatura desse período paga ou aguardando pagamento. Respostas possíveis: "Geração antecipada disponível apenas para assinaturas ativas", "Geração antecipada disponível apenas para boleto e Pix", "Já existe uma fatura em aberto ou paga para este período". Se o botão não aparecer e a fatura não estiver na lista, o caminho é falar com o suporte.
@@ -141,7 +145,14 @@ A faixa da carência da assinatura **PRO** não aparece para membros com a restr
   - A opção só aparece quando a mensalidade mais recente está com **Falha ao pagar**, é do período atual e a assinatura **PRO** não cancelada está no cartão. Se não aparecer, o caminho é falar com o suporte.
   - Na janela, o cartão atual não pode ser excluído. Aprovado, o cartão escolhido passa a ser o das próximas cobranças.
   - Ao enviar: "Pagamento enviado. A confirmação pode levar alguns instantes.". A fatura recusada continua na lista como **Falha ao pagar** e a nova entra na lista.
-  - Até 5 tentativas a cada 5 minutos por workspace. Mensagens: "Não foi possível tentar o pagamento. Tente novamente em alguns minutos.", "Não foi possível processar o pagamento com o cartão informado", "Muitas tentativas de pagamento, tente novamente em alguns minutos".
+  - Até 5 tentativas a cada 5 minutos por workspace (limite compartilhado com geração antecipada de fatura e **Pagar com saldo**). Mensagens: "Não foi possível tentar o pagamento. Tente novamente em alguns minutos.", "Não foi possível processar o pagamento com o cartão informado", "Muitas tentativas de pagamento, tente novamente em alguns minutos".
+- **Pagar com saldo:**
+  - **Condições:** proprietário ou membro com a permissão **Assinatura**; assinatura **PRO ativa** (não trial nem cancelada) no novo sistema de pagamento; fatura mais recente do período atual, com valor igual ao do plano atual; fatura de boleto/Pix em aberto emitida pelo Asaas (boleto/Pix do Pagar.me não é elegível) ou fatura de cartão com **Falha ao pagar**. Não há pagamento parcial.
+  - **Janela Pagar com saldo:** exibe `"O valor total da mensalidade será descontado da carteira e a assinatura será renovada."`, seguido de `"O boleto ou Pix desta fatura será cancelado."` (em aberto) ou `"O cartão não será cobrado."` (falha), as linhas **Mensalidade**, **Saldo atual** e **Saldo após o pagamento** e o botão **Pagar** com o valor. Sucesso: `"Mensalidade paga com saldo."`.
+  - **Efeitos:** boleto/Pix em aberto fica **Cancelado** (a cobrança antiga é cancelada) e uma nova fatura entra como **Pago** com forma **Saldo**; cartão com falha permanece no histórico como **Falha ao pagar** sem nova cobrança no cartão. O débito aparece no **Extrato do saldo** como `"Pagamento da mensalidade MM/AAAA (fatura <id>)"`. Não gera nova nota fiscal.
+  - **Trava e limites:** trava de 60 segundos por workspace contra clique duplo ou duas abas (compartilhada com geração antecipada de fatura e reprocessamento) e limite de 5 tentativas a cada 5 minutos por workspace (compartilhado com **Tentar pagar novamente** e geração antecipada).
+  - **Saldo mínimo de R$ 5:** se o saldo após o pagamento ficar abaixo de R$ 5 e a assinatura **não estava vencida** (vencimento hoje ou no futuro), o saldo é elevado para R$ 5. Pagando com a assinatura já vencida, esse ajuste não acontece.
+  - **Falhas e mensagens:** se falhar antes de a fatura nova ficar paga, o saldo é devolvido. Se a fatura nova ficar paga mas não for possível liberar a assinatura, o saldo não é devolvido e aparece `"O pagamento com saldo foi registrado, mas não foi possível liberar a assinatura. Entre em contato com o suporte"`. Outras mensagens: `"Você não tem permissão para pagar faturas"`, `"Pagamento com saldo disponível apenas no novo sistema de pagamento"`, `"Pagamento com saldo disponível apenas para assinaturas ativas"`, `"Fatura indisponível para pagamento com saldo"`, `"Fatura não pertence ao período atual da assinatura"`, `"Valor da fatura diferente do plano atual"`, `"Saldo insuficiente"`, `"Já existe um pagamento desta fatura em andamento"`, `"Já existe uma fatura em aberto ou paga para este período"`, `"A fatura foi alterada durante o pagamento. Atualize a página e confira a situação da fatura"`, `"Muitas tentativas de pagamento, tente novamente em alguns minutos"`, `"Não foi possível concluir o pagamento com saldo"` e `"Não foi possível pagar com saldo. Tente novamente em alguns minutos."`.
 
 ## Carteira: saldo e créditos de SMS
 

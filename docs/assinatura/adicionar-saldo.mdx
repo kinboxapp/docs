@@ -5,6 +5,9 @@ keywords: [adicionar saldo, recarregar, recarga, carteira, saldo disponível, pi
 publico: humano
 tipo: guia
 fontes:
+  - KIN-7936
+  - kinboxapp/kinbox-api-v0#165
+  - kinboxapp/kinbox-web#950
   - web:src/pages/settings/billing/BillingV2.tsx
   - web:src/pages/settings/billing/AddBalanceModal/index.tsx
   - web:src/pages/settings/billing/AddBalanceModal/AddSmsCreditModal.tsx
@@ -13,15 +16,15 @@ fontes:
 codigo:
   - web:src/pages/settings/billing/BillingV2.tsx
   - web:src/pages/settings/billing/AddBalanceModal/**
-  - web:src/pages/settings/billing/v2/RechargesHistory.tsx
-  - web:src/pages/settings/billing/v2/SmsHistory.tsx
+  - web:src/pages/settings/billing/v2/**
   - web:src/pages/settings/billing/Balance.tsx
   - api-v0:server/controllers/NewPaymentController.js
   - api-v0:server/controllers/TransactionOrderController.js
-verificado_em: 2026-11-26
+  - api-v0:server/modules/payment/**
+verificado_em: 2026-12-11
 ---
 
-Na **Carteira** do seu workspace (na tela, **ambiente**), existem dois saldos separados: o **Saldo disponível** em reais (usado para serviços avulsos, como recursos de IA, ligações e diferenças ao aumentar o plano) e os **Créditos de SMS** (onde cada crédito equivale ao disparo de um SMS). Os dois são comprados à parte, sempre por **Pix** — o saldo da carteira não compra créditos de SMS pela tela.
+Na **Carteira** do seu workspace (na tela, **ambiente**), existem dois saldos separados: o **Saldo disponível** em reais (usado para serviços avulsos, como recursos de IA, ligações e diferenças ao aumentar o plano, e também para pagar a mensalidade da assinatura em [Pagar a mensalidade com o saldo da carteira](/docs/assinatura/pagar-com-saldo)) e os **Créditos de SMS** (onde cada crédito equivale ao disparo de um SMS). Os dois são comprados à parte, sempre por **Pix** — o saldo da carteira não compra créditos de SMS pela tela, e recarregar saldo não paga a mensalidade sozinho.
 
 <Note>Só quem tem a permissão **Assinatura** (ou é o proprietário do workspace) vê esta página.</Note>
 

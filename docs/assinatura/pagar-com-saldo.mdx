@@ -1,0 +1,62 @@
+---
+title: Pagar a mensalidade com o saldo da carteira
+description: Como usar o saldo disponível na carteira para pagar uma fatura de mensalidade em aberto ou com falha no cartão e liberar a assinatura.
+keywords: [pagar com saldo, pagar mensalidade com saldo, carteira, saldo disponível, fatura em aberto, falha ao pagar, assinatura pro, boleto, pix, cartão, saldo insuficiente]
+publico: humano
+tipo: guia
+fontes:
+  - KIN-7936
+  - kinboxapp/kinbox-api-v0#165
+  - kinboxapp/kinbox-web#950
+codigo:
+  - web:src/pages/settings/billing/v2/**
+  - api-v0:server/modules/payment/**
+verificado_em: 2026-12-11
+---
+
+Use o **Saldo disponível** da carteira para pagar o valor total da mensalidade em aberto (boleto ou Pix) ou recusada no cartão e renovar a assinatura na hora. Não existe pagamento parcial nem combinação de saldo com boleto, Pix ou cartão.
+
+<Note>
+  Quem pode: o proprietário do workspace ou membros com a permissão **Assinatura** (veja [Referência de permissões](/docs/administracao/referencia-de-permissoes)). A opção está disponível apenas para assinatura **PRO ativa** no novo sistema de pagamento, na fatura mais recente do período atual — não vale para teste grátis nem assinatura cancelada.
+</Note>
+
+## Antes de começar
+
+- Tenha uma assinatura **PRO ativa** no novo sistema de pagamento (não vale para teste grátis nem assinatura cancelada).
+- Confira se existe uma fatura mais recente do período atual, com valor igual ao do plano atual, com status **Não pago** (boleto ou Pix) ou **Falha ao pagar** (cartão).
+- Tenha **Saldo disponível** igual ou maior que o valor total da mensalidade (veja [Adicionar saldo e créditos de SMS](/docs/assinatura/adicionar-saldo)). Recarregar saldo por Pix não paga a mensalidade automaticamente: depois que o saldo entrar na carteira, conclua o pagamento pelo passo a passo abaixo.
+
+## Passo a passo
+
+<Steps>
+  <Step title="Abra a lista de faturas">
+    Vá em **Configurações** → **Assinatura** e role até **Faturas** (que mostra as 3 faturas mais recentes), ou clique em **Ver tudo** para abrir a lista completa **Faturas**.
+  </Step>
+
+  <Step title="Escolha Pagar com saldo">
+    Na linha da fatura mais recente, abra o menu **...** e clique em **Pagar com saldo**.
+
+    - Na lista completa **Faturas**, se a fatura for boleto ou Pix em aberto e houver saldo suficiente, o link **Pagar com saldo** também aparece na coluna **Data de pagamento**.
+    - Se o saldo da carteira for menor que o valor da mensalidade, o item aparece desabilitado com `(saldo insuficiente)` e o link na coluna **Data de pagamento** não aparece.
+    - Se **Pagar com saldo** não aparecer no menu, a assinatura ou a fatura não atendem às condições acima (veja [Problemas comuns](#problemas-comuns)).
+  </Step>
+
+  <Step title="Confirme o pagamento">
+    Na janela **Pagar com saldo**, confira as linhas **Mensalidade**, **Saldo atual** e **Saldo após o pagamento** e clique no botão **Pagar** com o valor da mensalidade.
+  </Step>
+</Steps>
+
+## Depois de pagar
+
+- A tela confirma com `"Mensalidade paga com saldo."`, o valor total é descontado da carteira e o acesso do workspace é liberado logo em seguida.
+- **Na lista Faturas:** uma nova fatura entra como **Pago** com a forma de pagamento **Saldo** (com ícone de carteira na seção **Faturas**). Em fatura de boleto ou Pix em aberto, a fatura anterior fica **Cancelado** e o boleto ou Pix antigo é cancelado. Em fatura de cartão com **Falha ao pagar**, a fatura antiga continua no histórico como falha e o cartão não é cobrado.
+- **No Extrato do saldo:** o débito fica registrado como `"Pagamento da mensalidade MM/AAAA"`.
+- **Vencimento:** a data em **Expira em** avança para o próximo vencimento mantendo o mesmo dia (se o acesso estava bloqueado há mais de 30 dias, o novo período conta a partir da data do pagamento).
+- **Nota fiscal:** a fatura paga com saldo não gera uma nova nota fiscal, pois a nota corresponde à compra do saldo.
+
+## Problemas comuns
+
+- **A opção Pagar com saldo aparece desabilitada com "(saldo insuficiente)".** O **Saldo disponível** na carteira não cobre o valor total da mensalidade. Como não há pagamento parcial, adicione saldo em [Adicionar saldo e créditos de SMS](/docs/assinatura/adicionar-saldo) ou pague a fatura por boleto, Pix ou cartão em [Faturas, boletos e nota fiscal](/docs/assinatura/faturas).
+- **A opção Pagar com saldo não aparece na fatura.** Verifique se a assinatura é **PRO ativa** no novo sistema de pagamento, se você está olhando a fatura mais recente do período atual (faturas de meses anteriores não são elegíveis) e se o valor da fatura corresponde ao plano atual. Se continuar sem aparecer, use outra forma de pagamento ou fale com o suporte.
+- **Aparece "Você não tem permissão para pagar faturas".** Apenas o proprietário do workspace ou um membro com a permissão **Assinatura** pode concluir o pagamento.
+- **Aparece que o pagamento foi registrado, mas não foi possível liberar a assinatura.** Fale com o suporte informando o nome do workspace e o número da fatura.

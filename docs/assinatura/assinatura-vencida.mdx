@@ -5,6 +5,9 @@ keywords: [assinatura vencida, assinatura expirada, teste grátis acabou, pagame
 publico: humano
 tipo: solucao-de-problema
 fontes:
+  - KIN-7936
+  - kinboxapp/kinbox-api-v0#165
+  - kinboxapp/kinbox-web#950
   - web:src/hooks/useInit.tsx
   - web:src/stores/sessionStore.jsx
   - web:src/pages/inbox/Chat/index.tsx
@@ -19,10 +22,12 @@ codigo:
   - web:src/stores/sessionStore.jsx
   - web:src/pages/inbox/Chat/index.tsx
   - web:src/pages/settings/billing/BillingV2.tsx
+  - web:src/pages/settings/billing/v2/**
   - api-v0:server/controllers/NewPaymentController.js
   - api-v0:server/modules/scheduler/deleteChannelsScheduler.js
+  - api-v0:server/modules/payment/**
   - api-v0:server/services/WorkspacePlatformService.js
-verificado_em: 2026-11-26
+verificado_em: 2026-12-11
 ---
 
 ## Sintoma
@@ -59,7 +64,7 @@ A Kinbox não envia e-mail automático avisando que a assinatura venceu — o av
     - **Compensação bancária:** boleto pode levar até 2 dias úteis para compensar; Pix costuma confirmar quase na hora. Quando o pagamento confirma, **Expira em** avança e o acesso volta sozinho (se o acesso ficou bloqueado há mais de 30 dias, o novo período conta a partir da data do pagamento).
     - **Atualize a tela:** recarregue a página ou saia e entre de novo na Kinbox para atualizar o status.
     - **Confira se pagou a fatura atual:** em **Faturas**, pague a fatura que aparece como **Não pago**. Boletos ou códigos Pix gerados antes de uma mudança de plano foram cancelados e pagá-los não libera o acesso.
-    - **Recarga de saldo não paga mensalidade:** recargas da carteira ficam no **Histórico de recargas** e mensalidades ficam em **Faturas** (veja [Faturas, boletos e nota fiscal](/docs/assinatura/faturas)).
+    - **Recarga de saldo não paga a mensalidade sozinha:** recargas da carteira ficam no **Histórico de recargas** e não renovam a assinatura automaticamente. Se você já tem saldo suficiente na carteira, tem a permissão **Assinatura** (ou é proprietário) e a assinatura **PRO ativa** está no novo sistema de pagamento, pague a fatura mais recente usando **Pagar com saldo** em **Faturas** (veja [Pagar a mensalidade com o saldo da carteira](/docs/assinatura/pagar-com-saldo) e [Faturas, boletos e nota fiscal](/docs/assinatura/faturas)).
     - **Confira o workspace aberto:** se o seu e-mail participa de mais de um workspace, verifique se você está no workspace correto em [Trocar de workspace](/docs/conta/trocar-de-workspace).
 
     Se o aviso continuar, fale com o suporte enviando o comprovante de pagamento, o nome do workspace e a data em **Expira em**.
