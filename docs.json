@@ -232,6 +232,7 @@
                 "pages": [
                   "docs/copiloto/copiloto-atualizado",
                   "docs/copiloto/usar-o-copiloto-de-ia",
+                  "docs/copiloto/copiloto-chat",
                   "docs/copiloto/comandos-personalizados",
                   "docs/copiloto/analises-de-ia",
                   "docs/copiloto/base-de-conhecimento",
@@ -309,6 +310,7 @@
                 "pages": [
                   "docs/marketing/visao-geral",
                   "docs/marketing/meta-ads",
+                  "docs/marketing/conversoes-para-a-meta",
                   "docs/marketing/google-ads",
                   "docs/marketing/tracking",
                   "docs/marketing/relatorios-de-marketing"
@@ -423,6 +425,7 @@
                   "docs/assinatura/visao-geral",
                   "docs/assinatura/assinar-ou-mudar-plano",
                   "docs/assinatura/adicionar-saldo",
+                  "docs/assinatura/pagar-com-saldo",
                   "docs/assinatura/alerta-de-saldo",
                   "docs/assinatura/faturas",
                   "docs/assinatura/cancelar",

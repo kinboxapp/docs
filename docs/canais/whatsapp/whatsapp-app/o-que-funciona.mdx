@@ -5,6 +5,8 @@ keywords: [o que funciona, limitações, botões, listas, template, localizaçã
 publico: humano
 tipo: referencia
 fontes:
+  - KIN-8078
+  - kinboxapp/kinbox-api-v0#225
   - KIN-8020
   - kinboxapp/kinbox-api-v0#194
   - kinboxapp/kinbox-api-v0#220
@@ -30,7 +32,7 @@ codigo:
   - web:src/pages/inbox/ChatHeader/index.tsx
   - motor-qr:apps/docs/resources/limitations.mdx
   - motor-qr:apps/engine/internal/wa/**
-verificado_em: 2026-12-09
+verificado_em: 2026-12-11
 ---
 
 Esta página vale para o WhatsApp por QR Code na conexão **Express** (o padrão). Da **Clássica**, só o histórico é tratado aqui.
@@ -77,7 +79,7 @@ Se o canal estiver desconectado ou bloqueado, a mensagem fica com erro na hora. 
 | Status (stories) e canais do WhatsApp | Não aparecem. |
 | Ligação perdida de contato individual | Um aviso de chamada perdida na conversa. |
 
-Arquivos recebidos acima de 25 MB não chegam na Kinbox. Peça ao contato um arquivo menor.
+Na conexão **Express**, a Kinbox recebe arquivos de até **250 MB** por mídia. Quando o contato envia um arquivo maior que 250 MB, a mensagem entra na conversa com um aviso no lugar do arquivo — orientando a ver o arquivo no WhatsApp do celular ou pedir por outro meio — e mantém a legenda enviada junto.
 
 Os tiques de entrega e leitura funcionam nas conversas individuais. Nas conversas de grupo não há tiques.
 

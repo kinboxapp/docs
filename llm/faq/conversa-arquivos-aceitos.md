@@ -1,10 +1,12 @@
 ---
 title: Que arquivos posso mandar e por que o áudio não toca?
 description: A Kinbox aceita até 100 MB por arquivo e 20 arquivos por vez, sujeitos aos limites de cada canal; no WhatsApp, imagens são convertidas para JPEG e áudios que não tocam podem ser baixados.
-keywords: [arquivos aceitos, tamanho máximo arquivo, limite anexo, 100 mb, áudio não toca, áudio não reproduz, baixar áudio, erro ao enviar arquivo, jpeg, jpg, png, formato de imagem, tipo de arquivo não suportado, tamanho máximo meta, 5 mb, 16 mb, erro ao subir arquivos]
+keywords: [arquivos aceitos, tamanho máximo arquivo, limite anexo, 100 mb, 250 mb, áudio não toca, áudio não reproduz, baixar áudio, erro ao enviar arquivo, jpeg, jpg, png, formato de imagem, tipo de arquivo não suportado, tamanho máximo meta, 5 mb, 16 mb, erro ao subir arquivos]
 publico: llm
 tipo: faq
 fontes:
+  - KIN-8078
+  - kinboxapp/kinbox-api-v0#225
   - lacuna suporte-04-29
   - lacuna suporte-04-02
   - lacuna suporte-04-07
@@ -28,7 +30,7 @@ codigo:
   - api-v0:server/controllers/WbaCloudController.js
   - api-v0:server/modules/audioConverter.js
   - api-v0:server/modules/**
-verificado_em: 2026-12-01
+verificado_em: 2026-12-11
 ---
 
 ## Pergunta
@@ -44,7 +46,7 @@ Em qualquer canal de WhatsApp, toda imagem que não é JPEG (como PNG, WebP, HEI
 Além do limite da Kinbox, cada canal tem regras próprias:
 
 - **WhatsApp oficial:** áudios aceitos nos formatos `aac`, `mp4`, `mpeg`, `amr` e `ogg` até 16 MB (só saem como mensagem de voz em `ogg`, `oga` ou `opus`). Pelas regras da Meta para mensagens do WhatsApp oficial: imagens JPEG ou PNG até 5 MB, vídeos MP4 até 16 MB, áudios até 16 MB e documentos até 100 MB. Em modelos de mensagem (templates) com mídia: imagem JPEG ou PNG até 5 MB, vídeo MP4 até 16 MB e documento PDF até 100 MB.
-- **WhatsApp por QR Code (Express):** arquivos recebidos acima de 25 MB não chegam na Kinbox; no envio, vale o limite de 100 MB da Kinbox.
+- **WhatsApp por QR Code (Express):** no recebimento, aceita arquivos de até **250 MB** por mídia (acima de 250 MB, a mensagem entra na conversa com o aviso `"O cliente enviou um arquivo maior que 250 MB (nome, tamanho), que o Kinbox não consegue receber. Veja o arquivo no WhatsApp do celular ou peça que ele envie por outro meio."` e mantém a legenda); no envio, vale o limite de 100 MB da Kinbox.
 - **Instagram e Messenger:** áudios de até 25 MB, convertidos para MP4/AAC antes do envio.
 - Quando o canal recusa um arquivo, a mensagem fica marcada com erro na conversa: passe o mouse sobre o triângulo vermelho ou use **Copiar erro** no menu da mensagem (veja [Não consigo responder ou ver uma conversa](/docs/conversas/problemas-comuns)).
 

@@ -1,10 +1,13 @@
 ---
 title: "Assinatura: pagamento, vencimento e faturas, regras e diagnóstico"
 description: Regras detalhadas de quando a fatura sai, quando cartão, boleto e Pix são cobrados, o que cancela uma fatura, como o vencimento avança e como diagnosticar "paguei e continua bloqueado".
-keywords: [paguei e continua bloqueado, fatura cancelada, boleto cancelado, pix expirado, vencimento da assinatura, cobrança no cartão, quando o cartão é cobrado, carência, compensação do boleto, dda, expira em]
+keywords: [paguei e continua bloqueado, fatura cancelada, boleto cancelado, pix expirado, vencimento da assinatura, cobrança no cartão, quando o cartão é cobrado, carência, compensação do boleto, dda, expira em, pagar com saldo, saldo mínimo]
 publico: llm
 tipo: referencia
 fontes:
+  - KIN-7936
+  - kinboxapp/kinbox-api-v0#165
+  - kinboxapp/kinbox-web#950
   - lacuna suporte-01-02
   - lacuna suporte-01-10
   - lacuna suporte-01-13
@@ -20,14 +23,12 @@ codigo:
   - api-v0:server/controllers/NewPaymentController.js
   - api-v0:server/modules/scheduler/NewPaymentScheduler.js
   - api-v0:server/modules/payment/**
-  - web:src/pages/settings/billing/v2/UpcomingInvoiceAlert.tsx
-  - web:src/pages/settings/billing/v2/CheckoutModal.tsx
-  - web:src/pages/settings/billing/v2/Invoices.tsx
+  - web:src/pages/settings/billing/v2/**
   - web:src/stores/sessionStore.jsx
-verificado_em: 2026-12-01
+verificado_em: 2026-12-11
 ---
 
-Regras de datas, cobrança, cancelamento de faturas e diagnóstico de pagamento da assinatura. Páginas para pessoas: [Faturas, boletos e nota fiscal](/docs/assinatura/faturas), [Minha assinatura venceu ou o pagamento falhou](/docs/assinatura/assinatura-vencida) e [Assinar ou mudar o plano](/docs/assinatura/assinar-ou-mudar-plano).
+Regras de datas, cobrança, cancelamento de faturas e diagnóstico de pagamento da assinatura. Páginas para pessoas: [Faturas, boletos e nota fiscal](/docs/assinatura/faturas), [Pagar a mensalidade com o saldo da carteira](/docs/assinatura/pagar-com-saldo), [Minha assinatura venceu ou o pagamento falhou](/docs/assinatura/assinatura-vencida) e [Assinar ou mudar o plano](/docs/assinatura/assinar-ou-mudar-plano).
 
 ## Quando cada coisa acontece
 
@@ -55,7 +56,7 @@ Regras de datas, cobrança, cancelamento de faturas e diagnóstico de pagamento 
 | Pagamento recente por **Boleto** | A compensação bancária do boleto pode levar até 2 dias úteis. | Aguarde até 2 dias úteis; se passar do prazo, fale com o suporte com o comprovante, o nome do workspace e a data em **Expira em**. |
 | Pagamento por **Pix** ou boleto já compensado, mas o aviso não sumiu | A tela ainda mostra o status anterior carregado na sessão. | Atualize a página ou saia e entre de novo na Kinbox. |
 | Boleto ou código Pix pago havia sido salvo antes de mudar o plano | A fatura foi cancelada por **Mudar plano** → **Contratar** e pagamentos em faturas canceladas não são aplicados à assinatura. | Confira qual fatura aparece como **Não pago** em **Faturas** e fale com o suporte com o comprovante. |
-| Pix feito pela tela de **Carteira** | Recarga de saldo (**Histórico de recargas**) é separada da mensalidade (**Faturas**) e não renova a assinatura. | Pague a fatura em aberto em **Faturas** (veja [Faturas, boletos e nota fiscal](/docs/assinatura/faturas)). |
+| Pix feito pela tela de **Carteira** | Recarga de saldo (**Histórico de recargas**) é separada da mensalidade (**Faturas**) e não renova a assinatura sozinha. | Pague a fatura em aberto em **Faturas** (veja [Faturas, boletos e nota fiscal](/docs/assinatura/faturas)) ou, se já houver saldo suficiente na carteira e a assinatura **PRO ativa** estiver no novo sistema de pagamento, use **Pagar com saldo** na fatura mais recente (veja [Pagar a mensalidade com o saldo da carteira](/docs/assinatura/pagar-com-saldo)). |
 | Mesmo e-mail em mais de um workspace | A faixa de aviso mostra o status do workspace aberto no momento (que pode ser outro workspace cancelado, expirado ou em teste). | Troque para o workspace certo em [Trocar de workspace](/docs/conta/trocar-de-workspace). |
 | Tentativa de pagar um Pix antigo | O Pix da mensalidade vence 6 dias depois de **Expira em** e deixa de valer após esse prazo. | Gere uma fatura nova por **Pagar agora** (se aparecer) ou por **Mudar plano** → **Contratar** (veja [Assinar ou mudar o plano](/docs/assinatura/assinar-ou-mudar-plano)). |
 
@@ -73,6 +74,13 @@ Regras de datas, cobrança, cancelamento de faturas e diagnóstico de pagamento 
 - **Boleto cancelado ou com vencimento antigo:** o boleto vence em **Expira em** (ou no fim do dia da geração, se a assinatura já venceu). **Mudar plano** → **Contratar** e **Cancelar assinatura** cancelam faturas em aberto. Use a fatura **Não pago** em **Faturas**; se não houver, use **Gerar boleto agora** (se aparecer) ou **Mudar plano** → **Contratar** quando faltarem 5 dias ou menos ou o vencimento já tiver passado (veja [Faturas, boletos e nota fiscal](/docs/assinatura/faturas)).
 - **Boleto não aparece no DDA do banco:** quando a assinatura está configurada em **Pix** ou **Cartão de crédito**, não há boleto gerado e, portanto, nenhuma cobrança aparece no DDA. Para ter boleto, troque a forma de pagamento em [Assinar ou mudar o plano](/docs/assinatura/assinar-ou-mudar-plano).
 - **QR Code ou código Pix expirado ou recusado:** o Pix da mensalidade vence 6 dias depois de **Expira em**, e códigos Pix anteriores a uma mudança de plano estão cancelados. Atualize a página se houver erro de exibição; gere outro Pix por **Pagar agora** (se aparecer) ou por **Mudar plano** → **Contratar** (que abre "Pagar com Pix" com QR Code, **Copiar código PIX** e "Aguardando confirmação do pagamento..."). Se o código continuar falhando nos bancos, escolha **Boleto** ou **Cartão de crédito**.
+
+## Pagamento com saldo: regras, saldo mínimo e bloqueios
+
+- **Elegibilidade:** proprietário ou membro com a permissão **Assinatura**; assinatura **PRO ativa** (não teste grátis nem cancelada) no novo sistema de pagamento; fatura mais recente do período atual com valor igual ao do plano atual; boleto ou Pix em aberto emitido pelo Asaas (boleto/Pix do Pagar.me não é elegível) ou fatura de cartão com **Falha ao pagar**. Só aceita pagamento do valor total (sem pagamento parcial).
+- **Faturas e vencimento:** em boleto/Pix em aberto, a fatura antiga fica **Cancelado** (a cobrança antiga é cancelada) e uma fatura nova entra como **Pago** com forma **Saldo**; em cartão com falha, a fatura antiga permanece como **Falha ao pagar** e o cartão não é cobrado. **Expira em** avança para o próximo vencimento mantendo o dia; se o acesso estava bloqueado há mais de 30 dias (bloqueio começa no 4º dia após o vencimento), o novo período conta a partir da data do pagamento. Não gera nova nota fiscal.
+- **Saldo mínimo de R$ 5:** se o saldo após o pagamento ficar abaixo de R$ 5 e a assinatura **não estava vencida** (vencimento hoje ou no futuro), o saldo é ajustado para R$ 5. Se o pagamento for feito com a assinatura já vencida, esse ajuste não acontece.
+- **Bloqueios e falhas:** há trava de 60 segundos por workspace contra clique duplo ou duas abas (compartilhada com geração antecipada e reprocessamento) e limite de 5 tentativas a cada 5 minutos por workspace (compartilhado com **Tentar pagar novamente** e geração antecipada). Se falhar antes de a fatura nova ficar paga, o saldo é devolvido; se a fatura nova ficar paga mas a assinatura não for liberada, o saldo não é devolvido e aparece `"O pagamento com saldo foi registrado, mas não foi possível liberar a assinatura. Entre em contato com o suporte"`.
 
 ## Vencimento: não pode ser alterado
 

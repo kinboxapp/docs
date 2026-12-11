@@ -1,10 +1,12 @@
 ---
 title: "Mensagens no QR Code: avisos exatos, tipos descartados e respostas a mensagens antigas"
 description: Lista detalhada do que o WhatsApp por QR Code (Express) envia, recebe, transforma em texto ou ignora, com os avisos exatos que aparecem na conversa.
-keywords: [aviso na conversa, mensagem não pode ser exibida, cobrança pix, enquete, produto do catálogo, status, newsletter, arquivo grande, 16 mb, 100 mb, 25 mb, sincronizar histórico, histórico express, uma sincronização por vez, bloquear contato, foto do contato, encaminhar mensagem, mensagem antiga]
+keywords: [aviso na conversa, mensagem não pode ser exibida, cobrança pix, enquete, produto do catálogo, status, newsletter, arquivo grande, 16 mb, 100 mb, 250 mb, sincronizar histórico, histórico express, uma sincronização por vez, bloquear contato, foto do contato, encaminhar mensagem, mensagem antiga]
 publico: llm
 tipo: referencia
 fontes:
+  - KIN-8078
+  - kinboxapp/kinbox-api-v0#225
   - KIN-8020
   - kinboxapp/kinbox-api-v0#194
   - kinboxapp/kinbox-api-v0#220
@@ -28,7 +30,7 @@ codigo:
   - web:src/pages/inbox/ChatHeader/index.tsx
   - motor-qr:apps/docs/resources/limitations.mdx
   - motor-qr:apps/engine/internal/wa/**
-verificado_em: 2026-12-09
+verificado_em: 2026-12-11
 ---
 
 Detalhes completos de referência da página humana [O que funciona e o que não funciona no WhatsApp por QR Code](/docs/canais/whatsapp/whatsapp-app/o-que-funciona). Escopo: conexão **Express**.
@@ -59,8 +61,8 @@ Os limites de 16 MB e 100 MB são do motor do WhatsApp por QR Code no envio. Nã
 
 | O que o contato envia | O que aparece na Kinbox |
 | --- | --- |
-| Texto, imagem, vídeo, áudio, documento, figurinha | A mensagem com a mídia (arquivos de até 25 MB). |
-| Arquivo maior que 25 MB | O download falha e a mensagem inteira (incluindo legenda) não chega na Kinbox, sem aviso na conversa. |
+| Texto, imagem, vídeo, áudio, documento, figurinha | A mensagem com a mídia (arquivos de até 250 MB na conexão **Express**; o download tem prazo de até 5 minutos). |
+| Arquivo maior que 250 MB | A mensagem entra na conversa sem o arquivo, com o aviso `"O cliente enviou um arquivo maior que 250 MB (nome, tamanho), que o Kinbox não consegue receber. Veja o arquivo no WhatsApp do celular ou peça que ele envie por outro meio."` (nome e tamanho aparecem quando disponíveis), mantendo a legenda logo depois do aviso. |
 | Mídia sem link disponível | Um texto avisando que a mídia não está disponível. |
 | Localização, contato (um ou vários), pedido do catálogo | A mensagem com o conteúdo. |
 | Resposta a botão ou lista | O texto da resposta. |

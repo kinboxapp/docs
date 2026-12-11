@@ -1,10 +1,16 @@
 ---
 title: Referência de permissões
 description: Lista de todas as opções de um papel de permissão na Kinbox, seção por seção, com o texto que a tela mostra e se a opção libera ou restringe um acesso.
-keywords: [lista de permissões, todas as permissões, o que cada permissão faz, restrições, gerenciamento do ambiente, permissões de conversa, permissões de negociações, permissões de contatos, permissões de relatórios, permissões de marketing, meta ads, google ads, tracking, permissões de canais, esconder telefone, limitar horário de acesso, não pode exportar]
+keywords: [lista de permissões, todas as permissões, o que cada permissão faz, restrições, gerenciamento do ambiente, permissões de conversa, permissões de negociações, permissões de contatos, permissões de relatórios, permissões de marketing, meta ads, google ads, tracking, permissões de canais, esconder telefone, limitar horário de acesso, não pode exportar, não pode ver metas, ver tarefas de outros membros no calendário]
 publico: humano
 tipo: referencia
 fontes:
+  - KIN-7876
+  - kinboxapp/kinbox-api-v2#655
+  - kinboxapp/kinbox-web#1019
+  - KIN-8018
+  - kinboxapp/kinbox-api-v2#647
+  - kinboxapp/kinbox-web#1004
   - KIN-8004
   - kinboxapp/kinbox-web#1002
   - KIN-6705
@@ -35,8 +41,11 @@ codigo:
   - web:src/pages/reports/ReportOverview/IndividualSummaries.tsx
   - web:src/features/marketing-apps/**
   - web:src/pages/reports/Marketing/MarketingAppGate.tsx
+  - web:src/components-old/common/BigCalendar/**
   - api:src/modules/marketing/**
-verificado_em: 2026-12-03
+  - api:src/modules/tasks/**
+  - api:src/modules/goals/**
+verificado_em: 2026-12-11
 ---
 
 Todas as opções de um papel de permissão na Kinbox, seção por seção, na ordem das seções da tela. Na seção **Conversas**, as permissões e as restrições estão em tabelas separadas (as do quadro **Restrições** vêm indicadas); nas outras seções, as opções seguem a ordem da tela.
@@ -152,6 +161,7 @@ O item **Tarefas** aparece no menu lateral para todos os membros. Como usar as t
 | --- | --- | --- |
 | **Pode gerenciar as tarefas da conversa.** | "Ao visualizar uma conversa ele pode ver as tarefas associadas a ela nos detalhes." | libera |
 | **Pode ver tarefas atribuídas a outros.** | "Se uma tarefa estiver atribuída a outro membro, pode ver." | libera |
+| **Pode ver tarefas de outros membros no calendário.** | "No calendário, pode escolher membros e ver as tarefas atribuídas a eles." | libera |
 | **Transferir tarefas em massa** | "Pode atribuir várias tarefas para outro membro de uma só vez pelo menu de ações em lote." | libera |
 | **Proibir excluir tarefas** | "Membro fica impossibilitado de excluir tarefas." | restringe |
 
@@ -235,6 +245,7 @@ Quando um painel está restrito, o item correspondente some de **Relatórios** �
 | **Funis** | "Ver, adicionar, editar e excluir funis." | libera | **Configurações** → **CRM** → [**Funis**](/docs/crm/criar-funil-de-vendas) |
 | **Produtos** | "Ver, adicionar, editar e excluir produtos." | libera | **Configurações** → **CRM** → [**Produtos**](/docs/crm/criar-e-gerenciar-produtos) |
 | **Metas** | "Ver, adicionar, editar e excluir metas." | libera | **Metas** no menu lateral (veja [Criar metas para a equipe](/docs/metas/criando-metas-no-kinbox)) |
+| **Não pode ver metas** | "Esconde o ícone de alvo e bloqueia a visualização de qualquer meta, mesmo as que o membro participa. Ele continua contando nas metas. Não vale quando a permissão Metas está ligada." | restringe | — |
 | **Base de conhecimento** | "Ver, adicionar, editar e excluir bases de conhecimento." | libera | **Configurações** → **Automação** → [**Base de conhecimento**](/docs/copiloto/base-de-conhecimento) |
 
 ## Agendas

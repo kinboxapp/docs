@@ -1,10 +1,12 @@
 ---
 title: O canal aparece conectado, mas as mensagens não chegam
-description: Não existe uma causa única; pode ser bloqueio silencioso ou erro no número de destino no envio, ou grupo desmarcado, tipo ignorado ou arquivo acima de 25 MB no recebimento.
-keywords: [mensagens não chegam, canal conectado não recebe, canal conectado não envia, um tique só, bloqueio silencioso, arquivo não chega, 25 mb, grupo não aparece, mensagem com relógio, mensagem enviada não chega, canal desatualizado, chega no celular e não no kinbox, apenas receptivo]
+description: Não existe uma causa única; pode ser bloqueio silencioso ou erro no número de destino no envio, ou grupo desmarcado, tipo ignorado ou arquivo acima de 250 MB no recebimento.
+keywords: [mensagens não chegam, canal conectado não recebe, canal conectado não envia, um tique só, bloqueio silencioso, arquivo não chega, 250 mb, arquivo maior que 250 mb, grupo não aparece, mensagem com relógio, mensagem enviada não chega, canal desatualizado, chega no celular e não no kinbox, apenas receptivo]
 publico: llm
 tipo: faq
 fontes:
+  - KIN-8078
+  - kinboxapp/kinbox-api-v0#225
   - api-v0:server/modules
   - web:src/pages/settings/channels/whatsapp/EditWhatsApp.tsx
   - motor-qr:apps/docs/guides/best-practices.mdx
@@ -18,7 +20,7 @@ codigo:
   - web:src/pages/settings/channels/index.tsx
   - web:src/pages/inbox/Conversations/index.tsx
   - motor-qr:apps/docs/webhooks/instance-status.mdx
-verificado_em: 2026-11-26
+verificado_em: 2026-12-11
 ---
 
 ## Pergunta
@@ -39,7 +41,7 @@ Não há uma única causa: mesmo com o canal **Conectado**, o motivo varia confo
   - **Canal desatualizado ou sem sincronia**: mesmo com o status **Conectado**, um canal por QR Code pode parar de receber mensagens depois de mudanças do WhatsApp. Verifique se aparece o status **Recomendado recriar canal** ou, na **Clássica**, o botão **Atualizar canal**. Tente **Reiniciar canal**, depois **Desconectar** e ler o QR Code de novo com o mesmo número, ou **Recriar** (veja [Meu WhatsApp desconectou](/docs/canais/whatsapp/whatsapp-app/como-evitar-que-o-celular-desconecte)).
   - **Conversa de grupo**: por padrão, a Kinbox ignora grupos até você marcar o grupo em **Permitir Grupos de WhatsApp**.
   - **Tipo ignorado**: status (stories), canais do WhatsApp (newsletters) e cabeçalho de álbum não entram na Kinbox. Na conexão **Express**, uma ligação perdida de contato individual entra como aviso de chamada perdida na conversa.
-  - **Arquivo maior que 25 MB**: na conexão **Express**, arquivos recebidos acima de 25 MB falham no download e a mensagem inteira (incluindo legenda) não chega na Kinbox, sem aviso na conversa.
+  - **Arquivo maior que 250 MB**: na conexão **Express**, a Kinbox recebe arquivos de até **250 MB** por mídia (download com prazo de até 5 minutos). Acima de 250 MB, o arquivo não é baixado e a mensagem entra na conversa com o aviso `"O cliente enviou um arquivo maior que 250 MB (nome, tamanho), que o Kinbox não consegue receber. Veja o arquivo no WhatsApp do celular ou peça que ele envie por outro meio."` (nome e tamanho aparecem quando existem), mantendo a legenda logo depois do aviso.
   - **Mensagem enviada pelo celular em conversa só com identificador de privacidade**: quando o WhatsApp não informa o número do contato, mensagens enviadas pelo celular nessa conversa são descartadas.
 
 Se o canal também alternar para fora do ar ou mostrar avisos de conexão, veja [Meu WhatsApp desconectou](/docs/canais/whatsapp/whatsapp-app/como-evitar-que-o-celular-desconecte) e [O que funciona e o que não funciona no WhatsApp por QR Code](/docs/canais/whatsapp/whatsapp-app/o-que-funciona).

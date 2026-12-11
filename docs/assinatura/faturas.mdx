@@ -1,10 +1,13 @@
 ---
 title: Faturas, boletos e nota fiscal
 description: Onde ver as faturas da assinatura, pegar a segunda via do boleto ou o Pix, baixar a nota fiscal e pagar de novo uma fatura recusada no cartão.
-keywords: [fatura, faturas, boleto, segunda via, código de barras, pix, nota fiscal, nf, comprovante, pagamento recusado, cartão recusado, tentar pagar novamente, e-mail de cobrança, alterar e-mail da fatura, boleto não chegou no e-mail, qr code pix expirado, boleto com vencimento antigo, boleto cancelado, dda]
+keywords: [fatura, faturas, boleto, segunda via, código de barras, pix, nota fiscal, nf, comprovante, pagamento recusado, cartão recusado, tentar pagar novamente, pagar com saldo, e-mail de cobrança, alterar e-mail da fatura, boleto não chegou no e-mail, qr code pix expirado, boleto com vencimento antigo, boleto cancelado, dda]
 publico: humano
 tipo: guia
 fontes:
+  - KIN-7936
+  - kinboxapp/kinbox-api-v0#165
+  - kinboxapp/kinbox-web#950
   - web:src/pages/settings/billing/BillingV2.tsx
   - web:src/pages/settings/billing/v2/Invoices.tsx
   - web:src/pages/settings/billing/v2/UpcomingInvoiceAlert.tsx
@@ -19,15 +22,12 @@ fontes:
   - lacuna suporte-01-06
 codigo:
   - web:src/pages/settings/billing/BillingV2.tsx
-  - web:src/pages/settings/billing/v2/Invoices.tsx
-  - web:src/pages/settings/billing/v2/UpcomingInvoiceAlert.tsx
-  - web:src/pages/settings/billing/v2/RetryPaymentModal.tsx
-  - web:src/pages/settings/billing/v2/retryPayment.helper.ts
-  - web:src/pages/settings/billing/v2/PaymentErrorStatusTag.tsx
+  - web:src/pages/settings/billing/v2/**
   - web:src/pages/settings/billing/InvoicePrintV2.tsx
   - api-v0:server/controllers/NewPaymentController.js
   - api-v0:server/modules/scheduler/NewPaymentScheduler.js
-verificado_em: 2026-11-26
+  - api-v0:server/modules/payment/**
+verificado_em: 2026-12-11
 ---
 
 Acompanhe as faturas da mensalidade do seu workspace, emita a segunda via do boleto ou do Pix, baixe a nota fiscal e tente pagar novamente quando uma cobrança no cartão for recusada.
@@ -40,7 +40,7 @@ Vá em **Configurações** → **Assinatura** e role até **Faturas**. A seção
 
 Clique em **Ver tudo** para abrir a página **Faturas**, onde você pode filtrar pelas abas **Tudo**, **Pago** e **Não pago**, pesquisar por ID e clicar na linha para abrir a fatura.
 
-A seção **Faturas** mostra apenas mensalidades da assinatura. Recargas de saldo ficam no **Histórico de recargas** e compras de SMS ficam no **Histórico SMS** (veja [Adicionar saldo e créditos de SMS](/docs/assinatura/adicionar-saldo)).
+A seção **Faturas** mostra apenas mensalidades da assinatura. Recargas de saldo ficam no **Histórico de recargas** e compras de SMS ficam no **Histórico SMS** (veja [Adicionar saldo e créditos de SMS](/docs/assinatura/adicionar-saldo)). Quando você paga uma mensalidade com o saldo da carteira, a fatura paga aparece em **Faturas** com a forma de pagamento **Saldo**, e o débito fica no **Extrato do saldo**.
 
 ## Status das faturas
 
@@ -53,10 +53,11 @@ A seção **Faturas** mostra apenas mensalidades da assinatura. Recargas de sald
 
 ## Segunda via do boleto ou Pix
 
-Quando a fatura tem boleto, Pix, nota fiscal ou uma nova tentativa de pagamento, aparece o menu **...** na linha dela. Nele, escolha a opção da sua forma de pagamento:
+Quando a fatura tem boleto, Pix, nota fiscal, uma nova tentativa de pagamento ou a opção de pagar com saldo, aparece o menu **...** na linha dela. Nele, escolha a opção desejada:
 
 - **Boleto:** **Ver Boleto** abre o boleto; quando o boleto ainda não foi gerado, a opção é **Visualizar boleto**. **Copiar código do boleto** copia a linha digitável.
 - **Pix:** clique em **Ver QR code** para abrir o QR Code e copiar o código Pix.
+- **Saldo da carteira:** na assinatura **PRO ativa** no novo sistema de pagamento, para a fatura mais recente do período atual (boleto ou Pix em aberto elegível, ou cartão com falha), quem é proprietário ou tem a permissão **Assinatura** também vê **Pagar com saldo** no menu **...** (e, na página **Faturas**, como link na coluna **Data de pagamento** para boleto ou Pix em aberto quando há saldo suficiente). Veja o passo a passo e as condições em [Pagar a mensalidade com o saldo da carteira](/docs/assinatura/pagar-com-saldo).
 
 ## Comprovante e nota fiscal
 
@@ -104,4 +105,4 @@ Quando uma cobrança no cartão falha, a Kinbox não tenta cobrar de novo sozinh
   </Step>
 </Steps>
 
-A fatura antiga continua listada como **Falha ao pagar** para histórico e uma nova entrada aparece na lista. Se a assinatura venceu após a falha, veja [Minha assinatura venceu ou o pagamento falhou](/docs/assinatura/assinatura-vencida).
+A fatura antiga continua listada como **Falha ao pagar** para histórico e uma nova entrada aparece na lista. Em assinaturas **PRO ativas** no novo sistema de pagamento, você também pode quitar a fatura mais recente com falha usando o saldo da carteira pela opção **Pagar com saldo** — veja [Pagar a mensalidade com o saldo da carteira](/docs/assinatura/pagar-com-saldo). Se a assinatura venceu após a falha, veja [Minha assinatura venceu ou o pagamento falhou](/docs/assinatura/assinatura-vencida).

@@ -1,10 +1,12 @@
 ---
 title: "Gatilhos e ações dos cenários"
 description: Referência dos 5 gatilhos e de todas as ações dos cenários — o que cada uma faz, o que configurar e quais saídas tem.
-keywords: [gatilhos do cenário, ações do cenário, nova sessão, conversa resolvida, agendamento cíclico, webhook recebido, requisição http, loop, split, decisão, esperar um tempo, buscar contato, criar negócio, criar tarefa, tarefa]
+keywords: [gatilhos do cenário, ações do cenário, nova sessão, conversa resolvida, agendamento cíclico, webhook recebido, requisição http, json resposta requisição http, loop, split, decisão, esperar um tempo, buscar contato, criar negócio, criar tarefa, tarefa]
 publico: humano
 tipo: referencia
 fontes:
+  - KIN-4418
+  - kinboxapp/kinbox-api-v2#711
   - KIN-7904
   - kinboxapp/kinbox-api-v2#567
   - kinboxapp/kinbox-web#923
@@ -28,7 +30,7 @@ codigo:
   - api-v0:server/services/WorkflowService.js
   - api-v0:server/controllers/CallController.js
   - api-v0:server/modules/EventsEmiter.js
-verificado_em: 2026-12-01
+verificado_em: 2026-12-11
 ---
 
 Consulte aqui os 5 gatilhos e todas as ações disponíveis nos cenários da Kinbox, com o que cada item faz, o que configurar e quais saídas extras oferece.
@@ -138,7 +140,7 @@ As tarefas criadas aparecem em **Tarefas** (veja [Criar e acompanhar tarefas](/d
 
 | Ação | O que faz | O que configurar | Saídas extras |
 | --- | --- | --- | --- |
-| **Requisição HTTP** | Chama um endereço externo (a resposta pode ser percorrida em **Loop sobre itens da lista**). | **Método**, **Endereço URL**, **Headers** e **Body** (JSON). | — |
+| **Requisição HTTP** | Chama um endereço externo e disponibiliza os campos da resposta via **$json** para as ações seguintes e para **Loop sobre itens da lista**. | **Método**, **Endereço URL**, **Headers** e **Body** (JSON). | — |
 | **Esperar um tempo** | Pausa a execução pelo tempo escolhido (fica como **Aguardando** no **Analítico**). | **Duração**, **Unidade** (**Segundos**, **Minutos**, **Horas**, **Dias**) e **Considerar horários** (com um [horário cadastrado](/docs/configuracoes-no-workspace/criar-e-gerenciar-horarios), agendando para o próximo horário permitido se o fim da espera cair fora dele). | — |
 | **Decisão** | Compara uma variável com um valor e escolhe um de dois caminhos. | **Campo** (variável), **Operador** e **Valor**. | **Sim** (saída principal) e **Não** |
 | **Loop sobre itens da lista** | Roda os passos ligados em **Para cada item** uma vez para cada item de uma lista. | **Lista**, **Limite máximo de repetições**, **Tamanho do lote** e **Controle de paginação** (opcional). | **Para cada item** e **Concluído** |
@@ -148,7 +150,10 @@ As tarefas criadas aparecem em **Tarefas** (veja [Criar e acompanhar tarefas](/d
 
 - Use um endereço `https://` (a tela orienta: "Apenas links https são permitidos"). Métodos: **POST** (padrão), **GET**, **PUT**, **PATCH** e **DELETE**.
 - Configure cabeçalhos na aba **Headers** (**Chave** e **Valor**) e o corpo JSON na aba **Body** (**Corpo da requisição**, desabilitada em **GET** e **DELETE**), conferindo o formato em **Pré-visualização (Exemplo)**.
-- Clique em **Testar** (ou em **Testar Requisição** na aba **Resposta**) para ver a resposta da chamada na aba **Resposta**. Os valores da resposta não ficam disponíveis nos campos `{...}` dos passos seguintes (inclusive na **Decisão**); a resposta só é usada em passos que percorrem a lista retornada, como **Loop sobre itens da lista**.
+- Clique em **Testar** (ou em **Testar Requisição** na aba **Resposta**) para ver a resposta na aba **Resposta** e liberar os campos no seletor de variáveis do editor.
+- Para usar a resposta nas ações seguintes (em qualquer método, inclusive **GET**), clique no botão `{...}` de um campo que aceite variável, escolha **Contexto** → **Requisição HTTP** → **$json**, informe o caminho JSONPath do campo desejado (por exemplo, `$.name`) e, se quiser um valor reserva, preencha **Fallback**.
+- A variável **$json** entrega apenas os campos retornados na resposta (não inclui URL, método, cabeçalhos nem corpo enviados). Se a resposta for texto simples em vez de JSON, o conteúdo fica em `response`. Quando o campo não existe ou a chamada falha, a variável fica vazia (ou usa o **Fallback**) e o cenário continua.
+- Em **Loop sobre itens da lista**, informe no campo **Lista** o caminho da lista dentro da resposta (por exemplo, `$.users`); se a resposta já for uma lista direto na raiz, sem um campo em volta, ela não funciona como **Lista**.
 
 <Note>
   O botão **Testar** chama o sistema externo de verdade usando os valores de exemplo. No **Body**, o botão **Corrigir e formatar com IA** usa o [saldo da carteira](/docs/conceitos/saldo-e-creditos); o restante dos cenários não gasta saldo.
