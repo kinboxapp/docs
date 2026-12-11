@@ -1,10 +1,13 @@
 ---
 title: "Metas: assistente, participantes, Meta atual e mensagens"
-description: Regras detalhadas das metas da Kinbox — permissão, passos e validações do assistente Criar Meta, participantes (Todos, Membros específicos, Grupo), milestones, quem vê o ícone Meta atual, Modo tela cheia, clonagem, edição, exclusão e mensagens da tela.
-keywords: [metas regras, assistente criar meta, milestone valor mínimo, milestone sem valor alvo, nome da meta obrigatório, sair do assistente, mudanças não salvas, meta atual, ícone meta atual, quem vê a meta, participantes grupo sem grupo, membros específicos vazio, modo tela cheia meta, clonar meta, copiar meta, duplicar meta, editar meta, excluir meta, permissão metas, nova negociação ganha]
+description: Regras detalhadas das metas da Kinbox — permissão Metas, restrição Não pode ver metas, passos e validações do assistente Criar Meta, participantes (Todos, Membros específicos, Grupo), milestones, quem vê o ícone Meta atual, Modo tela cheia, clonagem, edição, exclusão e mensagens da tela.
+keywords: [metas regras, assistente criar meta, milestone valor mínimo, milestone sem valor alvo, nome da meta obrigatório, sair do assistente, mudanças não salvas, meta atual, ícone meta atual, quem vê a meta, não pode ver metas, não vejo meta, esconder meta, esconder ícone de alvo, participantes grupo sem grupo, membros específicos vazio, modo tela cheia meta, clonar meta, copiar meta, duplicar meta, editar meta, excluir meta, permissão metas, nova negociação ganha]
 publico: llm
 tipo: referencia
 fontes:
+  - KIN-8018
+  - kinboxapp/kinbox-api-v2#647
+  - kinboxapp/kinbox-web#1004
   - KIN-7979
   - kinboxapp/kinbox-web#986
   - web:src/pages/crm/goals/index.tsx
@@ -18,16 +21,24 @@ codigo:
   - web:src/pages/crm/goals/**
   - web:src/components-old/header/GoalHeaderItem.tsx
   - web:src/layouts/BaseLayout.tsx
+  - web:src/pages/settings/roles/permissionSections.tsx
   - api:src/modules/goals/**
-verificado_em: 2026-12-09
+verificado_em: 2026-12-11
 ---
 
 Detalhes de referência de [Criar metas para a equipe](/docs/metas/criando-metas-no-kinbox). Regras de cálculo em [Como as metas são calculadas](/docs/metas/como-as-metas-sao-calculadas).
 
 ## Permissão
 
-- **Metas** (seção **Gerenciamento do Ambiente** do papel, em **Configurações** → **Ambiente** → **Permissões**): "Ver, adicionar, editar e excluir metas." Libera o item **Metas** no menu lateral e criar, clonar, editar e excluir metas (não há permissão separada para clonar). O proprietário sempre pode. Veja [Referência de permissões](/docs/administracao/referencia-de-permissoes).
+- **Metas** (seção **Gerenciamento do Ambiente** do papel, ou **Gerenciar Ambiente** no layout Kinbox, em **Configurações** → **Ambiente** → **Permissões**): "Ver, adicionar, editar e excluir metas." Libera o item **Metas** no menu lateral e criar, clonar, editar e excluir metas (não há permissão separada para clonar). O proprietário sempre pode. Veja [Referência de permissões](/docs/administracao/referencia-de-permissoes).
 - Sem a permissão **Metas**, o item **Metas** não aparece no menu lateral, e abrir o endereço da página exibe `"Você não tem permissão para acessar essa página"`.
+- **Não pode ver metas** (restrição na seção **Gerenciamento do Ambiente** / **Gerenciar Ambiente**, logo abaixo de **Metas**): "Esconde o ícone de alvo e bloqueia a visualização de qualquer meta, mesmo as que o membro participa. Ele continua contando nas metas. Não vale quando a permissão Metas está ligada."
+  - Começa desligada em todos os papéis padrão.
+  - Não vale para o proprietário do workspace nem quando o mesmo papel tem **Metas** ligada (quem gerencia metas continua vendo).
+  - Esconde o ícone de alvo (**Meta atual**) no topo da tela e bloqueia qualquer visualização ou consulta de metas, relatórios e lista de negócios da meta (sem texto de erro próprio).
+  - O bloqueio de acesso aos dados passa a valer na hora em que o papel é alterado; na tela, o ícone **Meta atual** some ou volta depois que o membro recarrega a página ou entra de novo.
+  - O membro restrito continua contando normalmente nos cálculos e resultados das metas em que participa.
+  - Limitação em dashboards: no cartão **Progresso da meta**, abrir o detalhe de negociações também é bloqueado para quem tem **Não pode ver metas**.
 
 ## Lista de metas
 
@@ -73,7 +84,7 @@ No computador, ao sair do assistente de criação com alterações não salvas, 
 
 ## Meta atual
 
-O ícone **Meta atual** no topo da tela aparece só quando há meta em andamento (entre o início e o fim do período) que inclui você:
+O ícone **Meta atual** no topo da tela não aparece para quem tem a restrição **Não pode ver metas** no papel (exceto para o proprietário ou quando a permissão **Metas** também está ligada no mesmo papel). Sem essa restrição, ele aparece só quando há meta em andamento (entre o início e o fim do período) que inclui você:
 
 - você criou a meta; ou
 - a meta é de **Todos**; ou

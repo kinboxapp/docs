@@ -1,10 +1,13 @@
 ---
 title: "Tarefas: regras, permissões, lembretes e ações em lote"
 description: Regras detalhadas das tarefas da Kinbox — permissões, situações e filtros da lista, ações em lote, exportação, valores padrão, prazo, duração e lembrete, subtarefas, comentários, histórico, inscritos e avisos, Iniciar bot e exclusão.
-keywords: [tarefas regras, situação pendente atrasado concluída, filtros de tarefas, executar ação em lote, atribuir todas as tarefas, resolver todas as tarefas, exportar tarefas colunas, lembrete não chegou, quem recebe aviso da tarefa, inscritos, seguir tarefa, subtarefa sem prazo, concluir tudo, histórico da tarefa, iniciar bot auto executar, excluir tarefa motivo, proibir excluir tarefas, ver tarefas de outros, agendamentos na lista de tarefas]
+keywords: [tarefas regras, situação pendente atrasado concluída, filtros de tarefas, executar ação em lote, atribuir todas as tarefas, resolver todas as tarefas, exportar tarefas colunas, lembrete não chegou, quem recebe aviso da tarefa, inscritos, seguir tarefa, subtarefa sem prazo, concluir tudo, histórico da tarefa, iniciar bot auto executar, excluir tarefa motivo, proibir excluir tarefas, ver tarefas de outros, pode ver tarefas de outros membros no calendário, seletor membros calendário, agendamentos na lista de tarefas]
 publico: llm
 tipo: referencia
 fontes:
+  - KIN-7876
+  - kinboxapp/kinbox-api-v2#655
+  - kinboxapp/kinbox-web#1019
   - web:src/pages/crm/tasks/index.tsx
   - web:src/pages/crm/tasks/TaskStatusDropdown.tsx
   - web:src/pages/crm/tasks/TaskFilters.tsx
@@ -20,8 +23,8 @@ codigo:
   - web:src/pages/crm/tasks/**
   - web:src/components-old/chat/side/TasksPlugin/**
   - web:src/components-old/common/BigCalendar/**
-  - api:src/modules/tasks/*.ts
-verificado_em: 2026-11-26
+  - api:src/modules/tasks/**
+verificado_em: 2026-12-11
 ---
 
 Detalhes de referência de [Criar e acompanhar tarefas](/docs/tarefas/criando-e-gerenciando-tarefas).
@@ -34,6 +37,7 @@ O item **Tarefas** no menu lateral é aberto a todos os membros (não existe per
 | --- | --- | --- |
 | **Pode gerenciar as tarefas da conversa.** | libera | Exibe a seção **Tarefas** no painel **Detalhes** da conversa. |
 | **Pode ver tarefas atribuídas a outros.** | libera | Exibe na lista de **Tarefas** as tarefas atribuídas a outros membros e o filtro **Membro**. Sem ela, você só vê as tarefas em que é o responsável e o filtro **Membro** não aparece. |
+| **Pode ver tarefas de outros membros no calendário.** | libera | Exibe o seletor **Membros** na aba **Meu calendário** do **Calendário** no topo da tela para ver as tarefas atribuídas a um ou mais membros. Vem ligada por padrão nos papéis **Administrador** e **Supervisor** de workspaces novos (**Atendente** não tem); em workspaces antigos precisa ser ligada no papel. O proprietário sempre tem. |
 | **Transferir tarefas em massa** | libera | Exibe **Executar ação...** no menu **⋯** do topo da lista, liberando as duas ações em lote (**Atribuir todas as tarefas para um membro** e **Resolver todas as tarefas**). |
 | **Proibir excluir tarefas** | restringe | Remove **Excluir** da lista, da janela da tarefa e das subtarefas e impede a exclusão (`"Você não tem permissão para excluir tarefas."`). O proprietário do workspace sempre pode excluir tarefas. |
 
@@ -171,7 +175,14 @@ O tipo **Iniciar bot** aparece apenas quando a tarefa está vinculada a uma conv
 - **Conversa:** painel **Detalhes** → **Tarefas** → **+** (exige **Pode gerenciar as tarefas da conversa.**); já vinculada à conversa e ao contato, com responsável da conversa ou você. Veja [Caixa de entrada: visão geral](/docs/conversas/caixa-de-entrada-do-kinbox).
 - **Negociação:** botão **Tarefa** abaixo da caixa de comentário; vinculada à negociação, ao contato e à conversa associada, com o responsável da negociação. Veja [Trabalhar com negociações no funil](/docs/crm/gerenciando-funil-de-vendas).
 - **Perfil do contato:** aba **Tarefas**. Veja [Contatos: encontrar, cadastrar, editar e excluir](/docs/conversas/clientes-contatos-e-organizacoes).
-- **Calendário** (ícone no topo da tela): clicar em um horário cria a tarefa nesse horário; clicar em um dia inteiro cria às `09:00` (ou no próximo horário de 5 em 5 minutos, se for hoje). No calendário também é possível arrastar para outro horário e esticar para alterar a duração.
+- **Calendário** (ícone no topo da tela, gaveta com as abas **Meu calendário** e **Equipe**):
+  - Clicar em um horário cria a tarefa nesse horário; clicar em um dia inteiro cria às `09:00` (ou no próximo horário de 5 em 5 minutos, se for hoje). No calendário também é possível arrastar para outro horário e esticar para alterar a duração.
+  - **Seletor Membros:** aparece apenas na aba **Meu calendário** (não na aba **Equipe**), ao lado das visões do calendário, para quem tem **Pode ver tarefas de outros membros no calendário.** ou é o proprietário. Sem a permissão, o seletor não aparece e o calendário mostra apenas as próprias tarefas.
+  - **Seleção e exibição:** começa em **Minhas tarefas** (nenhum membro escolhido = apenas as próprias tarefas). Aceita múltipla seleção; os membros escolhidos aparecem como etiquetas com o nome e `+ N` quando não cabem. Cada tarefa de outro membro mostra o avatar do responsável (com o nome na dica) e a linha **Responsável** ao passar o mouse.
+  - **Membros listados:** aparecem os membros ativos que você pode escolher ao atribuir; com a restrição **Somente pode atribuir para quem pertence ao grupo do membro**, aparecem apenas membros de um grupo em comum.
+  - **Salvamento no navegador:** a seleção de membros fica salva no navegador (vale para qualquer workspace aberto nele); membro excluído, desativado ou de outro workspace sai da seleção sozinho e, se não sobrar ninguém, volta para **Minhas tarefas**.
+  - **Criação, folgas, páginas e agendamentos:** clicar no calendário com **um só** membro escolhido já cria a tarefa atribuída a ele; com vários ou nenhum, atribui a quem criou. O calendário carrega todas as páginas do período (de 200 em 200 tarefas, sem duplicar itens). Folgas da escala aparecem apenas quando as tarefas da própria pessoa estão sendo exibidas. Agendamentos do **Kinbox Agenda** continuam independentes do seletor **Membros** e continuam exigindo **Gerenciar agendamentos**.
+  - **Mensagens de acesso:** consultar tarefas de outro membro sem permissão devolve `"Você não tem permissão para ver tarefas de outros membros."` (e `"Membro inválido"` se nenhum membro válido for informado). Se a tela não mudar depois de salvar a permissão no papel, entre novamente.
 - **Cadência de funil:** tarefas criadas automaticamente por etapa mostram `"Cadência"` no rodapé (e `"Obrigatória"` quando impedem a mudança de etapa enquanto pendentes; cancelada não trava). Veja [Cadências: tarefas automáticas por etapa](/docs/crm/cadencias).
 
 ## Excluir

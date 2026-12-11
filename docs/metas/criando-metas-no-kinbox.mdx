@@ -1,10 +1,13 @@
 ---
 title: Criar metas para a equipe
 description: Como criar uma meta de valor ou de quantidade de produto na Kinbox, escolher o período, os participantes, os milestones e as condições, acompanhar o ranking e clonar, editar ou excluir a meta.
-keywords: [metas, criar meta, nova meta, meta de vendas, meta da equipe, meta por vendedor, valor do negócio, quantidade de produto, meta por produto, período da meta, participantes, milestones, marcos, condições da meta, ranking, acompanhar meta, modo tela cheia, meta atual, clonar meta, copiar meta, duplicar meta, editar meta, excluir meta, gamificação]
+keywords: [metas, criar meta, nova meta, meta de vendas, meta da equipe, meta por vendedor, valor do negócio, quantidade de produto, meta por produto, período da meta, participantes, milestones, marcos, condições da meta, ranking, acompanhar meta, modo tela cheia, meta atual, não pode ver metas, esconder meta, esconder ícone de alvo, clonar meta, copiar meta, duplicar meta, editar meta, excluir meta, gamificação]
 publico: humano
 tipo: guia
 fontes:
+  - KIN-8018
+  - kinboxapp/kinbox-api-v2#647
+  - kinboxapp/kinbox-web#1004
   - KIN-7979
   - kinboxapp/kinbox-web#986
   - web:src/pages/crm/goals/index.tsx
@@ -19,21 +22,22 @@ codigo:
   - web:src/pages/crm/goals/**
   - web:src/components-old/header/GoalHeaderItem.tsx
   - web:src/layouts/BaseLayout.tsx
+  - web:src/pages/settings/roles/permissionSections.tsx
   - api:src/modules/goals/**
-verificado_em: 2026-12-09
+verificado_em: 2026-12-11
 ---
 
 Use **Metas** para definir quanto a equipe precisa vender em um período — um valor em negociações ganhas ou uma quantidade de produtos vendidos — com participantes, milestones (marcos), condições e ranking.
 
 <Note>
-  Quem pode: membros com a permissão **Metas** (na seção **Gerenciamento do Ambiente**, em **Configurações** → **Ambiente** → **Permissões**) ou o proprietário. Se **Metas** não aparecer no menu lateral, falta essa permissão. Veja [Criar papéis e permissões](/docs/configuracoes-no-workspace/configurar-permissoes-dos-usuarios) e [Referência de permissões](/docs/administracao/referencia-de-permissoes).
+  Quem pode: membros com a permissão **Metas** (na seção **Gerenciamento do Ambiente**, em **Configurações** → **Ambiente** → **Permissões**) ou o proprietário. Se **Metas** não aparecer no menu lateral, falta essa permissão. Para impedir que um membro veja qualquer meta — inclusive o ícone de alvo (**Meta atual**) no topo da tela — marque a restrição **Não pode ver metas** logo abaixo de **Metas**, na mesma seção **Gerenciamento do Ambiente**. Ela não vale para o proprietário nem quando **Metas** está ligada no mesmo papel, e o membro continua contando nas metas. Veja [Criar papéis e permissões](/docs/configuracoes-no-workspace/configurar-permissoes-dos-usuarios) e [Referência de permissões](/docs/administracao/referencia-de-permissoes).
 </Note>
 
 ## Onde ficam as metas
 
 Clique no ícone **Metas** no menu lateral (o nome aparece ao passar o mouse). A lista mostra o campo **Pesquisar**, o botão **Nova meta** e as colunas **Nome**, **Status** (quantos dias faltam; quando faltam menos de 24 horas ou a meta já terminou, aparece um ✓ verde), **Valor alvo** (valor monetário ou quantidade de produtos) e o menu **⋯** (**Visualizar**, **Clonar** e **Excluir**).
 
-Enquanto uma meta está em andamento, o ícone **Meta atual** aparece no topo da tela para os participantes e para quem criou a meta (numa meta de **Membros específicos** sem nenhum membro escolhido, para todos). Ele abre a meta em uma gaveta, com opção de alternar entre metas quando há mais de uma.
+Enquanto uma meta está em andamento, o ícone **Meta atual** aparece no topo da tela para os participantes e para quem criou a meta (numa meta de **Membros específicos** sem nenhum membro escolhido, para todos), exceto para quem tem a restrição **Não pode ver metas** no papel (sem a permissão **Metas** ligada). Ele abre a meta em uma gaveta, com opção de alternar entre metas quando há mais de uma. Depois de ligar ou desligar **Não pode ver metas** em um papel, o membro precisa recarregar a página ou entrar de novo para o ícone sumir ou voltar.
 
 <Frame caption="Lista de metas com busca, botão Nova meta, status e valor alvo">
   <img src="/images/ajuda/metas/lista-de-metas.webp" alt="Lista de metas mostrando o campo Pesquisar, o botão Nova meta e a tabela com Nome, Status 4 dias restantes, Valor alvo R$ 1.000,00 para a meta Vendas do mês e menu de três pontos" />
@@ -110,6 +114,7 @@ Clique na meta na lista (ou em **⋯** → **Visualizar**) para abrir o acompanh
 ## Problemas comuns
 
 - **Não vejo Metas no menu lateral.** Falta a permissão **Metas** no seu papel. Peça ao proprietário ou a quem gerencia papéis.
+- **Não vejo o ícone Meta atual no topo da tela.** O ícone só aparece quando há uma meta em andamento que inclui você e seu papel não tem a restrição **Não pode ver metas** (na seção **Gerenciamento do Ambiente**). Peça ao proprietário ou a quem gerencia papéis para conferir.
 - **A meta está zerada ou uma venda não contou.** Só contam negociações **ganhas** com **data de ganho dentro do período**, cujo **responsável atual** participa da meta e que passam nas condições. Veja [Como as metas são calculadas](/docs/metas/como-as-metas-sao-calculadas) e confira o **Analítico**.
 - **Um membro não aparece no ranking.** Ele não está entre os participantes da meta. Abra a meta, clique em **⋯** → **Editar** e ajuste os participantes.
 - **Meta por produto está sem resultado.** As negociações ganhas no período não têm nenhum dos produtos selecionados. Confira os produtos da meta e os produtos adicionados às negociações (veja [Trabalhar com negociações no funil](/docs/crm/gerenciando-funil-de-vendas)).

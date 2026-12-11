@@ -1,10 +1,13 @@
 ---
 title: Criar e acompanhar tarefas
 description: Como criar tarefas na Kinbox, definir responsável, prazo, lembrete e prioridade, vincular a negociação, conversa ou contato, usar subtarefas, comentários e anexos, e encontrar, concluir, transferir e excluir tarefas.
-keywords: [tarefas, criar tarefa, nova tarefa, lista de tarefas, prazo da tarefa, lembrete de tarefa, prioridade, responsável, subtarefas, checklist, comentar tarefa, mencionar, anexar arquivo, seguir tarefa, inscritos, tarefas atrasadas, concluir tarefa, transferir tarefas, atribuir tarefas em massa, exportar tarefas, excluir tarefa, motivo da exclusão, tarefa na conversa, calendário de tarefas, iniciar bot, follow-up, não consigo criar tarefa, botão criar tarefa desativado, não consigo finalizar tarefa, reagendar tarefa, adiar tarefa]
+keywords: [tarefas, criar tarefa, nova tarefa, lista de tarefas, prazo da tarefa, lembrete de tarefa, prioridade, responsável, subtarefas, checklist, comentar tarefa, mencionar, anexar arquivo, seguir tarefa, inscritos, tarefas atrasadas, concluir tarefa, transferir tarefas, atribuir tarefas em massa, exportar tarefas, excluir tarefa, motivo da exclusão, tarefa na conversa, calendário de tarefas, ver tarefas de outros no calendário, seletor membros calendário, iniciar bot, follow-up, não consigo criar tarefa, botão criar tarefa desativado, não consigo finalizar tarefa, reagendar tarefa, adiar tarefa]
 publico: humano
 tipo: guia
 fontes:
+  - KIN-7876
+  - kinboxapp/kinbox-api-v2#655
+  - kinboxapp/kinbox-web#1019
   - web:src/pages/crm/tasks/index.tsx
   - web:src/pages/crm/tasks/TaskModal/index.tsx
   - web:src/pages/crm/tasks/TaskModal/Facts.tsx
@@ -22,8 +25,8 @@ codigo:
   - web:src/components-old/common/BigCalendar/**
   - web:src/components-old/header/TasksHeaderItem.tsx
   - web:src/layouts/BaseLayout.tsx
-  - api:src/modules/tasks/*.ts
-verificado_em: 2026-11-26
+  - api:src/modules/tasks/**
+verificado_em: 2026-12-11
 ---
 
 Use **Tarefas** para organizar o que a equipe precisa fazer — como ligações, reuniões, prazos e follow-ups — com responsável, prazo, prioridade, vínculos com negociação, conversa ou contato, subtarefas, anexos, comentários e inscritos.
@@ -34,7 +37,7 @@ Use **Tarefas** para organizar o que a equipe precisa fazer — como ligações,
 
 ## Onde ficam as tarefas
 
-Clique no ícone **Tarefas** no menu lateral (o nome aparece ao passar o mouse). Você também pode ver as tarefas em formato de agenda pelo ícone **Calendário** no topo da tela. Para acompanhar as tarefas num painel, use os modelos **Tarefas** e **Calendário de tarefas** de um dashboard (veja [Criar dashboards](/docs/relatorios/dashboard)).
+Clique no ícone **Tarefas** no menu lateral (o nome aparece ao passar o mouse). Você também pode ver as tarefas em formato de agenda pelo ícone **Calendário** no topo da tela. Na aba **Meu calendário**, se o seletor **Membros** aparecer (ao lado das visões do calendário, começando em **Minhas tarefas**), você pode escolher um ou mais membros para ver as tarefas atribuídas a eles — cada tarefa de outro membro mostra o avatar do responsável e a linha **Responsável** ao passar o mouse. O seletor exige a permissão **Pode ver tarefas de outros membros no calendário.** (na seção **Tarefas** do papel; o proprietário sempre tem). Essa permissão vem ligada por padrão nos papéis **Administrador** e **Supervisor** de workspaces novos; em workspaces antigos, ative-a no papel em **Configurações** → **Ambiente** → **Permissões**. Para acompanhar as tarefas num painel, use os modelos **Tarefas** e **Calendário de tarefas** de um dashboard (veja [Criar dashboards](/docs/relatorios/dashboard)).
 
 Na barra superior da lista ficam o campo **Pesquisar nome...** (procura apenas pelo nome da tarefa), o seletor de situação (que abre em **Pendente**), **Filtros**, **Nova tarefa** e o menu **⋯** no canto superior direito.
 
@@ -77,7 +80,7 @@ Você também pode encontrar essas tarefas na lista de **Tarefas**, conforme os 
 - **Na conversa:** no painel **Detalhes** da conversa na [Caixa de entrada](/docs/conversas/caixa-de-entrada-do-kinbox), abra a seção **Tarefas** e clique em **+**. A tarefa já nasce vinculada à conversa e ao contato, atribuída ao responsável da conversa (ou a você). Se a seção **Tarefas** não aparecer na conversa, falta a permissão **Pode gerenciar as tarefas da conversa.**.
 - **Na negociação:** clique no botão **Tarefa** abaixo da caixa de comentário. A tarefa nasce vinculada à negociação, ao contato e à conversa associada, com o responsável da negociação — veja [Trabalhar com negociações no funil](/docs/crm/gerenciando-funil-de-vendas).
 - **No perfil do contato:** abra a aba **Tarefas** na ficha do contato — veja [Contatos: encontrar, cadastrar, editar e excluir](/docs/conversas/clientes-contatos-e-organizacoes).
-- **No Calendário:** clique no ícone **Calendário** no topo da tela e clique em um horário (ou em um dia inteiro) para criar a tarefa. No calendário, você também pode arrastar uma tarefa para outro horário e esticar o bloco para mudar a duração.
+- **No Calendário:** clique no ícone **Calendário** no topo da tela e clique em um horário (ou em um dia inteiro) para criar a tarefa. Se você tiver apenas um membro escolhido no seletor **Membros** na aba **Meu calendário**, a tarefa já nasce atribuída a ele; com nenhum ou vários membros selecionados, nasce atribuída a você. No calendário, você também pode arrastar uma tarefa para outro horário e esticar o bloco para mudar a duração.
 - **Por cadência de funil:** etapas com cadência criam tarefas automaticamente quando a negociação entra na etapa — veja [Cadências: tarefas automáticas por etapa](/docs/crm/cadencias). Tarefas de cadência exibem "Cadência" no rodapé da janela (e "Obrigatória" quando impedem a negociação de mudar de etapa enquanto estiverem pendentes).
 
 ## Preencher a tarefa
@@ -168,7 +171,8 @@ Se **Excluir** não aparecer, seu papel tem a restrição **Proibir excluir tare
 ## Problemas comuns
 
 - **Não recebi o lembrete.** O lembrete vai só para o responsável e só quando o prazo tem horário. Se você criou a tarefa na tela ou alterou o prazo ou o lembrete, ele só dispara se o momento do aviso ainda estava no futuro ao salvar (com o prazo e o lembrete que vêm na tarefa nova, ele já passou). Escolha um horário mais à frente e um **Lembrete** que caia no futuro.
-- **Não vejo as tarefas de outros membros ou não aparece o filtro Membro.** Falta a permissão **Pode ver tarefas atribuídas a outros.** no seu papel. Peça ao proprietário ou a quem gerencia papéis para ajustá-lo.
+- **Não vejo as tarefas de outros membros ou não aparece o filtro Membro na lista.** Falta a permissão **Pode ver tarefas atribuídas a outros.** no seu papel. Peça ao proprietário ou a quem gerencia papéis para ajustá-lo.
+- **Não aparece o seletor Membros no Calendário.** O seletor só aparece na aba **Meu calendário** e exige a permissão **Pode ver tarefas de outros membros no calendário.** no seu papel (o proprietário sempre tem). Em workspaces criados antes dessa opção, ela precisa ser ligada no papel em **Configurações** → **Ambiente** → **Permissões** → **Tarefas**; se a tela não mudar depois de salvar o papel, entre novamente.
 - **Não aparece a seção Tarefas no painel da conversa.** Falta a permissão **Pode gerenciar as tarefas da conversa.** no seu papel. Peça ao proprietário ou a quem gerencia papéis.
 - **Não aparece Executar ação... no menu ⋯ da lista.** Falta a permissão **Transferir tarefas em massa** no seu papel. Peça ao proprietário ou a quem gerencia papéis.
 - **Não aparece Excluir ou aparece "Você não tem permissão para excluir tarefas.".** Seu papel tem a restrição **Proibir excluir tarefas** (o proprietário sempre pode excluir). Peça ao proprietário ou a quem gerencia papéis.

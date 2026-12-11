@@ -1,10 +1,16 @@
 ---
 title: "Permissões do papel: o efeito de cada opção, papéis prontos, licenças e mensagens"
 description: Referência das opções de um papel de permissão da Kinbox com o efeito de cada uma na tela, os papéis que vêm prontos, as regras de licença e de propriedade, as mensagens de membros e a matriz de "membro não entra ou não vê".
-keywords: [efeito das permissões, papel padrão, administrador, supervisor, atendente, licença de membro, número limite de operadores atingido, já existe um convite para esse operador, resetar senha de membro, tornar proprietário, sessão expirada, nenhum ambiente ativo, fora do horário de acesso, item não aparece em configurações, marketing, não pode ver meta ads, não pode ver google ads, não pode ver tracking]
+keywords: [efeito das permissões, papel padrão, administrador, supervisor, atendente, licença de membro, número limite de operadores atingido, já existe um convite para esse operador, resetar senha de membro, tornar proprietário, sessão expirada, nenhum ambiente ativo, fora do horário de acesso, item não aparece em configurações, marketing, não pode ver meta ads, não pode ver google ads, não pode ver tracking, não pode ver metas, pode ver tarefas de outros membros no calendário]
 publico: llm
 tipo: referencia
 fontes:
+  - KIN-7876
+  - kinboxapp/kinbox-api-v2#655
+  - kinboxapp/kinbox-web#1019
+  - KIN-8018
+  - kinboxapp/kinbox-api-v2#647
+  - kinboxapp/kinbox-web#1004
   - KIN-8004
   - kinboxapp/kinbox-web#1002
   - KIN-6705
@@ -39,15 +45,18 @@ codigo:
   - web:src/hooks/useBusinessHoursAccessLock.ts
   - web:src/features/marketing-apps/**
   - web:src/pages/reports/Marketing/MarketingAppGate.tsx
+  - web:src/components-old/common/BigCalendar/**
   - api:src/modules/workspace-defaults/**
   - api:src/modules/marketing/**
+  - api:src/modules/tasks/**
+  - api:src/modules/goals/**
   - api-v0:server/controllers/OperatorController.js
   - api-v0:server/controllers/NewPaymentController.js
   - api-v0:server/controllers/RolesController.js
   - api-v0:server/middlewares/MiddlewaresService.js
   - web:src/pages/reports/useReports.tsx
   - web:src/pages/reports/ReportOverview/IndividualSummaries.tsx
-verificado_em: 2026-12-03
+verificado_em: 2026-12-11
 ---
 
 Referência complementar de [Gerenciar membros](/docs/configuracoes-no-workspace/gerenciar-membros), [Criar papéis e permissões](/docs/configuracoes-no-workspace/configurar-permissoes-dos-usuarios), [Licenças, desativar membros e transferir a propriedade](/docs/administracao/licencas-e-propriedade), [Referência de permissões](/docs/administracao/referencia-de-permissoes), [O convite não chegou ou o membro não consegue entrar](/docs/administracao/problemas-com-membros) e [Workspace, membros e papéis](/docs/conceitos/workspace-membros-e-papeis).
@@ -59,7 +68,7 @@ Um workspace (na tela, **ambiente**) novo vem com papéis prontos definidos pela
 | Papel | Descrição na tela | O que libera e o que não libera |
 | --- | --- | --- |
 | **Administrador** | "Acesso total, inclusive cobrança e configurações" | Libera tudo o que o Supervisor tem, mais **Assinatura**, **Permissões**, **Auditoria**, **Agentes de IA**, **Automações**, **Base de conhecimento** e **Metas**. |
-| **Supervisor** | "Acompanha a equipe, relatórios e filas" | Libera **Global** nas conversas e ações de conversa (resolver, responder, notas, chat ativo, reabrir, atribuir, mover para grupo, bot, agendar); **Gerenciar relatórios**, **Campanhas**, **Filtros**, **Workspace**, **Gerenciar Canais**, **Membros**, **Grupos**, **Horários**, **Tags**, **Frases Rápidas**, **Atribuição automática**, **Bot**, **Copiloto**, **Campos**, **Gerenciar Contatos** (que também libera as organizações enquanto **Gerenciar Organizações** não for salva no papel), **Integrações**, **Salas**, **Agendamentos**, **Gerenciar negociações**, **Funis**, **Produtos**, **Cenários**, tarefas de outros e negociações/tarefas da conversa. **Não** libera **Assinatura**, **Permissões**, **Auditoria**, **Agentes de IA**, **Automações**, **Base de conhecimento** nem **Metas**. |
+| **Supervisor** | "Acompanha a equipe, relatórios e filas" | Libera **Global** nas conversas e ações de conversa (resolver, responder, notas, chat ativo, reabrir, atribuir, mover para grupo, bot, agendar); **Gerenciar relatórios**, **Campanhas**, **Filtros**, **Workspace**, **Gerenciar Canais**, **Membros**, **Grupos**, **Horários**, **Tags**, **Frases Rápidas**, **Atribuição automática**, **Bot**, **Copiloto**, **Campos**, **Gerenciar Contatos** (que também libera as organizações enquanto **Gerenciar Organizações** não for salva no papel), **Integrações**, **Salas**, **Agendamentos**, **Gerenciar negociações**, **Funis**, **Produtos**, **Cenários**, tarefas de outros (na lista e no calendário, em workspaces novos) e negociações/tarefas da conversa. **Não** libera **Assinatura**, **Permissões**, **Auditoria**, **Agentes de IA**, **Automações**, **Base de conhecimento** nem **Metas**. |
 | **Atendente** | "Atende conversas e gerencia negociações" | Libera **Por Grupo ou sem Grupo** nas conversas e as mesmas ações de conversa do Supervisor, **Salas**, **Tags**, **Frases Rápidas**, **Filtros** e **Gerenciar negociações**. **Não** libera relatórios, contatos, canais nem configurações do workspace. |
 
 ## Regras do editor de papéis
@@ -132,6 +141,7 @@ O menu lateral **Tarefas** aparece para todos os membros.
 | --- | --- | --- |
 | **Pode gerenciar as tarefas da conversa.** | Mostra o painel de tarefas nos detalhes da conversa. | — |
 | **Pode ver tarefas atribuídas a outros.** | Sem ela, a lista de **Tarefas** mostra apenas as tarefas do próprio membro. | — |
+| **Pode ver tarefas de outros membros no calendário.** | Exibe o seletor **Membros** na aba **Meu calendário** do **Calendário** no topo da tela para escolher um ou mais membros e ver as tarefas atribuídas a eles. Vem ligada por padrão nos papéis **Administrador** e **Supervisor** de workspaces novos (em workspaces antigos precisa ligar no papel); o proprietário sempre tem. | `"Você não tem permissão para ver tarefas de outros membros."` |
 | **Transferir tarefas em massa** | Libera atribuir várias tarefas de uma vez pelo menu de ações em lote. | — |
 | **Proibir excluir tarefas** | Impede excluir tarefas na lista e na edição. | — |
 
@@ -209,6 +219,7 @@ Seção de restrições (todas vêm desmarcadas por padrão) para os painéis de
 | **Funis** | Mostra **Configurações** → **CRM** → **Funis**. | — |
 | **Produtos** | Mostra **Configurações** → **CRM** → **Produtos**. | — |
 | **Metas** | Mostra **Metas** no menu lateral. | — |
+| **Não pode ver metas** | Esconde o ícone de alvo (**Meta atual**) no topo da tela e bloqueia a visualização de qualquer meta, mesmo as em que o membro participa (ele continua contando nos resultados das metas). Desligada por padrão em todos os papéis; não vale para o proprietário nem quando **Metas** está ligada no mesmo papel. | — |
 | **Base de conhecimento** | Mostra **Configurações** → **Automação** → **Base de conhecimento**. | — |
 
 ### Agendas
@@ -283,6 +294,7 @@ Seção exibida apenas em workspaces de parceiro. **Pode inspecionar clientes (B
 | **Campanhas** no menu lateral | **Campanhas** |
 | Abas **Individual** e **Por API** em **Campanhas** (layout antigo) | **Campanhas** e **Agendamentos** juntas |
 | **Metas** no menu lateral | **Metas** |
+| Ícone **Meta atual** no topo da tela | Remover a restrição **Não pode ver metas** (ou ligar **Metas**) e participar ou ter criado uma meta em andamento |
 | **Parceria** no menu lateral | **Pode acessar painel de parceria** (em workspace de parceiro) |
 | Ícone **Salas** | Remover a restrição **Não pode acessar as salas** (criar/excluir salas exige **Salas**) |
 | **Widget** em **Conectar novo canal** | Remover a restrição **Não pode gerenciar widget.** |
