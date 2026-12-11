@@ -1,0 +1,87 @@
+---
+title: Conversar com o Copiloto no topo da tela
+description: Como abrir a gaveta do Copiloto, usar a conversa contínua e o histórico de sessões, ditar por voz, aprovar ações, usar o contexto da tela e testar a conexão de canais.
+keywords: [copiloto, copiloto chat, pergunte ao copiloto, nova conversa, histórico de sessões, ditar por voz, ditado por voz, confirmar ação, fontes, testar canal, testar conexão do canal, saldo insuficiente]
+publico: humano
+tipo: guia
+fontes:
+  - KIN-8076
+  - kinboxapp/kinbox-api-v2#676
+  - kinboxapp/kinbox-web#1042
+  - KIN-5598
+  - kinboxapp/kinbox-api-v0#216
+  - kinboxapp/kinbox-api-v2#684
+codigo:
+  - web:src/components/copilot/**
+  - api:src/modules/copilot/**
+verificado_em: 2026-12-11
+---
+
+Use a gaveta do **Copiloto** no topo da tela para tirar dúvidas sobre a Kinbox, consultar informações do workspace, testar a conexão dos canais e pedir ações em conversas, contatos, negociações ou tarefas. Esse recurso é separado do menu de estrelas dentro do editor da conversa (veja [Usar o copiloto na conversa](/docs/copiloto/usar-o-copiloto-de-ia)).
+
+<Note>
+  Quem pode: qualquer membro logado no workspace, em todos os workspaces e planos (o botão não aparece no app de agente). As respostas e o ditado por voz consomem saldo da carteira do workspace (veja [Saldo da carteira e créditos: o que consome](/docs/conceitos/saldo-e-creditos)). Cada ação respeita as permissões e restrições do seu papel — veja [Referência de permissões](/docs/administracao/referencia-de-permissoes).
+</Note>
+
+## Antes de começar
+
+- Tenha saldo disponível na carteira do workspace (veja [Adicionar saldo e créditos de SMS](/docs/assinatura/adicionar-saldo)). Sem saldo, o cabeçalho da gaveta mostra **Saldo insuficiente**.
+- Para usar o ditado por voz, libere a permissão de microfone no navegador.
+
+## Passo a passo
+
+<Steps>
+  <Step title="Abra a gaveta do Copiloto">
+    Clique no botão do **Copiloto** no canto superior direito do cabeçalho (dica **Pergunte ao Copiloto**). Na tela inicial (**Como posso te ajudar?**), digite seu pedido no campo de mensagem — você também pode clicar em **Anexar arquivo** ou **Ditar por voz** — e clique em **Enviar mensagem**. Enquanto o Copiloto responde, clique em **Parar geração** se quiser interromper.
+  </Step>
+
+  <Step title="Navegue usando o contexto da tela aberta">
+    A conversa continua enquanto você muda de tela na Kinbox. O Copiloto entende qual tela está aberta e exibe o chip **Vendo:** na gaveta. Se preferir perguntar sem enviar a tela atual, clique em **Omitir esta tela na próxima mensagem** (aparece **Tela atual omitida para a próxima mensagem**, com o botão **Incluir** para voltar).
+
+    Ao trocar de atendimento, os dados do cliente anterior ficam ocultos na conversa para evitar mistura entre atendimentos.
+  </Step>
+
+  <Step title="Dite perguntas por voz (opcional)">
+    Clique em **Ditar por voz** para gravar sua fala. Durante a gravação, aparecem o cronômetro, **Cancelar gravação (Esc)** e **Finalizar e transcrever**. Após **Transcrevendo áudio...** (com opção **Cancelar transcrição (Esc)**), o texto entra no campo de mensagem na posição do cursor, **sem enviar sozinho**, para você revisar antes de clicar em **Enviar mensagem**.
+  </Step>
+
+  <Step title="Confirme ações de escrita">
+    Quando você pede para criar, editar ou enviar algo, ações de escrita pedem sua confirmação, em cartão ou em formulário:
+
+    - **Cartão Confirmar ação:** confira **Alvo:** e **Alterações** (além de selos como **Ação destrutiva**, **Envio externo** ou **Fluxo executável**, quando houver) e clique em **Aprovar** ou **Recusar**. Se o alvo for diferente da tela aberta, o cartão avisa, oferece **Abrir ...** para conferir e muda o botão de confirmação para **Confirmar em ...**.
+    - **Formulário Detalhes necessários:** quando faltam dados (como funil e etapa), preencha os campos e clique em **Continuar** (ou **Cancelar**).
+
+    Toda escrita executada pelo Copiloto fica registrada em [Auditoria](/docs/administracao/auditoria).
+  </Step>
+</Steps>
+
+## Sessões, Nova conversa e histórico
+
+- **Sessão contínua e renovação:** a conversa segue na mesma sessão enquanto você usa a Kinbox. Uma sessão nova começa após **4 horas sem uso** ou na **virada do dia** (aviso na tela: **Sessões renovam após 4h sem atividade ou na virada do dia**). A sessão anterior fica guardada no histórico.
+- **Nova conversa:** clique em **Nova conversa** (ícone de lápis no cabeçalho da gaveta) para limpar a tela e iniciar um assunto do zero. O botão fica desativado quando a sessão já está vazia ou enquanto carrega.
+- **Histórico de sessões:** clique em **Histórico de sessões** no cabeçalho da gaveta para abrir o painel **Histórico**, buscar conversas em `Buscar nas sessões...`, filtrar por cliente quando estiver numa tela de cliente (**Todas**, **Deste negócio**, **Deste contato** ou **Deste cliente**) e retomar uma sessão anterior. As conversas ficam guardadas por cerca de **90 dias**. Clique em **Voltar para a conversa** para voltar ao chat.
+
+## Fontes da Central de Ajuda
+
+Quando o Copiloto responde com base na Central de Ajuda, aparecem cartões **FONTES** abaixo da resposta com os links consultados. Eles aparecem apenas quando a resposta usa a Central de Ajuda e não são exibidos em ambientes white-label.
+
+## Testar a conexão dos canais
+
+Você pode pedir ao Copiloto para verificar se seus canais estão funcionando — por exemplo: `"meu WhatsApp está conectado?"`, `"testa o canal Comercial"`, `"meus canais estão funcionando?"` ou `"o Instagram caiu?"`.
+
+- Ele verifica até **10 canais** ativos de **WhatsApp** (**Express** e **Clássica**), **WhatsApp oficial**, **Instagram** e **Facebook** que você tem acesso para ver (canais privados aparecem apenas para o proprietário ou membros de um dos grupos do canal).
+- Responde canal por canal informando se está funcionando, falhou ou precisa de ação e indica o próximo passo em **Configurações** → **Chat** → **Canais** (como ler o QR Code ou usar **Ações** → **Reiniciar canal**).
+- O Copiloto **só diagnostica**: ele não reinicia, não reconecta nem corrige o canal sozinho.
+- Qualquer membro pode pedir o teste, mesmo sem a permissão **Gerenciar Canais** (sem ela, o Copiloto avisa que quem administra os canais do ambiente precisa fazer o ajuste). Telegram, e-mail, SMS e widget não entram no teste.
+
+## Depois de usar: acompanhar o consumo
+
+As conversas com o Copiloto e o ditado por voz consomem saldo da carteira do workspace e aparecem em **Relatórios** → **Saldo** (exige **Gerenciar relatórios**; também acessível pelo botão **Ver relatório de uso** no histórico de recargas), na categoria **Copiloto**, descritos como **Uso do copilot (chat)**. Veja [Relatório de saldo](/docs/relatorios/saldo).
+
+## Problemas comuns
+
+- **O cabeçalho mostra "Saldo insuficiente" ou o ditado avisa "Saldo insuficiente para transcrever o áudio.".** O saldo da carteira acabou. Recarregue em [Adicionar saldo e créditos de SMS](/docs/assinatura/adicionar-saldo).
+- **Aparece "Esta sessão expirou por inatividade ou virada do dia".** A sessão renovou após 4 horas sem atividade ou na virada do dia. Clique em **Nova conversa** para continuar ou abra **Histórico de sessões** para consultar conversas anteriores.
+- **O ditado por voz não grava ou não transcreve.** Libere o microfone nas configurações do navegador, verifique se outro aplicativo está usando o microfone e fale um pouco mais antes de finalizar. A transcrição pode trocar palavras parecidas; revise sempre o texto no campo antes de enviar.
+- **A confirmação expirou ou foi cancelada.** Se o cartão **Confirmar ação** expirar ou se você continuar a conversa sem confirmar, a ação não é executada. Peça novamente ao Copiloto.
+- **Um canal não apareceu no teste de conexão.** O teste cobre apenas canais ativos de WhatsApp, Instagram e Facebook que você pode ver. Se o canal for privado, você precisa ser proprietário ou participar de um dos grupos do canal.
