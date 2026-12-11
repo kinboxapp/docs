@@ -1,10 +1,12 @@
 ---
 title: "Cenários: limites de loop e split, busca de negócios, logs de 60 dias e operações"
 description: Detalhes dos cenários para consulta — limites do Loop, do Split e da busca de negócios, respostas do webhook de entrada, variáveis, mensagens de erro das execuções, operações e retenção de 60 dias.
-keywords: [limite de iterações, limite de loop excedido, split, buscar negócio 500, variáveis do cenário, erro no cenário, operações consumidas, histórico 60 dias, webhook resposta 404, conversa resolvida, criar tarefa]
+keywords: [limite de iterações, limite de loop excedido, split, buscar negócio 500, variáveis do cenário, json requisição http, erro no cenário, operações consumidas, histórico 60 dias, webhook resposta 404, conversa resolvida, criar tarefa]
 publico: llm
 tipo: referencia
 fontes:
+  - KIN-4418
+  - kinboxapp/kinbox-api-v2#711
   - KIN-7904
   - kinboxapp/kinbox-api-v2#567
   - kinboxapp/kinbox-web#923
@@ -27,7 +29,7 @@ codigo:
   - api-v0:server/services/WorkflowService.js
   - api-v0:server/controllers/CallController.js
   - api-v0:server/modules/EventsEmiter.js
-verificado_em: 2026-12-01
+verificado_em: 2026-12-11
 ---
 
 Complemento técnico de [Gatilhos e ações dos cenários](/docs/cenarios/gatilhos-e-acoes). Ver, criar e editar cenários exige a permissão **Cenários** (ou ser o proprietário).
@@ -189,7 +191,13 @@ As ações de produto usam o cadastro de produtos (veja [Cadastrar produtos](/do
 - **Contato** (**Contato #…**): **ID**, **Nome**, **Telefone**, **E-mail**, **Origem**, **Criado em**, **ID Externo**, **Tem conversas**, **Foi importado**, **É novo**, **É privado**, **Notas**, **$json**.
 - **Negócio** (**Negócio #…**): **ID**, **Criado em**, **$json**, **Status do negócio**, **Negócio ganho**, **Negócio perdido**, **Negócio em andamento**, **Valor do negócio**, **Etapa do negócio**, **Funil do negócio**.
 - **Produto** (**Produto #…**): **ID do produto**, **Criado em**, **$json**, **Nome**, **ID Externo**, **Preço**, **Descrição**.
-- **Requisição HTTP**: **$json** ("Contexto da requisição HTTP") aparece no seletor `{...}`, mas a Kinbox não preenche os valores da resposta nos passos seguintes (sai vazio, inclusive na **Decisão**). A resposta só é usada em passos que leem a lista retornada (**Loop sobre itens da lista**).
+- **Requisição HTTP**: **$json** (em `{...}` → **Contexto** → **Requisição HTTP** → **$json**, com caminho JSONPath como `$.name` e **Fallback** opcional) entrega os campos da resposta em qualquer método (inclusive **GET**) para as ações seguintes; cenários já publicados passam a receber os valores sem precisar salvar de novo. Clique em **Testar Requisição** na aba **Resposta** para que o editor liste os campos da resposta.
+  - **Somente a resposta:** o bloco `input` com o que foi enviado (URL, método, cabeçalhos como `Authorization` e corpo) é removido e não chega às ações seguintes — caminhos como `$.input...` ou `$..Authorization` saem vazios ou usam o **Fallback** (mesmo se aparecerem sugeridos após **Testar Requisição**). Se a resposta retornar um campo chamado `input` na raiz, ele também é removido.
+  - **Sem campo escolhido:** retorna a resposta inteira em JSON (em mensagens e e-mails, informe o caminho do campo desejado).
+  - **Resposta em texto (não JSON):** fica disponível no campo `response` (não em `message`).
+  - **Campo ausente ou requisição com erro (ex.: 404):** o conteúdo do erro não fica disponível para as ações seguintes; a variável fica vazia ou usa o **Fallback** e o cenário segue normalmente.
+  - **Múltiplas requisições no mesmo cenário:** cada variável lê a resposta do seu próprio passo de **Requisição HTTP**.
+  - **Uso no Loop sobre itens da lista:** o campo **Lista** aceita **$json** com caminho até uma lista dentro da resposta (por exemplo, `$.users`, até 1000 iterações). Se a resposta já for uma lista diretamente na raiz, sem um campo em volta, não funciona como **Lista** (resulta em `"A variável da lista não retornou uma lista."`).
 - **Loop sobre itens da lista**: **$item** (item atual do loop), **Índice** (começa em 0), **Iteração**, **Total**, **Processados**, **Concluído**, **Cursor**.
 
 ## Mensagens de falha no Analítico
