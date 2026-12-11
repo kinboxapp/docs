@@ -1,10 +1,15 @@
 ---
 title: "Negociações e funis: permissões, regras de etapa, mensagens e limites"
 description: Regras detalhadas do quadro do funil e das negociações na Kinbox — permissões e restrições, visibilidade do funil, ordem das conferências ao mudar de etapa, mensagens de erro, filtros, exportação, limites e configuração do funil.
-keywords: [permissões de negociações, restrições de negociação, não pode voltar para etapa anterior, tarefas obrigatórias pendentes, campos obrigatórios, não consigo mover negociação, você não tem permissão para acessar esse funil, máximo de negociações abertas, exportar negociações colunas, filtros do funil, visibilidade do funil, excluir funil com negociações, etapa excluída, espelhar tags, tag não apareceu no negócio, espelhar tags da conversa no negócio, espelhar tags da conversa no ticket]
+keywords: [permissões de negociações, restrições de negociação, não pode voltar para etapa anterior, tarefas obrigatórias pendentes, campos obrigatórios, não consigo mover negociação, você não tem permissão para acessar esse funil, máximo de negociações abertas, exportar negociações colunas, filtros do funil, visibilidade do funil, excluir funil com negociações, etapa excluída, espelhar tags, tag não apareceu no negócio, espelhar tags da conversa no negócio, espelhar tags da conversa no ticket, mostrar campos, produtos no cartão]
 publico: llm
 tipo: referencia
 fontes:
+  - KIN-8159
+  - kinboxapp/kinbox-web#1120
+  - KIN-8157
+  - kinboxapp/kinbox-api-v2#723
+  - kinboxapp/kinbox-web#1115
   - KIN-7748
   - kinboxapp/kinbox-web#936
   - kinboxapp/kinbox-api-v0#149
@@ -28,11 +33,13 @@ codigo:
   - web:src/components-old/forms/FiltersInput/deal.filter.tsx
   - web:src/pages/settings/pipelines/wizard/**
   - web:src/pages/settings/pipelines/EditPipelineRules.tsx
+  - web:src/atoms/deal.atom.ts
   - api:src/modules/deals/**
   - api:src/modules/pipelines/**
+  - api:src/modules/userInfo/**
   - api-v0:server/modules/mirrorConversationTagsToDeals.js
   - api-v0:server/controllers/LabelController.js
-verificado_em: 2026-11-30
+verificado_em: 2026-12-11
 ---
 
 Detalhes de referência de [Trabalhar com negociações no funil](/docs/crm/gerenciando-funil-de-vendas). Veja também [Funis e negociações: visão geral](/docs/crm/visao-geral), [Criar um funil e as etapas](/docs/crm/criar-funil-de-vendas), [Ações em lote no funil](/docs/crm/acoes-em-lote) e [Motivos de perda, campos obrigatórios e regras do funil](/docs/crm/motivos-de-perda-e-regras).
@@ -146,9 +153,10 @@ Mensagens de bloqueio na criação:
 - Com 2 ou mais filtros, clique em **todos** para alternar entre exigir **todos** ou **qualquer** dos filtros.
 - **Analítico:** usa o funil aberto e os filtros, pesquisa e período do quadro; período próprio pela data de criação (**Hoje**, **Essa semana**, **Esse mês**, **Mês passado**, **Últimos 3 meses**, **Esse ano**, **Ano passado**, **Última hora**, últimas 3 horas e **Últimas 24 horas**); **Métrica** (**Por quantidade**, **Por valor**, **Tempo até ganhar ou perder o negócio**); **Agrupamento** (**Data de criação**, **Data de ganho/perdido**, **Funil**, **Etapa**, **Membro**, **Grupo**, **Produto**, **Tag**, **Motivo da perda**, **Status**, **Campos personalizados**); **Visualização** (**Linha**, **Pizza**, **Ranking**, **Barra**); totais **Total**, **Valor total** e **Ticket médio** (desconsidera negociações sem preço).
 
-## O que fica guardado no navegador
+## O que fica salvo no navegador e na sua conta
 
-- **Fica salvo neste navegador:** último funil aberto, período do fluxo, ordenação escolhida e campos marcados em **Mostrar campos...** (esta escolha vale para todos os funis).
+- **Fica salvo neste navegador:** último funil aberto, período do fluxo e ordenação escolhida.
+- **Fica salvo na sua conta (por workspace):** os campos marcados em **Mostrar campos...** (vale para todos os funis e só para você; acompanha seu acesso em outros navegadores e não muda o que outra pessoa vê no mesmo computador).
 - **É limpo ao recarregar a página:** texto da pesquisa, filtros aplicados e **Atualizar a cada 30s** (volta a desligado).
 
 ## Período e ordenação
@@ -158,7 +166,12 @@ Mensagens de bloqueio na criação:
 
 ## Menu ⋯ do quadro
 
-- **Itens:** **Executar ação...**, **Atualizar a cada 30s** (vira **Parar de atualizar a cada 30s**), **Mostrar campos...** (exibe **ID do contato** e campos personalizados de negociação nos cartões; vale para todos os funis), **Exportar** e **Importar**. Aparece só no computador, com um funil aberto.
+- **Itens:** **Executar ação...**, **Atualizar a cada 30s** (vira **Parar de atualizar a cada 30s**), **Mostrar campos...**, **Exportar** e **Importar**. Aparece só no computador, com um funil aberto.
+- **Mostrar campos...:**
+  - **Opções (na ordem do menu e do rodapé do cartão):** **ID do contato**, **Produtos** (aparece apenas em **Funil Comercial**; em **Funil Operacional** não aparece no menu nem no cartão, mesmo se marcada) e os campos personalizados de negociação existentes. Começa sem nenhum campo marcado.
+  - **Linha Produtos no cartão:** aparece no rodapé separado por linha tracejada, no quadro do funil, na lista de negociações da meta e, apenas no layout Aldeia, na lista **Negociações** do painel lateral da conversa. Mostra até **3 nomes** separados por vírgula; os demais viram `+N` sempre visível (nomes longos são cortados com reticências). Passar o mouse sobre a linha exibe todos os nomes separados por vírgula na dica nativa do navegador. O nome vem do catálogo de produtos (ou do nome gravado na negociação quando o produto saiu do catálogo); produto sem nome conhecido não aparece na lista e entra na conta do `+N`. Em negociações sem produtos, a linha **Produtos** aparece com valor vazio.
+  - **Escopo e salvamento:** não há permissão própria — quem abre o funil escolhe os próprios campos (gestores e administradores não controlam a escolha de outro membro). Um conjunto por pessoa e por workspace, válido para todos os funis (até 100 campos). Cada clique salva automaticamente, sem botão de salvar; se houver falha ao salvar, a seleção volta ao último estado salvo sem mensagem de erro. Campo personalizado excluído some do cartão; renomear apenas o nome do campo mantém a marcação.
+  - **Migração da escolha antiga do navegador:** na primeira vez em que a pessoa abre um funil sem escolha salva na conta, a Kinbox copia a escolha antiga do navegador para a conta no primeiro workspace aberto e apaga a cópia local. Ao recarregar a página, os campos podem levar um ou dois segundos para aparecer enquanto a preferência da conta termina de carregar.
 
 ## Exportação
 

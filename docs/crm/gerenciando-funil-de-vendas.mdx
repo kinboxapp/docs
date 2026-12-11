@@ -1,10 +1,15 @@
 ---
 title: Trabalhar com negociações no funil
 description: Como usar o quadro do funil na Kinbox para criar, encontrar, filtrar, mover, ganhar, perder, retomar e excluir negociações, e como criar uma negociação a partir da conversa.
-keywords: [funil de vendas, quadro do funil, kanban, criar negociação, nova negociação, mover negociação, arrastar negociação, mudar etapa, ganhar negócio, perder negócio, motivo de perda, retomar negociação, excluir negociação, filtrar negociações, pesquisar negociação, exportar negociações, produtos na negociação, negociação na conversa, ticket, atualizar a cada 30s, analítico]
+keywords: [funil de vendas, quadro do funil, kanban, criar negociação, nova negociação, mover negociação, arrastar negociação, mudar etapa, ganhar negócio, perder negócio, motivo de perda, retomar negociação, excluir negociação, filtrar negociações, pesquisar negociação, exportar negociações, produtos na negociação, produtos no cartão, mostrar campos, negociação na conversa, ticket, atualizar a cada 30s, analítico]
 publico: humano
 tipo: guia
 fontes:
+  - KIN-8159
+  - kinboxapp/kinbox-web#1120
+  - KIN-8157
+  - kinboxapp/kinbox-api-v2#723
+  - kinboxapp/kinbox-web#1115
   - web:src/pages/crm/deals/*.tsx
   - web:src/pages/crm/deals/DealsActions/**
   - web:src/pages/crm/deals/AddDeal/**
@@ -22,9 +27,11 @@ codigo:
   - web:src/pages/crm/deals/DealTabActions/**
   - web:src/components-old/forms/FiltersInput/deal.filter.tsx
   - web:src/components-old/chat/side/DealsPlugin/**
+  - web:src/atoms/deal.atom.ts
   - api:src/modules/deals/**
   - api:src/modules/activities/**
-verificado_em: 2026-11-26
+  - api:src/modules/userInfo/**
+verificado_em: 2026-12-11
 ---
 
 Use o quadro do funil para criar, acompanhar, filtrar, mover e encerrar negociações no dia a dia — e também para gerenciar negociações direto dentro de uma conversa.
@@ -45,7 +52,7 @@ Cada etapa do funil aparece como uma coluna na ordem configurada. No cabeçalho 
 
 - **Ações na coluna:** passe o mouse no cabeçalho da coluna para ver **+** (cria uma negociação já naquela etapa) e **Atualizar** (recarrega apenas aquela etapa). No fim de cada coluna há também um botão tracejado **+**.
 - **Carregar mais:** role a coluna para baixo para carregar os demais cartões. A ordem dos cartões segue a ordenação escolhida no topo (não é possível reordenar cartões à mão dentro da mesma coluna).
-- **O cartão:** exibe o nome da negociação, o contato (e a organização, se houver), o valor (no comercial), tarefas concluídas/total, número de comentários, ícone de conversa, grupo e foto do responsável. O ícone de conversa fica vermelho quando a conversa associada está pendente; clicar nele abre a conversa no painel lateral **Conversa** (com o botão **Abrir conversa**) sem sair do quadro.
+- **O cartão:** exibe o nome da negociação, o contato (e a organização, se houver), o valor (no comercial), tarefas concluídas/total, número de comentários, ícone de conversa, grupo e foto do responsável, além dos campos extras que você marcar em **Mostrar campos...** (como **ID do contato**, **Produtos** — só em **Funil Comercial** — e campos personalizados de negociação). O ícone de conversa fica vermelho quando a conversa associada está pendente; clicar nele abre a conversa no painel lateral **Conversa** (com o botão **Abrir conversa**) sem sair do quadro.
 - **Status visual:** cartões ganhos aparecem em verde com ✓ no canto superior direito; cartões perdidos aparecem em vermelho com ✕.
 
 No **Funil Operacional**, a coluna não mostra soma de valor e o cartão exibe o ID do ticket e o prazo de SLA em vez de valor — veja as diferenças em [Funis e negociações: visão geral](/docs/crm/visao-geral).
@@ -154,14 +161,15 @@ Na barra do topo do quadro:
   <img src="/images/ajuda/funis/filtrar.webp" alt="Menu Filtros aberto exibindo campo de busca e as opções Status, Valor, Atribuído, Grupo, Organização, Produto, Tag, Motivo de perda e Outros" />
 </Frame>
 
-Pesquisa e filtros são limpos ao recarregar a página; o último funil aberto, o período, a ordenação e os campos exibidos nos cartões ficam guardados no seu navegador.
+Pesquisa e filtros são limpos ao recarregar a página; o último funil aberto, o período e a ordenação ficam guardados no seu navegador. Já a escolha de **Mostrar campos...** fica salva na sua conta (por workspace), vale só para você e acompanha seu acesso em outros navegadores.
 
 ## Menu do funil e Analítico
 
 No computador, com um funil aberto, o botão **⋯** no canto superior direito reúne:
 
 - **Executar ação...:** altera em massa as negociações filtradas — veja [Ações em lote no funil](/docs/crm/acoes-em-lote).
-- **Atualizar a cada 30s** e **Mostrar campos...:** atualização automática das colunas e escolha dos campos exibidos nos cartões.
+- **Atualizar a cada 30s:** liga ou desliga a atualização automática das colunas.
+- **Mostrar campos...:** escolhe quais campos extras aparecem no rodapé dos cartões — **ID do contato**, **Produtos** (apenas em **Funil Comercial**) e campos personalizados de negociação. Com **Produtos** marcada, cada cartão exibe a linha **Produtos** com os nomes dos produtos da negociação (até 3 nomes e `+N` quando houver mais; passe o mouse sobre a linha para ver a lista completa). A escolha vale para todos os funis e é salva na sua conta (por workspace): outra pessoa no mesmo computador vê a própria escolha, e a sua escolha acompanha você em outro navegador.
 - **Exportar:** baixa em **CSV** ou Excel (`.xlsx`) as negociações do funil aberto que passam pela pesquisa, pelos filtros e pelo período atuais.
 - **Importar:** cria negociações em massa por planilha — veja [Importar negociações](/docs/crm/importar-negociacoes).
 
