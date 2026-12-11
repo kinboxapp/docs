@@ -1,10 +1,22 @@
 ---
 title: Conectar o Claude, o ChatGPT e outros agentes de IA (MCP)
 description: Como ligar o Claude, o ChatGPT, o Codex, o Cursor ou outro assistente de IA ao seu workspace pelo MCP, escolher as permissões, acompanhar e revogar as conexões.
-keywords: [mcp, claude, chatgpt, codex, cursor, conector, servidor mcp, model context protocol, assistente de ia, conectar ia, conexões ativas, revogar conexão, oauth, privacidade, exemplos de pedidos, ferramenta não aparece]
+keywords: [mcp, claude, chatgpt, codex, cursor, conector, servidor mcp, model context protocol, assistente de ia, conectar ia, conexões ativas, revogar conexão, via mcp, via parceiro, parceiro mcp, oauth, privacidade, exemplos de pedidos, ferramenta não aparece]
 publico: humano
 tipo: guia
 fontes:
+  - KIN-8075
+  - kinboxapp/kinbox-api-v2#673
+  - KIN-8072
+  - kinboxapp/kinbox-api-v0#228
+  - kinboxapp/kinbox-api-v2#713
+  - kinboxapp/kinbox-web#1098
+  - KIN-8027
+  - kinboxapp/kinbox-api-v2#653
+  - kinboxapp/kinbox-web#1015
+  - KIN-5598
+  - kinboxapp/kinbox-api-v0#216
+  - kinboxapp/kinbox-api-v2#684
   - KIN-7851
   - KIN-7898
   - KIN-7903
@@ -26,7 +38,7 @@ codigo:
   - web:src/pages/oauth/McpConsent.tsx
   - api:src/modules/mcp/**
   - api:src/modules/api-tokens/api-token-scopes.ts
-verificado_em: 2026-11-30
+verificado_em: 2026-12-11
 ---
 
 Com o MCP, você liga o Claude, o ChatGPT e outros assistentes de IA ao seu workspace. Você escolhe as permissões ao conectar e pode revogar quando quiser.
@@ -44,7 +56,7 @@ Não confunda o MCP com o [Agente de IA](/docs/agente-de-ia/visao-geral) da Kinb
 
 ## Onde fica
 
-Vá em **Configurações** → **Integrações** → **MCP**. O cartão **Como conectar** traz as abas **Claude**, **ChatGPT**, **Codex**, **Cursor** e **Outros**, e logo abaixo fica o cartão **Conexões ativas**.
+Vá em **Configurações** → **Integrações** → **MCP**. O cartão **Como conectar** traz as abas **Claude**, **ChatGPT**, **Codex**, **Cursor** e **Outros**, e logo abaixo fica o cartão **Conexões ativas** (já aberto por padrão).
 
 <Frame caption="Tela MCP em Configurações → Integrações → MCP com o cartão Como conectar e Conexões ativas">
   <img src="/images/ajuda/desenvolvedores/mcp-tela.webp" alt="Tela MCP com o cartão Conecte agentes de IA ao seu workspace, Como conectar com as abas Claude, ChatGPT, Codex, Cursor e Outros, botão Instalar conector e cartão Conexões ativas abaixo" />
@@ -187,9 +199,16 @@ Os quatro primeiros só consultam dados e funcionam com **Ver conversas, contato
 
 ## Conexões ativas e revogar
 
-Em **Configurações** → **Integrações** → **MCP**, abra o cartão **Conexões ativas** para ver as conexões OAuth de todo o workspace, com **Aplicativo**, **Permissões** (**Leitura**, **Escrita** e **Envio**), **Conectado em**, **Ultimo uso** e **Revogar**. Use **Atualizar** para recarregar a lista.
+Em **Configurações** → **Integrações** → **MCP**, o cartão **Conexões ativas** (já aberto por padrão, com contador e o ícone **Atualizar** ao lado) lista as conexões OAuth de todo o workspace. Cada linha mostra:
 
-Para encerrar uma conexão, clique em **Revogar** e confirme a mensagem `Revogar a conexão "..."? O aplicativo perderá o acesso imediatamente.` Se o membro que autorizou for desativado ou sair do workspace, a conexão também para de funcionar. Para conectar de novo depois, refaça o passo a passo.
+- o ícone e o nome do aplicativo;
+- os selos das permissões concedidas (**Leitura**, **Escrita**, **Envio** e, para membros elegíveis de parceiro, **Parceiro**);
+- o avatar e o nome do membro que autorizou (ou **Membro removido**, se saiu do workspace);
+- `Conectado em` com a data e a hora em que a conexão foi autorizada originalmente (a data não muda quando o acesso se renova; em conexões mais antigas, pode ser aproximada);
+- há quanto tempo foi usada (`Usado agora`, `Usado há ...` — passe o mouse para ver a data completa — ou `Nunca usado`);
+- o botão **Revogar**.
+
+Para encerrar uma conexão, clique em **Revogar** e confirme a mensagem `Revogar a conexão "..." de <membro>? O aplicativo perderá o acesso imediatamente.` (ou sem o nome do membro enquanto a lista de membros carrega). Se o membro que autorizou for desativado ou sair do workspace, a conexão também para de funcionar. Para conectar de novo depois, refaça o passo a passo.
 
 <Warning>
   Revogar uma conexão corta o acesso do aplicativo imediatamente.
@@ -205,7 +224,8 @@ Para aplicativos sem suporte a OAuth, use a aba **Outros** com um token criado e
 
 ## Onde ver o que a IA fez
 
-Cada chamada bem-sucedida da IA pelo MCP fica registrada em **Configurações** → **Auditoria** (exige a permissão **Auditoria**) em nome do membro que conectou, na entidade **MCP** (veja [Ver o histórico de alterações (Auditoria)](/docs/administracao/auditoria)).
+- **Selo via MCP:** registros novos criados por uma IA conectada pelo MCP exibem automaticamente o selo **via MCP** (ou **via parceiro (MCP)** em workspaces clientes de parceiro) ao lado do nome de quem autorizou — passe o mouse para ver a dica `Feita pelo MCP em nome de ...`. O selo aparece em mensagens, notas, mídias e encaminhamentos na **Caixa de entrada** (o contato final recebe a mensagem normalmente, sem o selo), em comentários e na aba **Histórico** das tarefas, nas atividades da linha do tempo de negociações, em **Criado por** e na lista de contatos (para contatos criados pelo MCP) e nas notificações do sino. Ele mostra apenas que a ação veio pelo MCP (sem identificar qual aplicativo foi usado) e não aparece em registros antigos nem em chamadas da API pública `/v1`.
+- **Auditoria:** cada chamada bem-sucedida da IA pelo MCP fica registrada em **Configurações** → **Auditoria** (exige a permissão **Auditoria**) em nome do membro que conectou, na entidade **MCP** (veja [Ver o histórico de alterações (Auditoria)](/docs/administracao/auditoria)).
 
 ## Privacidade
 

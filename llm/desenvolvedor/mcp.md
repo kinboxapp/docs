@@ -1,10 +1,22 @@
 ---
 title: "MCP: clientes aceitos, OAuth e token, permissões e o que aparece na Auditoria"
 description: Referência do MCP da Kinbox — aplicativos e configurações, permissões da conexão, ferramentas por permissão, limites de uso, travas por papel, erros, parceiros, duração da conexão e registro na Auditoria.
-keywords: [mcp erro, rate_limited, provisional_lock, permission_denied, confirmation_required, limite mcp, limite diário por token de api, conexão expirou, autorização indisponível, pedido de autorização expirou, conversations_read, messages_send, automations_read, node_types, validate, FIELD_UNKNOWN, VALUE_INVALID, FIELD_REQUIRED, REF_NOT_FOUND, FIELD_WARNINGS_TRUNCATED, auditoria mcp, parceiro mcp, scope_required, ferramenta não aparece, privacidade mcp, exemplos de pedidos, mcp não aparece, onde fica o mcp]
+keywords: [mcp erro, rate_limited, provisional_lock, permission_denied, confirmation_required, limite mcp, limite diário por token de api, conexão expirou, autorização indisponível, pedido de autorização expirou, conversations_read, messages_send, channels_read test, start_bot bot desligado, automations_read, node_types, validate, FIELD_UNKNOWN, VALUE_INVALID, FIELD_REQUIRED, REF_NOT_FOUND, FIELD_WARNINGS_TRUNCATED, auditoria mcp, via mcp, via parceiro mcp, parceiro mcp, conexões ativas, scope_required, ferramenta não aparece, privacidade mcp, exemplos de pedidos, mcp não aparece, onde fica o mcp]
 publico: llm
 tipo: referencia
 fontes:
+  - KIN-8075
+  - kinboxapp/kinbox-api-v2#673
+  - KIN-8072
+  - kinboxapp/kinbox-api-v0#228
+  - kinboxapp/kinbox-api-v2#713
+  - kinboxapp/kinbox-web#1098
+  - KIN-8027
+  - kinboxapp/kinbox-api-v2#653
+  - kinboxapp/kinbox-web#1015
+  - KIN-5598
+  - kinboxapp/kinbox-api-v0#216
+  - kinboxapp/kinbox-api-v2#684
   - lacuna suporte-10-10
   - KIN-7851
   - KIN-7898
@@ -30,7 +42,7 @@ codigo:
   - api:src/modules/mcp/**
   - api:src/shared/auth/operator-access.ts
   - api:src/shared/auth/partner-access.service.ts
-verificado_em: 2026-11-30
+verificado_em: 2026-12-11
 ---
 
 Referência técnica do MCP da Kinbox, complementando [Conectar o Claude, o ChatGPT e outros agentes de IA (MCP)](/docs/desenvolvedor/mcp).
@@ -42,7 +54,7 @@ O item **MCP** aparece em **Configurações** → **Integrações** nos dois lay
 - **URL única do servidor MCP:** `https://mcp.kinbox.com.br/mcp`.
 - **Acesso à tela MCP:** **Configurações** → **Integrações** → **MCP** exige a permissão **Integrações** ou ser proprietário do workspace (veja [Referência de permissões](/docs/administracao/referencia-de-permissoes)).
 - **Aplicativos com passo a passo na tela:** **Claude** (inclui o comando do Claude Code), **ChatGPT**, **Codex** e **Cursor**, todos por OAuth; a aba **Outros** traz a configuração JSON para qualquer aplicativo com servidor MCP, por OAuth ou, sem OAuth, com um token de API no cabeçalho `Authorization: Bearer kb_live_<seu_token>` (veja [Criar um token de API](/docs/desenvolvedor/tokens-de-api)). Passos em [Conectar o Claude, o ChatGPT e outros agentes de IA (MCP)](/docs/desenvolvedor/mcp).
-- **Rótulo da permissão de parceiro:** em **Conexões ativas**, a permissão de parceiro aparece com o rótulo `partner` (sem tradução).
+- **Conexões ativas:** o cartão vem aberto por padrão, com contador e ícone **Atualizar** ao lado, listando todas as conexões OAuth vigentes (não revogadas e não expiradas) do workspace. Cada linha mostra ícone e nome do aplicativo, selos de permissão (**Leitura**, **Escrita**, **Envio** e **Parceiro** em violeta para membros elegíveis de parceiro), avatar e nome do membro que autorizou (ou **Membro removido** com ícone de alerta), `Conectado em` com a data/hora original da autorização (não muda ao renovar o token; em conexões mais antigas, a data pode ser aproximada), último uso (`Usado agora` em menos de 60 s, `Usado há {{time}}` com data completa ao passar o mouse, ou `Nunca usado`) e botão **Revogar** (confirmação `"Revogar a conexão \"{{name}}\" de {{member}}? O aplicativo perderá o acesso imediatamente."`, ou sem o membro enquanto a lista carrega; sucesso `"Conexão revogada"`).
 - **OAuth × token de API:** conexões OAuth valem para o **workspace aberto no navegador** na hora de autorizar e aparecem em **Conexões ativas** (a lista mostra todas as conexões OAuth do workspace). Claude, ChatGPT, Claude Code e Codex podem se identificar por uma URL pública, e Claude Code e Codex usam retorno em `localhost` com qualquer porta (sem ação do cliente). Conexões feitas por token de API não aparecem em **Conexões ativas** — para encerrá-las, revogue o token em **API Tokens**.
 - **Papel de quem autoriza:** no workspace da conexão, a IA age com o papel de quem autorizou a conexão (ou de quem criou o token de API). Nos workspaces clientes de um parceiro, vale a regra da seção Parceiros.
 
@@ -61,9 +73,9 @@ A IA só enxerga as ferramentas das permissões concedidas na conexão: uma ferr
 
 | Permissão | Ferramentas e ações |
 | --- | --- |
-| **Ver** (`read`) | `conversations_read` (buscar, abrir, ler mensagens, status de envio e agendadas), `reports_read` (visão geral, produtividade, atribuição, avaliação e sessões; até 92 dias por pedido), `contacts_read` (contatos e organizações), `deals_read` (negociações, funis e produtos), `tasks_read`, `campaigns_read` (campanhas e resultados), `channels_read` (canais e status), `catalog_read` (membros, grupos, tags, campos personalizados, frases rápidas, templates, bots e horários), `team_read` (membros, papéis e regras de atribuição), `automations_read` (listar, abrir, validar e consultar a referência de campos de cada tipo de nó com `node_types` para bots, agentes, cenários e automações), `billing_read` (plano, faturas, créditos de SMS e saldo; exige **Assinatura** no papel), `get_guide`, `help_read` (busca na central de ajuda), `report_gap` (avisa o que faltou na central de ajuda ou no MCP) e `list_partner_workspaces` (com permissão de parceiro). |
+| **Ver** (`read`) | `conversations_read` (buscar, abrir, ler mensagens, status de envio e agendadas), `reports_read` (visão geral, produtividade, atribuição, avaliação e sessões; até 92 dias por pedido), `contacts_read` (contatos e organizações), `deals_read` (negociações, funis e produtos), `tasks_read`, `campaigns_read` (campanhas e resultados), `channels_read` (canais, status e ação `test` — **Testar conexão do canal** — para diagnosticar até 10 canais ativos de WhatsApp, Instagram e Facebook visíveis ao membro, sem reiniciar nem reconectar; sem permissão específica de papel; funciona também em modo parceiro), `catalog_read` (membros, grupos, tags, campos personalizados, frases rápidas, templates, bots e horários), `team_read` (membros, papéis e regras de atribuição), `automations_read` (listar, abrir, validar e consultar a referência de campos de cada tipo de nó com `node_types` para bots, agentes, cenários e automações), `billing_read` (plano, faturas, créditos de SMS e saldo; exige **Assinatura** no papel), `get_guide`, `help_read` (busca na central de ajuda), `report_gap` (avisa o que faltou na central de ajuda ou no MCP) e `list_partner_workspaces` (com permissão de parceiro). |
 | **Alterar** (`write`) | `conversations_write` (resolver, reabrir, atribuir, mover de grupo, tags, nota interna, pendência, lida/não lida, seguir, campos, parar bot, cancelar agendamento, fixar nota, bloquear contato), `contacts_write` (criar, editar e excluir contatos e organizações), `deals_write` (criar, editar, mover etapa, excluir, ligar negociação à conversa, produtos e funis), `tasks_write`, `campaigns_write` (renomear, pausar e excluir; criar campanha pelo MCP só para WhatsApp por QR Code ou SMS, e a mensagem de campanha com template do WhatsApp oficial só muda pelo app), `settings_write` (tags, frases rápidas, campos personalizados, grupos e horários), `team_write` (convidar, editar, desativar e remover membros, papéis e regras de atribuição), `channels_write` (criar canal de WhatsApp por QR Code) e `automations_write` (criar e configurar bots, agentes, cenários e automações). |
-| **Enviar** (`send`) | `messages_send` (responder texto e mídia, iniciar conversa por telefone via WhatsApp ou SMS, reagir, encaminhar e apagar mensagem). Algumas ações de ferramentas de escrita exigem as duas permissões, **Alterar** e **Enviar**, e contam no limite de envio: em `conversations_write`, `start_bot` (iniciar bot), `schedule` (agendar mensagem) e `edit_schedule` (editar agendamento); em `campaigns_write`, `create` (criar campanha), `edit_message` (editar a mensagem) e `resume` (retomar). Em `automations_write`, criar já ativo, ligar ou editar um fluxo que pode rodar também exige **Alterar** e **Enviar**; rascunhos e desligar exigem só **Alterar**. |
+| **Enviar** (`send`) | `messages_send` (responder texto e mídia, iniciar conversa por telefone via WhatsApp ou SMS, reagir, encaminhar e apagar mensagem). Algumas ações de ferramentas de escrita exigem as duas permissões, **Alterar** e **Enviar**, e contam no limite de envio: em `conversations_write`, `start_bot` (iniciar bot — exige **Iniciar Bot** e permissão para responder a conversa; inicia o bot mesmo se ele estiver desligado, sem ligar o interruptor automático; continua recusando bot de outro workspace/inexistente, conversas do Mercado Livre e conversas resolvidas), `schedule` (agendar mensagem) e `edit_schedule` (editar agendamento); em `campaigns_write`, `create` (criar campanha), `edit_message` (editar a mensagem) e `resume` (retomar). Em `automations_write`, criar já ativo, ligar ou editar um fluxo que pode rodar também exige **Alterar** e **Enviar**; rascunhos e desligar exigem só **Alterar**. |
 
 ## Fluxos: `node_types` e avisos do `validate` (`automations_read`)
 
@@ -172,3 +184,21 @@ Os dados que o assistente lê pelo MCP (conversas, mensagens, contatos, negocia�
 - **Retenção:** 30 dias para chamadas comuns; 180 dias para ações irreversíveis e chamadas de parceiro.
 - **Parceiro:** chamadas feitas por um parceiro no workspace cliente aparecem com `"Ação feita por um parceiro pelo MCP"` e podem ser filtradas por **Parceiro via MCP**.
 - **Central de ajuda:** a ferramenta `help_read` grava apenas a ação na auditoria, sem registrar o texto da pergunta.
+
+## Selo via MCP
+
+- **Exibição:** registros novos criados pelo MCP mostram automaticamente o selo **via MCP** (ou **via parceiro (MCP)** em workspaces clientes de parceiro) ao lado do nome de quem autorizou (dicas ao passar o mouse: `"Feita pelo MCP em nome de {{name}}"`, `"Feita pelo MCP"`, `"Feita por um parceiro, pelo MCP, em nome de {{name}}"` ou `"Feita por um parceiro, pelo MCP"`). O selo não exige configuração nem permissão extra e não identifica qual aplicativo de IA (Claude, ChatGPT etc.) executou a ação.
+- **Onde aparece:**
+  - **Conversa (Caixa de entrada):** cabeçalho de mensagem, nota privada, mídia e encaminhamento (abre sempre um cabeçalho novo mesmo em sequência do mesmo autor; o contato final recebe o mesmo conteúdo, sem o selo).
+  - **Tarefa:** comentários e aba **Histórico**.
+  - **Negócio:** linha de atividade na linha do tempo do negócio.
+  - **Contato:** ao lado de **Criado por** no perfil do contato, na coluna de criador da tabela e na lista de contatos (para contatos criados pelo MCP; mesmo em modo parceiro, contatos mostram **via MCP**).
+  - **Notificações (sino):** depois do nome do autor.
+- **Limites e bordas:** aparece apenas em registros criados pelo MCP depois dessa atualização (registros e contatos antigos não ganham selo). Alterações posteriores não removem o selo do registro criado, e cada mudança registrada na linha do tempo gera uma nova atividade com o próprio selo. Ações disparadas indiretamente em segundo plano podem ficar sem selo. Chamadas da API pública `/v1` não recebem selo.
+
+## Iniciar bot desligado (`start_bot`)
+
+- A ação `start_bot` de `conversations_write` inicia o bot escolhido mesmo que o interruptor dele esteja desligado (espelhando **Executar bot** do app), sem ligar o interruptor do bot (ele continua sem iniciar automaticamente em conversas novas).
+- Exige escopos **Alterar** (`write`) e **Enviar** (`send`), permissão **Iniciar Bot** no papel e permissão para responder a conversa (quando o papel só permite responder conversas atribuídas ao membro, retorna `"Seu papel só permite responder conversas atribuídas a você, e a conversa {id} não está."`).
+- Recusas mantidas: bot de outro workspace ou inexistente (`"Bot {botId} não encontrado neste workspace (catalog_read bots)."`), conversa do Mercado Livre (`"Não é possível iniciar bot em conversas do Mercado Livre."`) e conversa resolvida (`"A conversa {id} está resolvida: reabra antes de iniciar um bot."`).
+- Conta no limite de envio do MCP e devolve `{ started: true, botId, botName }`.
