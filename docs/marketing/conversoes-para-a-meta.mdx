@@ -1,0 +1,85 @@
+---
+title: Enviar conversões para a Meta
+description: Como configurar o bloco Meta · Conversões no bot e os funis automáticos para avisar a Meta quando contatos vindos de anúncios avançam no WhatsApp oficial.
+keywords: [conversões para a meta, meta conversões, api de conversões, capi, ctwa, ctwa_clid, clique para whatsapp, eventos de conversão, conjunto de dados meta, funis que enviam sozinhos, últimos envios, 7 dias, compra, lead qualificado]
+publico: humano
+tipo: guia
+fontes:
+  - KIN-8062
+  - kinboxapp/kinbox-web#1034
+  - kinboxapp/kinbox-api-v2#669
+  - KIN-8049
+  - kinboxapp/kinbox-web#1039
+  - kinboxapp/kinbox-api-v2#671
+codigo:
+  - web:src/pages/settings/bot/drawers/integration/MetaConversions/**
+  - api:src/modules/marketing/meta-messaging-conversions/**
+verificado_em: 2026-12-11
+---
+
+Use **Meta · Conversões** para avisar a Meta quando um contato que chegou por anúncio de clique para WhatsApp avança no atendimento ou fecha uma compra, ajudando a Meta a otimizar seus anúncios.
+
+<Note>
+  Quem pode: qualquer membro que edita bots pode escolher o evento no bloco e ver os envios em modo somente leitura. Para abrir **Gerenciar** ou **Conectar à Meta** e configurar contas e funis, é preciso ter a permissão **Bot** ou **Integrações** (ou ser o proprietário) — veja [Referência de permissões](/docs/administracao/referencia-de-permissoes). Funciona apenas com canais de **WhatsApp oficial**; canais de WhatsApp por QR Code (**Express** ou **Clássica**) não têm autorização da Meta e não enviam conversões.
+</Note>
+
+## Antes de começar
+
+- Tenha pelo menos um canal de **WhatsApp oficial** conectado no workspace (veja [Qual WhatsApp usar: oficial ou QR Code](/docs/canais/whatsapp/visao-geral)).
+- Tenha a permissão **Bot** ou **Integrações** no seu papel se for conectar números ou configurar funis automáticos.
+- Você não precisa copiar nem colar token, Pixel ID ou ID da página: a Kinbox usa a conexão do seu **WhatsApp oficial** com a Meta.
+
+## Passo a passo
+
+<Steps>
+  <Step title="Adicione o bloco Meta · Conversões no bot">
+    Vá em **Configurações** → **Bots**, abra um bot, adicione um bloco **Integração** e selecione **Meta · Conversões** (veja [Integrações do bot](/docs/bot/integracoes-do-bot)).
+  </Step>
+
+  <Step title="Conecte as contas do WhatsApp oficial">
+    No bloco, clique em **Conectar à Meta** (ou em **Gerenciar**, se já houver um canal conectado). Se o botão não aparecer, peça a quem tem a permissão **Bot** ou **Integrações** para fazer essa etapa.
+
+    Na janela **Conversões para a Meta**, em **Contas do WhatsApp que enviam conversões**, os canais aparecem agrupados por conta do WhatsApp Business (WABA):
+
+    - Clique em **Conectar** nos números desejados ou em **Adicionar conta** para ligar uma nova conta. Cada número se conecta uma vez e vale para todos os bots e funis.
+    - Se a Meta pedir permissão extra para enviar eventos de conversa, clique em **Autorizar de novo**.
+    - No menu **Mais ações** de um número conectado, você pode usar **Reconectar** ou **Desconectar da Meta**.
+
+    Em cada conta aparece o cartão **Conjunto de dados na Meta**. A Meta cria um conjunto de dados por conta do WhatsApp Business ao conectar o primeiro número, e todos os números dessa conta enviam para ele. O ícone de cadeado indica que ainda não é possível trocar ou usar um conjunto já existente.
+  </Step>
+
+  <Step title="Ative os funis que enviam sozinhos (opcional)">
+    Ainda na janela **Conversões para a Meta**, abra a seção **Funis que enviam sozinhos** (**opcional**) para enviar conversões automaticamente quando uma negociação de um **Funil Comercial** mudar de etapa ou for marcada como ganha (funis operacionais de tickets não enviam):
+
+    1. Clique em **Ativar outro funil** (ou em **Editar e ver envios** num funil já listado).
+    2. Em **Evento de cada etapa**, escolha o evento que deve sair quando uma negociação entrar naquela etapa (etapas sem evento não enviam).
+    3. Se quiser enviar ao ganhar, escolha um evento de pedido em **Negócio ganho** — ele envia o valor do negócio em qualquer etapa (por exemplo, **Compra**).
+    4. Clique em **Salvar funil** e depois em **Salvar**.
+
+    Um funil novo entra desligado e liga sozinho ao escolher o primeiro evento quando já há um **WhatsApp oficial** conectado. Cada evento pode sair de um lugar só por funil: eventos que já saem pelo bot ou por outra etapa aparecem bloqueados. Para parar de enviar um funil, use **Remover funil** e salve.
+  </Step>
+
+  <Step title="Escolha o evento do bloco no bot">
+    De volta ao bloco **Meta · Conversões** no bot, selecione o evento em **Evento quando o bot passar aqui** (como **Lead recebido**, **Lead qualificado**, **Pedido criado** ou **Compra**).
+
+    Para eventos de pedido (**Pedido criado**, **Compra**, **Pedido enviado**, **Pedido entregue**, **Pedido cancelado** e **Pedido devolvido**), aparece o campo **Valor (opcional)** em reais. Somente **Compra** entra na otimização por venda.
+  </Step>
+</Steps>
+
+## Depois de configurar
+
+O evento sai pelo número de **WhatsApp oficial** em que a conversa chegou e só é enviado para a Meta se o contato veio por um anúncio de clique para WhatsApp cuja sessão com o clique tenha começado há até **7 dias** (essa janela não é editável; a atribuição de origem do negócio no CRM continua em 90 dias).
+
+- **Acompanhar envios:** no bloco do bot, clique em **Últimos envios** (a lista começa fechada) para ver o resumo dos últimos 7 dias (**recebidos pela Meta**, **não enviados** e **com erro**), as 5 linhas mais recentes e o link para ver todos os envios. Dentro de **Gerenciar**, clique em **Todos os envios** (ou veja **Envios deste funil** dentro de um funil). A tabela mostra **Contato**, **Evento**, **Origem** (funil e etapa, **Negócio ganho**, ou bot e **Bloco do bot**) e **Status** (**Enviado**, **Não enviado** ou **Erro**).
+- **Sem duplicidade em eventos de lead:** eventos que não são de pedido são enviados uma vez por clique de anúncio; eventos de pedido valem por negócio.
+- **Configuração anterior:** se você já usava o envio automático antes desta tela, a configuração antiga continua valendo até o primeiro **Salvar** de uma mudança nos funis na tela nova.
+
+Para ver métricas de anúncios nos relatórios, conecte também o [Meta Ads](/docs/marketing/meta-ads).
+
+## Problemas comuns
+
+- **O envio aparece como Não enviado com "Sem clique de anúncio".** O contato chamou direto no número sem vir de um anúncio de clique para WhatsApp, o negócio não tem conversa associada ou a sessão atual não tem clique e o clique antigo está numa sessão anterior da conversa.
+- **O envio aparece como Não enviado com "Clique do anúncio com mais de 7 dias".** A sessão que registrou o clique do anúncio começou há mais de 7 dias — por exemplo, quando uma venda é fechada depois desse prazo.
+- **O bloco avisa que um WhatsApp está com erro na Meta ou não conectado.** Abra **Gerenciar** para conferir o status do número de **WhatsApp oficial**, use **Reconectar** ou clique em **Autorizar de novo** se faltar permissão de enviar eventos de conversa. Canais de WhatsApp por QR Code (**Express** ou **Clássica**) não enviam conversões.
+- **Não consigo ligar o interruptor de um funil ou salvar.** Conecte um número de **WhatsApp oficial** e escolha o evento de pelo menos uma etapa para ligar o funil. Ao salvar um funil ligado, deixe cada evento em um lugar só do funil e use um evento de pedido em **Negócio ganho**.
+- **O botão Gerenciar ou Conectar à Meta não aparece.** Falta a permissão **Bot** ou **Integrações** no seu papel. Peça ao proprietário ou a quem gerencia papéis para liberar uma delas.
