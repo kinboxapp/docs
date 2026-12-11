@@ -5,6 +5,8 @@ keywords: [mensagens só aparecem depois de atualizar, mensagem não aparece, f5
 publico: llm
 tipo: solucao-de-problema
 fontes:
+  - KIN-8078
+  - kinboxapp/kinbox-api-v0#225
   - KIN-8001
   - kinboxapp/kinbox-web#999
   - lacuna suporte-04-01
@@ -32,7 +34,8 @@ codigo:
   - api-v0:server/controllers/WbaCloudController.js
   - api-v0:server/modules/chat/**
   - api-v0:server/modules/audioConverter.js
-verificado_em: 2026-12-03
+  - api-v0:server/modules/fileManipulation/**
+verificado_em: 2026-12-11
 ---
 
 Referência complementar de [Não consigo responder ou ver uma conversa](/docs/conversas/problemas-comuns).
@@ -83,7 +86,7 @@ Mensagens só aparecem depois de atualizar a página ou somem da tela, o áudio 
   - Quando o player não reproduz, mostra "Não foi possível reproduzir este áudio." e o link **Baixar áudio** (enquanto o áudio não está pronto, o botão de tocar fica desativado).
   - **Baixar áudio** também fica no menu de três pontos de qualquer áudio (exibe "Baixando áudio...").
   - No Safari, áudios `.ogg` e `.opus` usam um player alternativo. Áudios do Facebook gravados no Android recebem correção automática; no Instagram não há tratamento especial.
-  - Na conexão **Express**, mídia recebida acima de 25 MB não chega na Kinbox.
+  - Na conexão **Express**, a Kinbox recebe arquivos de até 250 MB por mídia; acima disso, a mensagem entra na conversa com o aviso `"O cliente enviou um arquivo maior que 250 MB (nome, tamanho), que o Kinbox não consegue receber. Veja o arquivo no WhatsApp do celular ou peça que ele envie por outro meio."` (com nome e tamanho quando disponíveis) e mantém a legenda.
   - O que costuma resolver: atualizar a página (`Ctrl+F5`), abrir no Google Chrome, sair e entrar, baixar o áudio para ouvir em outro aplicativo (especialmente no Facebook) ou pedir ao contato que reenvie o áudio.
 
 ### Falha de envio
