@@ -5,13 +5,16 @@ keywords: [conversas arquivadas no funil, popular funil, adicionar conversas ao 
 publico: llm
 tipo: faq
 fontes:
+  - KIN-4450
+  - kinboxapp/kinbox-web#1079
   - lacuna suporte-08-27
   - web:src/pages/inbox/Conversations/ConversationSegmentActionsModal.tsx
   - api-v0:server/controllers/LabelController.js
 codigo:
   - web:src/pages/inbox/Conversations/ConversationSegmentActionsModal.tsx
   - web:src/pages/crm/deals/DealsActions/**
-verificado_em: 2026-12-01
+  - web:src/components/data/AnalyticDrawer/**
+verificado_em: 2026-12-12
 ---
 
 ## Pergunta
@@ -37,7 +40,7 @@ Antes de rodar em toda a lista, observe estas condições:
 Não existe uma ação separada chamada "Remover do funil": para tirar um contato do funil, você exclui a negociação ou a marca como **Perdido**.
 
 - **Excluir uma negociação:** abra a negociação e clique em **⋯** → **Excluir**. Seu papel precisa da permissão **Gerenciar negociações** e não pode ter a restrição **Não pode excluir negociação** (o proprietário sempre pode).
-- **Excluir em massa:** no quadro do funil, use **Executar ação...** → **Excluir negociações** — a exclusão em lote é definitiva e não pede confirmação.
+- **Excluir em massa:** no quadro do funil, use **Executar ação...** → **Excluir negociações** — a exclusão em lote é definitiva e não pede confirmação. No painel lateral de um cartão de **Negócios** com funil no dashboard (**Relatórios** → **Dashboards**), a exclusão em lote continua definitiva, mas pede confirmação com a quantidade de negociações antes de começar.
 - **Sem apagar o registro:** se quiser tirar a negociação do fluxo aberto mantendo o histórico, marque-a como **Perdido** com um motivo.
 - **Quando o contato responde PARAR:** responder uma palavra na conversa não tira o contato do funil sozinho; a Kinbox não tem uma regra pronta para isso, mas dá para montar uma automação com o gatilho **Mensagem recebida do cliente**, condição de texto e uma ação para mudar o status ou a etapa da negociação (veja [Automações: gatilhos, condições e ações](/docs/automacao/gatilhos-e-acoes)).
 
