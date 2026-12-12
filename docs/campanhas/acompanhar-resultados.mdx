@@ -1,10 +1,14 @@
 ---
 title: Acompanhar os resultados da campanha
 description: Como ver o andamento e os resultados de uma campanha na Kinbox, quem recebeu, leu, respondeu ou falhou, e como pausar, retomar ou excluir.
-keywords: [resultado da campanha, relatório da campanha, quem recebeu, quem leu, quem respondeu, falhas da campanha, status da campanha, pausar campanha, retomar campanha, resumir campanha, excluir campanha, exportar leads, baixar arquivo de leads]
+keywords: [resultado da campanha, relatório da campanha, quem recebeu, quem leu, quem respondeu, falhas da campanha, falhas por motivo, status da campanha, pausar campanha, retomar campanha, resumir campanha, excluir campanha, exportar leads, baixar arquivo de leads]
 publico: humano
 tipo: guia
 fontes:
+  - KIN-7943
+  - kinboxapp/kinbox-web#1096
+  - kinboxapp/kinbox-api-v2#709
+  - kinboxapp/kinbox-api-v0#235
   - KIN-7942
   - kinboxapp/kinbox-api-v2#616
   - kinboxapp/kinbox-web#964
@@ -18,6 +22,7 @@ fontes:
   - api:src/modules/campaigns/campaigns.service.ts
   - api:src/modules/reports/session-summary/session-summary.consumer.ts
 codigo:
+  - web:src/lib/metaMessagingErrors.ts
   - web:src/pages/crm/campaigns/index.tsx
   - web:src/pages/crm/campaigns/ViewCampaign.tsx
   - web:src/pages/crm/campaigns/ChunkLeadsDrawer.tsx
@@ -27,7 +32,8 @@ codigo:
   - api:src/modules/campaigns/campaigns.service.ts
   - api:src/modules/campaigns/campaign-inbox-content.helper.ts
   - api:src/modules/reports/session-summary/session-summary.consumer.ts
-verificado_em: 2026-12-05
+  - api-v0:server/modules/sms/kolmeya.client.js
+verificado_em: 2026-12-12
 ---
 
 Acompanhe o andamento das campanhas na Kinbox, veja quem recebeu, leu, respondeu ou teve falha no envio e controle a execução pausando, retomando ou excluindo disparos.
@@ -70,7 +76,7 @@ Clique na linha da campanha (ou no menu **...** → **Visualizar**) para abrir o
 | **Enviados** | Total de contatos para os quais a mensagem foi enviada. Falhas não entram. Mostra também a porcentagem sobre o total de contatos. |
 | **Recebidos** | Total de contatos com recebimento confirmado (conta recebidos e lidos; um contato que respondeu continua contando aqui). |
 | **Lidos** | Total de contatos com leitura confirmada (um contato que respondeu continua contando aqui). |
-| **Falhas** | Total de contatos cujo envio falhou. |
+| **Falhas** | Total de contatos cujo envio falhou. Quando houver falhas, passe o mouse sobre o número para abrir **Falhas por motivo** (quantidade por código da Meta em ordem decrescente e **Sem código** para as demais). Clique no cartão para abrir a lista. |
 | **Respondido** | Total de contatos que responderam à campanha, contados à parte, com a porcentagem sobre os enviados. Um contato com falha que responde conta em **Falhas** e **Respondido**, e não em **Enviados**. |
 
 <Note>A lista e o detalhe mostram os mesmos números. Campanhas criadas antes de 05/12/2026 passam para a regra nova na primeira atualização de entrega ou resposta que receberem; até lá, mostram os números de antes.</Note>
@@ -83,12 +89,12 @@ Na seção **Detalhes**, você consulta uma prévia da mensagem, **Canais** (pri
 
 - **Lista sem filtro de status:** clique no cartão **Enviados** para abrir os contatos da lista com o status de cada um.
 - **Listas filtradas:** clique em **Recebidos** (recebidos e lidos), **Lidos** ou **Falhas** para abrir só esses contatos.
-- **Colunas das listas:** busca e as colunas **Número**, **Status**, **Data de envio**, **Detalhes** (com o motivo da falha), **Canal** (o canal que enviou) e as colunas do arquivo. Nas falhas do **WhatsApp oficial**, **Detalhes** mostra o motivo em português com uma orientação curta. Ao passar o mouse sobre a célula, aparecem o código e o texto original da Meta.
+- **Colunas das listas:** busca e as colunas **Número**, **Status**, **Data de envio**, **Detalhes** (com o motivo da falha), **Canal** (o canal que enviou) e as colunas do arquivo. Nas falhas do **WhatsApp oficial**, **Detalhes** mostra o motivo em português (com uma orientação curta, quando houver); quando a falha tem código da Meta, passar o mouse sobre a célula mostra também o código e o texto original da Meta. Falhas de **carrossel** do WhatsApp oficial e de **SMS** também exibem o motivo em português em **Detalhes** (sem código da Meta). No WhatsApp por QR Code, o motivo pode não aparecer ou vir sem código.
   - As colunas extras do arquivo aparecem a partir da segunda coluna: **Coluna 1** na tela corresponde à segunda coluna da sua planilha (porque a primeira está em **Número**).
-  - Clique em **Exportar** para baixar a lista da campanha em CSV ou planilha do Excel; o arquivo inclui a coluna **Detalhes**.
+  - Clique em **Exportar** para baixar a lista da campanha em CSV ou planilha do Excel; o arquivo inclui a coluna **Detalhes** (com mensagem, orientação e `(código N)` quando há código da Meta).
 - **Respostas:** clicar no cartão **Respondido** abre as **sessões** de conversa ligadas à campanha (em vez da lista de contatos). A Kinbox contabiliza em **Respondido** as respostas que abrem uma **sessão nova** pelo **canal principal** da campanha em até **96 horas** após o início do lote daquele contato.
 
-<Note>Em campanhas muito grandes, o painel pode mostrar resultados parciais: as listas e o gráfico carregam só parte dos contatos.</Note>
+<Note>Em campanhas muito grandes, o painel pode mostrar resultados parciais: as listas, o gráfico e o resumo **Falhas por motivo** carregam só parte dos contatos.</Note>
 
 Se o número de falhas estiver alto ou **Respondido** estiver abaixo do esperado, consulte [Minha campanha não envia ou parou](/docs/campanhas/problemas-comuns).
 
