@@ -5,6 +5,9 @@ keywords: [flow inválido, limite de componentes, publicar flow erro, nome do fl
 publico: llm
 tipo: referencia
 fontes:
+  - KIN-7952
+  - kinboxapp/kinbox-web#1027
+  - kinboxapp/kinbox-api-v2#659
   - KIN-7985
   - lacuna 6b0e2ad27b8f44290f8937d7
   - web:src/pages/settings/whatsappApi/sections/FlowsSection.tsx
@@ -22,18 +25,10 @@ fontes:
   - api:src/modules/whatsapp-api/services/flow/whatsapp-flow-builder.service.ts
   - api-v0:server/controllers/WbaCloudController.js
 codigo:
-  - web:src/pages/settings/whatsappApi/sections/FlowsSection.tsx
-  - web:src/pages/settings/whatsappApi/sections/FlowCreateSection.tsx
-  - web:src/pages/settings/whatsappApi/flow/**
-  - web:src/pages/settings/whatsappApi/hooks/domains/useWhatsappFlows.ts
-  - web:src/pages/settings/whatsappApi/helpers/flows.ts
-  - web:src/pages/settings/whatsappApi/helpers/flowJson.ts
+  - web:src/pages/settings/whatsappApi/**
   - web:src/pages/inbox/MessageContent.tsx
-  - api:src/modules/whatsapp-api/dto/flows.dto.ts
-  - api:src/modules/whatsapp-api/schemas/flow/**
-  - api:src/modules/whatsapp-api/services/flow/**
-  - api:src/modules/whatsapp-api/controllers/flow/**
-verificado_em: 2026-12-01
+  - api:src/modules/whatsapp-api/**
+verificado_em: 2026-12-12
 ---
 
 Regras, limites e mensagens dos WhatsApp Flows. Os passos estão em [Criar WhatsApp Flows (formulários no WhatsApp)](/docs/canais/criar-flows-dentro-do-kinbox).
@@ -42,7 +37,8 @@ Regras, limites e mensagens dos WhatsApp Flows. Os passos estão em [Criar Whats
 
 - **Status** (estado local na Kinbox): **Rascunho**, **Válido**, **Inválido**, **Publicado**, **Descontinuado**, **Pendente credenciais**, **Erro**.
   - Um Flow nasce **Rascunho**; ao salvar, passa para **Válido** ou **Inválido** conforme a validação automática (salvar com estrutura inválida não bloqueia a gravação; o bloqueio ocorre na publicação). Depois de publicado fica **Válido** na Kinbox e **Publicado** em **Publicação Meta**; ao descontinuar, ambos passam para **Descontinuado**.
-- **Publicação Meta**: **Não publicado**, **Rascunho**, **Publicado**, **Descontinuado**, **Limitado**, **Bloqueado**, **Pendente credenciais**, **Erro**. Mudanças remotas da Meta (como **Limitado** ou **Bloqueado**) são atualizadas automaticamente.
+  - Quando há mensagens de validação salvas para **Inválido** ou **Erro**, um ícone de informação vermelho aparece ao lado do rótulo na coluna **Status** e lista os motivos ao passar o mouse.
+- **Publicação Meta**: **Não publicado**, **Rascunho**, **Publicado**, **Descontinuado**, **Limitado**, **Bloqueado**, **Pendente credenciais**, **Erro**. Mudanças remotas da Meta (como **Limitado** ou **Bloqueado**) são atualizadas automaticamente. Quando há motivo para mostrar em **Erro**, **Bloqueado** ou **Limitado**, um ícone de informação vermelho aparece ao lado do rótulo e exibe a lista de erros ao passar o mouse; sem erro salvo, exibe `"A Meta bloqueou o Flow. Veja a saúde do Flow no Gerenciador do WhatsApp."` em **Bloqueado** e `"A Meta limitou o envio do Flow. Veja a saúde do Flow no Gerenciador do WhatsApp."` em **Limitado**.
 - **Lista de Flows**: filtros **Tudo**, **Ativos**, **Inativos** e **Publicados** (publicados na Meta); colunas **Nome**, **Canal** (clicar leva às configurações do canal), **Status**, **Publicação Meta** e **Última edição**; botão **Novo Flow**.
 - **Menu de três pontos da linha** (varia com o estado): **Editar** (nome, categoria e canal; não aparece em Flow descontinuado), **Clonar** (sempre), **Publicar** (só com canal e ainda não publicado; sem canal aparece desabilitado), **Descontinuar** (só publicado), **Exportar JSON** (sempre) e **Excluir** (só não publicado e não descontinuado).
 - **Ativos / Inativos**: Flows clonados nascem inativos e Flows descontinuados viram inativos; não há controle na tela para ativar ou desativar manualmente.
@@ -104,12 +100,13 @@ Quando um texto contém variável dinâmica, a validação conta apenas o texto 
   - `"Existe mais de um Flow remoto chamado \"{{flowName}}\" na WABA {{wabaId}}. Sincronize os Flows ou escolha um nome único antes de publicar."`
   - `"A Meta informou que já existe um Flow chamado \"{{flowName}}\", mas ele não apareceu na listagem da WABA {{wabaId}}. Sincronize os Flows ou escolha outro nome."`
 - **Sem canal oficial**: `"Nenhum canal oficial disponível para publicar o Flow."`
-- **Pendente credenciais**: quando o canal oficial não tem acesso válido à Meta para publicar, o Flow fica salvo com o status **Pendente credenciais**; o aviso da tela pode mostrar o código `missing_credentials` em vez do texto "Flow salvo, mas aguardando credenciais Meta para publicar.".
+- **Pendente credenciais**: quando o canal oficial não tem as credenciais da API oficial para publicar, publicar o Flow não gera erro de ação — o Flow fica salvo com o status **Pendente credenciais** e exibe o aviso amarelo `"Flow salvo, mas o canal não tem as credenciais da API oficial. Reconecte o canal para publicar."`. (O código `WHATSAPP_CHANNEL_CREDENTIALS_MISSING` — `"Este canal não tem as credenciais da API oficial. Reconecte o canal."` — ocorre ao excluir ou descontinuar Flow, enviar ou excluir template na Meta ou subir mídia sem credenciais.)
 - **Categoria inválida**: `"Categoria de Flow inválida: {{category}}"`
 - **Requisição na publicação**: se a publicação de um Flow com **Requisição** falhar com uma mensagem sobre endpoint, fale com o suporte.
+- **Ícones do editor e painel Problemas do Flow**: ao lado de **Salvar** (dica `"Salvar alterações do builder"`), a barra superior tem três botões apenas com ícone (sem texto): **Salvar e validar o Flow** (salva e valida), **Salvar e publicar na Meta** (salva, cria a publicação se faltar e publica) e **Problemas do Flow** (abre/fecha o painel, exibe a contagem total de erros + avisos e fica vermelho quando há erro; como o aviso de validar/publicar conta apenas erros, o número no aviso pode ser menor que o número no ícone quando há avisos). O painel **Problemas do Flow** exibe `"{{errors}} erro(s), {{warnings}} aviso(s)"` (ou `"Nenhum problema encontrado."`), marca cada item como `"Recusado pela Meta"` ou `"Validação do Kinbox"` e traz `· Tela N` correspondente ao selo `#N` da tela no canvas. Abre sozinho após validar ou publicar apenas se houver pelo menos um erro. Clicar num item centraliza e abre a tela; se a tela já não existir no Flow, exibe `"Essa tela não existe mais no Flow. Valide de novo para atualizar a lista."`.
 - **Flow publicado não recebe alterações posteriores**: depois de publicado, **Publicar** desaparece do menu e novas edições salvas no editor não são enviadas à Meta. Para alterar um Flow publicado, clique em **Clonar** (o clone nasce sem canal e inativo), abra **Editar** para associar o canal, faça as alterações e publique o clone para usá-lo no template.
 - **Trocar canal em Editar**: trocar o canal de um Flow que já tinha canal cria uma cópia associada ao novo canal (`"Flow duplicado e associado ao canal."`). Em um Flow sem canal, apenas associa (`"Flow associado ao canal."`).
-- **Sincronizar Meta**: `"Sync de flows concluído."` ou `"Sync de flows parcial: {{synced}} flow(s) sincronizado(s), {{failed}} com erro."`. Flows criados direto na Meta e sincronizados têm as telas reconstruídas no editor a partir do JSON.
+- **Sincronizar Meta**: `"Sync de flows concluído."` ou `"Sync de flows parcial: {{synced}} flow(s) sincronizado(s), {{failed}} com erro."`. Quando um canal falha ao sincronizar, o aviso lista `"{{canal}}: {{mensagem}}"` (ou a mensagem devolvida quando o canal não tem credenciais). Flows criados direto na Meta e sincronizados têm as telas reconstruídas no editor a partir do JSON.
 
 ## Requisição (chamada externa)
 
@@ -165,5 +162,6 @@ Quando um texto contém variável dinâmica, a validação conta apenas o texto 
 
 - **Imagem**: arquivo acima de 5 MB exibe `"Imagem deve ter no máximo 5 MB."`; entre 1 MB e 5 MB exibe `"Imagem de Flow deve ter no máximo 1 MB."`. Na publicação: `"{{path}}: tipo de imagem não suportado. Use JPEG ou PNG."`, `"{{path}}: imagem excede o limite: {{actual}}/{{limit}} bytes."`, `"{{path}}: imagem com {{bytes}} bytes; a Meta recomenda até 300 KB para Flow Image."`.
 - **Validação de campos no editor**: `"Configure nome e rótulo"`, `"Configure a seleção"`, `"Configure a lista"`, `"Configure os chips"`, `"Configure o link"`, `"Informe o texto"`, `"{{label}} deve ser um número inteiro maior ou igual a 0."`, `"Máx. caracteres deve ser maior ou igual ao mínimo."`, `"{{label}} deve ser um número inteiro entre {{min}} e {{max}}."`, `"Máx. docs deve ser maior ou igual ao Mín. docs."`, `"Informe o mínimo de documentos"`, `"Informe o máximo de documentos"`, `"{{label}} excede o limite: {{actual}}/{{limit}} caracteres."`.
-- **Erros na publicação** (`"Flow inválido: ..."`): `"{{path}} excede o limite: {{actual}}/{{limit}} itens."`, `"{{path}} precisa ter pelo menos {{limit}} itens; atual: {{actual}}."`, `"{{screenId}} é terminal e precisa de um Footer."`, `"Pelo menos uma tela precisa ser terminal."`, `"{{label}} precisa de name e label."`, `"{{label}}.data-source precisa ter opções ou ${data.campo}."`, `"{{label}}.on-click-action.next.name é obrigatório."`.
-- **Ações da lista e do editor**: `"Flow salvo."`, `"Flow atualizado."`, `"Flow clonado."`, `"Flow excluído."`, `"Flow descontinuado."`, `"Flow publicado."`, `"Nenhuma alteração para salvar."`, `"Não foi possível publicar o Flow."`, `"Não foi possível alterar o status do flow."`, `"Não foi possível descontinuar o Flow na Meta."`, `"A Meta não confirmou a descontinuação do Flow."`, `"Não foi possível deletar o Flow na Meta."`, `"A Meta não confirmou a exclusão do Flow."`, `"A API não confirmou a exclusão do Flow."`, `"A API não confirmou a descontinuação do Flow."`, `"Flow não encontrado"`.
+- **Erros na publicação** (`"Flow inválido: ..."` na validação local; ou código `WHATSAPP_FLOW_META_VALIDATION_FAILED`, `"A Meta recusou o Flow. Corrija os erros listados e publique de novo."`, quando a Meta devolve erros de validação, listados no painel **Problemas do Flow**): `"{{path}} excede o limite: {{actual}}/{{limit}} itens."`, `"{{path}} precisa ter pelo menos {{limit}} itens; atual: {{actual}}."`, `"{{screenId}} é terminal e precisa de um Footer."`, `"Pelo menos uma tela precisa ser terminal."`, `"{{label}} precisa de name e label."`, `"{{label}}.data-source precisa ter opções ou ${data.campo}."`, `"{{label}}.on-click-action.next.name é obrigatório."`.
+- **Toast único de erro (Flows e carrosséis)**: falhas nas ações exibem um único aviso em português com até 5 erros extras (seguidos de `"E mais {{count}} erro(s)."`), `"Código para suporte:"` + código + link **copiar** (`"Código para suporte copiado."`) quando a Meta devolve o identificador, e o link **Reconectar canal** (leva à lista de **Canais**) para códigos que exigem reconexão (`WHATSAPP_CHANNEL_CREDENTIALS_MISSING`, `WHATSAPP_TOKEN_INVALID`, `META_TOKEN_INVALID`, `META_PERMISSION_DENIED`, `META_UPLOAD_APP_NOT_ACCESSIBLE`, `WHATSAPP_TEMPLATE_DELETE_PERMISSION_REQUIRED`). Falha de rede: `"Sem contato com o servidor. Verifique sua conexão e tente de novo."`. Limite de solicitações: `"Limite de solicitações atingido.\nAguarde alguns instantes e tente novamente."`. Nome duplicado (`WHATSAPP_FLOW_NAME_ALREADY_EXISTS_FOR_WABA`) aparece no campo do formulário, sem toast. Se falhar ao carregar a lista de canais, exibe `"Não foi possível carregar os canais"` com o botão **Tentar novamente**; se falhar ao carregar templates, exibe alerta com **Tentar novamente**.
+- **Ações da lista e do editor**: `"Flow salvo."`, `"Flow atualizado."`, `"Flow clonado."`, `"Flow excluído."`, `"Flow descontinuado."`, `"Flow publicado."`, `"Flow válido."`, `"Flow inválido: {{count}} problema(s). Veja a lista no painel."`, `"A Meta recusou o Flow: {{count}} problema(s). Veja a lista no painel."`, `"Nenhuma alteração para salvar."`, `"Não foi possível validar o Flow."`, `"Não foi possível salvar o Flow."`, `"Não foi possível criar o Flow."`, `"Não foi possível atualizar o Flow."`, `"Não foi possível excluir o Flow."`, `"Não foi possível descontinuar o Flow."`, `"Não foi possível clonar o Flow."`, `"Não foi possível associar o Flow ao canal."`, `"Não foi possível desassociar o Flow do canal."`, `"Não foi possível publicar o Flow."`, `"Não foi possível alterar o status do flow."`, `"A Meta não confirmou a descontinuação do Flow."` (`WHATSAPP_FLOW_META_DEPRECATE_FAILED`), `"A Meta não confirmou a exclusão do Flow."` (`WHATSAPP_FLOW_META_DELETE_FAILED`), `"A API não confirmou a exclusão do Flow."`, `"A API não confirmou a descontinuação do Flow."`, `"Flow não encontrado"`. (Carrossel: `"Carrossel salvo."`, `"Carrossel excluído."`, `"Não foi possível salvar o carrossel."`, `"Não foi possível excluir o carrossel."`, `"Não foi possível gerar o header_handle do card {{number}}."` — `CAROUSEL_MEDIA_UPLOAD_FAILED`.)

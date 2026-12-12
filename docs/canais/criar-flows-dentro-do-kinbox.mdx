@@ -5,6 +5,9 @@ keywords: [whatsapp flow, flows, formulário no whatsapp, formulário, criar flo
 publico: humano
 tipo: guia
 fontes:
+  - KIN-7952
+  - kinboxapp/kinbox-web#1027
+  - kinboxapp/kinbox-api-v2#659
   - web:src/pages/settings/whatsappApi/sections/FlowsSection.tsx
   - web:src/pages/settings/whatsappApi/sections/FlowCreateSection.tsx
   - web:src/pages/settings/whatsappApi/flow/WhatsappFlowEditor.tsx
@@ -15,16 +18,10 @@ fontes:
   - api:src/modules/whatsapp-api/services/flow/whatsapp-flow-publications.service.ts
   - api-v0:server/controllers/WbaCloudController.js
 codigo:
-  - web:src/pages/settings/whatsappApi/sections/FlowsSection.tsx
-  - web:src/pages/settings/whatsappApi/sections/FlowCreateSection.tsx
-  - web:src/pages/settings/whatsappApi/flow/**
-  - web:src/pages/settings/whatsappApi/hooks/domains/useWhatsappFlows.ts
-  - web:src/pages/settings/whatsappApi/helpers/flows.ts
-  - web:src/pages/settings/whatsappApi/helpers/flowJson.ts
+  - web:src/pages/settings/whatsappApi/**
   - web:src/pages/inbox/MessageContent.tsx
-  - api:src/modules/whatsapp-api/services/flow/**
-  - api:src/modules/whatsapp-api/controllers/flow/**
-verificado_em: 2026-11-26
+  - api:src/modules/whatsapp-api/**
+verificado_em: 2026-12-12
 ---
 
 Um **WhatsApp Flow** é um formulário com uma ou mais telas que o contato preenche dentro do próprio WhatsApp. O Flow não é enviado sozinho: ele chega ao contato pelo botão de um **Template + Flow** aprovado pela Meta.
@@ -36,14 +33,16 @@ Flows existem apenas no **WhatsApp oficial** — no WhatsApp por QR Code esse re
 ## Exemplo do começo ao envio
 
 1. Em **Flows**, clique em **Novo Flow**, dê o nome `cadastro_de_cliente`, escolha o canal e o modelo **Formulário simples** em **Templates**.
-2. No editor, ajuste os campos da tela e clique em **Salvar**.
+2. No editor, ajuste os campos da tela, clique em **Salvar** e valide usando o ícone de lista com check (dica **Salvar e validar o Flow**).
 3. Clique no ícone de play (**Simular flow**) e preencha o formulário como se fosse o contato.
-4. Volte para a lista e use **Publicar** no menu de três pontos do Flow.
+4. Publique direto no editor pelo ícone de aviãozinho (dica **Salvar e publicar na Meta**) ou volte para a lista e use **Publicar** no menu de três pontos do Flow.
 5. Em **Templates**, crie um **Template + Flow** com esse Flow, peça a aprovação e, depois de **Aprovado**, envie para o contato.
 
 ## A lista de Flows
 
 Acesse **Configurações** → **Automação** → **WhatsApp API** e clique em **Abrir** no cartão **Flows**. Na tela **Flows**, use **Pesquisar por nome** para achar um Flow e clique na linha para abrir o editor. O menu de três pontos acima da tabela tem **Sincronizar Meta**, que traz os Flows da conta na Meta, inclusive os criados fora da Kinbox.
+
+Quando houver um motivo para mostrar, as colunas **Status** (em **Inválido** ou **Erro**) e **Publicação Meta** (em **Erro**, **Bloqueado** ou **Limitado**) exibem um ícone de informação vermelho ao lado do rótulo: passe o mouse sobre o ícone para ver o motivo. Nas ações da lista e do editor, falhas retornadas pela Meta aparecem em português com o **Código para suporte** (com atalho **copiar**, quando disponível) e, quando o erro exige reconexão, o link **Reconectar canal**, que leva à lista de **Canais**.
 
 ## Criar o Flow
 
@@ -75,7 +74,7 @@ O editor começa com o card **Início**. Para criar uma tela, arraste a partir d
 
 A ligação entre as telas define a ordem do Flow: a primeira tela é a ligada ao **Início**. Clique em uma tela para expandi-la (ou use **Expandir tela** / **Editar tela**). Dê um **Nome da tela** legível (como `Seus dados`), pois é o título que o contato vê no topo da tela no WhatsApp.
 
-<Frame caption="Editor de Flow com o card Início ligado a uma tela e a barra superior com Salvar e simular">
+<Frame caption="Editor de Flow com o card Início ligado a uma tela e a barra superior">
   <img src="/images/ajuda/whatsapp-templates/flow-editor.webp" alt="Canvas do editor de Flow mostrando o card Início ligado a uma tela com componentes e a barra superior com nome do Flow, desfazer, refazer, Salvar, simular e JSON" />
 </Frame>
 
@@ -95,11 +94,21 @@ Use a ação **Requisição** no **Botão** de uma tela para consultar ou enviar
 
 Clique no ícone de play (**Simular flow**) na barra superior (ou em **Simular tela no preview** dentro de uma tela) para testar o preenchimento em uma prévia de celular. Ao chegar ao fim, o simulador exibe **Flow enviado** com os dados preenchidos. Requisições configuradas chamam a URL real durante a simulação.
 
+## Validar e ver os problemas do Flow
+
+Na barra superior do editor, ao lado de **Salvar**, há três botões com ícone (sem texto; passe o mouse sobre cada um para ver a dica):
+
+- **Salvar e validar o Flow** (ícone de lista com check): salva e valida a estrutura do Flow, atualizando o painel de problemas.
+- **Salvar e publicar na Meta** (ícone de aviãozinho): salva e publica o Flow na Meta, atualizando o painel de problemas.
+- **Problemas do Flow** (ícone de círculo com exclamação): abre ou fecha o painel **Problemas do Flow**, exibe a contagem total (erros e avisos) ao lado do ícone e fica vermelho quando há pelo menos um erro.
+
+Se houver pelo menos um erro ao validar ou publicar, o painel **Problemas do Flow** abre sozinho (apenas avisos não abrem o painel sozinhos). Cada item mostra a origem (**Validação do Kinbox** ou **Recusado pela Meta**) e, quando o erro aponta para uma tela, mostra `Tela N` (correspondente ao selo `#N` da tela no canvas). Clique em um item do painel para o canvas centralizar e abrir essa tela; se a tela já não existir no Flow, aparece um aviso pedindo para validar novamente.
+
 ## Publicar
 
-O editor não tem botão de publicar: clique em **Salvar**, volte para a lista de Flows e selecione **Publicar** no menu de três pontos da linha. Se você abriu a criação do Flow pelo editor de um **Template + Flow** (opção **Criar flow** do campo **Flow**), ao fechar o editor aparece a janela **Publicar flow na Meta?** com o botão **Publicar na Meta**.
+Você pode publicar direto no editor pelo ícone de aviãozinho (dica **Salvar e publicar na Meta**) ou voltar para a lista de Flows e selecionar **Publicar** no menu de três pontos da linha. Se você abriu a criação do Flow pelo editor de um **Template + Flow** (opção **Criar flow** do campo **Flow**), ao fechar o editor aparece a janela **Publicar flow na Meta?** com o botão **Publicar na Meta**.
 
-A Kinbox valida o Flow e publica na Meta. Depois de publicado, novas edições feitas no editor não vão para a Meta: para alterar um Flow publicado, use **Clonar**, associe o canal em **Editar**, faça as alterações, publique o clone e passe a usá-lo no template.
+A Kinbox valida o Flow e envia para a Meta. Se a validação local ou a Meta encontrar erros, o aviso informa quantos problemas foram encontrados e o painel **Problemas do Flow** lista todos eles. Se o canal oficial estiver sem credenciais válidas, o Flow fica salvo com o aviso para reconectar o canal. Depois de publicado, novas edições feitas no editor não vão para a Meta: para alterar um Flow publicado, use **Clonar**, associe o canal em **Editar**, faça as alterações, publique o clone e passe a usá-lo no template.
 
 ## Usar o Flow num template
 
