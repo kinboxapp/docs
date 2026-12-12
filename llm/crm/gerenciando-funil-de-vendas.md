@@ -5,6 +5,12 @@ keywords: [permissões de negociações, restrições de negociação, não pode
 publico: llm
 tipo: referencia
 fontes:
+  - KIN-8080
+  - kinboxapp/kinbox-api-v0#223
+  - kinboxapp/kinbox-api-v2#701
+  - kinboxapp/kinbox-web#1092
+  - KIN-4450
+  - kinboxapp/kinbox-web#1079
   - KIN-8159
   - kinboxapp/kinbox-web#1120
   - KIN-8157
@@ -39,7 +45,7 @@ codigo:
   - api:src/modules/userInfo/**
   - api-v0:server/modules/mirrorConversationTagsToDeals.js
   - api-v0:server/controllers/LabelController.js
-verificado_em: 2026-12-11
+verificado_em: 2026-12-12
 ---
 
 Detalhes de referência de [Trabalhar com negociações no funil](/docs/crm/gerenciando-funil-de-vendas). Veja também [Funis e negociações: visão geral](/docs/crm/visao-geral), [Criar um funil e as etapas](/docs/crm/criar-funil-de-vendas), [Ações em lote no funil](/docs/crm/acoes-em-lote) e [Motivos de perda, campos obrigatórios e regras do funil](/docs/crm/motivos-de-perda-e-regras).
@@ -199,18 +205,21 @@ Mensagens de bloqueio na criação:
 - **Excluir funil:** bloqueado se existir qualquer negociação (aberta, ganha ou perdida) no funil, com `"Não pode deletar funil enquanto tiver negociações associadas a ele."`. A exclusão é definitiva (sem lixeira).
 - **Outras mensagens do assistente:** `"Obrigatório"` (nome do funil), `"Obrigatório."` (nome da etapa), **Fechar sem salvar?** / `"As alterações feitas neste funil serão perdidas."`, `"Existem alterações não salvas neste funil. Deseja sair?"`, `"Funil criado."`, `"Funil salvo."`, `"Salve o funil antes de importar."` e `"Salve o funil antes de baixar o modelo."`.
 - **Motivos e regras:** remover um motivo não altera negociações já encerradas. Evite cadastrar a mesma regra duas vezes (nas regras de mover etapa e de mostrar campos selecionados, vale a primeira da lista).
-- **Regra Espelhar tags da conversa no negócio.** (no **Funil Operacional** pelo assistente, **Espelhar tags da conversa no ticket.**; na edição clássica aparece com o texto de negócio): configurada por funil em **Configurações** → **CRM** → **Funis** (exige permissão **Funis** ou proprietário) e vale para qualquer tipo de canal. Começa desligada.
-  - Copia apenas tags **novas** adicionadas depois de ligar a regra; tags que a conversa já tinha antes de ligar a regra ou antes de o negócio existir não são copiadas.
-  - Atua apenas em negócios **abertos** (negócios ganhos/perdidos e tickets resolvidos/não resolvidos ficam de fora) e apenas no funil em que a regra está ligada.
-  - Limite de até **5** negócios abertos por conversa e funil (quando há mais de 5, a ordem não é garantida). Não duplica tags já existentes no negócio, e cadastrar a regra duas vezes no mesmo funil não duplica o espelho.
-  - Remover a tag da conversa **não** a remove do negócio (cópia em sentido único, apenas por adição).
-  - Roda em fila (pode levar um instante; atualizar a tela do negócio mostra a tag). Se o espelho falhar, a tag permanece normalmente na conversa e nenhum erro é exibido na tela.
-  - Cobre tags adicionadas pela caixa de entrada, automações (**Adicionar tags**), cenários, bot e integrações/API atual de tags; na ação **Criar conversa** de cenários, só espelha quando o contato já existia. **Não** cobre tags copiadas ao reabrir conversa com "manter tags", cópia de tags entre conversas nem contato recém-criado em **Criar conversa**.
+- **Regra Espelhar tags da conversa no negócio.** (no **Funil Operacional** pelo assistente, **Espelhar tags da conversa no ticket.**; na edição clássica aparece com o texto de negócio): configurada por funil em **Configurações** → **CRM** → **Funis** (exige permissão **Funis** ou proprietário) e vale para qualquer tipo de canal. Começa desligada. Dica na tela: `"Vale para tags adicionadas ou removidas na conversa depois de ligar a regra, só em negócios abertos."` (operacional: `"...só em tickets abertos."`).
+  - Espelha apenas tags **adicionadas ou removidas** na conversa depois de ligar a regra; tags que a conversa já tinha antes de ligar a regra ou antes de o negócio existir não são copiadas, e remoções feitas antes de ligar a regra não são aplicadas.
+  - Atua apenas em negócios **abertos** ligados à conversa e apenas no funil em que a regra está ligada (negócios ganhos/perdidos e tickets resolvidos/não resolvidos não mudam).
+  - Na **adição**, o teto é de até **5** negócios abertos por conversa e funil (quando há mais de 5, a ordem não é garantida); não duplica tags já existentes no negócio, e cadastrar a regra duas vezes no mesmo funil não duplica o espelho.
+  - Na **remoção**, a tag sai de todos os negócios abertos da conversa nesse funil que a tenham, até **50** negócios — inclusive se a tag tiver sido colocada à mão no negócio. Só espelha se a tag realmente estava na conversa (tentar remover uma tag que a conversa não tem não altera o negócio nem grava histórico).
+  - A atualização acontece em segundo plano e a tela do negócio **não** se atualiza sozinha: aguarde um instante e recarregue a página para ver a tag entrar ou sair e a nova linha no histórico. Se o espelho falhar, a alteração na conversa permanece normalmente e nenhum aviso é exibido na tela.
+  - No **Histórico** do negócio, tanto a adição quanto a remoção pelo espelho registram `"{autor} alterou as tags"` (sem listar quais tags mudaram; o autor varia conforme quem fez a ação; quando outro campo muda junto e o autor não é um membro, pode aparecer `"atualizou a negociação"`). Remover várias tags de uma vez ou usar "remover todas" grava uma única linha no histórico; remover uma tag por vez grava uma linha por remoção.
+  - **Formas de adição cobertas:** caixa de entrada, automações (**Adicionar tags**), cenários, bot e API pública de tags; na ação **Criar conversa** de cenários, só espelha quando o contato já existia. **Não** cobre tags copiadas ao reabrir conversa com "manter tags", cópia de tags entre conversas nem contato recém-criado em **Criar conversa**.
+  - **Formas de remoção cobertas:** tela da conversa, bot (remover tags específicas ou todas as tags), agente de IA, MCP e API pública de tags. Se o papel do membro tiver **Não pode remover tags** (`"Você não tem permissão para remover tags"`) ou **Não pode remover tags específicas** (`"Esta tag é protegida e não pode ser removida"`), a tag não sai da conversa e nada é espelhado.
+  - **Fora do espelho na remoção (o negócio fica igual):** excluir a tag do workspace (**Configurações** → **Tags**) e excluir a conversa.
 
 ## Ações em lote
 
 - **Permissões:** exige **Gerenciar negociações**. As ações seguem as permissões e restrições do papel (veja [Referência de permissões](/docs/administracao/referencia-de-permissoes)).
 - **Processamento:** sem limite de quantidade; busca as negociações em blocos de 400 (pausa de 1 s) e aplica a ação uma por vez.
-- **Contagem final:** o total exibido na mensagem de conclusão reflete o total de negociações encontradas pelos filtros (incluindo itens pulados). Em **Associar conversas**, exibe `"{{associated}} negociações associadas. {{skipped}} ignoradas."`.
+- **Contagem final:** em **Mover todos os negócios**, **Atribuir todos os negócios para um membro** e **Atribuir todos os negócios para um grupo**, o aviso de conclusão conta apenas as negociações realmente alteradas (negociações já no destino são puladas e não entram na contagem, tanto no CRM quanto no dashboard; pode exibir `0` quando todas já estavam no destino). Nas demais ações, conta todas as negociações processadas. Em **Associar conversas**, exibe `"{{associated}} negociações associadas. {{skipped}} ignoradas."`.
 - **Interrupção:** clicar em **Abortar** encerra após a negociação em andamento (`"Ação cancelada durante execução"`). Alterações já aplicadas permanecem; em **Gerar relatório com dados de contato**, nenhum arquivo é baixado se a ação for abortada.
 - **Gerar relatório com dados de contato:** consulta cada contato (pausa de 0,4 s por contato), baixa o arquivo `relatorio_negocios` diretamente no navegador (`"{{total}} negociações foram exportadas."`) e traz, por negociação, os dados da negociação, os campos personalizados de negociação e os dados atuais do contato: **Nome do contato**, **E-mail do contato**, **Telefone do contato**, **Criação do contato**, **Contato criado por**, os campos personalizados do contato com o sufixo `(contato)` (ou `(campo-contato)` para campos chamados Nome, Membro, Criado em, E-mail ou Celular), **Facebook do contato**, **Instagram do contato**, **Telegram do contato**, **ID Externo do contato** e **Notas do contato**.

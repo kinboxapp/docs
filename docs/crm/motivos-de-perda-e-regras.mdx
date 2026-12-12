@@ -5,6 +5,10 @@ keywords: [motivos de perda, motivo de perda, motivos de encerramento, campos ob
 publico: humano
 tipo: referencia
 fontes:
+  - KIN-8080
+  - kinboxapp/kinbox-api-v0#223
+  - kinboxapp/kinbox-api-v2#701
+  - kinboxapp/kinbox-web#1092
   - KIN-7748
   - kinboxapp/kinbox-web#936
   - kinboxapp/kinbox-api-v0#149
@@ -26,7 +30,7 @@ codigo:
   - api:src/modules/pipelines/cadence.service.ts
   - api-v0:server/modules/mirrorConversationTagsToDeals.js
   - api-v0:server/controllers/LabelController.js
-verificado_em: 2026-11-30
+verificado_em: 2026-12-12
 ---
 
 Os motivos de encerramento, os campos obrigatórios e as regras valem para o funil inteiro e são configurados no assistente do funil em **Configurações** → **CRM** → **Funis** (exige a permissão **Funis** ou ser o proprietário do workspace, chamado na tela de **ambiente**). Veja o passo a passo completo em [Criar um funil e as etapas](/docs/crm/criar-funil-de-vendas).
@@ -84,7 +88,7 @@ No passo **Motivos e regras** (ou **Encerramento e regras**, no **Funil Operacio
 | **Criar tarefas de cadência mesmo após negócio ganho ou perdido.** *(operacional: **Criar tarefas de cadência mesmo após ticket resolvido ou não resolvido.**)* | Na [cadência](/docs/crm/cadencias), continua criando tarefas agendadas e mensais mesmo depois de a negociação ser encerrada. |
 | **Ao criar negócio também mover para algum grupo do responsável.** *(operacional: **Ao criar ticket também mover para algum grupo do responsável.**)* | Ao criar uma negociação sem grupo escolhido, se houver responsável, atribui um dos grupos desse membro (se o responsável não tiver grupo, fica sem grupo). |
 | **Usar motivo de perda por produto.** | No **Funil Comercial**, quando uma negociação **com produtos** é marcada como perdida, a janela **Perda de negócio** pede **Motivo** (obrigatório) e **Detalhes** para cada produto; negociações sem produto usam a janela normal. |
-| **Espelhar tags da conversa no negócio.** *(operacional: **Espelhar tags da conversa no ticket.**)* | Sem campos. Quando uma tag nova é adicionada à conversa, ela também é copiada para os negócios abertos deste funil ligados à conversa (pode levar um instante; atualize a tela do negócio para conferir). Vale só para tags adicionadas depois de ligar a regra, só em negócios abertos (ganhos e perdidos — ou resolvidos e não resolvidos no operacional — não recebem), e remover a tag da conversa não a remove do negócio. |
+| **Espelhar tags da conversa no negócio.** *(operacional: **Espelhar tags da conversa no ticket.**)* | Sem campos. Com a regra ligada no funil, adicionar ou remover uma tag na conversa também adiciona ou remove essa tag nos negócios abertos deste funil ligados à conversa (a tela do negócio não atualiza sozinha: recarregue a página para conferir). Vale só para tags adicionadas ou removidas depois de ligar a regra, só em negócios abertos (ganhos e perdidos — ou resolvidos e não resolvidos no operacional — não mudam). A alteração fica registrada no histórico do negócio como `alterou as tags`. |
 
 ### Regra de máximo por contato × restrições do papel
 
