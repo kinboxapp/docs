@@ -1,13 +1,16 @@
 ---
 title: "Blocos do bot: campos, saídas e tempo limite de cada um"
 description: Referência detalhada dos blocos do bot da Kinbox, com campos, valores padrão, saídas, tempos limite, mensagens de sistema e regras de borda.
-keywords: [saídas do bloco, sem saldo, erro, timeout, tempo esgotado, resposta inválida, número máximo de respostas inválidas, similaridade, coringa, checkpoint, randomizar delay, botões do menu, lista do whatsapp, detecção de loop, palavra-chave global]
+keywords: [saídas do bloco, sem saldo, erro, timeout, tempo esgotado, resposta inválida, número máximo de respostas inválidas, similaridade, coringa, checkpoint, randomizar delay, botões do menu, lista do whatsapp, detecção de loop, palavra-chave global, split por limite, limite de passagens]
 publico: llm
 tipo: referencia
 fontes:
   - KIN-8105
   - kinboxapp/kinbox-web#1067
   - kinboxapp/kinbox-api-v0#214
+  - KIN-8095
+  - kinboxapp/kinbox-api-v0#221
+  - kinboxapp/kinbox-web#1087
   - lacuna suporte-05-03
   - lacuna suporte-05-04
   - lacuna suporte-05-10
@@ -27,11 +30,12 @@ codigo:
   - web:src/pages/settings/bot/panels/MidLeftPanel.tsx
   - web:src/pages/settings/bot/drawers/**
   - web:src/pages/settings/bot/nodes/**
+  - web:src/pages/settings/bot/run/run.tsx
   - web:src/pages/settings/bot/BotCanvas.tsx
   - web:src/components-old/forms/ConditionsInput/index.tsx
   - api-v0:server/modules/chat/botFlowV2.js
   - widget:src/chat/chat-message.tsx
-verificado_em: 2026-12-09
+verificado_em: 2026-12-12
 ---
 
 Detalhes técnicos de campos, valores padrão, saídas, limites e regras de borda dos blocos descritos em [Blocos do bot](/docs/bot/blocos-do-bot) e [Criar e publicar um bot](/docs/bot/aprender-a-usar-o-bot).
@@ -212,9 +216,20 @@ Detalhes técnicos de campos, valores padrão, saídas, limites e regras de bord
 
 ### Split
 
-- **Campos:** **Quantidade de caminhos** (mínimo 2).
-- **Saídas:** 1 saída por caminho.
-- **Regras:** no bot é sorteio sem memória (em volumes pequenos pode ficar desbalanceado); no cenário é rodízio. A cada execução do bloco, sorteia uma das saídas ligadas; saídas sem ligação não entram no sorteio.
+- **Campos:** **Tipo de divisão** (**Aleatória**, padrão de bloco novo, ou **Por limite**).
+  - **Aleatória:** **Quantidade de caminhos** (mínimo 2).
+  - **Por limite:** **Limite de passagens pela 1ª saída** (número inteiro, mínimo 1, sem máximo, sem valor padrão; obrigatório, validação `"Informe o limite"`; dica `"As primeiras passagens do período seguem pela 1ª saída; as demais, pela 2ª."`), **Reiniciar a contagem a cada** (**1 dia**, padrão; **5 dias**; **1 semana** = 7 dias; **1 mês (30 dias)** = 30 dias; **Personalizado**) e, com **Personalizado**, **Quantidade de dias** (inteiro de 1 a 365; obrigatório, validação `"Informe a quantidade de dias"`).
+- **Saídas:** em **Aleatória**, 1 saída por caminho (numeradas); em **Por limite**, 2 saídas fixas rotuladas `1 até {limite}` e `2 após {limite}`.
+- **Regras em Aleatória:** no bot é sorteio sem memória (em volumes pequenos pode ficar desbalanceado); no cenário é rodízio (outro bloco). A cada execução do bloco, sorteia uma das saídas ligadas; saídas sem ligação não entram no sorteio.
+- **Regras em Por limite:**
+  - **Contagem por passagem:** cada vez que uma conversa chega ao bloco, se ainda há vaga no período, segue pela 1ª saída e consome 1 vaga; se o limite já foi atingido, segue pela 2ª saída sem consumir vaga. O mesmo contato passando duas vezes pela 1ª saída usa duas vagas. Vagas não usadas não acumulam para o próximo período.
+  - **Períodos e virada:** os períodos são blocos de dias corridos contados a partir da data em que o bloco foi ativado em **Por limite** ou teve o intervalo alterado (**1 semana** = 7 dias corridos, não segunda a domingo; **1 mês (30 dias)** = 30 dias corridos, não mês de calendário). A virada acontece à meia-noite no fuso horário do workspace (ou UTC-3, se o fuso não estiver definido).
+  - **O que zera e o que não zera:** trocar o intervalo em **Reiniciar a contagem a cada** (inclusive voltar no mesmo dia para um intervalo já usado ou trocar **1 semana** por **Personalizado** com 7 dias) ou mudar um bloco de **Aleatória** para **Por limite** zera a contagem e inicia um novo período na data atual. Alterar apenas **Limite de passagens pela 1ª saída** ou abrir e salvar sem mudar nada não zera a contagem nem muda a data de reinício: aumentar o limite libera exatamente a diferença no período atual; diminuir o limite para um valor igual ou menor que o já usado faz todas as passagens seguintes irem pela 2ª saída até o fim do período.
+  - **Linha de uso na gaveta:** quando o bloco está em **Por limite** e o bot já foi salvo, aparece abaixo dos campos `"{usadas} de {limite} usadas no período atual · reinicia em {DD/MM/AAAA}"`. Se o bot ainda não foi salvo ou a consulta falhar, a linha não aparece, sem mensagem de erro.
+  - **Conversão de 3 ou mais saídas:** ao trocar um **Split** **Aleatória** com 3 ou mais saídas para **Por limite** e salvar a gaveta, o bloco passa a ter 2 saídas; as ligações das saídas 1 e 2 são mantidas e as ligações da 3ª saída em diante são removidas do fluxo.
+  - **Saída sem ligação:** se a saída escolhida em **Por limite** estiver sem ligação, o bot encerra na conversa sem enviar mensagem, em vez de seguir pela outra saída (se a saída escolhida era a 1ª, a vaga já foi consumida).
+  - **Falha ao consultar o contador ou limite inválido:** se o contador estiver indisponível ou o limite salvo for menor que 1, a conversa segue pela 2ª saída sem aviso, para não ultrapassar o limite.
+  - **Simulação no editor:** o teste do editor não simula o limite nem consome vagas; segue sempre pela 1ª saída e, se a 1ª saída não estiver ligada, encerra o teste com `"🏁 Fim da execução do fluxo 🏁"` (mesmo que a 2ª saída esteja ligada).
 
 ## Proteções e mensagens de sistema
 
@@ -266,3 +281,4 @@ Os demais blocos não consomem saldo. Veja [Saldo da carteira e créditos: o que
 - **Agente de IA:** não responde na simulação (exibe `"Não posso responder na simulação de bot no momento, somente na aplicação real."`) e não consome saldo.
 - **Notificar** e **Ação de CRM:** são pulados na simulação sem executar ações reais.
 - **Integração:** **Chamar endpoint** e chamadas `axios` em **Executar código** executam requisições reais na simulação, salvo quando **Pular integrações** está ligado em **Ver dados do contato**; integrações prontas do grupo **Outros** são puladas na simulação.
+- **Split (Por limite):** não simula o limite nem a contagem; segue sempre pela 1ª saída e encerra o teste com `"🏁 Fim da execução do fluxo 🏁"` se a 1ª saída não tiver ligação.

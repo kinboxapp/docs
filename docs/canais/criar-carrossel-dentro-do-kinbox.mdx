@@ -5,20 +5,18 @@ keywords: [carrossel, carousel, cards, template + carrossel, template carrossel,
 publico: humano
 tipo: guia
 fontes:
+  - KIN-7952
+  - kinboxapp/kinbox-web#1027
+  - kinboxapp/kinbox-api-v2#659
   - web:src/pages/settings/whatsappApi/sections/CarouselListSection.tsx
   - web:src/pages/settings/whatsappApi/sections/CarouselBuilder.tsx
   - web:src/pages/settings/whatsappApi/helpers/carousels.ts
   - web:src/pages/settings/whatsappApi/sections/templateBuilder/TemplateInfoPanel.tsx
   - api:src/modules/whatsapp-api/services/carousel/whatsapp-carousels.service.ts
 codigo:
-  - web:src/pages/settings/whatsappApi/sections/CarouselListSection.tsx
-  - web:src/pages/settings/whatsappApi/sections/CarouselBuilder.tsx
-  - web:src/pages/settings/whatsappApi/helpers/carousels.ts
-  - web:src/pages/settings/whatsappApi/hooks/domains/useWhatsappCarousels.ts
-  - web:src/pages/settings/whatsappApi/sections/templateBuilder/**
-  - api:src/modules/whatsapp-api/services/carousel/**
-  - api:src/modules/whatsapp-api/dto/whatsapp-carousel-draft.zod.ts
-verificado_em: 2026-11-26
+  - web:src/pages/settings/whatsappApi/**
+  - api:src/modules/whatsapp-api/**
+verificado_em: 2026-12-12
 ---
 
 Um **carrossel** é uma mensagem com 2 a 10 cards lado a lado, cada um com imagem ou vídeo, título, descrição e botões. O processo tem duas etapas: primeiro você monta o rascunho em **Carrossel**, depois cria um **Template + Carrossel** (sempre na categoria **Marketing**) e envia para aprovação da Meta.
@@ -67,7 +65,7 @@ O menu de três pontos de cada linha traz **Editar** e **Excluir**.
     </Frame>
   </Step>
   <Step title="Salve o rascunho">
-    Confira a prévia à direita e clique em **Salvar**. Você pode salvar um rascunho ainda **Incompleto** apenas com o nome preenchido, mas só carrosséis com status **Válido** podem ser usados em um template.
+    Confira a prévia à direita e clique em **Salvar**. Você pode salvar um rascunho ainda **Incompleto** apenas com o nome preenchido, mas só carrosséis com status **Válido** podem ser usados em um template. Se houver falha ao salvar, a tela mostra um aviso em português com o motivo, o **Código para suporte** (quando devolvido pela Meta) e, quando o erro exigir reconexão, o link **Reconectar canal**, que leva à lista de **Canais**.
   </Step>
 </Steps>
 
@@ -100,4 +98,4 @@ Se você trocar o **Canal** do carrossel, o vínculo com o template é desfeito 
 
 ## Excluir um carrossel
 
-No menu de três pontos da linha, clique em **Excluir** e confirme. Excluir o rascunho do carrossel não exclui nem altera o template já criado nem o modelo na Meta.
+No menu de três pontos da linha, clique em **Excluir** e confirme. Excluir o rascunho do carrossel não exclui nem altera o template já criado nem o modelo na Meta. Se houver falha ao excluir, a tela exibe um aviso em português com o motivo, o **Código para suporte** (quando disponível) e o link **Reconectar canal** quando o erro exigir reconexão.

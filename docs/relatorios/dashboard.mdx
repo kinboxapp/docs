@@ -1,10 +1,16 @@
 ---
 title: Criar dashboards
 description: Como criar dashboards em Relatórios, adicionar e organizar cartões a partir dos modelos e atualizar os dados com snapshots.
-keywords: [dashboard, dashboards, painel, painel de indicadores, kpi, indicadores, cartões, relatório personalizado, carrossel, pipeline atendimento, funil de vendas, status, data da criação, ganho/perdido em, previsão de fechamento, última mudança de etapa, metas, snapshot, atualizar dados, obter dados atualizados, visível para, conversão de leads por semana, leads por tag, vendas por produto, valor por vendedor, condições todas qualquer, campos personalizados no dashboard, dashboard não bate com o funil, ticket médio]
+keywords: [dashboard, dashboards, painel, painel de indicadores, kpi, indicadores, cartões, relatório personalizado, carrossel, pipeline atendimento, funil de vendas, status, data da criação, ganho/perdido em, previsão de fechamento, última mudança de etapa, metas, snapshot, atualizar dados, obter dados atualizados, visível para, conversão de leads por semana, leads por tag, vendas por produto, valor por vendedor, condições todas qualquer, campos personalizados no dashboard, dashboard não bate com o funil, ticket médio, colunas, executar ação, ações em lote no dashboard]
 publico: humano
 tipo: guia
 fontes:
+  - KIN-4450
+  - kinboxapp/kinbox-web#1079
+  - KIN-8080
+  - kinboxapp/kinbox-api-v0#223
+  - kinboxapp/kinbox-api-v2#701
+  - kinboxapp/kinbox-web#1092
   - KIN-7915
   - kinboxapp/kinbox-web#938
   - web:src/pages/reports/CustomDashboard/EditDashboard.tsx
@@ -20,12 +26,15 @@ fontes:
   - web:src/components-old/forms/FiltersInput/FiltersWrapper.tsx
 codigo:
   - web:src/pages/reports/CustomDashboard/**
+  - web:src/components/data/AnalyticDrawer/**
+  - web:src/pages/crm/deals/DealsActions/PipelineActionsModal.tsx
+  - web:src/pages/settings/pipelines/EditPipelineRules.tsx
   - web:src/models/dashboards.ts
   - web:src/components-old/ui/PrivacyField/**
   - web:src/hooks/usePrivacy.ts
   - web:src/components/navigation/HomeRedirect.tsx
   - api:src/modules/dashboards/**
-verificado_em: 2026-12-01
+verificado_em: 2026-12-12
 ---
 
 Um dashboard é um painel que reúne vários relatórios (cartões) em uma mesma tela. Os números vêm de um **snapshot**, uma foto dos dados calculada em um momento, e não de dados ao vivo. A exceção são os cartões **Tarefas**, que consultam os dados na hora.
@@ -160,7 +169,7 @@ Os campos personalizados da entidade (negociação, ou sessão e contato) aparec
 
 - **Conversão de leads por semana:** use o modelo **Conversão de leads**, escolha **Sessão nova de contato novo** em **O que é o lead?** e mantenha **Período** em **Essa semana** (ou escolha **Personalizado**); exige **Gerenciar negociações**. Depois, clique em **Obter dados atualizados**.
 - **Valor por vendedor ou por produto:** no cartão **Personalizado** com **Fonte dos dados** em **Negócios** e **Métrica** em **Por valor**, escolha **Membro** em **Agrupar por** para ver por vendedor ou **Produto** para ver por produto (exige **Gerenciar negociações**). Use **Operação** em **Soma** para o valor total ou em **Média** para o valor médio (ticket médio) por produto ou vendedor.
-- **Leads e negócios por tag:** como cada cartão usa uma única fonte, crie dois cartões **Personalizado**: um com **Fonte dos dados** em **Sessões de conversa** e **Agrupar por** em **Tag** (conta sessões pelas tags da conversa), e outro com **Fonte dos dados** em **Negócios** e **Agrupar por** em **Tag** (conta negociações pelas tags da negociação; exige **Gerenciar negociações**). Para que as tags adicionadas à conversa sejam copiadas para a negociação, ligue a regra **Espelhar tags da conversa no negócio.** no funil (veja [Motivos de perda, campos obrigatórios e regras do funil](/docs/crm/motivos-de-perda-e-regras)); ela vale para tags adicionadas depois de ligada.
+- **Leads e negócios por tag:** como cada cartão usa uma única fonte, crie dois cartões **Personalizado**: um com **Fonte dos dados** em **Sessões de conversa** e **Agrupar por** em **Tag** (conta sessões pelas tags da conversa), e outro com **Fonte dos dados** em **Negócios** e **Agrupar por** em **Tag** (conta negociações pelas tags da negociação; exige **Gerenciar negociações**). Para que as tags adicionadas ou removidas na conversa sejam espelhadas na negociação, ligue a regra **Espelhar tags da conversa no negócio.** no funil (veja [Motivos de perda, campos obrigatórios e regras do funil](/docs/crm/motivos-de-perda-e-regras)); ela vale para tags adicionadas ou removidas depois de ligada, só em negócios abertos.
 - **Origem do anúncio:** em cartões de **Negócios**, filtre em **Condições** com **Criado por Meta Ads** ou **Criado por Google Ads** (ou consulte os [relatórios de marketing](/docs/marketing/relatorios-de-marketing)). O cartão **Personalizado** não agrupa por anúncio nem por origem.
 
 ## Agrupar gráficos em Carrossel
@@ -173,8 +182,15 @@ Se você excluir um carrossel, os relatórios que estavam dentro dele voltam par
 
 ## Organizar e editar cartões
 
-- **Editar, clonar ou excluir um cartão:** passe o mouse sobre o cartão para abrir o menu com **Editar**, **Clonar** (cria `<nome> (cópia)`) e **Excluir** (pede confirmação). Essas mudanças são salvas na hora. Clicar sobre o cartão abre o detalhamento dos dados; no **Pipeline Atendimento**, ao clicar em um número, abre a lista das sessões por trás dele.
+- **Editar, clonar ou excluir um cartão:** passe o mouse sobre o cartão para abrir o menu com **Editar**, **Clonar** (cria `<nome> (cópia)`) e **Excluir** (pede confirmação). Essas mudanças são salvas na hora. Clicar sobre o cartão abre o painel lateral com o detalhamento dos dados; no **Pipeline Atendimento**, ao clicar em um número, abre a lista das sessões por trás dele.
 - **Mover e redimensionar:** clique no ícone **Organizar cards** no topo direito (ou arraste e redimensione diretamente um cartão) para abrir a barra **Organizando cards**. Arraste os cartões pela grade ou clique em **Auto-organizar** para redistribuí-los automaticamente. A nova organização só é salva quando você clica em **Concluir**. Em **Cancelar**, se houver mudanças não salvas, a tela pede confirmação entre **Sair sem salvar** e **Continuar editando**.
+
+### Ver as negociações de um cartão de Negócios
+
+Ao clicar em um cartão com fonte **Negócios** (como **Funil de vendas** ou um cartão **Personalizado** de **Negócios**), abre um painel lateral com o gráfico e a lista de negociações do cartão (os dados da lista são consultados ao vivo e podem diferir do número do snapshot no cartão; em cartões com período **Personalizado**, o fim do período acompanha o momento do snapshot). No cabeçalho do painel, além de **Métrica**, **Agrupamento** e **Visualização**, ficam disponíveis:
+
+- **Colunas** (dica **Colunas visíveis**; em telas menores pode aparecer apenas o ícone de colunas): escolhe quais colunas aparecem na tabela. **Negócios** é fixa; vêm marcadas por padrão **Valor**, **Criado**, **Ganho/Perdido** e **Responsável**. Você também pode ativar **Produtos** (exibe `Nome (R$ preço x quantidade)`) e os campos personalizados de **negociação** (campos de contato não entram). Clique em **Resetar** no topo da lista para voltar ao padrão. A escolha de colunas fica salva neste navegador para todos os dashboards e cartões de **Negócios** abertos nele.
+- **Menu ... → Exportar e Executar ação...:** **Exportar** baixa a lista em **CSV (.csv)** ou **Excel (.xlsx)**. Se o item **Executar ação...** aparecer — ele só aparece quando o cartão tem um funil definido (como no modelo **Funil de vendas**; cartões de **Negócios** sem funil mostram apenas **Colunas** e **Exportar**) —, ele abre a janela **Executar ação em lote** para **todas as negociações da lista do cartão** (com os mesmos filtros e período do cartão; não existe seleção individual por checkbox). Se o item não aparecer, defina um funil no cartão ou execute a ação pelo funil em **Funis**. Antes de iniciar qualquer ação em lote pelo dashboard, a Kinbox conta as negociações alcançadas e pede confirmação (`Esta ação vale para N negociações. Deseja continuar?`), inclusive em **Excluir negociações** (se a contagem for zero, avisa **Nenhuma negociação para esta ação.** e mantém a janela aberta). Veja cada ação disponível em [Ações em lote no funil](/docs/crm/acoes-em-lote).
 
 ## Atualizar os dados (snapshots)
 

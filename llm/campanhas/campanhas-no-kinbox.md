@@ -5,6 +5,10 @@ keywords: [campanha regras, fila de campanha, aguardando outra campanha, mistura
 publico: llm
 tipo: referencia
 fontes:
+  - KIN-7943
+  - kinboxapp/kinbox-web#1096
+  - kinboxapp/kinbox-api-v2#709
+  - kinboxapp/kinbox-api-v0#235
   - KIN-8006
   - kinboxapp/kinbox-web#1008
   - lacuna suporte-09-08
@@ -28,6 +32,7 @@ fontes:
   - api-v0:server/controllers/**
   - api-v0:server/controllers/WbaCloudController.js
 codigo:
+  - web:src/lib/metaMessagingErrors.ts
   - web:src/pages/crm/campaigns/**
   - web:src/models/campaignsv2.ts
   - api:src/modules/campaigns/**
@@ -36,7 +41,7 @@ codigo:
   - api-v0:server/controllers/CampaignController.js
   - api-v0:server/controllers/**
   - api-v0:server/modules/**
-verificado_em: 2026-12-02
+verificado_em: 2026-12-12
 ---
 
 Referência complementar de [Criar uma campanha](/docs/campanhas/campanhas-no-kinbox), [Criar uma campanha por SMS](/docs/campanhas/campanha-de-sms), [Acompanhar os resultados da campanha](/docs/campanhas/acompanhar-resultados) e [Minha campanha não envia ou parou](/docs/campanhas/problemas-comuns).
@@ -118,7 +123,7 @@ Bloquear um contato na Kinbox não tira o número de uma lista de campanha envia
 - Contador de acentos: letras fora do alfabeto básico do SMS (como `ã`, `õ`, `ç`, `á`, `í`, `ó`, `ú`, `ê`) fazem o contador ao lado de **Mensagem** trocar o limite exibido de 160 para 70 caracteres (67 por parte em textos maiores) e ficar vermelho ao passar disso. A Kinbox só bloqueia a criação acima de 160 caracteres.
 - Se a mensagem ultrapassar 160 caracteres após a substituição das variáveis, a Kinbox corta o texto em **160 caracteres**.
 - Nos canais de SMS da Kinbox, se os créditos acabarem durante o envio, as mensagens seguintes ficam em **Falha** com `"Sem créditos disponíveis"` em **Detalhes** e a campanha continua até o fim da lista sem pausar; falhas não são reenviadas.
-- Outros erros por contato no SMS: `"Mensagem inválida, número inválido ou você não tem permissão para enviar SMS para este número"` e `"Você atingiu o limite de envio de SMS por minuto"`.
+- Outros motivos por contato no SMS (em **Detalhes**): `"Número com modo não perturbe ativado"`, `"Número na blacklist"`, `"Número duplicado"`, `"Número inválido"` (quando o número é recusado no envio), `"Mensagem inválida, número inválido ou você não tem permissão para enviar SMS para este número"` (quando a recusa não traz um dos quatro motivos), `"Você atingiu o limite de envio de SMS por minuto"` e `"Falha interna ao enviar a mensagem"` (para erro inesperado). Se o envio for aceito pelo provedor de SMS e falhar depois na operadora, o contato não passa para **Falha** com motivo (não há recibo de entrega).
 
 ## Status da campanha e dos contatos da lista
 
@@ -179,9 +184,12 @@ Bloquear um contato na Kinbox não tira o número de uma lista de campanha envia
 | `"Campanha não encontrada."` | Ao tentar excluir uma campanha que não existe. |
 | `"Campanha não está pausada ou esperando outra campanha."` | Ao tentar usar **Resumir** em campanha fora dos status **Pausado** e **Aguardando outra campanha**. |
 | `"Sem créditos disponíveis"` | Em **Detalhes** de um contato (só nos canais de SMS da Kinbox), quando os créditos acabam durante o disparo. |
-| `"Mensagem inválida, número inválido ou você não tem permissão para enviar SMS para este número"` | Em **Detalhes** de um contato (só no SMS). |
+| `"Número com modo não perturbe ativado"`, `"Número na blacklist"`, `"Número duplicado"` ou `"Número inválido"` | Em **Detalhes** de um contato (só no SMS), quando o número é recusado no envio. |
+| `"Mensagem inválida, número inválido ou você não tem permissão para enviar SMS para este número"` | Em **Detalhes** de um contato (só no SMS), quando a recusa não traz um dos quatro motivos acima. |
 | `"Você atingiu o limite de envio de SMS por minuto"` | Em **Detalhes** de um contato (só no SMS). |
-| Mensagem traduzida da Meta (com orientação curta, quando houver), `"Erro da Meta (código X)"` (quando a Kinbox não tem tradução para o código) ou `"Falha interna ao enviar a mensagem"` | Em **Detalhes** de um contato (só no **WhatsApp oficial**), quando a Meta recusa o envio ou há falha interna. Ao passar o mouse na célula, a dica mostra **Código da Meta** e o texto original devolvido pela Meta (nos formatos `<código> - <mensagem>` ou `(<código> <tipo>) <detalhe>`). Veja [Problemas ao conectar ou enviar pelo WhatsApp oficial](/docs/canais/whatsapp/whatsapp-cloud-api/problemas-comuns). |
+| Mensagem traduzida da Meta (com orientação curta, quando houver) ou `"Erro da Meta (código X)"` (quando a Kinbox não tem tradução para o código) | Em **Detalhes** de um contato (só no **WhatsApp oficial**), quando a Meta recusa o envio com código. Ao passar o mouse na célula, a dica mostra **Código da Meta** e o texto original devolvido pela Meta (nos formatos `<código> - <mensagem>` ou `(<código> <tipo>) <detalhe>`). Veja [Problemas ao conectar ou enviar pelo WhatsApp oficial](/docs/canais/whatsapp/whatsapp-cloud-api/problemas-comuns). |
+| Mensagem em português de carrossel (como `"Template aprovado não corresponde ao template informado"`, `"Não foi possível baixar a mídia do carrossel (HTTP 404)"`, `"MIME type não suportado: image/webp"`, `"Tamanho de mídia inválido"` e validações de cards/botões) | Em **Detalhes** de um contato (só em campanhas de **carrossel** do **WhatsApp oficial**), sem código da Meta (entra em **Sem código** no resumo **Falhas por motivo**). Limites do carrossel: imagem JPEG/PNG até 5 MB; vídeo MP4/3GP/3GPP até 16 MB. |
+| `"Falha interna ao enviar a mensagem"` | Em **Detalhes** de um contato no **WhatsApp oficial** (inclusive carrossel) ou no **SMS**, quando ocorre erro inesperado sem motivo específico. |
 
 ## API pública
 

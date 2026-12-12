@@ -5,15 +5,20 @@ keywords: [erro ao conectar canal de whatsapp, portfólio empresarial não quali
 publico: llm
 tipo: solucao-de-problema
 fontes:
+  - KIN-7952
+  - kinboxapp/kinbox-web#1027
+  - kinboxapp/kinbox-api-v2#659
   - lacuna suporte-02-18
   - lacuna suporte-02-34
   - web:src/pages/settings/channels/whatsapp/embed/AddWhatsappEmbedded.tsx
 codigo:
   - web:src/pages/settings/channels/whatsappCloud/**
   - web:src/pages/settings/channels/whatsapp/embed/**
+  - web:src/lib/whatsappEmbeddedSignup.ts
+  - api:src/modules/whatsapp-api/**
   - api-v0:server/controllers/WbaCloudController.js
   - api-v0:server/modules/meta/CloudApiClient.js
-verificado_em: 2026-12-01
+verificado_em: 2026-12-12
 ---
 
 Orientações para erros exibidos na janela da Meta durante a conexão de um canal de **WhatsApp oficial** (exige ser proprietário do workspace ou ter a permissão **Gerenciar Canais**, sem a restrição **Somente pode dar manutenção simples em canais**). Para o passo a passo completo, veja [Conectar o WhatsApp oficial](/docs/canais/whatsapp-api-oficial-padrao) ou [Usar o mesmo número no app WhatsApp Business e na Kinbox (coexistência)](/docs/canais/whatsapp-api-oficial-coexistente).
@@ -22,7 +27,7 @@ Orientações para erros exibidos na janela da Meta durante a conexão de um can
 
 ## Sintoma
 
-Ao conectar ou reconectar um canal de WhatsApp oficial pelo botão **Conectar WhatsApp** (em **Configurações** → **Chat** → **Canais** → **Novo canal** → **WhatsApp** → **API Oficial**), a janela da Meta bloqueia o avanço ou a Kinbox mostra a mensagem fixa `"Erro ao conectar canal de WhatsApp."` — acompanhada, quando há detalhe, da mensagem devolvida pela Meta ou de textos como `"Erro ao criar canal"`, `"Erro ao obter dados do número"` ou `"Erro ao obter access token"`. A janela da Meta também pode não abrir ou fechar sem concluir o cadastro.
+Ao conectar ou reconectar um canal de WhatsApp oficial pelo botão **Conectar WhatsApp** (em **Configurações** → **Chat** → **Canais** → **Novo canal** → **WhatsApp** → **API Oficial**), a janela da Meta bloqueia o avanço, devolve um erro (`"A Meta não concluiu a conexão: {{message}}"` ou `"A Meta não concluiu a conexão do número."`, com `"Código para suporte: erro {{id}} · sessão {{id}}"` quando disponíveis) ou a Kinbox mostra `"Erro ao conectar canal de WhatsApp."` — acompanhada, quando há detalhe, da mensagem devolvida (com o código entre parênteses, como `(CODE)`) ou de textos como `"Erro ao criar canal"`, `"Erro ao obter dados do número"` ou `"Erro ao obter access token"`. A janela da Meta também pode ser bloqueada por pop-up ou fechada antes de concluir.
 
 ## Causas e soluções
 
@@ -56,7 +61,7 @@ Ao conectar ou reconectar um canal de WhatsApp oficial pelo botão **Conectar Wh
   </Accordion>
 
   <Accordion title="Janela da Meta não abre ou foi fechada antes do fim">
-    No WhatsApp oficial, se nada abrir ao clicar em **Conectar WhatsApp**, libere pop-ups do navegador para a Kinbox e tente novamente. Se a janela da Meta for fechada antes do fim, nenhum canal é criado e nenhum aviso aparece na Kinbox; clique em **Conectar WhatsApp** novamente para recomeçar. Veja [Problemas ao conectar ou enviar pelo WhatsApp oficial](/docs/canais/whatsapp/whatsapp-cloud-api/problemas-comuns).
+    No WhatsApp oficial, se bloqueadores de anúncio ou pop-up impedirem a abertura do login da Meta ao clicar em **Conectar WhatsApp**, aparece `"Não foi possível abrir o login da Meta. Desative bloqueadores de anúncio ou pop-up e tente de novo."`. Se a janela da Meta for fechada antes do fim, nenhum canal é criado e a Kinbox exibe `"A conexão com a Meta foi cancelada na etapa de {{step}}. Clique em conectar para tentar de novo."` (etapas: `"cadastro do número"`, `"verificação do número"` ou `"escolha da conta comercial"`) ou `"A conexão com a Meta foi cancelada antes de terminar. Clique em conectar para tentar de novo."` (aviso amarelo em **Canais** e mensagem na tela no onboarding). Clique em **Conectar WhatsApp** novamente para recomeçar. Veja [Problemas ao conectar ou enviar pelo WhatsApp oficial](/docs/canais/whatsapp/whatsapp-cloud-api/problemas-comuns).
   </Accordion>
 </AccordionGroup>
 

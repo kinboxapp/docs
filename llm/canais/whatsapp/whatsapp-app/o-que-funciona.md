@@ -1,10 +1,12 @@
 ---
 title: "Mensagens no QR Code: avisos exatos, tipos descartados e respostas a mensagens antigas"
 description: Lista detalhada do que o WhatsApp por QR Code (Express) envia, recebe, transforma em texto ou ignora, com os avisos exatos que aparecem na conversa.
-keywords: [aviso na conversa, mensagem não pode ser exibida, cobrança pix, enquete, produto do catálogo, status, newsletter, arquivo grande, 16 mb, 100 mb, 250 mb, sincronizar histórico, histórico express, uma sincronização por vez, bloquear contato, foto do contato, encaminhar mensagem, mensagem antiga]
+keywords: [aviso na conversa, mensagem não pode ser exibida, cobrança pix, enquete, produto do catálogo, status, resposta a status, story, newsletter, arquivo grande, 16 mb, 100 mb, 250 mb, sincronizar histórico, histórico express, uma sincronização por vez, bloquear contato, foto do contato, encaminhar mensagem, mensagem antiga]
 publico: llm
 tipo: referencia
 fontes:
+  - KIN-8012
+  - kinboxapp/kinbox-api-v0#219
   - KIN-8078
   - kinboxapp/kinbox-api-v0#225
   - KIN-8020
@@ -30,7 +32,7 @@ codigo:
   - web:src/pages/inbox/ChatHeader/index.tsx
   - motor-qr:apps/docs/resources/limitations.mdx
   - motor-qr:apps/engine/internal/wa/**
-verificado_em: 2026-12-11
+verificado_em: 2026-12-12
 ---
 
 Detalhes completos de referência da página humana [O que funciona e o que não funciona no WhatsApp por QR Code](/docs/canais/whatsapp/whatsapp-app/o-que-funciona). Escopo: conexão **Express**.
@@ -78,6 +80,7 @@ Os limites de 16 MB e 100 MB são do motor do WhatsApp por QR Code no envio. Nã
 | "Apagar para todos" | A mensagem fica marcada como apagada na Kinbox. |
 | Reação | Aparece vinculada à mensagem reagida. |
 | Status (stories) dos contatos, canais (newsletters), avisos do WhatsApp (inclusive chamadas), cabeçalho de álbum | Ignorados; não entram na Kinbox. |
+| Resposta a um status (story) (só na conexão **Express**) | A resposta chega na conversa com a citação do status acima do texto: `"Status: {legenda}"` (foto/vídeo com legenda), `"Status: {texto}"` (status de texto) ou `"Status"` (sem legenda nem texto), junto com a foto ou o vídeo do status (copiado para a Kinbox, permanecendo na conversa mesmo depois de o status expirar; limite de 250 MB). Se a mídia não puder ser baixada ou ultrapassar o limite, a citação traz apenas `"Status"` ou o texto e a resposta chega normalmente. Clicar na citação do status não navega para outra mensagem (diferente da resposta a uma mensagem comum). Os status em si continuam ignorados. |
 
 ## Tiques, grupos, leitura e celular
 

@@ -5,6 +5,9 @@ keywords: [whatsapp oficial não conecta, erro ao conectar canal de whatsapp, ca
 publico: humano
 tipo: solucao-de-problema
 fontes:
+  - KIN-7952
+  - kinboxapp/kinbox-web#1027
+  - kinboxapp/kinbox-api-v2#659
   - lacuna suporte-02-02
   - lacuna suporte-02-03
   - lacuna suporte-02-06
@@ -18,12 +21,14 @@ codigo:
   - web:src/pages/settings/channels/whatsapp/embed/**
   - web:src/pages/settings/channels/whatsappCloud/**
   - web:src/pages/settings/channels/index.tsx
+  - web:src/lib/whatsappEmbeddedSignup.ts
   - web:src/pages/inbox/Message.tsx
   - web:src/pages/inbox/ChatHeader/index.tsx
+  - api:src/modules/whatsapp-api/**
   - api-v0:server/controllers/WbaCloudController.js
   - api-v0:server/controllers/IntegrationsController.js
   - api-v0:server/modules/meta/CloudApiClient.js
-verificado_em: 2026-11-26
+verificado_em: 2026-12-12
 ---
 
 Use esta página quando o WhatsApp oficial não conecta, mostra um aviso amarelo no painel do canal, para de receber mensagens ou apresenta erro ao enviar.
@@ -43,16 +48,16 @@ Use esta página quando o WhatsApp oficial não conecta, mostra um aviso amarelo
 
 <AccordionGroup>
   <Accordion title='Ao conectar, aparece "Erro ao conectar canal de WhatsApp."'>
-    A Meta ou a Kinbox recusou a criação do canal. Leia a mensagem exibida junto com esse aviso para saber o motivo.
+    A Meta ou a Kinbox recusou a criação do canal. Leia a mensagem exibida junto com esse aviso para saber o motivo (ela pode vir acompanhada de um código entre parênteses ou de um **Código para suporte** enviado pela Meta).
 
     - Se aparecer "Você precisa remover canais de Whatsapp para prosseguir com a contratação", o workspace atingiu o limite de canais de WhatsApp ativos do plano.
-    - Nos demais casos, ajuste o ponto indicado na Meta ou no plano e tente conectar de novo em [Conectar o WhatsApp oficial](/docs/canais/whatsapp-api-oficial-padrao). Se o erro continuar, fale com o suporte.
+    - Nos demais casos, ajuste o ponto indicado na Meta ou no plano e tente conectar de novo em [Conectar o WhatsApp oficial](/docs/canais/whatsapp-api-oficial-padrao). Se o erro continuar, fale com o suporte informando a mensagem e o código exibidos.
   </Accordion>
 
   <Accordion title="Cliquei em Conectar WhatsApp e nada aconteceu, ou fechei a janela da Meta">
-    A conexão abre uma janela (pop-up) da Meta. Se nada abrir ao clicar em **Conectar WhatsApp**, libere pop-ups do navegador para a Kinbox e tente novamente.
+    A conexão abre uma janela (pop-up) da Meta. Se bloqueadores de anúncio ou pop-up impedirem a abertura do login da Meta, aparece um aviso orientando a desativá-los e tentar de novo.
 
-    Se você fechou a janela da Meta antes de concluir, nenhum canal é criado e nenhum aviso aparece na Kinbox. Clique em **Conectar WhatsApp** novamente para recomeçar.
+    Se você fechar a janela da Meta antes de concluir, nenhum canal é criado e a Kinbox exibe um aviso informando que a conexão com a Meta foi cancelada (indicando a etapa, quando disponível) e orientando a clicar em conectar para tentar de novo.
   </Accordion>
 
   <Accordion title='Aviso "Canal sem webhooks configurados." no painel do canal'>
@@ -97,7 +102,7 @@ Use esta página quando o WhatsApp oficial não conecta, mostra um aviso amarelo
   </Accordion>
 
   <Accordion title="Atualizar registro deu erro">
-    Você normalmente não precisa de **Atualizar registro**: use só quando o suporte pedir. Se der erro, a Meta recusou o registro do número e a mensagem exibida na tela mostra o motivo. Não use **Atualizar registro** em canais de [coexistência](/docs/canais/whatsapp-api-oficial-coexistente). Se o erro persistir em um canal padrão, fale com o suporte.
+    Você normalmente não precisa de **Atualizar registro**: use só quando o suporte pedir. Quando dá certo, aparece a confirmação **Registro do número atualizado na Meta.**. Se der erro, a Meta recusou o registro do número e a tela exibe o motivo (ou **Não foi possível atualizar o registro do número.**). Não use **Atualizar registro** em canais de [coexistência](/docs/canais/whatsapp-api-oficial-coexistente). Se o erro persistir em um canal padrão, fale com o suporte.
   </Accordion>
 
   <Accordion title="Excluí o canal e quero trazê-lo de volta">
@@ -111,7 +116,7 @@ Use esta página quando o WhatsApp oficial não conecta, mostra um aviso amarelo
   </Accordion>
 
   <Accordion title="Todos os números pararam ou o app da Kinbox saiu da Meta">
-    A Kinbox não renova automaticamente o acesso à conta da Meta nem exibe aviso de canal oficial desconectado; quando o acesso expira ou é alterado na Meta, as mensagens enviadas falham com o motivo devolvido pela Meta no ícone de erro.
+    A Kinbox não renova automaticamente o acesso à conta da Meta nem altera o status **Conectado** do canal na lista. Para ajudar a detectar o problema, a Kinbox verifica o token dos canais oficiais a cada 6 horas e envia um aviso no sino de **Notificações** para os membros ativos do workspace quando o acesso à conta da Meta expirou/ficou inválido ou está a até 7 dias de expirar (com a data de vencimento). Quando o acesso expira ou é alterado na Meta, as mensagens enviadas também falham com o motivo devolvido pela Meta no ícone de erro.
 
     Reconecte o mesmo número pelo botão **Conectar WhatsApp** no mesmo modo em que o canal estava — isso renova o acesso e mantém o canal, o ID e as conversas. Quem reconecta precisa ter acesso ao portfólio empresarial (antes Business Manager) na Meta. Se o app da Kinbox foi removido na Meta ou o número foi apagado por lá, remova o número na Meta e refaça a conexão do início.
   </Accordion>

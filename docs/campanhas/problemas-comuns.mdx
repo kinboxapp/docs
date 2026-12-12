@@ -5,6 +5,10 @@ keywords: [campanha não envia, campanha parada, campanha travada, aguardando ou
 publico: humano
 tipo: solucao-de-problema
 fontes:
+  - KIN-7943
+  - kinboxapp/kinbox-web#1096
+  - kinboxapp/kinbox-api-v2#709
+  - kinboxapp/kinbox-api-v0#235
   - lacuna suporte-09-09
   - lacuna suporte-09-34
   - lacuna suporte-09-08
@@ -16,12 +20,14 @@ fontes:
   - api:src/shared/utils/helper.ts
   - api-v0:server/controllers/CampaignController.js
 codigo:
+  - web:src/lib/metaMessagingErrors.ts
   - web:src/pages/crm/campaigns/**
   - api:src/modules/campaigns/**
   - api:src/shared/utils/helper.ts
   - api-v0:server/controllers/CampaignController.js
   - api-v0:server/controllers/**
-verificado_em: 2026-11-26
+  - api-v0:server/modules/sms/kolmeya.client.js
+verificado_em: 2026-12-12
 ---
 
 ## Sintoma
@@ -60,11 +66,11 @@ Você não encontra **Campanhas** no menu, não consegue clicar em **Criar**, re
   </Accordion>
 
   <Accordion title="A campanha teve muitas falhas">
-    Abra a campanha, clique no cartão **Falhas** e veja o motivo de cada envio na coluna **Detalhes** (veja [Acompanhar os resultados da campanha](/docs/campanhas/acompanhar-resultados)). Causas por canal:
+    Abra a campanha e passe o mouse sobre o número do cartão **Falhas** para ver **Falhas por motivo** (o resumo mostra qual código da Meta ou causa mais ocorreu). Clique no cartão **Falhas** para abrir a lista e conferir o motivo de cada envio na coluna **Detalhes** (veja [Acompanhar os resultados da campanha](/docs/campanhas/acompanhar-resultados)). Causas por canal:
 
     - **WhatsApp por QR Code (Express):** número sem WhatsApp (a conexão **Express** verifica antes de enviar — veja [Enviar campanhas pelo QR Code com menos risco de bloqueio](/docs/canais/whatsapp/whatsapp-app/como-fazer-numero-nao-ser-bloqueado-campanhas)) ou canal desconectado durante o disparo.
-    - **WhatsApp oficial:** recusa da Meta, cujo motivo aparece em **Detalhes** no formato código e mensagem da Meta. A Meta pode não entregar mensagens de marketing a contatos que receberam muitas recentemente ou interagem pouco (erro `131049`), e também pode recusar a mídia do cabeçalho do template por formato ou tamanho (erro `131053`). O erro `131042` indica pendência de pagamento na conta do WhatsApp Business na Meta. Consulte [Problemas ao conectar ou enviar pelo WhatsApp oficial](/docs/canais/whatsapp/whatsapp-cloud-api/problemas-comuns); se o template foi pausado ou desativado, veja [Meu template foi rejeitado, pausado ou desativado](/docs/canais/whatsapp/whatsapp-templates/template-rejeitado).
-    - **SMS (nos canais de SMS da Kinbox):** os **Créditos de SMS** acabaram durante o envio (aparece `"Sem créditos disponíveis"` em **Detalhes**). As mensagens que falharam não são reenviadas.
+    - **WhatsApp oficial:** recusa da Meta, exibida em português em **Detalhes** (com o código e o texto original da Meta ao passar o mouse). A Meta pode não entregar mensagens de marketing a contatos que receberam muitas recentemente ou interagem pouco (erro `131049`), recusar a mídia do cabeçalho do template por formato ou tamanho (erro `131053`) ou bloquear envios por pendência de pagamento na conta do WhatsApp Business (erro `131042`). Em campanhas de **carrossel**, **Detalhes** também mostra falhas de template pausado ou diferente do aprovado, mídia que não pôde ser baixada, formato não suportado ou tamanho acima do limite. Consulte [Problemas ao conectar ou enviar pelo WhatsApp oficial](/docs/canais/whatsapp/whatsapp-cloud-api/problemas-comuns); se o template foi pausado ou desativado, veja [Meu template foi rejeitado, pausado ou desativado](/docs/canais/whatsapp/whatsapp-templates/template-rejeitado).
+    - **SMS:** nos canais de SMS da Kinbox, os **Créditos de SMS** acabaram durante o envio (`"Sem créditos disponíveis"` em **Detalhes**). Outros motivos exibidos em **Detalhes** no SMS são número com modo não perturbe ativado, número na blacklist, número duplicado, número inválido e limite de envio de SMS por minuto. As mensagens que falharam não são reenviadas.
   </Accordion>
 
   <Accordion title="A lista deu Erros, Duplicados ou o contato recebeu duas vezes">

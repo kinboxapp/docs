@@ -1,13 +1,16 @@
 ---
 title: Blocos do bot
 description: O que faz cada bloco do bot da Kinbox (Mensagem, Menu, Entrada de dados, Decisão, Agente de IA, Integração, Fim do bot e os demais) e quais saídas cada um tem.
-keywords: [blocos do bot, mensagem, menu, entrada de dados, decisão, palavra-chave, agente de ia no bot, esperar um tempo, fim do bot, notificar, split, ação de crm, atendimento, pendência, definir campo, adicionar tag, mídia, chatbot, menu automático, menu de opções, atendimento automático, botão no menu, lista de opções, menu instagram, notificar vários e-mails, divisão de leads, teste a/b, variações de mensagem, dividir fluxo, sorteio]
+keywords: [blocos do bot, mensagem, menu, entrada de dados, decisão, palavra-chave, agente de ia no bot, esperar um tempo, fim do bot, notificar, split, split por limite, ação de crm, atendimento, pendência, definir campo, adicionar tag, mídia, chatbot, menu automático, menu de opções, atendimento automático, botão no menu, lista de opções, menu instagram, notificar vários e-mails, divisão de leads, teste a/b, variações de mensagem, dividir fluxo, sorteio, limite de passagens]
 publico: humano
 tipo: referencia
 fontes:
   - KIN-8105
   - kinboxapp/kinbox-web#1067
   - kinboxapp/kinbox-api-v0#214
+  - KIN-8095
+  - kinboxapp/kinbox-api-v0#221
+  - kinboxapp/kinbox-web#1087
   - lacuna suporte-05-23
   - lacuna suporte-05-34
   - lacuna suporte-05-39
@@ -23,11 +26,12 @@ codigo:
   - web:src/pages/settings/bot/panels/MidLeftPanel.tsx
   - web:src/pages/settings/bot/drawers/**
   - web:src/pages/settings/bot/nodes/**
+  - web:src/pages/settings/bot/run/run.tsx
   - web:src/pages/settings/bot/BotCanvas.tsx
   - web:src/components-old/forms/ConditionsInput/index.tsx
   - api-v0:server/modules/chat/botFlowV2.js
   - widget:src/chat/chat-message.tsx
-verificado_em: 2026-12-09
+verificado_em: 2026-12-12
 ---
 
 Referência dos 17 blocos disponíveis no editor de bot, o que cada um faz e quais saídas ele possui.
@@ -66,7 +70,7 @@ Referência dos 17 blocos disponíveis no editor de bot, o que cada um faz e qua
 | **Ação de CRM** | Executa **Criar negócio** ou **Atualizar negócio** nos funis (na gaveta aparece como **Ações de CRM**). | 1 saída |
 | **Fim do bot** | Encerra o bot e pode resolver a conversa, transferir para outro bot, trocar de canal ou voltar a um checkpoint. | Nenhuma |
 | **Notificar** | Envia uma mensagem (WhatsApp, SMS ou e-mail) para o próprio contato ou para outro número/e-mail. | 1 saída |
-| **Split** | Divide conversas sorteando uma entre 2 ou mais saídas ligadas (a divisão é aproximada, não em rodízio). | 1 saída por caminho (mínimo 2) |
+| **Split** | Divide o fluxo em dois tipos: **Aleatória** (sorteia entre 2 ou mais saídas ligadas, de forma aproximada) ou **Por limite** (envia as primeiras X passagens do período pela 1ª saída e as demais pela 2ª). | 1 saída por caminho (mínimo 2) em **Aleatória**; 2 saídas ("1 até X" e "2 após X") em **Por limite** |
 
 ## Detalhes por bloco
 
@@ -170,6 +174,13 @@ Casos comuns:
 
 - Avisar o time num WhatsApp por QR Code: preencha **Para celular** (com código do país e DDD) e **Texto**.
 - Mandar um template aprovado pelo WhatsApp oficial ao contato: escolha o template (veja [Criar um template e enviar para aprovação](/docs/canais/criar-templates-dentro-do-kinbox)) e deixe **Para celular** em branco.
+
+### Split
+
+Escolha o modo em **Tipo de divisão**:
+
+- **Aleatória** (padrão): sorteia uma das saídas ligadas configuradas em **Quantidade de caminhos** (mínimo 2). A divisão é aproximada, não em rodízio.
+- **Por limite**: envia as primeiras passagens do período (até o valor de **Limite de passagens pela 1ª saída**) pela 1ª saída e as demais pela 2ª. A contagem é por passagem pela 1ª saída — se o mesmo contato passar mais de uma vez, usa mais de uma vaga. Em **Reiniciar a contagem a cada**, escolha **1 dia** (padrão), **5 dias**, **1 semana** (7 dias corridos), **1 mês (30 dias)** ou **Personalizado** (em **Quantidade de dias**, de 1 a 365). A contagem reinicia à meia-noite no fuso horário do workspace ao fim de cada período, contado a partir da data em que o bloco foi configurado ou teve o intervalo alterado, e vagas não usadas não acumulam. Depois que o bot é salvo, a gaveta do bloco mostra quantas vagas já foram usadas no período atual e a data do próximo reinício.
 
 ## Próximos passos
 

@@ -5,6 +5,9 @@ keywords: [conectar whatsapp oficial, waba, bm, business manager, gerenciador de
 publico: humano
 tipo: guia
 fontes:
+  - KIN-7952
+  - kinboxapp/kinbox-web#1027
+  - kinboxapp/kinbox-api-v2#659
   - web:src/pages/settings/channels/whatsapp/embed/AddWhatsappEmbedded.tsx
   - web:src/pages/settings/channels/AddChannelWhatsApp.tsx
   - web:src/pages/settings/whatsappApi/WhatsappApiContent.tsx
@@ -15,10 +18,12 @@ codigo:
   - web:src/pages/settings/channels/AddChannelWhatsApp.tsx
   - web:src/pages/settings/channels/whatsapp/embed/**
   - web:src/pages/settings/channels/whatsappCloud/**
+  - web:src/lib/whatsappEmbeddedSignup.ts
+  - api:src/modules/whatsapp-api/**
   - api-v0:server/controllers/WbaCloudController.js
   - api-v0:server/modules/meta/CloudApiClient.js
   - api-v0:server/routes/IntegrationsApiRoutes.js
-verificado_em: 2026-11-26
+verificado_em: 2026-12-12
 ---
 
 Conecte um número de telefone à Kinbox pelo WhatsApp oficial para usar esse número só na Kinbox. A conexão acontece em uma janela da Meta aberta dentro da própria Kinbox.
@@ -64,9 +69,9 @@ Conecte um número de telefone à Kinbox pelo WhatsApp oficial para usar esse n�
 
 ## Problemas comuns
 
-- **Nada acontece ao clicar em Conectar WhatsApp:** o navegador pode estar bloqueando pop-ups. Libere pop-ups para a Kinbox e tente novamente.
-- **Você fechou a janela da Meta antes do fim:** nenhum canal é criado e nenhum aviso aparece na Kinbox. Clique em **Conectar WhatsApp** de novo.
-- **Apareceu "Erro ao conectar canal de WhatsApp.":** leia a mensagem que aparece junto para ver o motivo devolvido pela Meta ou pela Kinbox.
+- **Nada acontece ao clicar em Conectar WhatsApp:** bloqueadores de anúncio ou pop-up podem estar impedindo o login da Meta (a tela avisa para desativá-los e tentar de novo). Libere pop-ups para a Kinbox e tente novamente.
+- **Você fechou a janela da Meta antes do fim:** nenhum canal é criado e a Kinbox exibe um aviso informando que a conexão com a Meta foi cancelada (indicando a etapa, quando disponível) e orientando a clicar em conectar para tentar de novo.
+- **Apareceu "Erro ao conectar canal de WhatsApp." ou erro da Meta:** leia a mensagem exibida junto (que pode trazer um código ou **Código para suporte**) para ver o motivo devolvido pela Meta ou pela Kinbox.
 - **Apareceu "Você precisa remover canais de Whatsapp para prosseguir com a contratação":** o plano chegou ao limite de canais de WhatsApp ativos.
 - **Você conectou de novo um número que o workspace já teve:** a Kinbox reaproveita o canal antigo, com o mesmo ID e as conversas, mesmo que ele tenha sido excluído. Se o plano estiver no limite, veja [Problemas ao conectar ou enviar pelo WhatsApp oficial](/docs/canais/whatsapp/whatsapp-cloud-api/problemas-comuns).
 
