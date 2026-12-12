@@ -1,10 +1,12 @@
 ---
 title: O que funciona e o que não funciona no WhatsApp por QR Code
 description: Tipos de mensagem que dá para enviar e receber, grupos, histórico, ligações e uso do celular no WhatsApp por QR Code (Express).
-keywords: [o que funciona, limitações, botões, listas, template, localização, figurinha, áudio, grupos, histórico, ligações, enquete, pix, editar mensagem, apagar mensagem, tamanho máximo, celular junto, pdf não envia, vídeo não envia, legenda some, formato de vídeo, chamada perdida, bloquear contato, foto do contato, encaminhar mensagem]
+keywords: [o que funciona, limitações, botões, listas, template, localização, figurinha, áudio, grupos, histórico, ligações, enquete, pix, editar mensagem, apagar mensagem, tamanho máximo, celular junto, pdf não envia, vídeo não envia, legenda some, formato de vídeo, chamada perdida, bloquear contato, foto do contato, encaminhar mensagem, resposta a status, story]
 publico: humano
 tipo: referencia
 fontes:
+  - KIN-8012
+  - kinboxapp/kinbox-api-v0#219
   - KIN-8078
   - kinboxapp/kinbox-api-v0#225
   - KIN-8020
@@ -32,7 +34,7 @@ codigo:
   - web:src/pages/inbox/ChatHeader/index.tsx
   - motor-qr:apps/docs/resources/limitations.mdx
   - motor-qr:apps/engine/internal/wa/**
-verificado_em: 2026-12-11
+verificado_em: 2026-12-12
 ---
 
 Esta página vale para o WhatsApp por QR Code na conexão **Express** (o padrão). Da **Clássica**, só o histórico é tratado aqui.
@@ -77,6 +79,7 @@ Se o canal estiver desconectado ou bloqueado, a mensagem fica com erro na hora. 
 | Reação | Aparece na mensagem. |
 | Álbum de fotos | As fotos chegam uma a uma. |
 | Status (stories) e canais do WhatsApp | Não aparecem. |
+| Resposta a um status (story) na conexão **Express** | Chega na conversa com a citação do status: texto (`Status` ou `Status: <texto ou legenda>`) e a foto ou o vídeo do status (mantidos na conversa mesmo depois de o status expirar). Se a mídia não puder ser baixada, a citação traz só o texto e a resposta chega normalmente. A citação não é clicável. |
 | Ligação perdida de contato individual | Um aviso de chamada perdida na conversa. |
 
 Na conexão **Express**, a Kinbox recebe arquivos de até **250 MB** por mídia. Quando o contato envia um arquivo maior que 250 MB, a mensagem entra na conversa com um aviso no lugar do arquivo — orientando a ver o arquivo no WhatsApp do celular ou pedir por outro meio — e mantém a legenda enviada junto.
