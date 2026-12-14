@@ -1,10 +1,13 @@
 ---
 title: Não consigo ligar ou a ligação caiu
 description: O que fazer quando não dá para ligar ou atender pelo WhatsApp ou por telefone (VoIP), a ligação não toca, cai no meio ou fica sem gravação.
-keywords: [não consigo ligar, ligação não toca, ligação caiu, sem permissão para ligar, cliente não permitiu, limite de pedidos, saldo insuficiente ligação, chamada perdida, sem gravação, aba ligações não aparece, a meta não oferece ligações neste número]
+keywords: [não consigo ligar, ligação não toca, ligação caiu, sem permissão para ligar, cliente não permitiu, limite de pedidos, saldo insuficiente ligação, chamada perdida, sem gravação, aba ligações não aparece, a meta não oferece ligações neste número, não foi possível registrar a cobrança da ligação, falha na cobrança voip]
 publico: humano
 tipo: solucao-de-problema
 fontes:
+  - KIN-7896
+  - kinboxapp/kinbox-web#989
+  - kinboxapp/kinbox-api-v2#633
   - web:src/components/whatsappCall/CallContactButton.tsx
   - web:src/components/whatsappCall/useWhatsappOutboundCall.tsx
   - web:src/components/whatsappCall/WhatsappCallManager.tsx
@@ -15,11 +18,12 @@ fontes:
 codigo:
   - web:src/components/whatsappCall/**
   - web:src/components-old/chat/side/DetailsTitle.tsx
+  - web:src/lib/voip.ts
   - web:src/pages/settings/channels/voip/**
   - web:src/pages/settings/channels/whatsappCloud/WhatsappCallingChannelSettings.tsx
   - api:src/modules/whatsapp-calling/**
   - api:src/modules/voip/**
-verificado_em: 2026-11-26
+verificado_em: 2026-12-14
 ---
 
 Use esta página quando você não consegue ligar ou atender pelo [WhatsApp oficial](/docs/canais/whatsapp/whatsapp-cloud-api/ligacoes-pelo-whatsapp) ou por [telefone (VoIP)](/docs/canais/ligacoes/ligar-por-telefone), a ligação não toca, cai no meio ou fica sem gravação ou transcrição.
@@ -29,7 +33,7 @@ Use esta página quando você não consegue ligar ou atender pelo [WhatsApp ofic
 - Não aparece a aba **Ligações** no canal ou a opção **Ligar pelo WhatsApp**.
 - Não consigo ligar pelo WhatsApp ou aparece "Sem permissão".
 - A ligação do WhatsApp não toca para mim ou não chega na Kinbox.
-- Não consigo ligar por telefone (VoIP), falta saldo ou não tenho permissão.
+- Não consigo ligar por telefone (VoIP), a ligação não completa, falta saldo ou não tenho permissão.
 - A ligação caiu no meio.
 - Não há gravação ou não aparece a transcrição.
 
@@ -109,8 +113,20 @@ Use esta página quando você não consegue ligar ou atender pelo [WhatsApp ofic
     Para fazer uma ligação por telefone (VoIP), cadastre o número de telefone no cadastro do contato.
   </Accordion>
 
+  <Accordion title="A ligação por telefone (VoIP) não completa e a janela mostra um motivo">
+    Na ligação por telefone (VoIP), quando a ligação não completa, a janela mostra o motivo no lugar de "Ligação encerrada" e fecha sozinha depois de cerca de 3 segundos.
+
+    - **"Número inexistente ou inválido.":** confira o número no cadastro do contato, com DDD, e tente de novo.
+    - **"Ocupado ou recusado pelo contato." ou "Telefone desligado, fora de área ou sem resposta.":** o contato não pôde atender. Tente de novo mais tarde.
+    - **"Permita o acesso ao microfone para ligar.":** libere o microfone para a Kinbox no navegador (ou conecte um microfone) e ligue de novo.
+    - **"Serviço de ligações indisponível. Avise o suporte.":** fale com o suporte da Kinbox.
+
+    Veja todos os avisos em [Ligar para um contato por telefone (VoIP)](/docs/canais/ligacoes/ligar-por-telefone).
+  </Accordion>
+
   <Accordion title="A ligação caiu no meio">
-    - **Saldo acabou:** no VoIP, a tela avisa "Seu saldo acabou. A chamada será encerrada." e encerra a ligação. No WhatsApp oficial, uma faixa vermelha avisa 30 segundos antes ("Saldo de ligações esgotado...") e, se não houver recarga, a conversa recebe "Ligação encerrada: o saldo de ligações (franquia do plano e carteira) acabou.".
+    - **Saldo acabou:** na ligação por telefone (VoIP), a tela avisa "Seu saldo acabou. A chamada será encerrada." e encerra a ligação. No WhatsApp oficial, uma faixa vermelha avisa 30 segundos antes ("Saldo de ligações esgotado...") e, se não houver recarga, a conversa recebe "Ligação encerrada: o saldo de ligações (franquia do plano e carteira) acabou.".
+    - **Falha ao registrar a cobrança:** na ligação por telefone (VoIP), uma falha momentânea ao cobrar um minuto não encerra a ligação — a Kinbox tenta cobrar de novo. A ligação só é encerrada por cobrança quando o saldo acaba ou depois de 3 minutos seguidos sem conseguir cobrar, com o aviso "Não foi possível registrar a cobrança da ligação. A chamada será encerrada.".
     - **Falha de rede ou navegador:** no WhatsApp oficial, pode aparecer "A conexão de áudio da ligação falhou". Confira a conexão de internet e o microfone.
     - **Aba fechada ou recarregada:** fechar ou recarregar a aba do navegador encerra a ligação do WhatsApp em andamento, recebida ou feita.
   </Accordion>

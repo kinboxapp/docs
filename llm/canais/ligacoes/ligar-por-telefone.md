@@ -1,10 +1,13 @@
 ---
 title: "VoIP: saldo mínimo, transcrição, número com nono dígito e erros"
 description: Regras da ligação por telefone (VoIP) na Kinbox, com o saldo mínimo, como a cobrança e a transcrição funcionam, como o número é ajustado, o SIP reserva e as mensagens de erro.
-keywords: [voip, saldo mínimo voip, você precisa ter mais saldo na carteira para fazer chamadas, seu saldo acabou a chamada será encerrada, você não tem permissão para fazer chamadas voip, nono dígito, número de telefone não informado, transcrever, não foi possível transcrever a chamada, sip reserva, falha conexão voz]
+keywords: [voip, saldo mínimo voip, você precisa ter mais saldo na carteira para fazer chamadas, seu saldo acabou a chamada será encerrada, não foi possível registrar a cobrança da ligação, você não tem permissão para fazer chamadas voip, nono dígito, número de telefone não informado, número inexistente ou inválido, ocupado ou recusado pelo contato, permita o acesso ao microfone para ligar, iniciando chamada, transcrever, não foi possível transcrever a chamada, sip reserva, falha conexão voz]
 publico: llm
 tipo: referencia
 fontes:
+  - KIN-7896
+  - kinboxapp/kinbox-web#989
+  - kinboxapp/kinbox-api-v2#633
   - web:src/components/whatsappCall/CallContactButton.tsx
   - web:src/components-old/chat/side/DetailsTitle.tsx
   - web:src/pages/settings/channels/voip/VoipCall.tsx
@@ -17,12 +20,13 @@ fontes:
 codigo:
   - web:src/components/whatsappCall/CallContactButton.tsx
   - web:src/components-old/chat/side/DetailsTitle.tsx
+  - web:src/lib/voip.ts
   - web:src/pages/settings/channels/voip/**
   - web:src/pages/settings/voip/**
   - web:src/pages/inbox/MessageVoipCall.tsx
   - api:src/modules/voip/**
   - api:src/modules/copilot/copilot.service.ts
-verificado_em: 2026-11-26
+verificado_em: 2026-12-14
 ---
 
 Detalhes de referência da página [Ligar para um contato por telefone (VoIP)](/docs/canais/ligacoes/ligar-por-telefone).
@@ -45,7 +49,9 @@ Detalhes de referência da página [Ligar para um contato por telefone (VoIP)](/
 - **Saldo mínimo para iniciar:** é preciso ter pelo menos **R$ 0,60** de [saldo na carteira](/docs/conceitos/saldo-e-creditos) para iniciar uma ligação VoIP. Abaixo disso, aparece `"Você precisa ter mais saldo na carteira para fazer chamadas."`.
 - **Encerramento por saldo baixo:** durante a ligação, se o saldo da carteira estiver em **R$ 0,50 ou menos** no momento de uma cobrança, a ligação é encerrada (com o aviso `"Seu saldo acabou. A chamada será encerrada."` e a cobrança daquele minuto).
 - **Cobrança:** cobrada por minuto, a partir do atendimento do contato. Ligações não atendidas não são cobradas. Na carteira e no relatório de saldo, o lançamento aparece como `"Voip"`. Para recarregar, veja [Adicionar saldo e créditos de SMS](/docs/assinatura/adicionar-saldo).
-- **Regra por minuto:** a cobrança começa no atendimento com o primeiro minuto (mínimo de 60 s) e segue com um débito a cada minuto, sem diferença por destino nem por quantidade de membros.
+- **Regra por minuto:** na ligação por telefone (VoIP), a cobrança começa no atendimento com o primeiro minuto (mínimo de 60 s) e segue com um débito a cada minuto, sem diferença por destino nem por quantidade de membros. A contagem de minutos não soma um minuto a mais, e o mesmo minuto da ligação não é cobrado duas vezes.
+- **Falha momentânea na cobrança:** na ligação por telefone (VoIP), uma falha de rede ou instabilidade temporária ao cobrar um minuto não encerra a ligação; a Kinbox tenta cobrar novamente após **2 segundos** e **5 segundos**.
+- **Quando a ligação é encerrada por cobrança:** na ligação por telefone (VoIP), a ligação só é encerrada por cobrança em dois casos: quando o saldo da carteira acaba (`"Seu saldo acabou. A chamada será encerrada."`) ou após **3 minutos seguidos** sem conseguir registrar a cobrança (`"Não foi possível registrar a cobrança da ligação. A chamada será encerrada."`).
 - **Áudio gravado:** a Kinbox não toca áudio gravado na ligação por telefone; a conversa é ao vivo, pelo microfone do navegador.
 
 ## Formatação do número e nono dígito
@@ -63,11 +69,22 @@ Detalhes de referência da página [Ligar para um contato por telefone (VoIP)](/
 | `"Você não tem permissão para fazer chamadas de voz."` (dica no botão desativado) | Sem a permissão **Pode ligar para o contato** e sem ligação pelo WhatsApp disponível na conversa. |
 | `"Você precisa ter mais saldo na carteira para fazer chamadas."` | Saldo na carteira abaixo de **R$ 0,60** ao tentar iniciar. |
 | `"Encerre a ligação atual antes de iniciar outra"` | Já existe outra ligação (VoIP ou WhatsApp) em andamento. |
-| `"Seu saldo acabou. A chamada será encerrada."` | Saldo na carteira chegou a **R$ 0,50 ou menos** durante a ligação. |
+| `"Seu saldo acabou. A chamada será encerrada."` | Na ligação por telefone (VoIP), saldo na carteira chegou a **R$ 0,50 ou menos** durante a ligação. |
+| `"Não foi possível registrar a cobrança da ligação. A chamada será encerrada."` | Na ligação por telefone (VoIP), 3 minutos seguidos sem conseguir registrar a cobrança durante a ligação. |
 | `"Saldo insuficiente."` | Saldo insuficiente durante ligação com **Usar SIP reserva** ativado. |
 | `"Falha conexão voz"` | Falha na conexão de voz com **Usar SIP reserva** ativado. |
 | `"Número de telefone não informado"` | Contato sem telefone informado ao tentar iniciar a ligação. |
-| Janela da ligação fecha sem aviso | Acesso ao microfone bloqueado ou negado no navegador. |
+| `"Contato sem telefone."` | Na ligação por telefone (VoIP), falha ao iniciar porque o contato não tem telefone cadastrado. A janela fecha sozinha após cerca de 3 segundos. |
+| `"Permita o acesso ao microfone para ligar."` | Na ligação por telefone (VoIP), microfone bloqueado ou ausente no navegador ao iniciar a ligação. A janela fecha sozinha após cerca de 3 segundos. |
+| `"Não foi possível conectar ao serviço de ligações. Tente de novo."` | Na ligação por telefone (VoIP), outra falha de conexão ao iniciar a ligação. A janela fecha sozinha após cerca de 3 segundos. |
+| `"Ocupado ou recusado pelo contato."` | Na ligação por telefone (VoIP), linha ocupada ou ligação recusada pelo contato. Aparece no lugar de `"Ligação encerrada"` e a janela fecha sozinha após cerca de 3 segundos. |
+| `"O contato recusou a ligação."` | Na ligação por telefone (VoIP), o contato recusou a ligação. Aparece no lugar de `"Ligação encerrada"` e a janela fecha sozinha após cerca de 3 segundos. |
+| `"Telefone desligado, fora de área ou sem resposta."` | Na ligação por telefone (VoIP), o telefone do contato está desligado, fora de área ou não respondeu. Aparece no lugar de `"Ligação encerrada"` e a janela fecha sozinha após cerca de 3 segundos. |
+| `"Número inexistente ou inválido."` | Na ligação por telefone (VoIP), o número discado não existe ou é inválido. Aparece no lugar de `"Ligação encerrada"` e a janela fecha sozinha após cerca de 3 segundos. |
+| `"A operadora bloqueou a ligação."` | Na ligação por telefone (VoIP), a operadora bloqueou a ligação. Aparece no lugar de `"Ligação encerrada"` e a janela fecha sozinha após cerca de 3 segundos. |
+| `"Serviço de ligações indisponível. Avise o suporte."` | Na ligação por telefone (VoIP), o serviço de ligações está indisponível. Aparece no lugar de `"Ligação encerrada"` e a janela fecha sozinha após cerca de 3 segundos. |
+| `"A operadora não completou a ligação. Tente de novo."` | Na ligação por telefone (VoIP), a operadora não completou a ligação. Aparece no lugar de `"Ligação encerrada"` e a janela fecha sozinha após cerca de 3 segundos. |
+| `"Não foi possível completar a ligação (<código>)."` | Na ligação por telefone (VoIP), outro motivo impediu a ligação de completar, exibindo o número da falha entre parênteses. Aparece no lugar de `"Ligação encerrada"` e a janela fecha sozinha após cerca de 3 segundos. |
 | `"Saldo insuficiente"` | Saldo da carteira de **R$ 0,20 ou menos** ao clicar em **Transcrever**. |
 | `"Não foi possível transcrever a chamada"` | Erro ao processar a transcrição da gravação. |
 | `"Não há gravação disponível"` / `"Verifique se a gravação está habilitada no canal de voip."` | Abertura do painel **Ligação de voz** de uma ligação sem áudio gravado. |
@@ -86,5 +103,6 @@ Detalhes de referência da página [Ligar para um contato por telefone (VoIP)](/
 
 ## Registro na conversa e estados
 
+- Na janela da ligação por telefone (VoIP), enquanto conecta antes de discar aparece `"Iniciando chamada…"` (desligar nesse momento cancela sem discar o número), depois `"Chamando <número>…"` e, ao encerrar sem motivo especial, `"Ligação encerrada"`. Quando a ligação não completa ou falha ao iniciar, a janela exibe o motivo e fecha sozinha após cerca de **3 segundos**.
 - Cada ligação VoIP cria a mensagem **Ligação de voz** na conversa aberta (não enviada ao contato), com os estados: `"Chamando..."`, `"Em andamento"`, duração da ligação concluída, `"Não atendeu"` ou `"Ligação falhou"`.
 - Se uma ligação permanecer em `"Chamando..."` por mais de **10 minutos** sem atualização, a mensagem passa automaticamente a mostrar `"Não atendeu"`.
