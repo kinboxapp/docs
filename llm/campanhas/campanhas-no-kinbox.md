@@ -5,6 +5,8 @@ keywords: [campanha regras, fila de campanha, aguardando outra campanha, mistura
 publico: llm
 tipo: referencia
 fontes:
+  - KIN-8241
+  - kinboxapp/kinbox-api-v2#781
   - KIN-7943
   - kinboxapp/kinbox-web#1096
   - kinboxapp/kinbox-api-v2#709
@@ -41,7 +43,7 @@ codigo:
   - api-v0:server/controllers/CampaignController.js
   - api-v0:server/controllers/**
   - api-v0:server/modules/**
-verificado_em: 2026-12-12
+verificado_em: 2026-12-18
 ---
 
 Referência complementar de [Criar uma campanha](/docs/campanhas/campanhas-no-kinbox), [Criar uma campanha por SMS](/docs/campanhas/campanha-de-sms), [Acompanhar os resultados da campanha](/docs/campanhas/acompanhar-resultados) e [Minha campanha não envia ou parou](/docs/campanhas/problemas-comuns).
@@ -152,7 +154,7 @@ Bloquear um contato na Kinbox não tira o número de uma lista de campanha envia
 | **Enviado** | Envio realizado ao canal. |
 | **Recebido** | Recebimento confirmado. |
 | **Lido** | Leitura confirmada. |
-| **Respondido** | Contato respondeu dentro da regra de rastreamento. |
+| **Respondido** | Contato para o qual a mensagem saiu e que respondeu dentro da regra de rastreamento (exibido como selo ao lado do estágio de entrega; contatos em falha ou aguardando envio não aparecem como respondidos). |
 | **Falha** | Falha no envio (motivo em **Detalhes**). |
 | **Duplicado** | Número repetido na lista, escrito da mesma forma (recebe uma vez só). |
 | **Formatação incorreta** | Número inválido na validação da lista. |
@@ -161,12 +163,13 @@ Bloquear um contato na Kinbox não tira o número de uma lista de campanha envia
 
 - O painel da campanha carrega os contatos de até **500 lotes**. Com lotes de 100 contatos (**Moderado** no WhatsApp), isso dá até 50.000 contatos; acima disso, as listas, o gráfico e as contagens calculadas a partir delas podem ficar parciais.
 
-## Regra do Respondido
+## Regra do Respondido e sessão atribuída
 
-- **Respondido** conta apenas respostas que abrem uma **sessão nova** pelo **canal principal** da campanha em até **96 horas** após o início do lote daquele contato.
-- Respostas em uma conversa que já estava aberta, respostas depois de 96 horas ou respostas por um canal secundário (em campanhas com vários canais de WhatsApp por QR Code) não entram em **Respondido**.
-- Ao clicar no cartão **Respondido**, a tela abre as sessões filtradas pela campanha e pelo canal principal.
-- Quando a resposta é contabilizada, a conversa recebe o cartão **Campanha** (posicionado 30 segundos antes da resposta) com o texto original da campanha, sem variáveis e frases aleatórias preenchidas.
+- **Quando conta em Respondido:** conta quando o contato envia mensagem **depois** que a mensagem da campanha saiu para ele, em **qualquer sessão** (inclusive em conversa já aberta antes do envio), pelo **canal principal** da campanha (campanha sem canal aceita qualquer canal), dentro do prazo de rastreio (padrão de **96 horas** após o início do lote do contato). A resposta é gravada uma vez por contato e campanha.
+- **Quem fica de fora de Respondido:** contatos cujo envio **falhou** ou ainda está **aguardando envio** não contam no contador nem aparecem como respondidos na lista de contatos — **Respondido** nunca ultrapassa **Enviados**. Também ficam de fora mensagens enviadas antes de a campanha sair para aquele contato, respostas fora do prazo de rastreio (96 horas a partir do início do lote) e respostas por canal secundário em campanhas com vários canais de WhatsApp por QR Code.
+- **Estágios cumulativos:** a resposta é gravada à parte, sem remover o contato dos estágios de entrega (**Enviados**, **Recebidos**, **Lidos**).
+- **Sessão atribuída à campanha (não confundir com resposta):** na **primeira sessão nova** aberta para o contato depois que a mensagem da campanha saiu para ele, no canal principal da campanha e dentro do prazo de rastreio, a Kinbox grava o cartão **Campanha** na conversa (posicionado 30 segundos antes da abertura da sessão, com o texto original da campanha, sem variáveis e frases aleatórias preenchidas) e atribui a sessão à campanha nos relatórios. Abrir a sessão nova não marca o contato como **Respondido** (nem apaga o rastreio de enviado, recebido e lido); reciprocamente, uma resposta em sessão já aberta conta em **Respondido**, mas não grava o cartão **Campanha** nem cria sessão atribuída.
+- **Clique no cartão Respondido:** abre a lista de **sessões atribuídas** à campanha filtradas pela campanha e pelo canal principal (que pode diferir do número do contador **Respondido** pelas regras acima).
 
 ## Mensagens de erro ao criar, controlar e enviar
 

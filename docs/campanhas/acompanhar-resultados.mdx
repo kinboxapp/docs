@@ -5,6 +5,8 @@ keywords: [resultado da campanha, relatório da campanha, quem recebeu, quem leu
 publico: humano
 tipo: guia
 fontes:
+  - KIN-8241
+  - kinboxapp/kinbox-api-v2#781
   - KIN-7943
   - kinboxapp/kinbox-web#1096
   - kinboxapp/kinbox-api-v2#709
@@ -33,7 +35,7 @@ codigo:
   - api:src/modules/campaigns/campaign-inbox-content.helper.ts
   - api:src/modules/reports/session-summary/session-summary.consumer.ts
   - api-v0:server/modules/sms/kolmeya.client.js
-verificado_em: 2026-12-12
+verificado_em: 2026-12-18
 ---
 
 Acompanhe o andamento das campanhas na Kinbox, veja quem recebeu, leu, respondeu ou teve falha no envio e controle a execução pausando, retomando ou excluindo disparos.
@@ -77,7 +79,7 @@ Clique na linha da campanha (ou no menu **...** → **Visualizar**) para abrir o
 | **Recebidos** | Total de contatos com recebimento confirmado (conta recebidos e lidos; um contato que respondeu continua contando aqui). |
 | **Lidos** | Total de contatos com leitura confirmada (um contato que respondeu continua contando aqui). |
 | **Falhas** | Total de contatos cujo envio falhou. Quando houver falhas, passe o mouse sobre o número para abrir **Falhas por motivo** (quantidade por código da Meta em ordem decrescente e **Sem código** para as demais). Clique no cartão para abrir a lista. |
-| **Respondido** | Total de contatos que responderam à campanha, contados à parte, com a porcentagem sobre os enviados. Um contato com falha que responde conta em **Falhas** e **Respondido**, e não em **Enviados**. |
+| **Respondido** | Contatos que responderam após o envio, com a porcentagem sobre **Enviados**. Contatos com falha ou que ainda aguardam envio ficam de fora. |
 
 <Note>A lista e o detalhe mostram os mesmos números. Campanhas criadas antes de 05/12/2026 passam para a regra nova na primeira atualização de entrega ou resposta que receberem; até lá, mostram os números de antes.</Note>
 
@@ -92,7 +94,7 @@ Na seção **Detalhes**, você consulta uma prévia da mensagem, **Canais** (pri
 - **Colunas das listas:** busca e as colunas **Número**, **Status**, **Data de envio**, **Detalhes** (com o motivo da falha), **Canal** (o canal que enviou) e as colunas do arquivo. Nas falhas do **WhatsApp oficial**, **Detalhes** mostra o motivo em português (com uma orientação curta, quando houver); quando a falha tem código da Meta, passar o mouse sobre a célula mostra também o código e o texto original da Meta. Falhas de **carrossel** do WhatsApp oficial e de **SMS** também exibem o motivo em português em **Detalhes** (sem código da Meta). No WhatsApp por QR Code, o motivo pode não aparecer ou vir sem código.
   - As colunas extras do arquivo aparecem a partir da segunda coluna: **Coluna 1** na tela corresponde à segunda coluna da sua planilha (porque a primeira está em **Número**).
   - Clique em **Exportar** para baixar a lista da campanha em CSV ou planilha do Excel; o arquivo inclui a coluna **Detalhes** (com mensagem, orientação e `(código N)` quando há código da Meta).
-- **Respostas:** clicar no cartão **Respondido** abre as **sessões** de conversa ligadas à campanha (em vez da lista de contatos). A Kinbox contabiliza em **Respondido** as respostas que abrem uma **sessão nova** pelo **canal principal** da campanha em até **96 horas** após o início do lote daquele contato.
+- **Respostas:** cada contato conta uma vez por campanha, mesmo que responda em uma conversa já aberta. A resposta precisa chegar pelo **canal principal**, após o envio e dentro do prazo de rastreio. Por padrão, o prazo é de **96 horas** a partir do início do lote do contato. Clique em **Respondido** para ver as sessões atribuídas à campanha.
 
 <Note>Em campanhas muito grandes, o painel pode mostrar resultados parciais: as listas, o gráfico e o resumo **Falhas por motivo** carregam só parte dos contatos.</Note>
 
@@ -100,7 +102,7 @@ Se o número de falhas estiver alto ou **Respondido** estiver abaixo do esperado
 
 ## Na conversa
 
-Quando um contato responde dentro da regra de rastreamento, a conversa recebe o cartão **Campanha** com o nome da campanha (clicável para membros com a permissão **Campanhas**) e o texto **como foi escrito** na criação (com as variáveis e frases aleatórias sem preencher, embora o contato tenha recebido o texto já preenchido). A sessão também fica ligada à campanha nos relatórios de sessões: no [Relatório de produtividade](/docs/relatorios/produtividade), clique em **Filtrar** → **Campanha**, selecione a campanha, clique em **Aplicar filtros** e confira o período (o relatório exige a permissão **Gerenciar relatórios**).
+Na primeira **sessão nova** aberta para um contato da lista depois que a mensagem da campanha saiu para ele, pelo **canal principal** da campanha e dentro do prazo de rastreio (**96 horas** após o início do lote), a conversa recebe o cartão **Campanha** com o nome da campanha (clicável para membros com a permissão **Campanhas**) e o texto **como foi escrito** na criação (com as variáveis e frases aleatórias sem preencher, embora o contato tenha recebido o texto já preenchido). Essa sessão também fica atribuída à campanha nos relatórios de sessões: no [Relatório de produtividade](/docs/relatorios/produtividade), clique em **Filtrar** → **Campanha**, selecione a campanha, clique em **Aplicar filtros** e confira o período (o relatório exige a permissão **Gerenciar relatórios**). A abertura da sessão nova, sozinha, não marca o contato como **Respondido** — a resposta só é contada quando o contato envia mensagem.
 
 ## Pausar, retomar e excluir
 
