@@ -5,6 +5,8 @@ keywords: [campanha, campanhas, disparo em massa, envio em massa, mensagem em ma
 publico: humano
 tipo: conceito
 fontes:
+  - KIN-8241
+  - kinboxapp/kinbox-api-v2#781
   - web:src/pages/crm/campaigns/index.tsx
   - web:src/pages/crm/campaigns/AddCampaign/index.tsx
   - web:src/pages/crm/campaigns/AddCampaign/CampaingMessageInput.tsx
@@ -19,7 +21,7 @@ codigo:
   - web:src/pages/crm/campaigns/campaign.helper.tsx
   - web:src/pages/settings/roles/permissionSections.tsx
   - api:src/modules/campaigns/campaigns.service.ts
-verificado_em: 2026-11-26
+verificado_em: 2026-12-18
 ---
 
 Uma campanha na Kinbox envia a mesma mensagem — personalizada por variáveis — para uma lista de números, em lotes e no ritmo que você escolher.
@@ -56,7 +58,7 @@ Algumas regras se aplicam a toda campanha:
 
 - **Uma por canal de cada vez:** se outra campanha já estiver em andamento no mesmo canal principal, a nova fica em **Aguardando outra campanha** até o canal ficar livre.
 - **Sem edição na tela depois de criada:** na tela de **Campanhas**, não dá para editar uma campanha pronta. Para mudar texto, lista ou canal, exclua a campanha e crie outra.
-- **Respostas:** quando a resposta de um contato da lista abre uma sessão nova pelo canal principal da campanha (o primeiro escolhido) em até 96 horas depois de o lote dele começar, ela entra em **Respondido** e a conversa recebe o cartão **Campanha**. Veja [Acompanhar os resultados da campanha](/docs/campanhas/acompanhar-resultados).
+- **Respostas:** cada contato conta uma vez em **Respondido** se responder após o envio pelo canal principal, mesmo em conversa já aberta. O prazo padrão é de 96 horas a partir do início do lote. Contatos com falha ou que ainda aguardam envio ficam de fora. A primeira sessão nova nesse período após o envio recebe o cartão **Campanha**, mas abrir a sessão por si só não conta como resposta. Veja [Acompanhar os resultados da campanha](/docs/campanhas/acompanhar-resultados).
 
 ## De onde vem a lista de contatos
 

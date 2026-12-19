@@ -5,6 +5,8 @@ keywords: [adicionar saldo, recarregar, recarga, carteira, saldo disponível, pi
 publico: humano
 tipo: guia
 fontes:
+  - KIN-7806
+  - kinboxapp/kinbox-api-v0#186
   - KIN-7936
   - kinboxapp/kinbox-api-v0#165
   - kinboxapp/kinbox-web#950
@@ -21,10 +23,10 @@ codigo:
   - api-v0:server/controllers/NewPaymentController.js
   - api-v0:server/controllers/TransactionOrderController.js
   - api-v0:server/modules/payment/**
-verificado_em: 2026-12-11
+verificado_em: 2026-12-18
 ---
 
-Na **Carteira** do seu workspace (na tela, **ambiente**), existem dois saldos separados: o **Saldo disponível** em reais (usado para serviços avulsos, como recursos de IA, ligações e diferenças ao aumentar o plano, e também para pagar a mensalidade da assinatura em [Pagar a mensalidade com o saldo da carteira](/docs/assinatura/pagar-com-saldo)) e os **Créditos de SMS** (onde cada crédito equivale ao disparo de um SMS). Os dois são comprados à parte, sempre por **Pix** — o saldo da carteira não compra créditos de SMS pela tela, e recarregar saldo não paga a mensalidade sozinho.
+Na **Carteira** do seu workspace (na tela, **ambiente**), existem dois saldos separados: o **Saldo disponível** em reais (usado para serviços avulsos, como recursos de IA, ligações e diferenças ao aumentar o plano, e também para pagar a mensalidade da assinatura em [Pagar a mensalidade com o saldo da carteira](/docs/assinatura/pagar-com-saldo)) e os **Créditos de SMS** (onde cada crédito equivale ao disparo de um SMS). Na compra avulsa pela tela, os dois são comprados à parte, sempre por **Pix** — o saldo da carteira não compra créditos de SMS pela tela, e recarregar saldo não paga a mensalidade sozinho. Além da compra avulsa, o workspace pode ter **saldo recorrente** e **créditos recorrentes de SMS** na assinatura, creditados automaticamente a cada fatura paga.
 
 <Note>Só quem tem a permissão **Assinatura** (ou é o proprietário do workspace) vê esta página.</Note>
 
@@ -64,7 +66,14 @@ Na **Carteira** do seu workspace (na tela, **ambiente**), existem dois saldos se
   </Step>
 </Steps>
 
-Se você dispara SMS todo mês, também pode incluir créditos de SMS mensais na assinatura em [Assinar ou mudar o plano](/docs/assinatura/assinar-ou-mudar-plano).
+## Créditos recorrentes na assinatura
+
+Você pode contratar saldo e créditos de SMS na assinatura. Quando o pagamento da fatura é confirmado, a Kinbox libera os créditos daquela fatura uma única vez. As compras avulsas por Pix continuam disponíveis na **Carteira**.
+
+- **Saldo recorrente na carteira:** o valor cobrado na fatura entra no **Saldo disponível**.
+- **Créditos recorrentes de SMS:** a quantidade cobrada na fatura entra em **Créditos de SMS**, mesmo que você mude o plano entre a emissão e o pagamento.
+
+Como são pacotes creditados a cada fatura paga, o saldo recorrente e os créditos recorrentes de SMS não entram no cálculo de pró-rata ao mudar o plano em [Assinar ou mudar o plano](/docs/assinatura/assinar-ou-mudar-plano).
 
 ## Acompanhar recargas e histórico
 
