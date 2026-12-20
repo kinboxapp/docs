@@ -5,6 +5,8 @@ keywords: [campanha não envia, campanha parada, campanha travada, aguardando ou
 publico: humano
 tipo: solucao-de-problema
 fontes:
+  - KIN-8241
+  - kinboxapp/kinbox-api-v2#781
   - KIN-7943
   - kinboxapp/kinbox-web#1096
   - kinboxapp/kinbox-api-v2#709
@@ -27,7 +29,7 @@ codigo:
   - api-v0:server/controllers/CampaignController.js
   - api-v0:server/controllers/**
   - api-v0:server/modules/sms/kolmeya.client.js
-verificado_em: 2026-12-12
+verificado_em: 2026-12-18
 ---
 
 ## Sintoma
@@ -91,7 +93,14 @@ Você não encontra **Campanhas** no menu, não consegue clicar em **Criar**, re
   </Accordion>
 
   <Accordion title="Respondido está zerado ou menor do que as respostas que eu vi">
-    A Kinbox contabiliza em **Respondido** apenas respostas que abrem uma **sessão nova** pelo **canal principal** da campanha em até **96 horas** depois de o lote do contato começar. Respostas enviadas em conversas já abertas, após 96 horas ou por um canal secundário (em campanhas com vários canais de WhatsApp por QR Code) não entram nesse contador.
+    Cada contato conta uma vez em **Respondido** se responder pelo **canal principal** após o envio, mesmo em uma conversa já aberta. Por padrão, o prazo é de **96 horas** a partir do início do lote. Ficam de fora as seguintes situações.
+
+    - Contatos cujo envio **falhou** ou ainda estava **aguardando envio** quando responderam.
+    - Mensagens enviadas **antes** de a mensagem da campanha sair para aquele contato.
+    - Respostas recebidas depois do prazo de rastreio.
+    - Respostas por um **canal secundário** (em campanhas com vários canais de WhatsApp por QR Code).
+
+    Ao clicar em **Respondido**, você vê as sessões atribuídas à campanha. Uma resposta em conversa já aberta aumenta o contador sem criar outra sessão. Uma sessão nova pode aparecer na lista antes de o contato responder.
   </Accordion>
 
   <Accordion title="Quero mudar uma campanha já criada">
