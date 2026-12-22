@@ -20,14 +20,19 @@ fontes:
   - lacuna suporte-01-22
   - lacuna suporte-01-29
   - lacuna suporte-01-06
+  - KIN-8064
+  - kinboxapp/kinbox-web#1036
+  - kinboxapp/kinbox-api-v0#205
+  - web:src/pages/settings/billing/v2/PaymentErrorStatusTag.tsx
 codigo:
   - web:src/pages/settings/billing/BillingV2.tsx
   - web:src/pages/settings/billing/v2/**
+  - web:src/pages/settings/billing/v2/PaymentErrorStatusTag.tsx
   - web:src/pages/settings/billing/InvoicePrintV2.tsx
   - api-v0:server/controllers/NewPaymentController.js
   - api-v0:server/modules/scheduler/NewPaymentScheduler.js
   - api-v0:server/modules/payment/**
-verificado_em: 2026-12-11
+verificado_em: 2026-12-22
 ---
 
 Acompanhe as faturas da mensalidade do seu workspace, emita a segunda via do boleto ou do Pix, baixe a nota fiscal e tente pagar novamente quando uma cobrança no cartão for recusada.
@@ -50,6 +55,12 @@ A seção **Faturas** mostra apenas mensalidades da assinatura. Recargas de sald
 | **Não pago** | Fatura em aberto, aguardando pagamento. |
 | **Falha ao pagar** | A cobrança no cartão de crédito foi recusada. Clique no status para ver o erro retornado. |
 | **Cancelado** | Mensalidade cancelada porque o plano mudou ou a assinatura foi cancelada. Enquanto a assinatura está cancelada, toda fatura não paga aparece assim. |
+
+### Alerta de pagamento em verificação
+
+Quando a Kinbox recebe um pagamento e não consegue confirmá-lo automaticamente, a fatura pode continuar em aberto. Um ícone de alerta aparece ao lado do status, tanto nas faturas recentes quanto no histórico.
+
+Passe o mouse sobre o ícone para ver o aviso de que a equipe vai verificar o pagamento. Aguarde a verificação e não pague a fatura de novo.
 
 ## Segunda via do boleto ou Pix
 
