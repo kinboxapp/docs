@@ -14,6 +14,10 @@ fontes:
   - web:src/pages/settings/bot/drawers/EditNodeNotifyDrawer.tsx
   - api-v0:server/controllers/WbaCloudController.js
   - api-v0:server/controllers/CallController.js
+  - KIN-8183
+  - kinboxapp/kinbox-api-v2#748
+  - kinboxapp/kinbox-web#1133
+  - web:src/lib/whatsappTemplateSend.ts
 codigo:
   - web:src/components-old/inbox/NewMessageModal/**
   - web:src/components-old/inbox/ScheduleMessageModal/index.tsx
@@ -25,7 +29,7 @@ codigo:
   - api-v0:server/controllers/WbaCloudController.js
   - api-v0:server/controllers/CallController.js
   - api-v0:server/controllers/CampaignController.js
-verificado_em: 2026-11-26
+verificado_em: 2026-12-22
 ---
 
 Envie templates com status **Aprovado** para iniciar conversas ou retomar atendimentos fora da [janela de 24 horas](/docs/canais/whatsapp/whatsapp-cloud-api/janela-de-24-horas). O envio de templates existe apenas no **WhatsApp oficial**: no WhatsApp por QR Code esse recurso não existe (veja [Qual WhatsApp usar: oficial ou QR Code](/docs/canais/whatsapp/visao-geral)).
@@ -82,6 +86,8 @@ Para escolher entre bot, automações, cenários e agentes de IA, veja [Bot, aut
     <Frame caption="Janela Enviar mensagem com o template escolhido, os campos das variáveis e a pré-visualização">
       <img src="/images/ajuda/whatsapp-templates/enviar-mensagem-template.webp" alt="Janela Enviar mensagem com Canal, Número, Modelo de mensagem selecionado, campos Corpo {{1}} e Corpo {{2}} preenchidos, botão Anexar, Pré-visualização e botão Enviar" />
     </Frame>
+
+    Em templates de autenticação aprovados, digite o valor uma única vez no campo **Código**, com até 15 caracteres. O mesmo código é preenchido no texto da mensagem e no botão.
   </Step>
   <Step title="Anexe a mídia do cabeçalho, se houver">
     Se o cabeçalho do template é imagem, vídeo ou documento, clique em **Anexar** e envie um arquivo do mesmo tipo. Templates com Flow ou carrossel não pedem campo extra.
