@@ -23,10 +23,15 @@ fontes:
   - api:src/modules/whatsapp-api/services/templates/whatsapp-templates.service.ts
   - api:src/modules/whatsapp-api/utils/template-variables.ts
   - api:src/modules/whatsapp-api/utils/meta-graph-error.mapper.ts
+  - KIN-8183
+  - kinboxapp/kinbox-api-v2#748
+  - kinboxapp/kinbox-web#1133
+  - web:src/pages/settings/whatsappApi/sections/templateBuilder/fields/AuthenticationFields.tsx
 codigo:
   - web:src/pages/settings/whatsappApi/sections/TemplatesListSection.tsx
   - web:src/pages/settings/whatsappApi/sections/TemplateBuilder.tsx
   - web:src/pages/settings/whatsappApi/sections/templateBuilder/**
+  - web:src/pages/settings/whatsappApi/sections/templateBuilder/fields/AuthenticationFields.tsx
   - web:src/pages/settings/whatsappApi/hooks/domains/useWhatsappTemplates.ts
   - web:src/pages/settings/whatsappApi/helpers/templates.ts
   - web:src/pages/settings/whatsappApi/helpers/templateButtons.ts
@@ -36,7 +41,7 @@ codigo:
   - api:src/modules/whatsapp-api/dto/whatsapp-template-draft.zod.ts
   - api:src/modules/whatsapp-api/utils/meta-graph-error.mapper.ts
   - api:src/modules/whatsapp-api/utils/template-variables.ts
-verificado_em: 2026-11-30
+verificado_em: 2026-12-22
 ---
 
 Crie templates com cabeçalho, variáveis e botões direto na Kinbox e envie para a aprovação da Meta. Templates existem apenas no **WhatsApp oficial** — no WhatsApp por QR Code esse recurso não existe (veja [Qual WhatsApp usar: oficial ou QR Code](/docs/canais/whatsapp/visao-geral)).
@@ -74,7 +79,7 @@ Para criar um template com Flow ou carrossel, veja [Criar WhatsApp Flows (formul
     - **Canal**: o canal oficial ao qual o template pertence. Se o workspace tiver apenas um canal oficial, o campo vem preenchido e travado.
     - **Nome do template**: obrigatório. Enquanto você digita, a Kinbox converte o texto para minúsculas sem acento e troca espaços e símbolos por `_` (por exemplo, `confirmacao_de_pedido` ou `boas_vindas`).
     - **Idioma**: **Português (Brasil)**, **English (US)** ou **Español**.
-    - **Categoria**: **Marketing**, **Utility** (utilidade) ou **Authentication** (autenticação). A categoria final é decisão da Meta. Na lista de templates, **Authentication** aparece como **Autenticação**.
+    - **Categoria**: **Marketing**, **Utility** (utilidade) ou **Authentication** (autenticação). A categoria final é decisão da Meta. Na lista de templates, **Authentication** aparece como **Autenticação** e usa um formulário próprio descrito em **Template de autenticação** abaixo.
 
     <Frame caption="Painel Informações básicas preenchido com nome, idioma e categoria">
       <img src="/images/ajuda/whatsapp-templates/novo-template-informacoes.webp" alt="Painel Informações básicas com Canal, Nome do template confirmacao_de_pedido, Idioma Português (Brasil) e Categoria Marketing" />
@@ -104,7 +109,7 @@ Para criar um template com Flow ou carrossel, veja [Criar WhatsApp Flows (formul
 
     - **Personalizado**: botão de resposta rápida.
     - **Acessar o site**: abre um link. Escolha **Tipo de URL** (**Estático** ou **Dinâmico**) e preencha **URL do site** (por exemplo, `https://www.exemplo.com.br`).
-    - **Copiar código da oferta**: permite ao contato copiar um código (só em template da categoria **Marketing**). Preencha **Amostra do código da oferta** com um valor real, sem chaves.
+    - **Copiar código da oferta**: permite ao contato copiar um código (só em template da categoria **Marketing**). Preencha **Amostra do código da oferta** com um valor real, sem chaves. Esse botão promocional é diferente do botão **Copiar código** usado em templates de autenticação.
 
     A opção **Pedir permissão para ligar** pode aparecer se o seu workspace tiver o recurso de ligações em teste (veja [Fazer e receber ligações pelo WhatsApp oficial (Beta)](/docs/canais/whatsapp/whatsapp-cloud-api/ligacoes-pelo-whatsapp)).
   </Step>
@@ -115,6 +120,18 @@ Para criar um template com Flow ou carrossel, veja [Criar WhatsApp Flows (formul
     Clique em **Solicitar Aprovação** (no topo do editor ou no menu de três pontos da linha) e confirme o envio. A Kinbox envia o template direto para a Meta e o status muda para **Pendente**.
   </Step>
 </Steps>
+
+## Template de autenticação
+
+Ao escolher a categoria **Authentication** (exibida como **Autenticação** na lista), o editor apresenta um formulário próprio para códigos de verificação do WhatsApp oficial. A criação exige a permissão **Gerenciar Canais** e o template precisa passar pela aprovação da Meta antes do envio.
+
+A Meta define o texto da mensagem. Você pode incluir uma recomendação de segurança e o prazo de expiração do código. Escolha como o contato vai receber o código.
+
+- **Copiar código** permite que o contato copie o código de verificação.
+- **Preenchimento automático com um toque** exige o nome do pacote do aplicativo Android e o hash da assinatura.
+- **Zero-tap** exige os mesmos dados do aplicativo Android e o aceite dos termos da Meta.
+
+Depois de salvar, envie o modelo para aprovação da Meta. Com o template aprovado, veja como preencher o código no envio em [Enviar um template aprovado](/docs/canais/whatsapp/whatsapp-templates/enviar-template).
 
 ## Criar com o Copiloto
 

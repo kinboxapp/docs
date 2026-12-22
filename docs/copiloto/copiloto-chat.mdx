@@ -11,10 +11,16 @@ fontes:
   - KIN-5598
   - kinboxapp/kinbox-api-v0#216
   - kinboxapp/kinbox-api-v2#684
+  - KIN-8217
+  - kinboxapp/kinbox-api-v2#784
+  - kinboxapp/kinbox-api-v2#786
+  - kinboxapp/kinbox-web#1183
+  - api:src/modules/copilot/copilot-context-fence.helper.ts
 codigo:
   - web:src/components/copilot/**
   - api:src/modules/copilot/**
-verificado_em: 2026-12-11
+  - api:src/modules/copilot/copilot-context-fence.helper.ts
+verificado_em: 2026-12-22
 ---
 
 Use a gaveta do **Copiloto** no topo da tela para tirar dúvidas sobre a Kinbox, consultar informações do workspace, testar a conexão dos canais e pedir ações em conversas, contatos, negociações ou tarefas. Esse recurso é separado do menu de estrelas dentro do editor da conversa (veja [Usar o copiloto na conversa](/docs/copiloto/usar-o-copiloto-de-ia)).
@@ -51,6 +57,8 @@ Use a gaveta do **Copiloto** no topo da tela para tirar dúvidas sobre a Kinbox,
     - **Cartão Confirmar ação:** confira **Alvo:** e **Alterações** (além de selos como **Ação destrutiva**, **Envio externo** ou **Fluxo executável**, quando houver) e clique em **Aprovar** ou **Recusar**. Se o alvo for diferente da tela aberta, o cartão avisa, oferece **Abrir ...** para conferir e muda o botão de confirmação para **Confirmar em ...**.
     - **Formulário Detalhes necessários:** quando faltam dados (como funil e etapa), preencha os campos e clique em **Continuar** (ou **Cancelar**).
 
+    Para corrigir uma proposta, digite o ajuste no chat enquanto o cartão **Confirmar ação** estiver aberto. O Copiloto descarta a proposta anterior sem executá-la. Se ele apresentar uma nova proposta para o mesmo destino, confira o ajuste e confirme para executar a ação.
+
     Toda escrita executada pelo Copiloto fica registrada em [Auditoria](/docs/administracao/auditoria).
   </Step>
 </Steps>
@@ -83,5 +91,5 @@ As conversas com o Copiloto e o ditado por voz consomem saldo da carteira do wor
 - **O cabeçalho mostra "Saldo insuficiente" ou o ditado avisa "Saldo insuficiente para transcrever o áudio.".** O saldo da carteira acabou. Recarregue em [Adicionar saldo e créditos de SMS](/docs/assinatura/adicionar-saldo).
 - **Aparece "Esta sessão expirou por inatividade ou virada do dia".** A sessão renovou após 4 horas sem atividade ou na virada do dia. Clique em **Nova conversa** para continuar ou abra **Histórico de sessões** para consultar conversas anteriores.
 - **O ditado por voz não grava ou não transcreve.** Libere o microfone nas configurações do navegador, verifique se outro aplicativo está usando o microfone e fale um pouco mais antes de finalizar. A transcrição pode trocar palavras parecidas; revise sempre o texto no campo antes de enviar.
-- **A confirmação expirou ou foi cancelada.** Se o cartão **Confirmar ação** expirar ou se você continuar a conversa sem confirmar, a ação não é executada. Peça novamente ao Copiloto.
+- **A confirmação expirou ou foi cancelada.** Se o cartão **Confirmar ação** expirar ou você mudar de assunto sem confirmar, o Copiloto descarta a proposta sem executar a ação.
 - **Um canal não apareceu no teste de conexão.** O teste cobre apenas canais ativos de WhatsApp, Instagram e Facebook que você pode ver. Se o canal for privado, você precisa ser proprietário ou participar de um dos grupos do canal.
