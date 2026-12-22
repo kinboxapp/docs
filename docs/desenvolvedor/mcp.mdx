@@ -33,12 +33,16 @@ fontes:
   - api:src/modules/mcp/mcp-server.factory.ts
   - api:src/modules/mcp/mcp-rate-limit.service.ts
   - api:src/modules/mcp/mcp-tool.registry.ts
+  - KIN-8176
+  - kinboxapp/kinbox-api-v2#788
+  - api:src/modules/mcp/tools/media.tools.ts
 codigo:
   - web:src/pages/settings/mcp/**
   - web:src/pages/oauth/McpConsent.tsx
   - api:src/modules/mcp/**
+  - api:src/modules/mcp/tools/media.tools.ts
   - api:src/modules/api-tokens/api-token-scopes.ts
-verificado_em: 2026-12-11
+verificado_em: 2026-12-22
 ---
 
 Com o MCP, você liga o Claude, o ChatGPT e outros assistentes de IA ao seu workspace. Você escolhe as permissões ao conectar e pode revogar quando quiser.
@@ -184,6 +188,20 @@ A IA só enxerga as ferramentas das permissões que você marcou, e cada ação 
 - **Alterar e Enviar juntas** (as duas permissões): iniciar bot numa conversa, agendar ou editar mensagens agendadas, criar campanhas (WhatsApp por QR Code ou SMS), editar a mensagem ou retomar campanhas, e criar, ligar ou editar bots, agentes, cenários ou automações que podem rodar. Rascunhos e desligar pedem só **Alterar**.
 
 Ações que não têm volta (como excluir ou remover algo) só acontecem depois que a IA confirma com você. Nas ferramentas que alteram dados, o Claude e o ChatGPT também podem pedir a sua confirmação antes de executar, conforme as regras de cada aplicativo. A IA não cancela nem troca o plano, não envia mensagens em conversas resolvidas há mais de 30 dias e, no WhatsApp oficial fora da [janela de 24 horas](/docs/canais/whatsapp/whatsapp-cloud-api/janela-de-24-horas), envia apenas templates aprovados. Há também limites de uso para chamadas e envios.
+
+## Enviar arquivos de mídia pelo MCP
+
+Clientes MCP externos com acesso a terminal podem enviar um arquivo indicado por você para a Kinbox, inclusive para uso no bloco **Mídia** de um bot. O Copiloto da interface da Kinbox não oferece essa ferramenta.
+
+Use um token com acesso de escrita e as permissões de automação ou de conversa. O cliente chama `media_write` com a ação `create_upload` e executa o comando `curl` recebido em até 10 minutos. Depois, usa a ação `check_upload` para confirmar o envio.
+
+- Imagens aceitam até 5 MB.
+- Vídeos, áudios e documentos aceitam até 16 MB.
+- O limite padrão é de 30 uploads por dia por workspace, somando os tokens.
+
+<Warning>
+  O prazo de 10 minutos vale só para o envio. Qualquer pessoa com o link do arquivo pode acessá-lo depois, sem prazo de expiração. Nunca envie dados sensíveis por esse fluxo.
+</Warning>
 
 ## Exemplos de pedidos
 
