@@ -13,6 +13,12 @@ fontes:
   - api:src/modules/agents/flow/flow-execution.consumer.ts
   - lacuna suporte-06-10
   - lacuna suporte-06-25
+  - KIN-8313
+  - KIN-8314
+  - KIN-8315
+  - kinboxapp/kinbox-web#1100
+  - kinboxapp/kinbox-web#1102
+  - kinboxapp/kinbox-web#1106
 codigo:
   - web:src/pages/agents/flow/*.tsx
   - web:src/pages/agents/flow/drawers/**
@@ -46,10 +52,12 @@ Comece só com as instruções se o atendimento for aberto. Use o fluxograma qua
     No editor do agente, clique no ícone **Fluxograma**, no topo do chat de teste. O painel abre ao lado do chat, começando sempre pelo bloco **Início**.
   </Step>
   <Step title="Adicione e configure blocos">
-    Clique no botão **+** da barra inferior para adicionar **Ação**, **Subagente**, **Coletar dados** ou **Anotação** (você pode clicar ou arrastar para a tela). Também dá para puxar uma seta de um bloco e soltar no vazio para criar e ligar uma nova ação, ou clicar com o botão direito no fundo.
+    Clique no botão **+** da barra inferior para adicionar **Ação**, **Subagente**, **Coletar dados** ou **Anotação** (você pode clicar ou arrastar para a tela). Você também pode clicar com o botão direito no fundo, puxar uma seta de um bloco e soltar no vazio ou, no computador, clicar no **+** da saída de um bloco (inclusive do **Início**) sem arrastar para criar e ligar a próxima ação.
 
     - O bloco **Ação** abre a janela **Selecione uma ação**, com busca e as abas **Top** (todas as ações), **Apps** (integrações) e **Core** (as demais ações da Kinbox).
-    - Clique em qualquer bloco para configurar os campos e clique em **Salvar**. No menu do bloco, você encontra **Renomear**, **Clonar** e **Excluir**.
+    - Clique em qualquer bloco para configurar os campos e clique em **Salvar**. No computador, o bloco aberto fica destacado e centralizado ao lado do painel (os demais ficam apagados), e clicar no fundo vazio fecha o painel. No menu do bloco, você encontra **Renomear**, **Clonar** e **Excluir**.
+    - No computador, com o bloco aberto, você pode clicar em **Criar próxima ação** (ao lado do bloco ou, quando falta espaço na tela, no rodapé do painel junto de **Salvar**) para salvar o bloco atual no desenho, criar o próximo já ligado por uma seta e abrir **Selecione uma ação**. Se faltar um campo obrigatório, nada é criado; fechar **Selecione uma ação** sem escolher remove o bloco e a seta criados.
+    - No topo do painel (no computador), os botões **‹** (**Ação anterior**) e **›** (**Próxima ação**) — e as teclas `←` e `→` quando o cursor não está em um campo — vão para o bloco ligado antes ou depois sem fechar o painel; se houver mais de um caminho, um menu mostra as opções. A edição pendente é salva no desenho antes de trocar (ou o painel continua no bloco atual se houver campo inválido); para valer nas conversas, ainda é preciso **Publicar**.
     - A barra inferior também traz **Desfazer**, **Refazer**, **Organizar nós** e **Enquadrar**.
     - O bloco **Anotação** funciona como um lembrete visual no desenho e não afeta a conversa.
   </Step>
