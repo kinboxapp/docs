@@ -33,6 +33,9 @@ fontes:
   - api:src/modules/whatsapp-api/services/core/whatsapp-api-notifications.service.ts
   - api:src/modules/whatsapp-api/utils/meta-graph-error.mapper.ts
   - api:src/modules/whatsapp-api/utils/template-variables.ts
+  - KIN-8295
+  - kinboxapp/kinbox-web#1204
+  - kinboxapp/kinbox-api-v2#808
 codigo:
   - web:src/pages/settings/whatsappApi/sections/TemplatesListSection.tsx
   - web:src/pages/settings/whatsappApi/sections/TemplateBuilder.tsx
@@ -174,6 +177,7 @@ Valem antes de enviar para templates **padrão** e **com Flow** (no carrossel, a
 ## Regras de botões e mensagens exatas
 
 - Tipos criáveis em **Adicionar botão**: **Personalizado** (resposta rápida), **Acessar o site** (URL estática ou dinâmica) e **Copiar código da oferta**. Em workspaces com ligações em teste, também pode aparecer **Pedir permissão para ligar**.
+- **Acessar o site**: com **Tipo de URL** = **Estático**, a URL não pode ter variável. Com **Tipo de URL** = **Dinâmico**, a **URL do site** precisa terminar com uma única variável (`{{1}}`, por exemplo `https://www.exemplo.com/{{1}}`), e o campo **Exemplo da variável** é obrigatório com só o valor que entra no lugar de `{{1}}` (por exemplo, `pedido-123`); se a pessoa colar a URL completa, a Kinbox guarda só o trecho final.
 - Tipos **Ligar no WhatsApp** (com campo **Ativo por** de 7, 15 ou 30 dias) e **Ligar** (telefone) existem apenas para exibir templates importados que já possuíam esses botões; não aparecem em **Adicionar botão**.
 - Mensagens exatas de validação:
   - `"Use no máximo um botão de copiar código da oferta."`
@@ -183,6 +187,9 @@ Valem antes de enviar para templates **padrão** e **com Flow** (no carrossel, a
   - `"Botão de copiar código da oferta exige categoria MARKETING."`
   - `"Botão {{index}}: o texto pode ter no máximo {{max}} caracteres."`
   - `"A amostra do código da oferta deve ser um valor real, como SAVE20, sem {{variável}}."`
+  - `"Botão {{index}} (URL): para usar {{1}}, escolha o tipo de URL Dinâmico."`
+  - `"Botão {{index}} (URL): a URL dinâmica precisa terminar com uma única variável {{1}}."`
+  - `"Botão {{index}} (URL) precisa de um exemplo real para a variável {{1}}."`
 
 ## Cabeçalho de mídia e mensagens exatas
 
@@ -210,7 +217,7 @@ Resumo das validações locais do editor de templates do **WhatsApp oficial** (e
 | Cabeçalho de texto com formatação ou excesso de variáveis | `"O cabeçalho não pode ter formatação (*, _, ~ ou `)."` (também recusa quebra de linha, emoji e `©`, `®`, `™`), `"O cabeçalho pode ter no máximo uma variável."` (o corpo não bloqueia formatação com asterisco) |
 | Posição, espaçamento, proporção e amostra de variáveis | `"As variáveis não podem estar no início ou no fim do corpo da mensagem."`, `"Coloque um texto entre as variáveis; elas não podem ficar uma ao lado da outra."`, `"O template tem variáveis demais para o tamanho do texto. Escreva mais texto ou use menos variáveis."`, `"Adicione texto de amostra para {{variable}}."` |
 | Variáveis nomeadas (`{{nome}}`) | `"Variáveis nomeadas ainda não estão disponíveis nesta versão da API."` (use variáveis numéricas como `{{1}}`) |
-| Regras de botões (até 10 no total) | `"Use no máximo um botão de copiar código da oferta."`, `"Use no máximo 2 botões de link (URL)."`, `"Use no máximo 1 botão de telefone."`, `"Os botões de resposta rápida devem ficar juntos, antes ou depois dos demais botões."`, `"Botão de copiar código da oferta exige categoria MARKETING."` |
+| Regras de botões (até 10 no total) | `"Use no máximo um botão de copiar código da oferta."`, `"Use no máximo 2 botões de link (URL)."`, `"Use no máximo 1 botão de telefone."`, `"Os botões de resposta rápida devem ficar juntos, antes ou depois dos demais botões."`, `"Botão de copiar código da oferta exige categoria MARKETING."`, `"Botão {{index}} (URL): para usar {{1}}, escolha o tipo de URL Dinâmico."`, `"Botão {{index}} (URL): a URL dinâmica precisa terminar com uma única variável {{1}}."`, `"Botão {{index}} (URL) precisa de um exemplo real para a variável {{1}}."` |
 | Categoria **Authentication** no criador assistido | `"Templates de AUTHENTICATION ainda não são suportados pelo criador assistido. Use MARKETING ou UTILITY."` |
 | Rascunho ou submissão com erro 400 | `"Rascunho de template inválido"` ou `"Template inválido para submissão"` (acompanhado do primeiro erro de validação) |
 
@@ -285,7 +292,7 @@ Mensagens de fallback quando a resposta não traz texto próprio: `"Não foi pos
 - **Coluna Tipo**: exibe o texto fixo em inglês `"Media card carousel"`.
 - **Variáveis no corpo do carrossel**: seguem as mesmas regras do template padrão (numéricas, amostra obrigatória, não podem estar no início nem no fim).
 - **Mídia dos cards**: imagem JPG ou PNG até 5 MB; vídeo MP4 até 16 MB; falha no envio exibe `"Não foi possível enviar a mídia."`.
-- **Botões**: até 2 botões (**Resposta rápida** ou **Acessar site**), repetidos em tipo, ordem e texto em todos os cards. O tipo **Ligar** (telefone) aparece apenas em carrosséis antigos que já o possuíam.
+- **Botões**: até 2 botões (**Resposta rápida** ou **Acessar site**), repetidos em tipo, ordem e texto em todos os cards. A URL do botão **Acessar site** não pode ter variável. O tipo **Ligar** (telefone) aparece apenas em carrosséis antigos que já o possuíam.
 - **Mensagens exatas de validação do carrossel**:
   - `"Informe o nome do carrossel."`
   - `"Nome do carrossel: use no máximo {{max}} caracteres."` (máximo 512)
@@ -299,6 +306,7 @@ Mensagens de fallback quando a resposta não traz texto próprio: `"Não foi pos
   - `"Card {{index}}: título deve ter no máximo {{max}} caracteres."` (máximo 120)
   - `"Card {{index}}: descrição deve ter no máximo {{max}} caracteres."` (máximo 160)
   - `"Card {{index}}: informe a URL do botão {{button}}."`
+  - `"Card {{index}}: a URL do botão {{button}} não pode ter variável no carrossel."`
 - **Mensagens exatas ao vincular carrossel no template**:
   - `"Selecione um carrossel"`
   - `"Selecione um rascunho de carrossel."`

@@ -13,6 +13,9 @@ fontes:
   - web:src/pages/settings/whatsappApi/helpers/carousels.ts
   - web:src/pages/settings/whatsappApi/sections/templateBuilder/TemplateInfoPanel.tsx
   - api:src/modules/whatsapp-api/services/carousel/whatsapp-carousels.service.ts
+  - KIN-8295
+  - kinboxapp/kinbox-web#1204
+  - kinboxapp/kinbox-api-v2#808
 codigo:
   - web:src/pages/settings/whatsappApi/**
   - api:src/modules/whatsapp-api/**
@@ -58,7 +61,7 @@ O menu de três pontos de cada linha traz **Editar** e **Excluir**.
     - **Imagem** ou **Vídeo** (obrigatório): clique em **Adicionar imagem** ou **Adicionar vídeo** (use **Remover mídia** para trocar).
     - **Título**: obrigatório, até 120 caracteres.
     - Descrição: opcional, até 160 caracteres.
-    - URL do botão **Acessar site** (quando configurado): cada card pode ter um link próprio (por exemplo, `https://www.exemplo.com.br`).
+    - URL do botão **Acessar site** (quando configurado): cada card pode ter um link próprio (por exemplo, `https://www.exemplo.com.br`). A URL não aceita variável.
 
     <Frame caption="Painel Cards do carrossel com dois cards, mídia, título, descrição e botão">
       <img src="/images/ajuda/whatsapp-templates/carrossel-cards.webp" alt="Painel Cards mostrando o botão Adicionar card e os Cards 1 e 2 com campos de Imagem, Título com contador 0/120, descrição com contador 0/160 e Botão" />

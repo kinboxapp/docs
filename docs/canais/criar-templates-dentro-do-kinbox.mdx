@@ -27,6 +27,9 @@ fontes:
   - kinboxapp/kinbox-api-v2#748
   - kinboxapp/kinbox-web#1133
   - web:src/pages/settings/whatsappApi/sections/templateBuilder/fields/AuthenticationFields.tsx
+  - KIN-8295
+  - kinboxapp/kinbox-web#1204
+  - kinboxapp/kinbox-api-v2#808
 codigo:
   - web:src/pages/settings/whatsappApi/sections/TemplatesListSection.tsx
   - web:src/pages/settings/whatsappApi/sections/TemplateBuilder.tsx
@@ -108,7 +111,7 @@ Para criar um template com Flow ou carrossel, veja [Criar WhatsApp Flows (formul
     Os tipos disponíveis são:
 
     - **Personalizado**: botão de resposta rápida.
-    - **Acessar o site**: abre um link. Escolha **Tipo de URL** (**Estático** ou **Dinâmico**) e preencha **URL do site** (por exemplo, `https://www.exemplo.com.br`).
+    - **Acessar o site**: abre um link. Escolha **Tipo de URL** (**Estático** ou **Dinâmico**) e preencha **URL do site** (por exemplo, `https://www.exemplo.com.br`). Com **Estático**, a URL não pode ter variável. Com **Dinâmico**, a **URL do site** precisa terminar com uma única variável, `{{1}}` (por exemplo, `https://www.exemplo.com/{{1}}`), e o campo **Exemplo da variável** é obrigatório: informe só o valor que entra no lugar de `{{1}}` (por exemplo, `pedido-123`). Se você colar a URL completa nesse campo, a Kinbox guarda só o trecho final.
     - **Copiar código da oferta**: permite ao contato copiar um código (só em template da categoria **Marketing**). Preencha **Amostra do código da oferta** com um valor real, sem chaves. Esse botão promocional é diferente do botão **Copiar código** usado em templates de autenticação.
 
     A opção **Pedir permissão para ligar** pode aparecer se o seu workspace tiver o recurso de ligações em teste (veja [Fazer e receber ligações pelo WhatsApp oficial (Beta)](/docs/canais/whatsapp/whatsapp-cloud-api/ligacoes-pelo-whatsapp)).
