@@ -1,7 +1,7 @@
 ---
 title: "Templates: status, sincronizar com a Meta, exclusão pendente e cabeçalho de mídia"
 description: Regras dos templates e carrosséis do WhatsApp oficial na Kinbox, com todos os status, limites, mensagens de erro, notificações e sincronização com a Meta.
-keywords: [status do template, rascunho, pendente, submetido, em recurso, sinalizado pela meta, exclusão pendente, permissão de exclusão pendente, recusado pausado ou desativado, código para suporte, erros da meta, último envio para a meta falhou, sincronizar meta, limite de caracteres, botões do template, copiar código, mídia do cabeçalho, necessário escolher um anexo, "131053", authentication não suportado, rascunho de template inválido, variáveis coladas, variáveis demais, carrossel limites, notificação de template]
+keywords: [status do template, rascunho, pendente, submetido, em recurso, sinalizado pela meta, exclusão pendente, permissão de exclusão pendente, recusado pausado ou desativado, código para suporte, detalhes para o suporte, erros da meta, último envio para a meta falhou, sincronizar meta, limite de caracteres, botões do template, copiar código, mídia do cabeçalho, necessário escolher um anexo, "131053", authentication não suportado, rascunho de template inválido, variáveis coladas, variáveis demais, carrossel limites, notificação de template]
 publico: llm
 tipo: referencia
 fontes:
@@ -36,6 +36,9 @@ fontes:
   - KIN-8295
   - kinboxapp/kinbox-web#1204
   - kinboxapp/kinbox-api-v2#808
+  - KIN-8275
+  - kinboxapp/kinbox-web#1190
+  - kinboxapp/kinbox-api-v2#793
 codigo:
   - web:src/pages/settings/whatsappApi/sections/TemplatesListSection.tsx
   - web:src/pages/settings/whatsappApi/sections/TemplateBuilder.tsx
@@ -82,7 +85,7 @@ A coluna **Status** exibe o status informado pela Meta quando ele existe; caso c
 | **Sincronizado** | Rótulo técnico raro de sincronização. | Não |
 | **Desconhecido** | Rótulo técnico raro quando o estado não é reconhecido. | Não |
 
-Na lista de **Templates** (apenas **WhatsApp oficial**; exige permissão **Gerenciar Canais** ou proprietário), o filtro **Recusado, pausado ou desativado** reúne os templates nesses três status.
+Na lista de **Templates** (apenas **WhatsApp oficial**; exige permissão **Gerenciar Canais** ou proprietário), o filtro **Recusado, pausado ou desativado** reúne os templates nesses três status. Um template cuja última edição falhou no envio mostra **Último envio falhou** na lista (o motivo aparece ao passar o mouse); quando há edição salva que ainda não foi enviada para a Meta, a lista mostra **Alterações não enviadas**.
 
 Quando um template está em estado de análise (**Submetido**, **Pendente**, **Em recurso**, **Sinalizado pela Meta** ou **Exclusão pendente**), o editor exibe o aviso **Template em análise pela Meta** ("Este template está bloqueado até a Meta concluir a análise. Após um status final, você poderá editá-lo e enviá-lo novamente.") e não exibe os banners de status nem o banner do último erro. Você não pode editar o template enquanto ele estiver em análise.
 
@@ -156,7 +159,7 @@ Reimportar um template que já estava em estado final não gera notificação.
 
 Valem antes de enviar para templates **padrão** e **com Flow** (no carrossel, as regras de cabeçalho e corpo também se aplicam, exceto a de variáveis demais nos cards). Rascunhos gerados pelo Copiloto passam pela mesma validação.
 
-- Apenas variáveis numéricas (`{{1}}`, `{{2}}`...) estão disponíveis.
+- Apenas variáveis numéricas (`{{1}}`, `{{2}}`...) são aceitas. Digitar uma variável com nome (como `{{name}}`) no cabeçalho ou no corpo do template, no corpo do carrossel ou no título e na descrição de um card mostra `"Use somente variáveis numéricas, como {{1}} e {{2}}."` durante a digitação; com esse erro, o template não é salvo nem enviado para a Meta (nem pelo menu da lista).
 - **Variável no início ou no fim:** bloqueada inclusive quando seguida ou precedida apenas por pontuação ou emoji (por exemplo, `Seu código é {{1}}.`).
 - **Variáveis demais para o tamanho do texto:** regra da Kinbox (não é um limite publicado pela Meta) que exige pelo menos `2 palavras por variável + 1` de texto fixo no corpo do template (não vale para os cards do carrossel).
 - No editor, os erros do corpo aparecem em vermelho abaixo do campo enquanto você digita; após tentar enviar, a lista completa de erros de validação aparece também no aviso.
@@ -172,7 +175,7 @@ Valem antes de enviar para templates **padrão** e **com Flow** (no carrossel, a
   - `"O cabeçalho pode ter no máximo uma variável."`
   - `"O cabeçalho pode ter no máximo 60 caracteres."`
   - `"O corpo pode ter no máximo 1024 caracteres."`
-  - `"Variáveis nomeadas ainda não estão disponíveis nesta versão da API."`
+  - `"Use somente variáveis numéricas, como {{1}} e {{2}}."`
 
 ## Regras de botões e mensagens exatas
 
@@ -194,6 +197,7 @@ Valem antes de enviar para templates **padrão** e **com Flow** (no carrossel, a
 ## Cabeçalho de mídia e mensagens exatas
 
 - Quando **Amostra de mídia · Opcional** está em **Imagem**, **Vídeo** ou **Documento**, o arquivo de exemplo é obrigatório para solicitar aprovação (mesmo que o rótulo mostre "Opcional").
+- Ao editar um template que já foi para a Meta, a Kinbox reaproveita a mídia de exemplo salva na Meta. Se ela não estiver mais disponível, é preciso enviar o arquivo do cabeçalho de novo.
 - Mensagens exatas:
   - `"Envie a mídia do cabeçalho antes de solicitar aprovação."`
   - `"Formato não permitido. Use JPG ou PNG."` / `"Imagem deve ter no máximo 5 MB."`
@@ -216,16 +220,16 @@ Resumo das validações locais do editor de templates do **WhatsApp oficial** (e
 | Limite de caracteres (corpo, cabeçalho, botão) | `"O corpo pode ter no máximo 1024 caracteres."`, `"O cabeçalho pode ter no máximo 60 caracteres."`, `"Botão {{index}}: o texto pode ter no máximo {{max}} caracteres."` (máximo 25 no botão; nome até 512; rodapé até 60) |
 | Cabeçalho de texto com formatação ou excesso de variáveis | `"O cabeçalho não pode ter formatação (*, _, ~ ou `)."` (também recusa quebra de linha, emoji e `©`, `®`, `™`), `"O cabeçalho pode ter no máximo uma variável."` (o corpo não bloqueia formatação com asterisco) |
 | Posição, espaçamento, proporção e amostra de variáveis | `"As variáveis não podem estar no início ou no fim do corpo da mensagem."`, `"Coloque um texto entre as variáveis; elas não podem ficar uma ao lado da outra."`, `"O template tem variáveis demais para o tamanho do texto. Escreva mais texto ou use menos variáveis."`, `"Adicione texto de amostra para {{variable}}."` |
-| Variáveis nomeadas (`{{nome}}`) | `"Variáveis nomeadas ainda não estão disponíveis nesta versão da API."` (use variáveis numéricas como `{{1}}`) |
+| Variáveis com nome (`{{name}}`) | `"Use somente variáveis numéricas, como {{1}} e {{2}}."` (aparece durante a digitação no cabeçalho e no corpo e impede salvar ou enviar o template, inclusive pelo menu da lista; nos cards do carrossel aparece como `"Card 2: Use somente variáveis numéricas, como {{1}} e {{2}}."`) |
 | Regras de botões (até 10 no total) | `"Use no máximo um botão de copiar código da oferta."`, `"Use no máximo 2 botões de link (URL)."`, `"Use no máximo 1 botão de telefone."`, `"Os botões de resposta rápida devem ficar juntos, antes ou depois dos demais botões."`, `"Botão de copiar código da oferta exige categoria MARKETING."`, `"Botão {{index}} (URL): para usar {{1}}, escolha o tipo de URL Dinâmico."`, `"Botão {{index}} (URL): a URL dinâmica precisa terminar com uma única variável {{1}}."`, `"Botão {{index}} (URL) precisa de um exemplo real para a variável {{1}}."` |
 | Categoria **Authentication** no criador assistido | `"Templates de AUTHENTICATION ainda não são suportados pelo criador assistido. Use MARKETING ou UTILITY."` |
 | Rascunho ou submissão com erro 400 | `"Rascunho de template inválido"` ou `"Template inválido para submissão"` (acompanhado do primeiro erro de validação) |
 
-Para erros devolvidos pela Meta após o envio (como nome duplicado, limite de caracteres na Meta, formato de cabeçalho/rodapé ou acesso expirado), veja a tabela em **Erros da Meta (mensagens exatas e Código para suporte)** abaixo.
+Para erros devolvidos pela Meta após o envio (como nome duplicado, limite de caracteres na Meta, formato de cabeçalho/rodapé ou acesso expirado), veja a tabela em **Erros da Meta (mensagens exatas e Detalhes para o suporte)** abaixo.
 
 ## Edição, envio e exclusão (mensagens exatas)
 
-- **Edição de template que já foi para a Meta**: **Salvar** grava apenas na Kinbox e exibe **Alterações locais não enviadas** ("Estas alterações ainda não foram publicadas na Meta. Envie a atualização quando estiver pronto."). O envio à Meta acontece somente ao clicar em **Enviar atualização para a Meta** (confirmação: `"Enviar as alterações de \"{{name}}\" para a Meta?"`; sucesso: `"Atualização enviada à Meta. Acompanhe a análise aqui."`), retornando o template para **Pendente**.
+- **Edição de template que já foi para a Meta**: **Salvar** grava apenas na Kinbox, exibe **Alterações locais não enviadas** ("Estas alterações ainda não foram publicadas na Meta. Envie a atualização quando estiver pronto.") no editor e mostra **Alterações não enviadas** na lista de templates. O envio à Meta acontece somente ao clicar em **Enviar atualização para a Meta** (confirmação: `"Enviar as alterações de \"{{name}}\" para a Meta?"`; sucesso: `"Atualização enviada à Meta. Acompanhe a análise aqui."`), retornando o template para **Pendente**.
 - **Salvar e submeter**:
   - `"Rascunho do template criado."`
   - `"Rascunho salvo."`
@@ -242,11 +246,11 @@ Para erros devolvidos pela Meta após o envio (como nome duplicado, limite de ca
   - **Permissão de exclusão pendente** (aviso amarelo no topo da lista): indica que o canal oficial não tem permissão na Meta para excluir templates; a solução é reconectar o canal oficial pela janela da Meta.
   - Quando a Meta recusa a exclusão: `"A Meta negou a exclusão. Reconecte o canal WhatsApp e confira as permissões da WABA no Business Manager."`
 
-## Erros da Meta (mensagens exatas e Código para suporte)
+## Erros da Meta (mensagens exatas e Detalhes para o suporte)
 
-Válido apenas para o **WhatsApp oficial**. Quando a Meta recusa uma ação (salvar, enviar para aprovação, excluir ou enviar mídia de template, e também publicar, alterar status, sincronizar ou testar Data Exchange de Flow), a Kinbox exibe um único aviso com a mensagem em português e, quando disponível, **Código para suporte:** com o botão **copiar** (`"Código para suporte copiado."`). O aviso permanece na tela por 10 segundos quando traz lista de validação ou código para suporte (6 segundos sem detalhes).
+Válido apenas para o **WhatsApp oficial**. Quando a Meta recusa uma ação (salvar, enviar para aprovação, excluir ou enviar mídia de template, e também publicar, alterar status, sincronizar ou testar Data Exchange de Flow), a Kinbox exibe um único aviso com a mensagem em português e **Detalhes para o suporte** com o botão **copiar** (`"Detalhes para o suporte copiados."`) — nos avisos de erro, esse bloco aparece apenas em erros devolvidos pela Meta. O botão **copiar** copia um texto com o workspace, a data, o motivo, o código do erro e o erro original da Meta (com o código da Meta, quando houver). O aviso permanece na tela por 10 segundos quando traz lista de validação ou detalhes para o suporte (6 segundos sem detalhes).
 
-No editor do template (exceto quando o template está em análise), um envio que falhou também fica salvo no banner **O último envio para a Meta falhou**, mostrando a mensagem no idioma atual da tela, a data (`"Em {{date}}"`) e o **Código para suporte**. O banner some assim que um envio posterior é concluído com sucesso. Em Flows, não há banner nem coluna de motivo na tela — apenas o aviso de erro com a mensagem e o código para suporte.
+No editor do template (exceto quando o template está em análise), um envio que falhou também fica salvo no banner **O último envio para a Meta falhou**, mostrando a mensagem no idioma atual da tela, a data (`"Em {{date}}"`) e **Detalhes para o suporte** com o botão **copiar**. O banner some assim que um envio posterior é concluído com sucesso, e na lista de templates esse erro aparece como **Último envio falhou** (com o motivo ao passar o mouse). Em Flows, não há banner nem coluna de motivo na tela — apenas o aviso de erro com a mensagem e **Detalhes para o suporte**.
 
 Com a interface em pt-BR, o texto cru em inglês da Meta não é mostrado (apenas com a interface em inglês o detalhe original da Meta entra na mensagem).
 
@@ -290,10 +294,12 @@ Mensagens de fallback quando a resposta não traz texto próprio: `"Não foi pos
 - **Trocar canal do carrossel**: desfaz o vínculo com o template e remove as mídias já enviadas para a Meta, exigindo novo upload.
 - **Excluir carrossel**: exclui apenas o rascunho local (`"Carrossel excluído."`) e não altera o template nem a Meta.
 - **Coluna Tipo**: exibe o texto fixo em inglês `"Media card carousel"`.
-- **Variáveis no corpo do carrossel**: seguem as mesmas regras do template padrão (numéricas, amostra obrigatória, não podem estar no início nem no fim).
+- **Variáveis no carrossel**: o corpo do carrossel segue as mesmas regras do template padrão (numéricas, amostra obrigatória, não podem estar no início nem no fim). Tanto no corpo quanto no título e na descrição de cada card, digitar uma variável com nome (como `{{name}}`) mostra `"Use somente variáveis numéricas, como {{1}} e {{2}}."` (nos cards, com o número do card, como `"Card 2: Use somente variáveis numéricas, como {{1}} e {{2}}."`). O carrossel ainda pode ser salvo como **Incompleto** com esse erro, mas não serve para criar o template.
 - **Mídia dos cards**: imagem JPG ou PNG até 5 MB; vídeo MP4 até 16 MB; falha no envio exibe `"Não foi possível enviar a mídia."`.
 - **Botões**: até 2 botões (**Resposta rápida** ou **Acessar site**), repetidos em tipo, ordem e texto em todos os cards. A URL do botão **Acessar site** não pode ter variável. O tipo **Ligar** (telefone) aparece apenas em carrosséis antigos que já o possuíam.
 - **Mensagens exatas de validação do carrossel**:
+  - `"Use somente variáveis numéricas, como {{1}} e {{2}}."`
+  - `"Card {{index}}: Use somente variáveis numéricas, como {{1}} e {{2}}."`
   - `"Informe o nome do carrossel."`
   - `"Nome do carrossel: use no máximo {{max}} caracteres."` (máximo 512)
   - `"Informe o corpo da mensagem."`

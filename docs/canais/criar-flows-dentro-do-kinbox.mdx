@@ -17,6 +17,9 @@ fontes:
   - web:src/pages/inbox/MessageContent.tsx
   - api:src/modules/whatsapp-api/services/flow/whatsapp-flow-publications.service.ts
   - api-v0:server/controllers/WbaCloudController.js
+  - KIN-8275
+  - kinboxapp/kinbox-web#1190
+  - kinboxapp/kinbox-api-v2#793
 codigo:
   - web:src/pages/settings/whatsappApi/**
   - web:src/pages/inbox/MessageContent.tsx
@@ -42,7 +45,7 @@ Flows existem apenas no **WhatsApp oficial** — no WhatsApp por QR Code esse re
 
 Acesse **Configurações** → **Automação** → **WhatsApp API** e clique em **Abrir** no cartão **Flows**. Na tela **Flows**, use **Pesquisar por nome** para achar um Flow e clique na linha para abrir o editor. O menu de três pontos acima da tabela tem **Sincronizar Meta**, que traz os Flows da conta na Meta, inclusive os criados fora da Kinbox.
 
-Quando houver um motivo para mostrar, as colunas **Status** (em **Inválido** ou **Erro**) e **Publicação Meta** (em **Erro**, **Bloqueado** ou **Limitado**) exibem um ícone de informação vermelho ao lado do rótulo: passe o mouse sobre o ícone para ver o motivo. Nas ações da lista e do editor, falhas retornadas pela Meta aparecem em português com o **Código para suporte** (com atalho **copiar**, quando disponível) e, quando o erro exige reconexão, o link **Reconectar canal**, que leva à lista de **Canais**.
+Quando houver um motivo para mostrar, as colunas **Status** (em **Inválido** ou **Erro**) e **Publicação Meta** (em **Erro**, **Bloqueado** ou **Limitado**) exibem um ícone de informação vermelho ao lado do rótulo: passe o mouse sobre o ícone para ver o motivo. Nas ações da lista e do editor, falhas retornadas pela Meta aparecem em português com **Detalhes para o suporte** (com o botão **copiar**) e, quando o erro exige reconexão, o link **Reconectar canal**, que leva à lista de **Canais**.
 
 ## Criar o Flow
 

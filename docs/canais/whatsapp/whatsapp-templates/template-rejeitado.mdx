@@ -1,7 +1,7 @@
 ---
 title: Meu template foi rejeitado, pausado ou desativado
 description: O que fazer quando a Meta rejeita, pausa ou desativa um template do WhatsApp oficial, muda a categoria dele ou a aprovação não sai.
-keywords: [template rejeitado, template recusado, template reprovado, template pausado, template desativado, recusado pausado ou desativado, código para suporte, último envio para a meta falhou, categoria alterada, meta mudou a categoria, template pendente, aprovação demorando, qualidade do template, motivo da rejeição, não consigo editar template, template em rascunho, erro ao salvar template, erro ao enviar template, editar cabeçalho template]
+keywords: [template rejeitado, template recusado, template reprovado, template pausado, template desativado, recusado pausado ou desativado, código para suporte, detalhes para o suporte, último envio para a meta falhou, categoria alterada, meta mudou a categoria, template pendente, aprovação demorando, qualidade do template, motivo da rejeição, não consigo editar template, template em rascunho, erro ao salvar template, erro ao enviar template, editar cabeçalho template]
 publico: humano
 tipo: solucao-de-problema
 fontes:
@@ -20,6 +20,9 @@ fontes:
   - api:src/modules/whatsapp-api/services/core/whatsapp-api-notifications.service.ts
   - api:src/modules/whatsapp-api/services/templates/whatsapp-templates.service.ts
   - api:src/modules/whatsapp-api/utils/meta-graph-error.mapper.ts
+  - KIN-8275
+  - kinboxapp/kinbox-web#1190
+  - kinboxapp/kinbox-api-v2#793
 codigo:
   - web:src/pages/settings/whatsappApi/sections/TemplatesListSection.tsx
   - web:src/pages/settings/whatsappApi/sections/TemplateBuilder.tsx
@@ -96,14 +99,14 @@ A decisão de aprovar, recusar, pausar, desativar ou reclassificar um template �
     **O que fazer:** você escolheu **Imagem**, **Vídeo** ou **Documento** em **Amostra de mídia**, mas não enviou o arquivo de exemplo. Envie o arquivo em **Mídia do cabeçalho** ou mude **Amostra de mídia** para **Nenhum** se quiser usar apenas texto no cabeçalho.
   </Accordion>
 
-  <Accordion title="O último envio para a Meta falhou ou aparece Código para suporte">
-    **Como confirmar:** ao abrir o template no editor (quando ele não está em análise), aparece o banner **O último envio para a Meta falhou**, com a mensagem do erro em português, a data e um **Código para suporte** com o botão **copiar**. O **Código para suporte** também aparece nos avisos de erro ao salvar, solicitar aprovação, excluir ou enviar mídia de templates do WhatsApp oficial.
+  <Accordion title="O último envio para a Meta falhou ou aparece Detalhes para o suporte">
+    **Como confirmar:** ao abrir o template no editor (quando ele não está em análise), aparece o banner **O último envio para a Meta falhou**, com a mensagem do erro em português, a data e **Detalhes para o suporte** com o botão **copiar**. **Detalhes para o suporte** também aparece nos avisos de erro devolvidos pela Meta ao salvar, solicitar aprovação, excluir ou enviar mídia de templates do WhatsApp oficial.
 
-    **O que fazer:** corrija o que a mensagem em português indicar (por exemplo, nome duplicado, formato de cabeçalho ou variáveis, ou reconectar o canal oficial em **Configurações** → **Chat** → **Canais**) e envie novamente — assim que o envio dá certo, o banner desaparece. Se o erro continuar, clique em **copiar** no **Código para suporte** e envie o código para o suporte da Kinbox.
+    **O que fazer:** corrija o que a mensagem em português indicar (por exemplo, nome duplicado, formato de cabeçalho ou variáveis, ou reconectar o canal oficial em **Configurações** → **Chat** → **Canais**) e envie novamente — assim que o envio dá certo, o banner desaparece. Se o erro continuar, clique em **copiar** em **Detalhes para o suporte** e envie o texto copiado para o suporte da Kinbox.
   </Accordion>
 
   <Accordion title="O template não vai para aprovação ou fica em rascunho">
-    **Como confirmar:** o template permanece com status **Rascunho** na lista depois de salvo ou exibe no editor o banner **O último envio para a Meta falhou**, com a mensagem em português, a data e o **Código para suporte** (botão **copiar**).
+    **Como confirmar:** o template permanece com status **Rascunho** na lista depois de salvo ou exibe no editor o banner **O último envio para a Meta falhou**, com a mensagem em português, a data e **Detalhes para o suporte** (botão **copiar**).
 
     **O que fazer:** clicar em **Salvar** grava apenas o rascunho na Kinbox — para enviar à análise da Meta, clique em **Solicitar Aprovação** (ou em **Enviar atualização para a Meta**, se o template já existe na Meta). Se o envio falhou, corrija o que o banner indicar e envie de novo (o banner desaparece quando o envio dá certo). Em falhas pontuais da Meta que mantêm o template como rascunho com erro, atualize a tela ou aguarde e tente novamente; se persistir, crie um novo template com o mesmo conteúdo.
   </Accordion>
@@ -115,14 +118,14 @@ A decisão de aprovar, recusar, pausar, desativar ou reclassificar um template �
 
     - **Texto do botão acima de 25 caracteres:** `"Botão {{index}}: o texto pode ter no máximo 25 caracteres."`. Também há limites de botões: até 10 no total, no máximo 2 de link (URL), 1 de telefone e 1 de copiar código; botões de resposta rápida devem ficar juntos e o botão de copiar código exige categoria **Marketing**.
     - **Formatação no cabeçalho de texto:** ``"O cabeçalho não pode ter formatação (*, _, ~ ou `)."`` (também não aceita quebra de linha, emoji nem símbolos como ©, ® ou ™, e aceita até 60 caracteres e no máximo 1 variável).
-    - **Variável no início ou no fim do corpo:** `"As variáveis não podem estar no início ou no fim do corpo da mensagem."` (também não podem ficar coladas sem texto entre elas, exigem texto suficiente ao redor, amostra preenchida e formato numérico `{{1}}`, pois `"Variáveis nomeadas ainda não estão disponíveis nesta versão da API."`).
+    - **Variável no início ou no fim do corpo:** `"As variáveis não podem estar no início ou no fim do corpo da mensagem."` (também não podem ficar coladas sem texto entre elas, exigem texto suficiente ao redor, amostra preenchida e formato numérico `{{1}}` — variáveis com nome como `{{name}}` mostram `"Use somente variáveis numéricas, como {{1}} e {{2}}."` durante a digitação e impedem salvar ou enviar o template).
     - **Limites de tamanho e categoria:** nome até 512 caracteres (só minúsculas, números e `_`), corpo até 1024 caracteres, rodapé até 60 caracteres, e a categoria **Authentication** ainda é recusada no criador assistido (`"Templates de AUTHENTICATION ainda não são suportados pelo criador assistido. Use MARKETING ou UTILITY."`).
-    - **Editar cabeçalho de template já aprovado:** a Meta limita o que pode ser alterado e quantas vezes um template aprovado pode ser editado (essa regra é da Meta e pode mudar). Alterar o cabeçalho de um template já aprovado pode gerar erro ao reenviar — se acontecer, crie um novo template.
+    - **Editar cabeçalho de template já aprovado:** a Meta limita o que pode ser alterado e quantas vezes um template aprovado pode ser editado (essa regra é da Meta e pode mudar). Alterar o cabeçalho de um template já aprovado pode gerar erro ao reenviar — se acontecer, crie um novo template. Ao editar um template que já foi para a Meta, a Kinbox reaproveita a mídia de exemplo salva na Meta, mas se ela não estiver mais disponível você precisa enviar o arquivo do cabeçalho de novo.
   </Accordion>
 </AccordionGroup>
 
 ## Ainda não resolveu?
 
-Fale com o suporte informando o nome do template, o canal oficial, o status exibido, o motivo que aparece abaixo do status ou na notificação e, se aparecer, o **Código para suporte**.
+Fale com o suporte informando o nome do template, o canal oficial, o status exibido, o motivo que aparece abaixo do status ou na notificação e, se aparecer, o texto copiado de **Detalhes para o suporte**.
 
 Se o template já está **Aprovado** mas falha no envio, veja [Problemas ao conectar ou enviar pelo WhatsApp oficial](/docs/canais/whatsapp/whatsapp-cloud-api/problemas-comuns) e [Enviar um template aprovado](/docs/canais/whatsapp/whatsapp-templates/enviar-template).

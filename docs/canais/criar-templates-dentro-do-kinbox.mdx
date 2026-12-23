@@ -30,6 +30,9 @@ fontes:
   - KIN-8295
   - kinboxapp/kinbox-web#1204
   - kinboxapp/kinbox-api-v2#808
+  - KIN-8275
+  - kinboxapp/kinbox-web#1190
+  - kinboxapp/kinbox-api-v2#793
 codigo:
   - web:src/pages/settings/whatsappApi/sections/TemplatesListSection.tsx
   - web:src/pages/settings/whatsappApi/sections/TemplateBuilder.tsx
@@ -142,9 +145,9 @@ Na tela **Como você quer criar seu template?**, escolher **Criar com Copiloto**
 
 ## Depois de enviar
 
-A decisão e o prazo de análise são da Meta. Você acompanha o resultado na coluna **Status**, que atualiza automaticamente e envia uma notificação no sino do cabeçalho. Para forçar a atualização a qualquer momento, clique em **Sincronizar Meta** no menu de três pontos acima da tabela.
+A decisão e o prazo de análise são da Meta. Você acompanha o resultado na coluna **Status**, que atualiza automaticamente e envia uma notificação no sino do cabeçalho. Na lista, templates cuja última edição falhou no envio exibem **Último envio falhou** (passe o mouse para ver o motivo), e edições salvas ainda não enviadas mostram **Alterações não enviadas**. Para forçar a atualização a qualquer momento, clique em **Sincronizar Meta** no menu de três pontos acima da tabela.
 
-Só templates com status **Aprovado** podem ser enviados — veja [Enviar um template aprovado](/docs/canais/whatsapp/whatsapp-templates/enviar-template). Se o envio falhar (exibindo o banner **O último envio para a Meta falhou** com **Código para suporte**) ou se a Meta recusar, pausar, desativar ou mudar a categoria do modelo, veja [Meu template foi rejeitado, pausado ou desativado](/docs/canais/whatsapp/whatsapp-templates/template-rejeitado).
+Só templates com status **Aprovado** podem ser enviados — veja [Enviar um template aprovado](/docs/canais/whatsapp/whatsapp-templates/enviar-template). Se o envio falhar (exibindo o banner **O último envio para a Meta falhou** com **Detalhes para o suporte**) ou se a Meta recusar, pausar, desativar ou mudar a categoria do modelo, veja [Meu template foi rejeitado, pausado ou desativado](/docs/canais/whatsapp/whatsapp-templates/template-rejeitado).
 
 ## Editar um template
 
@@ -163,4 +166,4 @@ No menu de três pontos da linha, clique em **Excluir** e confirme.
 - **Aparece "Envie a mídia do cabeçalho antes de solicitar aprovação."** Você escolheu **Imagem**, **Vídeo** ou **Documento** em **Amostra de mídia**, mas não enviou o arquivo de exemplo em **Mídia do cabeçalho**. Envie o arquivo ou troque a opção para **Nenhum**.
 - **Os campos estão bloqueados para edição.** O template está em análise pela Meta. Aguarde um status final para editar e reenviar.
 - **Aparece Permissão de exclusão pendente ou erro ao excluir.** O canal oficial não tem permissão na Meta para excluir templates; veja como proceder em [Meu template foi rejeitado, pausado ou desativado](/docs/canais/whatsapp/whatsapp-templates/template-rejeitado).
-- **O envio para a Meta falhou ou apareceu Código para suporte.** O editor mostra o banner **O último envio para a Meta falhou** com a mensagem em português e o botão **copiar** no **Código para suporte**. Siga a orientação da mensagem e tente novamente, ou envie o código ao suporte — veja [Meu template foi rejeitado, pausado ou desativado](/docs/canais/whatsapp/whatsapp-templates/template-rejeitado).
+- **O envio para a Meta falhou ou apareceu Detalhes para o suporte.** O editor mostra o banner **O último envio para a Meta falhou** com a mensagem em português e o botão **copiar** em **Detalhes para o suporte**. Siga a orientação da mensagem e tente novamente, ou envie os detalhes copiados ao suporte — veja [Meu template foi rejeitado, pausado ou desativado](/docs/canais/whatsapp/whatsapp-templates/template-rejeitado).
