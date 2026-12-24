@@ -8,6 +8,17 @@ fontes:
   - web:src/pages/settings/customFields/EditCustomField.tsx
   - web:src/lib/helper.tsx
   - web:src/lib/constants.tsx
+  - KIN-5028
+  - KIN-8202
+  - KIN-8242
+  - kinboxapp/kinbox-web#1121
+  - kinboxapp/kinbox-api-v0#231
+  - kinboxapp/kinbox-api-v2#749
+  - kinboxapp/kinbox-api-v2#753
+  - kinboxapp/kinbox-api-v0#252
+  - kinboxapp/kinbox-api-v2#778
+  - kinboxapp/kinbox-web#1174
+  - api-v0:server/services/CustomFieldService.js
 codigo:
   - web:src/pages/settings/customFields/EditCustomField.tsx
   - web:src/lib/constants.tsx
@@ -15,7 +26,8 @@ codigo:
   - web:src/pages/crm/contacts/EditEntityCustomFields.tsx
   - web:src/components-old/chat/side/EditInputModal/index.tsx
   - api-v0:server/models/Workspace/CustomField.js
-verificado_em: 2026-11-26
+  - api-v0:server/services/CustomFieldService.js
+verificado_em: 2026-12-24
 ---
 
 Referência dos tipos, entidades, opções e regras de validação disponíveis ao [criar campos personalizados](/docs/configuracoes-no-workspace/campos-personalizados-no-kinbox).
@@ -62,12 +74,14 @@ Também usam campos personalizados: o [bot](/docs/bot/blocos-do-bot) (incluindo 
 
 | Opção | **Contato** | **Sessão de conversa** | Outras entidades |
 | --- | --- | --- | --- |
+| **Visível para** | Sim | Sim | Sim |
 | **Sempre mostrar** | Sim | Não | Não |
 | **Esconder** | Sim | Sim | Não |
 | **Obrigatório** | Sim | Sim | Não |
 | **Vincular obrigatoriedade** | Sim | Sim | Não |
 | **Validar** | Sim | Sim | Sim |
 
+- **Visível para** controla quem tem acesso ao campo e aos valores dele (**Todos os membros**, **Apenas administradores**, **Grupos específicos** ou **Membros específicos**). O proprietário e quem tem a permissão **Campos** sempre veem todos os campos, e campos de integração ficam sempre visíveis para todos. Veja todas as regras em [Criar campos personalizados](/docs/configuracoes-no-workspace/campos-personalizados-no-kinbox).
 - **Esconder** tira o campo dos painéis laterais da conversa. Não combine **Esconder** com **Obrigatório**, pois o campo continua bloqueando o botão **Resolver** sem aparecer para ser preenchido (veja [Atender uma conversa: responder, notas, resolver e reabrir](/docs/conversas/gerenciar-conversas)).
 - Em campos de **Contato** que só viram obrigatórios por **Vincular obrigatoriedade**, ligue também **Sempre mostrar** para que apareçam no painel enquanto estiverem vazios.
 

@@ -1,7 +1,7 @@
 ---
 title: Criar campos personalizados
-description: Como criar, editar, clonar, reordenar e excluir campos personalizados na Kinbox, escolher a entidade, usar a chave reservada nas mensagens e tornar um campo obrigatório para resolver a conversa.
-keywords: [campos personalizados, campo personalizado, criar campo, campo extra, cpf, novo campo, entidade, chave reservada, variável, campo obrigatório, obrigatório para resolver, vincular obrigatoriedade, esconder campo, sempre mostrar, validar campo, clonar campo, excluir campo, reordenar campos, obrigatório para finalizar, só finalizar com o campo preenchido, exigir cpf para resolver]
+description: Como criar, editar, clonar, reordenar e excluir campos personalizados na Kinbox, escolher a entidade e quem vê cada campo, usar a chave reservada nas mensagens e tornar um campo obrigatório para resolver a conversa.
+keywords: [campos personalizados, campo personalizado, criar campo, campo extra, cpf, novo campo, entidade, chave reservada, variável, campo obrigatório, obrigatório para resolver, vincular obrigatoriedade, esconder campo, sempre mostrar, validar campo, clonar campo, excluir campo, reordenar campos, obrigatório para finalizar, só finalizar com o campo preenchido, exigir cpf para resolver, visível para, quem vê o campo, restringir campo personalizado, ocultar campo por grupo, ocultar campo por membro, apenas administradores]
 publico: humano
 tipo: guia
 fontes:
@@ -9,6 +9,17 @@ fontes:
   - web:src/pages/settings/customFields/EditCustomField.tsx
   - web:src/pages/inbox/Chat/index.tsx
   - api-v0:server/controllers/CustomFieldController.js
+  - KIN-5028
+  - KIN-8202
+  - KIN-8242
+  - kinboxapp/kinbox-web#1121
+  - kinboxapp/kinbox-api-v0#231
+  - kinboxapp/kinbox-api-v2#749
+  - kinboxapp/kinbox-api-v2#753
+  - kinboxapp/kinbox-api-v0#252
+  - kinboxapp/kinbox-api-v2#778
+  - kinboxapp/kinbox-web#1174
+  - api-v0:server/services/CustomFieldService.js
 codigo:
   - web:src/pages/settings/customFields/**
   - web:src/models/customFields.ts
@@ -19,7 +30,8 @@ codigo:
   - api:src/modules/custom-fields/**
   - api-v0:server/routes/CustomFieldApiRoutes.js
   - api-v0:server/controllers/CustomFieldController.js
-verificado_em: 2026-11-26
+  - api-v0:server/services/CustomFieldService.js
+verificado_em: 2026-12-24
 ---
 
 Crie campos personalizados para registrar informações que os campos padrão da Kinbox não cobrem, como CPF, número do pedido, tipo de cliente ou forma de pagamento.
@@ -48,6 +60,7 @@ Nessa lista, o nome de cada campo aparece com iniciais maiúsculas e sem acento.
     - **Descrição** (opcional): explica o uso do campo para o time.
     - **Tipo de campo:** escolha o formato (**Texto**, **Texto em área**, **Seleção**, **Seleção Multipla**, **Booleano**, **Número**, **Decimal**, **Data**, **Data e hora** ou **Json**). Veja o que cada um faz em [Tipos de campo e validações](/docs/clientes/tipos-de-campo).
     - **Entidade:** escolha onde o campo aparece (**Contato**, **Sessão de conversa**, **Membro**, **Grupo**, **Canal**, **Produto**, **Organização**, **Negociação** ou **Tarefa**; campos de negociação podem ser exigidos nos funis, veja [Motivos de perda, campos obrigatórios e regras do funil](/docs/crm/motivos-de-perda-e-regras)). **A entidade não pode ser trocada depois de criar.**
+    - **Visível para:** logo depois de **Chave reservada**, escolha quem tem acesso ao campo e aos valores dele (**Todos os membros**, **Apenas administradores**, **Grupos específicos** ou **Membros específicos**). Vale para todas as entidades.
     - **Valores do campo** (aparece em **Seleção** e **Seleção Multipla**): clique em **Opção** para adicionar cada alternativa, reordene pelas setas ou remova pelo X. Quem preenche escolhe apenas entre as opções cadastradas.
     - **Opções extras:** ative **Sempre mostrar**, **Esconder**, **Obrigatório**, **Vincular obrigatoriedade** ou **Validar**, conforme disponíveis para a entidade escolhida.
 
@@ -87,6 +100,25 @@ A obrigatoriedade vale apenas para resolver a conversa e **não** impede salvar 
 Não combine **Obrigatório** com **Esconder**, pois o campo bloqueia a resolução sem aparecer no painel para ser preenchido. Nos campos de **Contato** com **Vincular obrigatoriedade**, ative também **Sempre mostrar** para que fiquem visíveis enquanto estiverem vazios.
 
 Se um campo obrigatório bloquear a resolução sem aparecer no painel, veja [Problemas com contatos, importação e campos personalizados](/docs/clientes/problemas-comuns).
+
+## Escolher quem vê o campo
+
+Use **Visível para** (logo depois de **Chave reservada**, disponível para todas as entidades) para definir quem tem acesso ao campo e aos valores dele. A lista de **Campos personalizados** também mostra a coluna **Visível para**.
+
+- **Todos os membros** (padrão): todos veem o campo. Campos criados antes dessa opção contam como **Todos os membros**.
+- **Apenas administradores:** somente o proprietário e membros com a permissão **Campos** veem o campo.
+- **Grupos específicos:** abre o campo obrigatório **Grupos** ("Escolha ao menos um grupo."). Vê o campo quem faz parte de pelo menos um dos grupos escolhidos.
+- **Membros específicos:** abre o campo obrigatório **Membros** ("Escolha ao menos um membro."). Somente os membros escolhidos veem o campo.
+
+Regras importantes:
+
+- **Quem sempre vê tudo:** o proprietário do workspace e quem tem a permissão **Campos** veem todos os campos, em qualquer opção ("Quem gerencia campos personalizados sempre vê todos os campos.").
+- **O que quem não vê deixa de receber:** o campo some das telas dessa pessoa e o valor deixa de aparecer nos cadastros de contatos, organizações, negociações, tarefas e produtos, nas sessões, nos relatórios e nas respostas do MCP. Salvar um registro sem ver o campo não apaga o valor que já estava gravado nele.
+- **Variável em mensagens:** quando uma pessoa que não vê o campo envia, encaminha ou agenda uma mensagem com a variável `{{chave}}` dele, ela sai vazia.
+- **Relatórios agendados e API:** relatórios agendados de contatos saem sem as colunas dos campos que quem agendou não vê. Na API, o token enxerga os mesmos campos que quem o criou.
+- **Bots, automações e agentes de IA:** continuam usando todos os campos normalmente.
+- **Campos de integrações:** campos criados por integrações ficam sempre visíveis para todos.
+- **Diferença para Esconder:** **Esconder** (disponível apenas em **Contato** e **Sessão de conversa**) só tira o campo dos painéis laterais da conversa, para todos. **Visível para** controla quem tem acesso ao campo e ao valor.
 
 ## Mostrar ou esconder nos painéis
 
