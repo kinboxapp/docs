@@ -2669,5 +2669,138 @@
       "llm/faq/marketing-meta-conversions-api"
     ],
     "tipo": "faq"
+  },
+  {
+    "pergunta": "Se eu pausar o agente, o bloco Agente de IA dentro do bot continua respondendo?",
+    "esperado": [
+      "llm/faq/agente-de-ia-no-bot-com-agente-pausado"
+    ],
+    "tipo": "faq"
+  },
+  {
+    "pergunta": "O agente sai pela condição de saída e a mensagem dele não chega ao contato, por quê?",
+    "esperado": [
+      "llm/faq/agente-de-ia-no-bot-com-agente-pausado"
+    ],
+    "tipo": "faq"
+  },
+  {
+    "pergunta": "Depois que o agente executa um bot, ele continua atendendo?",
+    "esperado": [
+      "llm/faq/agente-de-ia-no-bot-com-agente-pausado"
+    ],
+    "tipo": "faq"
+  },
+  {
+    "pergunta": "A IA consegue salvar sozinha o nome que o contato informou?",
+    "esperado": [
+      "llm/faq/agente-de-ia-atualizar-contato"
+    ],
+    "tipo": "faq"
+  },
+  {
+    "pergunta": "Como faço o agente gravar o telefone ou um campo personalizado do contato?",
+    "esperado": [
+      "llm/faq/agente-de-ia-atualizar-contato"
+    ],
+    "tipo": "faq"
+  },
+  {
+    "pergunta": "O agente de IA sabe que dia é hoje?",
+    "esperado": [
+      "llm/faq/agente-de-ia-data-e-hora"
+    ],
+    "tipo": "faq"
+  },
+  {
+    "pergunta": "Preciso colocar uma variável de data nas instruções do agente?",
+    "esperado": [
+      "llm/faq/agente-de-ia-data-e-hora"
+    ],
+    "tipo": "faq"
+  },
+  {
+    "pergunta": "Quanto pago a mais por mês se conectar outro número de WhatsApp?",
+    "esperado": [
+      "llm/faq/assinatura-canal-adicional-preco"
+    ],
+    "tipo": "faq"
+  },
+  {
+    "pergunta": "Onde vejo o preço de uma linha de WhatsApp extra?",
+    "esperado": [
+      "llm/faq/assinatura-canal-adicional-preco"
+    ],
+    "tipo": "faq"
+  },
+  {
+    "pergunta": "Tem endpoint para listar as conversas filtrando por canal?",
+    "esperado": [
+      "llm/faq/api-listar-conversas"
+    ],
+    "tipo": "faq"
+  },
+  {
+    "pergunta": "Como busco conversas por tag usando a API?",
+    "esperado": [
+      "llm/faq/api-listar-conversas"
+    ],
+    "tipo": "faq"
+  },
+  {
+    "pergunta": "Qual rota da API traz o histórico de mensagens de uma conversa?",
+    "esperado": [
+      "llm/faq/api-listar-mensagens-transcricao"
+    ],
+    "tipo": "faq"
+  },
+  {
+    "pergunta": "Consigo avisar um colega com @ numa nota enviada pelo bot?",
+    "esperado": [
+      "llm/faq/nota-interna-mencionar-membro"
+    ],
+    "tipo": "faq"
+  },
+  {
+    "pergunta": "A nota do agente de IA com @ notifica o membro?",
+    "esperado": [
+      "llm/faq/nota-interna-mencionar-membro"
+    ],
+    "tipo": "faq"
+  },
+  {
+    "pergunta": "Consigo mandar mensagem num grupo de WhatsApp pela API?",
+    "esperado": [
+      "llm/faq/api-enviar-mensagem-para-grupo"
+    ],
+    "tipo": "faq"
+  },
+  {
+    "pergunta": "Quais ações tem a ferramenta messages_send?",
+    "esperado": [
+      "llm/faq/mcp-messages-send"
+    ],
+    "tipo": "faq"
+  },
+  {
+    "pergunta": "Dá para enviar uma frase rápida pelo MCP?",
+    "esperado": [
+      "llm/faq/mcp-messages-send"
+    ],
+    "tipo": "faq"
+  },
+  {
+    "pergunta": "Como pego a próxima página de negociações na API?",
+    "esperado": [
+      "llm/faq/api-listar-negociacoes"
+    ],
+    "tipo": "faq"
+  },
+  {
+    "pergunta": "A API de negociações filtra por data de atualização?",
+    "esperado": [
+      "llm/faq/api-listar-negociacoes"
+    ],
+    "tipo": "faq"
   }
 ]
