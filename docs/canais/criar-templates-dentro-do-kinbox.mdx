@@ -27,6 +27,12 @@ fontes:
   - kinboxapp/kinbox-api-v2#748
   - kinboxapp/kinbox-web#1133
   - web:src/pages/settings/whatsappApi/sections/templateBuilder/fields/AuthenticationFields.tsx
+  - KIN-8295
+  - kinboxapp/kinbox-web#1204
+  - kinboxapp/kinbox-api-v2#808
+  - KIN-8275
+  - kinboxapp/kinbox-web#1190
+  - kinboxapp/kinbox-api-v2#793
 codigo:
   - web:src/pages/settings/whatsappApi/sections/TemplatesListSection.tsx
   - web:src/pages/settings/whatsappApi/sections/TemplateBuilder.tsx
@@ -108,7 +114,7 @@ Para criar um template com Flow ou carrossel, veja [Criar WhatsApp Flows (formul
     Os tipos disponíveis são:
 
     - **Personalizado**: botão de resposta rápida.
-    - **Acessar o site**: abre um link. Escolha **Tipo de URL** (**Estático** ou **Dinâmico**) e preencha **URL do site** (por exemplo, `https://www.exemplo.com.br`).
+    - **Acessar o site**: abre um link. Escolha **Tipo de URL** (**Estático** ou **Dinâmico**) e preencha **URL do site** (por exemplo, `https://www.exemplo.com.br`). Com **Estático**, a URL não pode ter variável. Com **Dinâmico**, a **URL do site** precisa terminar com uma única variável, `{{1}}` (por exemplo, `https://www.exemplo.com/{{1}}`), e o campo **Exemplo da variável** é obrigatório: informe só o valor que entra no lugar de `{{1}}` (por exemplo, `pedido-123`). Se você colar a URL completa nesse campo, a Kinbox guarda só o trecho final.
     - **Copiar código da oferta**: permite ao contato copiar um código (só em template da categoria **Marketing**). Preencha **Amostra do código da oferta** com um valor real, sem chaves. Esse botão promocional é diferente do botão **Copiar código** usado em templates de autenticação.
 
     A opção **Pedir permissão para ligar** pode aparecer se o seu workspace tiver o recurso de ligações em teste (veja [Fazer e receber ligações pelo WhatsApp oficial (Beta)](/docs/canais/whatsapp/whatsapp-cloud-api/ligacoes-pelo-whatsapp)).
@@ -139,9 +145,9 @@ Na tela **Como você quer criar seu template?**, escolher **Criar com Copiloto**
 
 ## Depois de enviar
 
-A decisão e o prazo de análise são da Meta. Você acompanha o resultado na coluna **Status**, que atualiza automaticamente e envia uma notificação no sino do cabeçalho. Para forçar a atualização a qualquer momento, clique em **Sincronizar Meta** no menu de três pontos acima da tabela.
+A decisão e o prazo de análise são da Meta. Você acompanha o resultado na coluna **Status**, que atualiza automaticamente e envia uma notificação no sino do cabeçalho. Na lista, templates cuja última edição falhou no envio exibem **Último envio falhou** (passe o mouse para ver o motivo), e edições salvas ainda não enviadas mostram **Alterações não enviadas**. Para forçar a atualização a qualquer momento, clique em **Sincronizar Meta** no menu de três pontos acima da tabela.
 
-Só templates com status **Aprovado** podem ser enviados — veja [Enviar um template aprovado](/docs/canais/whatsapp/whatsapp-templates/enviar-template). Se o envio falhar (exibindo o banner **O último envio para a Meta falhou** com **Código para suporte**) ou se a Meta recusar, pausar, desativar ou mudar a categoria do modelo, veja [Meu template foi rejeitado, pausado ou desativado](/docs/canais/whatsapp/whatsapp-templates/template-rejeitado).
+Só templates com status **Aprovado** podem ser enviados — veja [Enviar um template aprovado](/docs/canais/whatsapp/whatsapp-templates/enviar-template). Se o envio falhar (exibindo o banner **O último envio para a Meta falhou** com **Detalhes para o suporte**) ou se a Meta recusar, pausar, desativar ou mudar a categoria do modelo, veja [Meu template foi rejeitado, pausado ou desativado](/docs/canais/whatsapp/whatsapp-templates/template-rejeitado).
 
 ## Editar um template
 
@@ -160,4 +166,4 @@ No menu de três pontos da linha, clique em **Excluir** e confirme.
 - **Aparece "Envie a mídia do cabeçalho antes de solicitar aprovação."** Você escolheu **Imagem**, **Vídeo** ou **Documento** em **Amostra de mídia**, mas não enviou o arquivo de exemplo em **Mídia do cabeçalho**. Envie o arquivo ou troque a opção para **Nenhum**.
 - **Os campos estão bloqueados para edição.** O template está em análise pela Meta. Aguarde um status final para editar e reenviar.
 - **Aparece Permissão de exclusão pendente ou erro ao excluir.** O canal oficial não tem permissão na Meta para excluir templates; veja como proceder em [Meu template foi rejeitado, pausado ou desativado](/docs/canais/whatsapp/whatsapp-templates/template-rejeitado).
-- **O envio para a Meta falhou ou apareceu Código para suporte.** O editor mostra o banner **O último envio para a Meta falhou** com a mensagem em português e o botão **copiar** no **Código para suporte**. Siga a orientação da mensagem e tente novamente, ou envie o código ao suporte — veja [Meu template foi rejeitado, pausado ou desativado](/docs/canais/whatsapp/whatsapp-templates/template-rejeitado).
+- **O envio para a Meta falhou ou apareceu Detalhes para o suporte.** O editor mostra o banner **O último envio para a Meta falhou** com a mensagem em português e o botão **copiar** em **Detalhes para o suporte**. Siga a orientação da mensagem e tente novamente, ou envie os detalhes copiados ao suporte — veja [Meu template foi rejeitado, pausado ou desativado](/docs/canais/whatsapp/whatsapp-templates/template-rejeitado).

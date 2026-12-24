@@ -13,6 +13,12 @@ fontes:
   - web:src/pages/settings/whatsappApi/helpers/carousels.ts
   - web:src/pages/settings/whatsappApi/sections/templateBuilder/TemplateInfoPanel.tsx
   - api:src/modules/whatsapp-api/services/carousel/whatsapp-carousels.service.ts
+  - KIN-8295
+  - kinboxapp/kinbox-web#1204
+  - kinboxapp/kinbox-api-v2#808
+  - KIN-8275
+  - kinboxapp/kinbox-web#1190
+  - kinboxapp/kinbox-api-v2#793
 codigo:
   - web:src/pages/settings/whatsappApi/**
   - api:src/modules/whatsapp-api/**
@@ -46,7 +52,7 @@ O menu de três pontos de cada linha traz **Editar** e **Excluir**.
     - **Canal**: canal oficial do carrossel (obrigatório).
     - **Nome do carrossel**: nome do rascunho (obrigatório, por exemplo `ofertas_da_semana`).
     - **Tipo de mídia**: **Imagem** ou **Vídeo**, usado em todos os cards.
-    - **Tipo de variável**: somente **Número** (`{{1}}`, `{{2}}`).
+    - **Tipo de variável**: somente **Número** (`{{1}}`, `{{2}}`). Tanto no corpo quanto no título e na descrição dos cards, use apenas variáveis numéricas — se você digitar uma variável com nome, o editor avisa durante a digitação e o carrossel não serve para criar o template.
     - **Corpo da mensagem**: texto obrigatório que aparece acima dos cards. Se inserir variáveis, preencha **Amostras de variáveis**. O ícone **Copiloto** na barra do campo abre o painel do Copiloto ao lado, que usa o saldo da carteira (veja [Copiloto: visão geral](/docs/copiloto/copiloto-atualizado)).
   </Step>
   <Step title="Configure Estrutura de botões">
@@ -58,14 +64,14 @@ O menu de três pontos de cada linha traz **Editar** e **Excluir**.
     - **Imagem** ou **Vídeo** (obrigatório): clique em **Adicionar imagem** ou **Adicionar vídeo** (use **Remover mídia** para trocar).
     - **Título**: obrigatório, até 120 caracteres.
     - Descrição: opcional, até 160 caracteres.
-    - URL do botão **Acessar site** (quando configurado): cada card pode ter um link próprio (por exemplo, `https://www.exemplo.com.br`).
+    - URL do botão **Acessar site** (quando configurado): cada card pode ter um link próprio (por exemplo, `https://www.exemplo.com.br`). A URL não aceita variável.
 
     <Frame caption="Painel Cards do carrossel com dois cards, mídia, título, descrição e botão">
       <img src="/images/ajuda/whatsapp-templates/carrossel-cards.webp" alt="Painel Cards mostrando o botão Adicionar card e os Cards 1 e 2 com campos de Imagem, Título com contador 0/120, descrição com contador 0/160 e Botão" />
     </Frame>
   </Step>
   <Step title="Salve o rascunho">
-    Confira a prévia à direita e clique em **Salvar**. Você pode salvar um rascunho ainda **Incompleto** apenas com o nome preenchido, mas só carrosséis com status **Válido** podem ser usados em um template. Se houver falha ao salvar, a tela mostra um aviso em português com o motivo, o **Código para suporte** (quando devolvido pela Meta) e, quando o erro exigir reconexão, o link **Reconectar canal**, que leva à lista de **Canais**.
+    Confira a prévia à direita e clique em **Salvar**. Você pode salvar um rascunho ainda **Incompleto** apenas com o nome preenchido, mas só carrosséis com status **Válido** podem ser usados em um template. Se houver falha ao salvar, a tela mostra um aviso em português com o motivo, **Detalhes para o suporte** (em erros devolvidos pela Meta, com o botão **copiar**) e, quando o erro exigir reconexão, o link **Reconectar canal**, que leva à lista de **Canais**.
   </Step>
 </Steps>
 
@@ -98,4 +104,4 @@ Se você trocar o **Canal** do carrossel, o vínculo com o template é desfeito 
 
 ## Excluir um carrossel
 
-No menu de três pontos da linha, clique em **Excluir** e confirme. Excluir o rascunho do carrossel não exclui nem altera o template já criado nem o modelo na Meta. Se houver falha ao excluir, a tela exibe um aviso em português com o motivo, o **Código para suporte** (quando disponível) e o link **Reconectar canal** quando o erro exigir reconexão.
+No menu de três pontos da linha, clique em **Excluir** e confirme. Excluir o rascunho do carrossel não exclui nem altera o template já criado nem o modelo na Meta. Se houver falha ao excluir, a tela exibe um aviso em português com o motivo, **Detalhes para o suporte** (em erros devolvidos pela Meta, com o botão **copiar**) e o link **Reconectar canal** quando o erro exigir reconexão.

@@ -16,6 +16,9 @@ fontes:
   - lacuna suporte-02-42
   - api:src/modules/whatsapp-api/utils/meta-graph-error.mapper.ts
   - web:src/pages/inbox/Message.tsx
+  - KIN-8275
+  - kinboxapp/kinbox-web#1190
+  - kinboxapp/kinbox-api-v2#793
 codigo:
   - web:src/pages/settings/channels/whatsappCloud/**
   - web:src/pages/settings/channels/whatsapp/embed/**
@@ -38,7 +41,7 @@ Esta referência vale apenas para canais de **WhatsApp oficial**:
 - Clicar no ícone copia o texto do erro e mostra **Erro copiado.**; o menu da mensagem também tem a opção **Copiar erro**.
 - Na **Caixa de entrada**, o único código de erro da Meta com tratamento específico é o `131050` (contato pediu para não receber marketing), que exibe o selo **Opt-out** no topo da conversa com a dica `"Esse contato optou por não receber marketing desse canal"`. Os demais códigos — como `131042`, `131031`, `131049`, `131037` e `131000` — aparecem na conversa com o texto original da Meta.
 
-> **Onde aparecem as traduções em português:** as mensagens traduzidas em português listadas abaixo aparecem na API pública e nas telas de **Templates**, **Flows** e **Carrossel** (**Configurações** → **Automação** → **WhatsApp API**), em um aviso único com o motivo, **Código para suporte** (quando devolvido pela Meta) e, nos erros que exigem reconexão, o link **Reconectar canal** (que leva à lista de **Canais**). Na conversa da **Caixa de entrada**, o texto exibido vem direto da Meta (em inglês).
+> **Onde aparecem as traduções em português:** as mensagens traduzidas em português listadas abaixo aparecem na API pública e nas telas de **Templates**, **Flows** e **Carrossel** (**Configurações** → **Automação** → **WhatsApp API**), em um aviso único com o motivo, **Detalhes para o suporte** com o botão **copiar** (em erros devolvidos pela Meta) e, nos erros que exigem reconexão, o link **Reconectar canal** (que leva à lista de **Canais**). Na conversa da **Caixa de entrada**, o texto exibido vem direto da Meta (em inglês).
 
 ## Tabela de códigos de erro da Meta
 
