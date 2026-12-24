@@ -2718,5 +2718,19 @@
       "llm/faq/agente-de-ia-data-e-hora"
     ],
     "tipo": "faq"
+  },
+  {
+    "pergunta": "Quanto pago a mais por mês se conectar outro número de WhatsApp?",
+    "esperado": [
+      "llm/faq/assinatura-canal-adicional-preco"
+    ],
+    "tipo": "faq"
+  },
+  {
+    "pergunta": "Onde vejo o preço de uma linha de WhatsApp extra?",
+    "esperado": [
+      "llm/faq/assinatura-canal-adicional-preco"
+    ],
+    "tipo": "faq"
   }
 ]
