@@ -2732,5 +2732,26 @@
       "llm/faq/assinatura-canal-adicional-preco"
     ],
     "tipo": "faq"
+  },
+  {
+    "pergunta": "Tem endpoint para listar as conversas filtrando por canal?",
+    "esperado": [
+      "llm/faq/api-listar-conversas"
+    ],
+    "tipo": "faq"
+  },
+  {
+    "pergunta": "Como busco conversas por tag usando a API?",
+    "esperado": [
+      "llm/faq/api-listar-conversas"
+    ],
+    "tipo": "faq"
+  },
+  {
+    "pergunta": "Qual rota da API traz o histórico de mensagens de uma conversa?",
+    "esperado": [
+      "llm/faq/api-listar-mensagens-transcricao"
+    ],
+    "tipo": "faq"
   }
 ]
