@@ -2669,5 +2669,26 @@
       "llm/faq/marketing-meta-conversions-api"
     ],
     "tipo": "faq"
+  },
+  {
+    "pergunta": "Se eu pausar o agente, o bloco Agente de IA dentro do bot continua respondendo?",
+    "esperado": [
+      "llm/faq/agente-de-ia-no-bot-com-agente-pausado"
+    ],
+    "tipo": "faq"
+  },
+  {
+    "pergunta": "O agente sai pela condição de saída e a mensagem dele não chega ao contato, por quê?",
+    "esperado": [
+      "llm/faq/agente-de-ia-no-bot-com-agente-pausado"
+    ],
+    "tipo": "faq"
+  },
+  {
+    "pergunta": "Depois que o agente executa um bot, ele continua atendendo?",
+    "esperado": [
+      "llm/faq/agente-de-ia-no-bot-com-agente-pausado"
+    ],
+    "tipo": "faq"
   }
 ]
