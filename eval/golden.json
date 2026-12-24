@@ -2704,5 +2704,19 @@
       "llm/faq/agente-de-ia-atualizar-contato"
     ],
     "tipo": "faq"
+  },
+  {
+    "pergunta": "O agente de IA sabe que dia é hoje?",
+    "esperado": [
+      "llm/faq/agente-de-ia-data-e-hora"
+    ],
+    "tipo": "faq"
+  },
+  {
+    "pergunta": "Preciso colocar uma variável de data nas instruções do agente?",
+    "esperado": [
+      "llm/faq/agente-de-ia-data-e-hora"
+    ],
+    "tipo": "faq"
   }
 ]
