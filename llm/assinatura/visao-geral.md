@@ -24,6 +24,8 @@ fontes:
   - kinboxapp/kinbox-api-v0#203
   - kinboxapp/kinbox-web#1030
   - web:src/pages/settings/billing/v2/InvoiceDaysBeforeSetting.tsx
+  - KIN-8293
+  - kinboxapp/kinbox-api-v0#261
 codigo:
   - web:src/pages/settings/billing/**
   - web:src/hooks/useInit.tsx
@@ -132,6 +134,7 @@ A faixa da carência da assinatura **PRO** não aparece para membros com a restr
 | "O cupom de desconto não pode mais ser reutilizado" | Qualquer código de cupom que não vale no momento, inclusive digitado errado, expirado ou esgotado. |
 | "Dados de cobrança são obrigatórios" | Contratar sem dados de cobrança. |
 | "Obrigatório", "E-mail inválido: \<e-mail\>", "CEP não encontrado" | Campos do painel **Dados de cobrança**. |
+| "CPF/CNPJ inválido: informe os 11 dígitos do CPF ou os 14 dígitos do CNPJ" | Salvar os **Dados de cobrança** com um documento que não tem 11 nem 14 dígitos (pontos, traços e barra não contam). Os dados não são gravados. |
 | Cartão recusado por ser de outro sistema de pagamento ou inválido | O cartão não é aceito na cobrança; cadastre o cartão de novo com **Adicionar novo cartão**. |
 | Muitas tentativas seguidas | Muitas tentativas seguidas de contratar são recusadas por alguns minutos. |
 
