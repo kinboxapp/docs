@@ -1,7 +1,7 @@
 ---
 title: Faturas, boletos e nota fiscal
 description: Onde ver as faturas da assinatura, pegar a segunda via do boleto ou o Pix, baixar a nota fiscal e pagar de novo uma fatura recusada no cartão.
-keywords: [fatura, faturas, boleto, segunda via, código de barras, pix, nota fiscal, nf, comprovante, pagamento recusado, cartão recusado, tentar pagar novamente, pagar com saldo, e-mail de cobrança, alterar e-mail da fatura, boleto não chegou no e-mail, qr code pix expirado, boleto com vencimento antigo, boleto cancelado, dda]
+keywords: [fatura, faturas, boleto, segunda via, código de barras, pix, nota fiscal, nf, comprovante, pagamento recusado, cartão recusado, tentar pagar novamente, pagar com saldo, e-mail de cobrança, alterar e-mail da fatura, boleto não chegou no e-mail, qr code pix expirado, boleto com vencimento antigo, boleto cancelado, dda, emissão do boleto, antecipar boleto, adiar boleto, quando o boleto é gerado, quantos dias antes o boleto sai]
 publico: humano
 tipo: guia
 fontes:
@@ -24,15 +24,20 @@ fontes:
   - kinboxapp/kinbox-web#1036
   - kinboxapp/kinbox-api-v0#205
   - web:src/pages/settings/billing/v2/PaymentErrorStatusTag.tsx
+  - KIN-8045
+  - kinboxapp/kinbox-api-v0#203
+  - kinboxapp/kinbox-web#1030
+  - web:src/pages/settings/billing/v2/InvoiceDaysBeforeSetting.tsx
 codigo:
   - web:src/pages/settings/billing/BillingV2.tsx
   - web:src/pages/settings/billing/v2/**
   - web:src/pages/settings/billing/v2/PaymentErrorStatusTag.tsx
   - web:src/pages/settings/billing/InvoicePrintV2.tsx
   - api-v0:server/controllers/NewPaymentController.js
+  - api-v0:server/routes/NewPaymentRoutes.js
   - api-v0:server/modules/scheduler/NewPaymentScheduler.js
   - api-v0:server/modules/payment/**
-verificado_em: 2026-12-22
+verificado_em: 2026-12-24
 ---
 
 Acompanhe as faturas da mensalidade do seu workspace, emita a segunda via do boleto ou do Pix, baixe a nota fiscal e tente pagar novamente quando uma cobrança no cartão for recusada.
@@ -77,7 +82,7 @@ Quando a fatura tem boleto, Pix, nota fiscal, uma nova tentativa de pagamento ou
 
 ## Quando a fatura sai
 
-A fatura da mensalidade é gerada automaticamente **5 dias** antes da data em **Expira em** e enviada para os **E-mails de cobrança** cadastrados.
+Por padrão, a fatura da mensalidade é gerada automaticamente **5 dias** antes da data em **Expira em** e enviada para os **E-mails de cobrança** cadastrados. No **Boleto**, em assinaturas **PRO** ativas no novo sistema de pagamento, você pode escolher entre **1 dia antes** e **10 dias antes**; no **Cartão de crédito** e no **Pix**, o prazo segue em 5 dias.
 
 - No **Cartão de crédito**, a cobrança é feita automaticamente no cartão da assinatura.
 - No **Boleto** e no **Pix**, enquanto a fatura do mês ainda não foi gerada, a seção **Faturas** pode mostrar o botão **Gerar boleto agora** (boleto) ou **Pagar agora** (Pix) para emitir antes. O botão só aparece com a assinatura **PRO** não cancelada, no período atual e sem fatura do período paga ou aguardando pagamento. Se ele não aparecer e a fatura não estiver na lista, fale com o suporte.
@@ -85,6 +90,15 @@ A fatura da mensalidade é gerada automaticamente **5 dias** antes da data em **
 Se a fatura não for paga até o vencimento, há 3 dias de carência; as restrições começam no 4º dia depois do vencimento (veja [Minha assinatura venceu ou o pagamento falhou](/docs/assinatura/assinatura-vencida)).
 
 Para trocar a forma de pagamento, o cartão ou os dados de cobrança das próximas faturas, siga a seção de troca em [Assinar ou mudar o plano](/docs/assinatura/assinar-ou-mudar-plano).
+
+### Escolher quando o boleto é emitido
+
+Em **Configurações** → **Assinatura**, no topo da seção **Faturas**, use o seletor **Emissão do boleto** para definir quantos dias antes do vencimento o boleto da mensalidade é gerado e enviado por e-mail.
+
+- **Quem pode:** proprietário do workspace ou membro com a permissão **Assinatura**.
+- **Quando aparece:** apenas em assinaturas **PRO** ativas no novo sistema de pagamento com forma de pagamento **Boleto**. Não aparece no teste grátis.
+- **Opções:** de **1 dia antes** até **10 dias antes** (padrão de 5 dias). A escolha é salva assim que você seleciona a opção, com o aviso "Emissão do boleto atualizada.".
+- **O vencimento não muda:** o seletor altera apenas a data de emissão e envio do boleto; ele continua vencendo na data em **Expira em**.
 
 ## E-mails de cobrança
 

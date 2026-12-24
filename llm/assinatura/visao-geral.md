@@ -20,6 +20,10 @@ fontes:
   - lacuna suporte-01-20
   - KIN-8000
   - kinboxapp/kinbox-web#1011
+  - KIN-8045
+  - kinboxapp/kinbox-api-v0#203
+  - kinboxapp/kinbox-web#1030
+  - web:src/pages/settings/billing/v2/InvoiceDaysBeforeSetting.tsx
 codigo:
   - web:src/pages/settings/billing/**
   - web:src/hooks/useInit.tsx
@@ -32,7 +36,7 @@ codigo:
   - api-v0:server/modules/payment/**
   - api-v0:server/services/WorkspacePlatformService.js
   - api:src/modules/wallet-alerts/**
-verificado_em: 2026-12-11
+verificado_em: 2026-12-24
 ---
 
 
@@ -92,7 +96,7 @@ A faixa da carência da assinatura **PRO** não aparece para membros com a restr
 
 | Momento | O que acontece |
 | --- | --- |
-| 5 dias antes de **Expira em** | A fatura da mensalidade é gerada e o e-mail "Kinbox - Fatura da assinatura" vai para os **E-mails de cobrança**. No cartão, a cobrança é automática. |
+| 5 dias antes de **Expira em** (ou de 1 a 10 dias no **Boleto**) | A fatura da mensalidade é gerada e o e-mail "Kinbox - Fatura da assinatura" vai para os **E-mails de cobrança**. No **Boleto**, em assinaturas **PRO** ativas no novo sistema de pagamento, a antecedência pode ser configurada de 1 a 10 dias em **Emissão do boleto**; no **Cartão de crédito** (cobrança automática nessa hora) e no **Pix**, o prazo segue em 5 dias. |
 | Em **Expira em**, sem pagamento | O status passa a **Expirado** na página **Assinatura**. Começa a carência. |
 | Do 1º ao 3º dia depois de **Expira em** | As restrições de assinatura vencida ainda não começam. |
 | A partir do 4º dia depois de **Expira em** | O campo de mensagem some das conversas na **Caixa de entrada**. Convidar membro ou criar canal de WhatsApp ou Instagram mostra "Assinatura expirada". |
@@ -139,7 +143,8 @@ A faixa da carência da assinatura **PRO** não aparece para membros com a restr
 - **Abrir a fatura:** **Ver** aparece ao passar o mouse na linha da fatura, na página **Assinatura**; na lista de **Faturas**, clique na linha. A fatura abre numa aba nova e pode ser vista ou impressa, inclusive quando ainda não foi paga (o campo **Valor pago** mostra um traço). Use como comprovante de pagamento só quando constar como **Pago**.
 - **Menu ...:** só aparece quando a fatura tem boleto, Pix, nota fiscal, nova tentativa de pagamento ou **Pagar com saldo**. Opções possíveis: **Ver fatura**, **Ver Boleto** (abre o boleto; quando o boleto ainda não foi gerado, a opção é **Visualizar boleto**), **Copiar código do boleto**, **Ver QR code**, **Baixar nota fiscal**, **Tentar pagar novamente** e **Pagar com saldo** (desabilitada com `(saldo insuficiente)` quando o saldo é menor que o valor da mensalidade). Na página **Faturas**, para boleto ou Pix em aberto elegível e com saldo suficiente, o link **Pagar com saldo** também aparece na coluna **Data de pagamento**. Fatura paga no cartão e sem nota fiscal não tem esse menu, só **Ver**.
 - **Nota fiscal:** a opção **Baixar nota fiscal** aparece na fatura quando o PDF estiver disponível. Quando não aparecer, fale com o suporte para pedir a nota fiscal. Fatura paga com saldo não gera nova nota fiscal (a nota corresponde à compra do saldo).
-- **Geração:** a mensalidade é gerada 5 dias antes de **Expira em**, para assinatura **PRO** não cancelada. No cartão de crédito, a cobrança é feita nesse momento (5 dias antes de **Expira em**). Paga a fatura, **Expira em** avança um mês a partir do vencimento anterior, não da data do pagamento (exceto quando o acesso ficou bloqueado há mais de 30 dias, caso em que o período conta da data do pagamento). As regras de datas e o diagnóstico detalhado estão em "Assinatura: pagamento, vencimento e faturas, regras e diagnóstico".
+- **Geração:** a mensalidade é gerada 5 dias antes de **Expira em** por padrão, para assinatura **PRO** não cancelada. No **Boleto**, em assinaturas **PRO** ativas no novo sistema de pagamento, o prazo pode ser configurado de 1 a 10 dias antes em **Emissão do boleto**; no **Cartão de crédito** (cobrado nesse momento) e no **Pix**, continua em 5 dias. A janela de geração automática vai de N dias antes (N = escolha no boleto; 5 nas demais) até 4 dias depois de **Expira em**. Paga a fatura, **Expira em** avança um mês a partir do vencimento anterior, não da data do pagamento (exceto quando o acesso ficou bloqueado há mais de 30 dias, caso em que o período conta da data do pagamento). As regras de datas e o diagnóstico detalhado estão em "Assinatura: pagamento, vencimento e faturas, regras e diagnóstico".
+- **Emissão do boleto:** seletor no topo da seção **Faturas** em **Configurações** → **Assinatura** ("Quantos dias antes do vencimento o boleto da mensalidade é gerado e enviado por e-mail"). Opções de **1 dia antes** até **10 dias antes**, com padrão de 5 dias. Salva ao escolher, exibindo "Emissão do boleto atualizada.". Aparece apenas para assinatura **PRO** ativa no novo sistema de pagamento com forma de pagamento **Boleto** (não aparece no teste grátis), para o proprietário ou membro com a permissão **Assinatura**. Muda somente a data de emissão e envio do boleto (inclusive no aviso "Sua fatura será disponibilizada e enviada por e-mail em `{{data}}`"); o vencimento continua em **Expira em**. A regra de gerar fatura nova na hora ao confirmar **Mudar plano** → **Contratar** quando faltam 5 dias ou menos para **Expira em** não muda e segue em 5 dias para todas as formas de pagamento.
 - **Vencimento do Pix da mensalidade:** 6 dias depois do vencimento da assinatura. As restrições de assinatura vencida começam no 4º dia depois do vencimento, então pagar o Pix perto da data de vencimento dele pode deixar o workspace alguns dias sem responder conversas.
 - **Gerar boleto agora** / **Pagar agora:** aparecem na seção **Faturas** só quando a assinatura **PRO** não está cancelada, é no boleto ou no Pix, a data em **Expira em** está entre 4 dias atrás e 1 mês à frente, e não há fatura desse período paga ou aguardando pagamento. Respostas possíveis: "Geração antecipada disponível apenas para assinaturas ativas", "Geração antecipada disponível apenas para boleto e Pix", "Já existe uma fatura em aberto ou paga para este período". Se o botão não aparecer e a fatura não estiver na lista, o caminho é falar com o suporte.
 - **Tentar pagar novamente** / **Pagar novamente:**
