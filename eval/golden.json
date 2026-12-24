@@ -2690,5 +2690,19 @@
       "llm/faq/agente-de-ia-no-bot-com-agente-pausado"
     ],
     "tipo": "faq"
+  },
+  {
+    "pergunta": "A IA consegue salvar sozinha o nome que o contato informou?",
+    "esperado": [
+      "llm/faq/agente-de-ia-atualizar-contato"
+    ],
+    "tipo": "faq"
+  },
+  {
+    "pergunta": "Como faço o agente gravar o telefone ou um campo personalizado do contato?",
+    "esperado": [
+      "llm/faq/agente-de-ia-atualizar-contato"
+    ],
+    "tipo": "faq"
   }
 ]
