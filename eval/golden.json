@@ -2774,5 +2774,19 @@
       "llm/faq/api-enviar-mensagem-para-grupo"
     ],
     "tipo": "faq"
+  },
+  {
+    "pergunta": "Quais ações tem a ferramenta messages_send?",
+    "esperado": [
+      "llm/faq/mcp-messages-send"
+    ],
+    "tipo": "faq"
+  },
+  {
+    "pergunta": "Dá para enviar uma frase rápida pelo MCP?",
+    "esperado": [
+      "llm/faq/mcp-messages-send"
+    ],
+    "tipo": "faq"
   }
 ]
