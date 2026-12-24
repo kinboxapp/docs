@@ -2788,5 +2788,19 @@
       "llm/faq/mcp-messages-send"
     ],
     "tipo": "faq"
+  },
+  {
+    "pergunta": "Como pego a próxima página de negociações na API?",
+    "esperado": [
+      "llm/faq/api-listar-negociacoes"
+    ],
+    "tipo": "faq"
+  },
+  {
+    "pergunta": "A API de negociações filtra por data de atualização?",
+    "esperado": [
+      "llm/faq/api-listar-negociacoes"
+    ],
+    "tipo": "faq"
   }
 ]
