@@ -2767,5 +2767,12 @@
       "llm/faq/nota-interna-mencionar-membro"
     ],
     "tipo": "faq"
+  },
+  {
+    "pergunta": "Consigo mandar mensagem num grupo de WhatsApp pela API?",
+    "esperado": [
+      "llm/faq/api-enviar-mensagem-para-grupo"
+    ],
+    "tipo": "faq"
   }
 ]
