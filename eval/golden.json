@@ -2753,5 +2753,19 @@
       "llm/faq/api-listar-mensagens-transcricao"
     ],
     "tipo": "faq"
+  },
+  {
+    "pergunta": "Consigo avisar um colega com @ numa nota enviada pelo bot?",
+    "esperado": [
+      "llm/faq/nota-interna-mencionar-membro"
+    ],
+    "tipo": "faq"
+  },
+  {
+    "pergunta": "A nota do agente de IA com @ notifica o membro?",
+    "esperado": [
+      "llm/faq/nota-interna-mencionar-membro"
+    ],
+    "tipo": "faq"
   }
 ]
