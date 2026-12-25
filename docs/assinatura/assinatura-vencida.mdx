@@ -17,6 +17,9 @@ fontes:
   - lacuna suporte-01-10
   - lacuna suporte-01-14
   - lacuna suporte-01-15
+  - KIN-8045
+  - kinboxapp/kinbox-api-v0#203
+  - kinboxapp/kinbox-web#1030
 codigo:
   - web:src/hooks/useInit.tsx
   - web:src/stores/sessionStore.jsx
@@ -24,10 +27,11 @@ codigo:
   - web:src/pages/settings/billing/BillingV2.tsx
   - web:src/pages/settings/billing/v2/**
   - api-v0:server/controllers/NewPaymentController.js
+  - api-v0:server/modules/scheduler/NewPaymentScheduler.js
   - api-v0:server/modules/scheduler/deleteChannelsScheduler.js
   - api-v0:server/modules/payment/**
   - api-v0:server/services/WorkspacePlatformService.js
-verificado_em: 2026-12-11
+verificado_em: 2026-12-24
 ---
 
 ## Sintoma
@@ -41,7 +45,7 @@ verificado_em: 2026-12-11
 
 | Momento | O que acontece |
 | --- | --- |
-| 5 dias antes do vencimento | A fatura da mensalidade é gerada e enviada para os **E-mails de cobrança**. No cartão de crédito, a cobrança é automática e feita nessa hora. |
+| 5 dias antes do vencimento (ou de 1 a 10 dias no **Boleto**) | A fatura da mensalidade é gerada e enviada para os **E-mails de cobrança**. No **Boleto**, em assinaturas **PRO** ativas no novo sistema de pagamento, o prazo pode ser configurado de 1 a 10 dias antes em **Emissão do boleto** (veja [Faturas, boletos e nota fiscal](/docs/assinatura/faturas)). No **Cartão de crédito** e no **Pix**, o prazo segue em 5 dias, e no cartão a cobrança é automática nessa hora. |
 | No vencimento (**Expira em**) sem pagamento | O status muda para **Expirado** em **Configurações** → **Assinatura** e a faixa no topo informa quantos dias de acesso restam. |
 | Do 1º ao 3º dia depois do vencimento | Carência: as restrições abaixo ainda não começam. Regularize o pagamento nesse prazo. |
 | A partir do 4º dia depois do vencimento | O campo de mensagem some das conversas e não é possível convidar membros nem criar canais de WhatsApp ou Instagram. |

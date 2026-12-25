@@ -11,13 +11,17 @@ fontes:
   - lacuna suporte-01-12
   - lacuna politica-comercial-02
   - lacuna politica-comercial-06
+  - KIN-8045
+  - kinboxapp/kinbox-api-v0#203
+  - kinboxapp/kinbox-web#1030
 codigo:
   - web:src/pages/settings/billing/BillingV2.tsx
+  - web:src/pages/settings/billing/v2/InvoiceDaysBeforeSetting.tsx
   - web:src/stores/sessionStore.jsx
   - api-v0:server/controllers/NewPaymentController.js
   - api-v0:server/modules/scheduler/NewPaymentScheduler.js
   - api-v0:server/modules/scheduler/deleteChannelsScheduler.js
-verificado_em: 2026-12-02
+verificado_em: 2026-12-24
 ---
 
 Cancele a assinatura quando quiser interromper a renovação mensal do seu workspace (na tela, **ambiente**).
@@ -54,5 +58,5 @@ Para reativar o plano, vá em **Configurações** → **Assinatura**, clique em 
 
 - **Há fidelidade ou multa por cancelamento?** Na assinatura padrão (pré-paga), não há fidelidade, multa por cancelamento nem reajuste anual. Contratos com fidelidade só existem quando negociados em condições especiais com o time comercial.
 - **Deixar de pagar cancela a assinatura?** Não. Sem clicar em **Cancelar assinatura**, o plano continua **PRO** com status **Expirado** depois do vencimento e só passa para **Cancelado** quando você confirma o cancelamento.
-- **Pago pelo mês usado ou pelo próximo mês?** A mensalidade é paga antes de usar o período: a fatura sai 5 dias antes de **Expira em** e, paga, estende o acesso por mais um mês.
+- **Pago pelo mês usado ou pelo próximo mês?** A mensalidade é paga antes de usar o período: por padrão, a fatura sai 5 dias antes de **Expira em** (no **Boleto**, em assinaturas **PRO** ativas no novo sistema de pagamento, você pode escolher de 1 a 10 dias antes; veja [Faturas, boletos e nota fiscal](/docs/assinatura/faturas)) e, paga, estende o acesso por mais um mês.
 - **Continuo sendo cobrado depois de cancelar?** Não. Conforme descrito em **O que acontece depois**, após cancelar não saem novas faturas nem cobranças no cartão de crédito.

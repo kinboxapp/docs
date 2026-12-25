@@ -19,13 +19,19 @@ fontes:
   - web:src/pages/settings/billing/v2/UpcomingInvoiceAlert.tsx
   - web:src/pages/settings/billing/v2/CheckoutModal.tsx
   - web:src/stores/sessionStore.jsx
+  - KIN-8045
+  - kinboxapp/kinbox-api-v0#203
+  - kinboxapp/kinbox-web#1030
+  - web:src/pages/settings/billing/v2/InvoiceDaysBeforeSetting.tsx
+  - api-v0:server/routes/NewPaymentRoutes.js
 codigo:
   - api-v0:server/controllers/NewPaymentController.js
+  - api-v0:server/routes/NewPaymentRoutes.js
   - api-v0:server/modules/scheduler/NewPaymentScheduler.js
   - api-v0:server/modules/payment/**
   - web:src/pages/settings/billing/v2/**
   - web:src/stores/sessionStore.jsx
-verificado_em: 2026-12-11
+verificado_em: 2026-12-24
 ---
 
 Regras de datas, cobrança, cancelamento de faturas e diagnóstico de pagamento da assinatura. Páginas para pessoas: [Faturas, boletos e nota fiscal](/docs/assinatura/faturas), [Pagar a mensalidade com o saldo da carteira](/docs/assinatura/pagar-com-saldo), [Minha assinatura venceu ou o pagamento falhou](/docs/assinatura/assinatura-vencida) e [Assinar ou mudar o plano](/docs/assinatura/assinar-ou-mudar-plano).
@@ -34,7 +40,7 @@ Regras de datas, cobrança, cancelamento de faturas e diagnóstico de pagamento 
 
 | Evento | Regra |
 | --- | --- |
-| Geração da fatura mensal (assinatura **PRO** não cancelada) | Gerada automaticamente 5 dias antes de **Expira em** (a janela de geração vai de 5 dias antes até 4 dias depois de **Expira em**). |
+| Geração da fatura mensal (assinatura **PRO** não cancelada) | Gerada automaticamente 5 dias antes de **Expira em** por padrão; no **Boleto**, em assinaturas **PRO** ativas no novo sistema de pagamento, pode ser configurada de **1 dia antes** até **10 dias antes** em **Emissão do boleto** (**Cartão de crédito** e **Pix** continuam em 5 dias). A janela de geração automática vai de N dias antes (N = escolha no boleto; 5 nas demais formas) até 4 dias depois de **Expira em**. |
 | Cobrança no **Cartão de crédito** | Feita na hora em que a fatura é gerada (5 dias antes de **Expira em** no ciclo normal). |
 | Vencimento do **Boleto** | Na data de **Expira em**; se a assinatura já estava expirada ao gerar a fatura, vence no fim do dia da geração. |
 | Vencimento do **Pix** da mensalidade | 6 dias depois de **Expira em**. |
@@ -46,7 +52,7 @@ Regras de datas, cobrança, cancelamento de faturas e diagnóstico de pagamento 
 
 - Confirmar **Mudar plano** → **Contratar** (mesmo mantendo as mesmas quantidades) ou clicar em **Cancelar assinatura** cancela todas as faturas de mensalidade que aguardam pagamento.
 - Pagar uma fatura já cancelada (por exemplo, um boleto ou código Pix salvo antes de uma mudança de plano) não é aplicado à assinatura e não libera o acesso. O pagamento válido é sempre o da fatura listada como **Não pago** em **Faturas**.
-- Ao confirmar **Contratar**, uma fatura nova só é gerada na hora em três situações: primeira assinatura (saindo do teste grátis), quando faltam 5 dias ou menos para **Expira em**, ou quando **Expira em** já passou. Fora disso, a próxima fatura sai 5 dias antes de **Expira em**.
+- Ao confirmar **Contratar**, uma fatura nova só é gerada na hora em três situações: primeira assinatura (saindo do teste grátis), quando faltam 5 dias ou menos para **Expira em** (essa regra de 5 dias vale para todas as formas de pagamento, mesmo que **Emissão do boleto** esteja em outro prazo), ou quando **Expira em** já passou. Fora disso, a próxima fatura sai 5 dias antes de **Expira em** (ou na antecedência escolhida de 1 a 10 dias em **Emissão do boleto**, no **Boleto** de assinatura **PRO** ativa no novo sistema de pagamento).
 - Para gerar uma fatura nova ou trocar a forma de pagamento, consulte [Assinar ou mudar o plano](/docs/assinatura/assinar-ou-mudar-plano).
 
 ## Diagnóstico: paguei e continua bloqueado ou com aviso
@@ -87,6 +93,7 @@ Regras de datas, cobrança, cancelamento de faturas e diagnóstico de pagamento 
 - Não existe opção na tela para alterar a data de vencimento da assinatura; a página **Assinatura** apenas exibe **Expira em**.
 - O dia do primeiro ciclo é o dia da contratação. Cada pagamento avança **Expira em** um mês mantendo o dia.
 - Se o acesso ficar bloqueado há mais de 30 dias antes do pagamento, o novo período passa a contar da data do pagamento.
+- No **Boleto** de assinatura **PRO** ativa no novo sistema de pagamento, o seletor **Emissão do boleto** (de **1 dia antes** até **10 dias antes**, padrão de 5 dias) muda apenas a data de emissão e envio por e-mail; o boleto continua vencendo em **Expira em**.
 
 ## Textos na tela
 
@@ -95,5 +102,5 @@ Regras de datas, cobrança, cancelamento de faturas e diagnóstico de pagamento 
 | "A próxima cobrança será feita automaticamente no seu cartão em `{{data}}`." | Assinatura no **Cartão de crédito**; mostra a data de 5 dias antes de **Expira em**. |
 | "Sua assinatura será renovada automaticamente em `{{data}}`, daqui a `{{tempo}}`." | Assinatura **PRO** não cancelada no **Cartão de crédito**, com vencimento futuro. |
 | "Sua assinatura vence em `{{data}}`, daqui a `{{tempo}}`." | Assinatura **PRO** não cancelada em **Boleto** ou **Pix**, com vencimento futuro. |
-| "Sua fatura será disponibilizada e enviada por e-mail em `{{data}}`." | Assinatura em **Boleto** ou **Pix** antes da geração da fatura (5 dias antes de **Expira em**). |
+| "Sua fatura será disponibilizada e enviada por e-mail em `{{data}}`." | Assinatura em **Boleto** ou **Pix** antes da geração da fatura (5 dias antes de **Expira em** no **Pix** e por padrão; no **Boleto** de assinatura **PRO** ativa no novo sistema de pagamento, usa os dias escolhidos em **Emissão do boleto**). |
 | "Pagamento confirmado! Seu plano foi ativado." | Painel de checkout após a confirmação do pagamento por **Pix** (verificada a cada 10 segundos enquanto o painel está aberto). |
