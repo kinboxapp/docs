@@ -1,11 +1,14 @@
 ---
 title: Ver o histórico de alterações (Auditoria)
 description: Como usar a Auditoria da Kinbox para ver quem criou, alterou ou excluiu algo no workspace nos últimos 30 dias, entender as colunas e filtrar por data, membro, ação e entidade.
-keywords: [auditoria, log, logs, histórico de alterações, quem alterou, quem excluiu, registro de ações, rastrear alterações, atividade dos membros, parceiro via mcp, membro removido, filtros da auditoria, quem apagou, quem deletou, quem mudou, histórico de ações]
+keywords: [auditoria, log, logs, histórico de alterações, quem alterou, quem excluiu, registro de ações, rastrear alterações, atividade dos membros, parceiro via mcp, membro removido, filtros da auditoria, quem apagou, quem deletou, quem mudou, histórico de ações, detalhes do log, copiar json, json da auditoria]
 publico: humano
 tipo: guia
 fontes:
+  - KIN-8288
+  - kinboxapp/kinbox-web#1216
   - web:src/pages/settings/audit/Audit.tsx
+  - web:src/pages/settings/audit/AuditLogDetailModal.tsx
   - web:src/pages/settings/index.tsx
   - api:src/modules/audit/audit.schema.ts
   - api:src/modules/mcp/mcp-audit.service.ts
@@ -15,7 +18,7 @@ codigo:
   - api:src/modules/audit/audit.schema.ts
   - api:src/interceptors/audit.interceptor.ts
   - api:src/modules/mcp/mcp-audit.service.ts
-verificado_em: 2026-11-26
+verificado_em: 2026-12-25
 ---
 
 A **Auditoria** registra quem criou, alterou ou excluiu algo no seu workspace (na tela, **ambiente**) nos últimos 30 dias (algumas chamadas pelo MCP, como as de parceiro, ficam guardadas por mais tempo). Consultas feitas na tela (como abrir uma conversa ou buscar um contato) não aparecem; as chamadas feitas pelo [MCP](/docs/desenvolvedor/mcp) (da IA de um membro ou de um parceiro) aparecem, inclusive as de leitura.
@@ -41,6 +44,19 @@ Vá em **Configurações** (ícone de engrenagem no menu lateral) → **Auditori
 | **Entidade** | Tipo de item alterado, como **Tag**, **Assinatura**, **Bot**, **Permissão**, **Membro**, **Contato**, **Negociação**, **Frase Rápida** ou **MCP**. Alguns itens aparecem com o nome técnico em inglês (como `workspace`, `workflows`, `products`, `pipelines` ou `organizations`). |
 | **Descrição** | Nome ou detalhe do item, quando disponível (como "Manual" ou "Automático: inatividade" em mudanças de disponibilidade, ou o motivo em tarefas). Clique na descrição para copiar o ID da entidade, quando disponível ("ID da entidade copiado"). |
 | **Quando** | Tempo decorrido, data e hora, conforme o relógio do seu aparelho. |
+
+## Ver os detalhes de um registro
+
+Clique em uma linha da lista para abrir a janela **Detalhes do log** (clicar no texto da coluna **Descrição** copia o ID da entidade em vez de abrir a janela).
+
+A janela é só para consulta e mostra o registro completo em formato JSON (dados técnicos).
+
+- **Copiar JSON**: copia o registro inteiro ("Copiado para a área de transferência").
+- **Tela cheia**: amplia a janela. É um botão só com ícone; o nome aparece ao passar o mouse. Para voltar ao tamanho normal, clique nele de novo (**Sair da tela cheia**). No celular, esse botão não aparece.
+
+Ações feitas pelo Chat Copiloto abrem outra janela, **Detalhes da ação**.
+
+O JSON pode trazer o texto de notas e mensagens enviadas pelo MCP. Confira o conteúdo antes de compartilhar.
 
 ## Filtrar registros
 

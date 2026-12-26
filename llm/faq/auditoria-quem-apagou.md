@@ -5,7 +5,10 @@ keywords: [quem apagou, quem deletou, quem excluiu, quem mudou, quem alterou, hi
 publico: llm
 tipo: faq
 fontes:
+  - KIN-8288
+  - kinboxapp/kinbox-web#1216
   - web:src/pages/settings/audit/Audit.tsx
+  - web:src/pages/settings/audit/AuditLogDetailModal.tsx
   - web:src/pages/settings/index.tsx
   - api:src/modules/audit/audit.schema.ts
   - api:src/modules/mcp/mcp-audit.service.ts
@@ -13,7 +16,7 @@ codigo:
   - web:src/pages/settings/audit/**
   - api:src/modules/audit/audit.schema.ts
   - api:src/modules/mcp/mcp-audit.service.ts
-verificado_em: 2026-11-26
+verificado_em: 2026-12-25
 ---
 
 ## Pergunta
@@ -31,6 +34,8 @@ Para achar quem apagou um item:
 3. Restrinja com **Criado entre**, **Membro**, **Entidade** ou **ID da entidade** (use **Entidade** ou **ID da entidade**, um de cada vez) e clique em **Filtrar**.
 
 Se a pessoa saiu do workspace, a coluna **Autor** mostra **Membro removido**. No histórico comum, consultas feitas na tela (como abrir uma conversa) e tentativas com erro não aparecem, e registros com mais de 30 dias saem da lista; as chamadas feitas pelo MCP aparecem, inclusive as de leitura. Para ver o que um parceiro fez pelo MCP, escolha **Parceiro via MCP** em **Ação** e um período maior em **Criado entre**: esses registros ficam guardados por mais tempo e aparecem mesmo quando a chamada falha (como **Falhou**). Itens que não estão entre as opções de **Entidade** aparecem na lista: filtre por **Membro** ou **Criado entre** para achá-los.
+
+Para ver o registro completo, clique na linha da lista (clicar no texto da coluna **Descrição** copia o ID da entidade). A janela **Detalhes do log** exibe o registro inteiro em JSON, só para consulta, e traz o botão **Copiar JSON**.
 
 Veja mais em [Ver o histórico de alterações (Auditoria)](/docs/administracao/auditoria).
 
