@@ -5,6 +5,9 @@ keywords: [permissões de negociações, restrições de negociação, não pode
 publico: llm
 tipo: referencia
 fontes:
+  - KIN-8220
+  - kinboxapp/kinbox-api-v2#797
+  - kinboxapp/kinbox-web#1191
   - KIN-8080
   - kinboxapp/kinbox-api-v0#223
   - kinboxapp/kinbox-api-v2#701
@@ -120,6 +123,15 @@ Mensagens de bloqueio na criação:
 - Restrição **Não pode criar negócio se já contato tiver um negócio aberto**: `"Você não pode criar um negócio se já tiver um negócio aberto para o mesmo contato."`.
 - Restrição **Não pode criar negócio se já contato tiver negócio aberto para outro agente**: `"Você não pode criar um negócio pois este contato já possui um negócio aberto atribuído a outro agente."`.
 - Regra do funil **Máximo de negócios abertos por contato**: `"Você já tem um máximo de {{max}} negociações abertas com esse contato."`. Conta apenas negociações **abertas** desse contato **neste funil** (ganhas, perdidas e de outros funis não contam), é conferida na criação e não se aplica quando o contato é criado junto com a negociação.
+
+### Duplicar para outro funil
+
+- **Acesso e lista de funis:** menu **⋯** (dica **Mais**) → **Duplicar para outro funil** na negociação aberta; exige a permissão **Gerenciar negociações**. A lista de **Funil** exclui o funil atual e mostra apenas funis visíveis para o membro; ao escolher o funil, a primeira etapa já vem selecionada. Se não houver outro funil disponível, exibe `"Não há outro funil disponível."` e mantém **Duplicar** desabilitado.
+- **Estado inicial e responsável:** a cópia nasce sempre **Aberta** na etapa escolhida (mesmo se a original estiver ganha ou perdida), com o mesmo nome (sem `"Cópia de"`), independente da original e ligada à mesma conversa. Se a original não tiver responsável, a cópia também fica sem responsável (diferente da criação manual, que atribui a quem criou). Se a etapa de destino tiver cadência, a cópia recebe as tarefas automáticas dela.
+- **O que não vai:** anotações (comentários), arquivos, tarefas, histórico e rastreamento de anúncio (não conta como nova negociação vinda de anúncio). Campos ocultos pela regra **Somente mostrar campos personalizados selecionados** do funil de destino ficam de fora e aparecem listados em **Não vão para a cópia**. Em **Funil Operacional**, a cópia vai sem valor e sem produtos e recebe um número de ticket novo (com aviso na janela).
+- **Não existe:** duplicar para o mesmo funil, duplicar várias negociações de uma vez ou manter original e cópia sincronizadas.
+- **Mensagens exatas:** sucesso `"Duplicado para o funil {nome}."`; histórico da original `"duplicou para o funil {nome}"` e da cópia `"criou a partir do funil {nome}"` (o nome do funil é link para a outra negociação).
+- **Bloqueios (nada é criado):** regra **Máximo de negócios abertos por contato** do funil de destino (`"Você já tem um máximo de {{max}} negociações abertas com esse contato."` — não se aplica a negociação sem contato) e as mesmas restrições de papel da criação (**Não pode criar negócio se já contato tiver um negócio aberto** e **Não pode criar negócio se já contato tiver negócio aberto para outro agente**), com as mesmas mensagens acima.
 
 ## Ganhar, perder, retomar e excluir
 

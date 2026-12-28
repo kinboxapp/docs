@@ -1,10 +1,13 @@
 ---
 title: Trabalhar com negociações no funil
 description: Como usar o quadro do funil na Kinbox para criar, encontrar, filtrar, mover, ganhar, perder, retomar e excluir negociações, e como criar uma negociação a partir da conversa.
-keywords: [funil de vendas, quadro do funil, kanban, criar negociação, nova negociação, mover negociação, arrastar negociação, mudar etapa, ganhar negócio, perder negócio, motivo de perda, retomar negociação, excluir negociação, filtrar negociações, pesquisar negociação, exportar negociações, produtos na negociação, produtos no cartão, mostrar campos, negociação na conversa, ticket, atualizar a cada 30s, analítico]
+keywords: [funil de vendas, quadro do funil, kanban, criar negociação, nova negociação, mover negociação, arrastar negociação, mudar etapa, ganhar negócio, perder negócio, motivo de perda, retomar negociação, excluir negociação, filtrar negociações, pesquisar negociação, exportar negociações, produtos na negociação, produtos no cartão, mostrar campos, negociação na conversa, ticket, atualizar a cada 30s, analítico, duplicar negociação, clonar negociação, copiar negociação para outro funil]
 publico: humano
 tipo: guia
 fontes:
+  - KIN-8220
+  - kinboxapp/kinbox-api-v2#797
+  - kinboxapp/kinbox-web#1191
   - KIN-8159
   - kinboxapp/kinbox-web#1120
   - KIN-8157
@@ -95,7 +98,7 @@ Clique em qualquer cartão no quadro para abrir a negociação por cima do quadr
 No topo ficam o botão de voltar, o título editável, os botões de encerramento (✓ e ✕, ou **Retomar negociação**), o **Responsável**, o **Grupo** e o menu **⋯**, seguidos pela barra de etapas (passe o mouse sobre uma etapa para ver **Etapa** e **Tempo na etapa**).
 
 - **Responsável** e **Grupo:** clique para trocar (seguem as permissões de atribuição e de grupo do seu papel). Ao trocar o responsável de uma negociação com tarefas abertas, a Kinbox pergunta **Transferir tarefas em aberto?**.
-- **Menu ⋯:** **Ir para conversa** (abre a conversa associada), **Associar uma conversa** (aparece quando ainda não há conversa vinculada; depois de associar, não dá para desassociar pela tela) e **Excluir**.
+- **Menu ⋯:** **Ir para conversa** (abre a conversa associada), **Associar uma conversa** (aparece quando ainda não há conversa vinculada; depois de associar, não dá para desassociar pela tela), [**Duplicar para outro funil**](#duplicar-para-outro-funil) e **Excluir**.
 
 <Frame caption="Cabeçalho da negociação com encerramento, responsável, grupo, menu de opções e barra de etapas">
   <img src="/images/ajuda/funis/negociacao-cabecalho.webp" alt="Cabeçalho de uma negociação aberta exibindo botão voltar, título, botões ganhar e perder, responsável, grupo, menu de três pontos e barra horizontal de etapas" />
@@ -136,6 +139,27 @@ Ao mudar a etapa, a Kinbox confere, nesta ordem:
 Se alguma dessas verificações falhar, a Kinbox mostra o aviso e mantém a negociação na etapa atual. Negociações ganhas ou perdidas também podem mudar de etapa e continuam ganhas ou perdidas — para reabrir, use **Retomar negociação**.
 
 Quando a negociação entra em uma etapa com cadência configurada, a Kinbox cria as tarefas automáticas daquela etapa — veja [Cadências: tarefas automáticas por etapa](/docs/crm/cadencias).
+
+## Duplicar para outro funil
+
+Use esta opção para manter a negociação original no funil atual e criar uma cópia independente em outro funil (se quiser apenas trocar o funil sem duplicar, use **Editar etapa e funil** no painel **Negócio**).
+
+<Steps>
+  <Step title="Abra a janela de duplicação">
+    Com a negociação aberta, clique no menu **⋯** no cabeçalho e escolha **Duplicar para outro funil**.
+  </Step>
+  <Step title="Escolha o funil e a etapa">
+    Na janela **Duplicar para outro funil**, selecione **Funil** e **Etapa** (ao escolher o funil, a primeira etapa já vem marcada). A lista mostra apenas outros funis visíveis para você, sem o funil atual.
+  </Step>
+  <Step title="Confirme a cópia">
+    Clique em **Duplicar**. A original permanece como está e a cópia nasce **Aberta** na etapa escolhida, mesmo que a original esteja ganha ou perdida.
+  </Step>
+</Steps>
+
+- **O que a cópia leva:** o mesmo nome da original, valor, produtos, responsável (se estiver vazio, continua vazio), grupo, contato, organização, conversa, tags, campos personalizados, descrição, previsão de fechamento, origem e campanha. Se a etapa de destino tiver cadência, a cópia recebe as tarefas automáticas dela.
+- **O que não vai:** anotações (comentários), arquivos, tarefas, histórico e rastreamento de anúncio (a cópia não conta como nova negociação vinda de anúncio). Se o funil de destino usar a regra **Somente mostrar campos personalizados selecionados**, os campos ocultos ficam de fora e aparecem listados em **Não vão para a cópia**. Quando o destino é um **Funil Operacional**, a cópia vai sem valor e sem produtos e recebe um número de ticket novo (a janela avisa).
+- **Histórico e vínculo:** original e cópia ficam independentes (alterar uma não muda a outra) e ligadas à mesma conversa. O histórico da original registra "duplicou para o funil ..." e o da cópia registra "criou a partir do funil ..." — o nome do funil é um link que abre a outra negociação.
+- **Bloqueios:** nada é criado se o contato atingir a regra **Máximo de negócios abertos por contato** do funil de destino ou se o seu papel tiver **Não pode criar negócio se já contato tiver um negócio aberto** ou **Não pode criar negócio se já contato tiver negócio aberto para outro agente**. Veja [Motivos de perda, campos obrigatórios e regras do funil](/docs/crm/motivos-de-perda-e-regras).
 
 ## Ganhar, perder e retomar
 
