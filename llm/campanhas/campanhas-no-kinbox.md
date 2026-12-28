@@ -5,6 +5,8 @@ keywords: [campanha regras, fila de campanha, aguardando outra campanha, mistura
 publico: llm
 tipo: referencia
 fontes:
+  - KIN-8273
+  - kinboxapp/kinbox-web#1224
   - KIN-8241
   - kinboxapp/kinbox-api-v2#781
   - KIN-7943
@@ -143,6 +145,8 @@ Bloquear um contato na Kinbox não tira o número de uma lista de campanha envia
 | **Falhou** | Nenhum número válido na lista ou erro ao ler o arquivo. |
 | ✓ verde | "Campanha concluída" |
 | Selo **Canal desconectado** | Canal principal desconectado no momento atual (na lista aparece no lugar do status em campanhas em **Enviando mensagens** ou concluídas; no painel da campanha aparece sempre que o canal principal está desconectado). |
+
+Campanhas agendadas até 28/12/2026 mantêm a data e a hora salvas. Para confirmar quando o disparo vai ocorrer, confira a data no detalhe da campanha.
 
 ### Status dos contatos da lista
 
