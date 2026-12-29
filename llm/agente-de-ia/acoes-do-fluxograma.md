@@ -1,10 +1,12 @@
 ---
 title: "Ações do fluxograma: parâmetros, saídas e limites de cada uma"
 description: Referência detalhada de cada ação do fluxograma do agente de IA, com campos, saídas, limites, valores padrão, comportamento no teste e as regras de publicação e de execução.
-keywords: [saídas do bloco, condição llm, condição lógica, sem resposta, erro não tratado, transição direta, follow-up, delay, requisição http, publicar fluxograma, erro ao publicar, loop no fluxograma, coletar dados, ordem da coleta, tentar inferir da conversa, validar data, repetir sem resposta, escalonar]
+keywords: [saídas do bloco, condição llm, condição lógica, sem resposta, erro não tratado, transição direta, follow-up, delay, requisição http, publicar fluxograma, erro ao publicar, loop no fluxograma, coletar dados, ordem da coleta, tentar inferir da conversa, validar data, repetir sem resposta, escalonar, valor da negociação]
 publico: llm
 tipo: referencia
 fontes:
+  - KIN-8366
+  - kinboxapp/kinbox-api-v2#903
   - KIN-8350
   - kinboxapp/kinbox-api-v2#890
   - KIN-8349
@@ -62,8 +64,8 @@ Na janela **Selecione uma ação**, as abas são **Top** (todas), **Apps** (**Go
 | **Setar variáveis** (Core) | **Variáveis** (**Add variável**): **Nome** (sem espaços, começar com letra ou underscore) e **Valor** | D, E | Variáveis existem somente durante a execução atual desta conversa. | Simulado na sessão de teste |
 | **Adicionar no contexto** (Core) | **Conteúdo** | D, E | Contexto existe somente durante a execução atual desta conversa. | Simulado na sessão de teste |
 | **Limpar contexto** (Core) | **Mensagem para deixar no contexto (opcional)** | D, E | Em branco limpa totalmente. | Simulado na sessão de teste |
-| **Criar negócio** (Core) | **Nome da negociação**, **Funil de vendas**, **Etapa do funil**, **Responsável**, **Grupo**, **Status** (**Aberto**/**Ganho**/**Perdido**), **Motivo de perda**, **Produtos**, tags, campos personalizados | D, E | — | Simulado |
-| **Atualizar negócio** (Core) | **Que negócios serão afetados** e campos de **Criar negócio** | D, E | — | Simulado |
+| **Criar negócio** (Core) | **Nome da negociação**, **Funil de vendas**, **Etapa do funil**, **Responsável**, **Grupo**, **Status** (**Aberto**/**Ganho**/**Perdido**), **Motivo de perda**, **Produtos**, tags, campos personalizados | D, E | Valor da negociação (**Prompt AI**, **Auto** ou digitado): sem vírgula, ponto seguido de exatamente três dígitos é milhar (`1.500` = 1500; `1.500.000` = 1500000); com vírgula, a vírgula é decimal (`1.500,88` = 1500,88; `675,88` = 675,88; `1,500` = 1,5); ponto com um ou dois dígitos é decimal (`1.5` e `1.50` = 1,5). | Simulado |
+| **Atualizar negócio** (Core) | **Que negócios serão afetados** e campos de **Criar negócio** | D, E | Mesma leitura de valor da negociação de **Criar negócio**. | Simulado |
 | **Criar tarefa** (Core) | **Nome da tarefa**, **Descrição**, **Tipo**, **Responsável**, **Obrigatória**, **Modo de agendamento** (**Daqui X minutos**, **Dias a partir de hoje** + **Horário**, **Em um dia e horário**), **Auto executar** / **Bot** | D, E | Funciona apenas no contexto de uma conversa. | Simulado |
 | **Buscar produtos** (Core) | **Termo de busca**, **Preço mínimo**, **Preço máximo**, **Limite** | D, E | **Limite**: 1 a 30 (padrão 10). | Consulta produtos |
 | **Requisição HTTP** (Core) | **Método**, **URL**, headers (**Add header**), corpo (JSON) | D, E | Tempo limite **30 segundos**. Use endereço `https`. Falha **não** sai pela seta **Erro**: devolve `success: false` e segue pela saída normal. | **Roda de verdade** (chama a URL externa) |
