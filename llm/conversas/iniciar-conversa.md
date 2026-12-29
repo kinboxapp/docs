@@ -1,10 +1,12 @@
 ---
 title: "Iniciar conversa: canais aceitos, limite de números e erros"
 description: Regras do Enviar mensagem (chat ativo) da Kinbox, com canais aceitos, restrições de chat ativo, limite de números no WhatsApp por QR Code, template no oficial e mensagens de erro.
-keywords: [chat ativo, mensagem ativa, enviar mensagem, limite de números, mais de 10 números, apenas receptivo, em atendimento, campos obrigatórios no chat ativo, não é possível enviar mensagem para esse número, número inválido, número não cadastrado no whatsapp, 13 dígitos]
+keywords: [chat ativo, mensagem ativa, enviar mensagem, limite de números, mais de 10 números, apenas receptivo, em atendimento, campos obrigatórios no chat ativo, não é possível enviar mensagem para esse número, número inválido, número não cadastrado no whatsapp, 13 dígitos, nota pro time, enviar nota]
 publico: llm
 tipo: referencia
 fontes:
+  - KIN-8346
+  - kinboxapp/kinbox-web#1256
   - lacuna suporte-04-53
   - web:src/components-old/inbox/NewMessageModal/index.tsx
   - web:src/components-old/inbox/NewMessageModal/NewMessageTemplate.tsx
@@ -18,7 +20,7 @@ codigo:
   - web:src/pages/settings/channels/whatsapp/EditWhatsApp.tsx
   - api-v0:server/controllers/CallController.js
   - api-v0:server/auxiliary/Utils.js
-verificado_em: 2026-11-26
+verificado_em: 2026-12-29
 ---
 
 Referência complementar de [Iniciar uma conversa com um contato](/docs/conversas/iniciar-conversa).
@@ -33,6 +35,7 @@ Referência complementar de [Iniciar uma conversa com um contato](/docs/conversa
 ## Permissões e restrições
 
 - **Iniciar chat ativo:** sem ela, o botão **Enviar mensagem** não aparece na lista de conversas.
+- **Enviar notas privadas:** exigida para usar **Nota pro time** na janela **Enviar mensagem**; sem ela, bloqueia com "Você não possui permissão para enviar notas.". A nota segue também a restrição de horário do papel que vale para mensagens.
 - **Limitar canais que pode responder:** exibe no campo **Canal** apenas os canais permitidos para o papel.
 - **Limitar horário que pode responder:** fora do horário permitido, bloqueia com "Você não pode enviar mensagens esse horário".
 - **Restrições de chat ativo** (verificadas número a número):
@@ -54,6 +57,13 @@ Referência complementar de [Iniciar uma conversa com um contato](/docs/conversa
 - **WhatsApp oficial:** substitui o texto livre por **Modelo de mensagem** ("Escolha um modelo de mensagem"), com **Cabeçalho**, **Corpo**, **Botões**, **Anexo** e **Pré-visualização**.
 - **Campos obrigatórios no chat ativo** (**Configurações** → **Ambiente** → **Geral**, "Ao fazer chat ativo é obrigatório preencher os campos selecionados"): os campos selecionados aparecem na janela **Enviar mensagem** como obrigatórios.
 
+## Nota pro time
+
+- Com **Nota pro time** ligada na janela **Enviar mensagem**, o conteúdo fica como nota interna na conversa e não vai para o contato; o botão muda de **Enviar** para **Enviar nota**.
+- Vale para texto, anexos e áudio. Mencionar um membro com `@` envia a notificação a ele.
+- Exige a permissão **Enviar notas privadas** no papel e segue a mesma restrição de horário que vale para mensagens.
+- No WhatsApp oficial, essa janela só envia template: ao trocar para um canal oficial, **Nota pro time** é desligada e o áudio e os anexos são descartados.
+
 ## Comportamento após envio
 
 - Sem conversa aberta com o contato naquele canal: cria uma sessão nova **atribuída a quem enviou**, sem grupo e sem bot.
@@ -71,6 +81,9 @@ Referência complementar de [Iniciar uma conversa com um contato](/docs/conversa
 | Envio para contato selecionado | "Mensagem enviada para {{name}}." + "Clique aqui" "para ir para a conversa." |
 | Envio para número digitado | "Mensagem enviada para o número {número}" |
 | Envio para e-mail | "Mensagem enviada para o e-mail {email}" |
+| Nota registrada para contato escolhido | "Nota registrada na conversa." |
+| Nota registrada para número ou e-mail | "Nota registrada na conversa com" seguido do número ou e-mail |
+| Tentativa de enviar nota sem a permissão **Enviar notas privadas** | "Você não possui permissão para enviar notas." |
 | Cabeçalho da lista de falhas | "Os seguintes números tiveram erros ao enviar. Verifique se os números estão corretos:" |
 | Número com menos de 10 ou mais de 13 dígitos | "Número de telefone inválido" |
 | Número sem WhatsApp (ou sem DDD) | "Número não cadastrado no whatsapp" |
