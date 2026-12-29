@@ -5,6 +5,8 @@ keywords: [resultado da campanha, relatório da campanha, quem recebeu, quem leu
 publico: humano
 tipo: guia
 fontes:
+  - KIN-8341
+  - kinboxapp/kinbox-api-v2#873
   - KIN-8241
   - kinboxapp/kinbox-api-v2#781
   - KIN-7943
@@ -32,10 +34,12 @@ codigo:
   - web:src/models/campaignsv2.ts
   - web:src/pages/inbox/MessageCampaign.tsx
   - api:src/modules/campaigns/campaigns.service.ts
+  - api:src/modules/campaigns/chunks/chunk-action.consumer.ts
+  - api:src/modules/campaigns/chunks/chunk-message.consumer.ts
   - api:src/modules/campaigns/campaign-inbox-content.helper.ts
   - api:src/modules/reports/session-summary/session-summary.consumer.ts
   - api-v0:server/modules/sms/kolmeya.client.js
-verificado_em: 2026-12-18
+verificado_em: 2026-12-29
 ---
 
 Acompanhe o andamento das campanhas na Kinbox, veja quem recebeu, leu, respondeu ou teve falha no envio e controle a execução pausando, retomando ou excluindo disparos.
@@ -113,8 +117,8 @@ Abra o menu **...** de uma linha na lista (ou o menu no topo do painel da campan
 </Frame>
 
 - **Visualizar:** abre o painel de resultados (no menu da lista).
-- **Pausar:** fica ativo apenas enquanto a campanha está em **Enviando mensagens**. Pausar devolve o lote em andamento para a fila. Se houver outra campanha aguardando o mesmo canal, a Kinbox exibe a confirmação **Iniciar campanha** perguntando se você deseja iniciar a campanha que esperava (botão **Sim**).
-- **Resumir:** na lista, fica ativo em **Pausado** e em **Aguardando outra campanha** (no painel da campanha, em **Pausado**). Continua de onde parou — se outra campanha ainda estiver enviando no mesmo canal, **Resumir** não passa na frente na fila.
+- **Pausar:** fica ativo apenas enquanto a campanha está em **Enviando mensagens**. Se a pausa acontecer com uma mensagem já entregue ao canal, essa mensagem ainda sai, conta como enviada e o contato não recebe de novo. Uma campanha em **Pausado** continua pausada mesmo quando outra campanha do mesmo canal termina — ela só volta com **Resumir**. Se houver outra campanha aguardando o mesmo canal, a Kinbox exibe a confirmação **Iniciar campanha** perguntando se você deseja iniciar a campanha que esperava (botão **Sim**).
+- **Resumir:** na lista, fica ativo em **Pausado** e em **Aguardando outra campanha** (no painel da campanha, em **Pausado**). Continua de onde parou sem repetir mensagem para quem já recebeu e sem acelerar o ritmo (o próximo envio espera o que falta do intervalo entre mensagens). Se outra campanha ainda estiver enviando no mesmo canal, **Resumir** não passa na frente.
 - **Baixar arquivo de leads:** disponível no menu do painel da campanha para baixar a planilha usada na criação.
 - **Excluir:** disponível no menu da lista. Excluir também libera a próxima campanha que estava aguardando o mesmo canal.
 
