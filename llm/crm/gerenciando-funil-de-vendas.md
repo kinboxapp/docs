@@ -5,6 +5,8 @@ keywords: [permissões de negociações, restrições de negociação, não pode
 publico: llm
 tipo: referencia
 fontes:
+  - KIN-8348
+  - kinboxapp/kinbox-api-v2#885
   - KIN-8220
   - kinboxapp/kinbox-api-v2#797
   - kinboxapp/kinbox-web#1191
@@ -30,6 +32,7 @@ fontes:
   - web:src/pages/settings/pipelines/wizard/usePipelineWizardController.ts
   - web:src/pages/settings/pipelines/EditPipelineRules.tsx
   - api:src/modules/deals/**
+  - api:src/modules/deals/deals.helper.ts
   - api:src/modules/pipelines/**
   - api-v0:server/modules/mirrorConversationTagsToDeals.js
   - api-v0:server/controllers/LabelController.js
@@ -48,7 +51,7 @@ codigo:
   - api:src/modules/userInfo/**
   - api-v0:server/modules/mirrorConversationTagsToDeals.js
   - api-v0:server/controllers/LabelController.js
-verificado_em: 2026-12-12
+verificado_em: 2026-12-29
 ---
 
 Detalhes de referência de [Trabalhar com negociações no funil](/docs/crm/gerenciando-funil-de-vendas). Veja também [Funis e negociações: visão geral](/docs/crm/visao-geral), [Criar um funil e as etapas](/docs/crm/criar-funil-de-vendas), [Ações em lote no funil](/docs/crm/acoes-em-lote) e [Motivos de perda, campos obrigatórios e regras do funil](/docs/crm/motivos-de-perda-e-regras).
@@ -179,7 +182,7 @@ Mensagens de bloqueio na criação:
 
 ## Período e ordenação
 
-- **Período do fluxo:** padrão **Fluxo geral** (mostra todas as negociações). Nas demais opções (**Fluxo do mês**, **Fluxo do mês passado**, **Fluxo de 3 meses passados**, **Fluxo de 6 meses passados** e **Fluxo de 12 meses passados**), o quadro exibe sempre todas as negociações em aberto e filtra as ganhas e perdidas pela data de fechamento no fuso do workspace.
+- **Período do fluxo:** padrão **Fluxo geral** (mostra todas as negociações). Nas demais opções (**Fluxo do mês**, **Fluxo do mês passado**, **Fluxo de 3 meses passados**, **Fluxo de 6 meses passados** e **Fluxo de 12 meses passados**), o quadro exibe sempre todas as negociações em aberto e filtra as ganhas e perdidas pela data de fechamento no fuso do workspace. Em **Fluxo de 3 meses passados**, **Fluxo de 6 meses passados** e **Fluxo de 12 meses passados**, o filtro cobre o período inteiro e conta o mês atual como um dos meses.
 - **Ordenação:** padrão **Mais recentes** (criação); inclui **Mais antigos**, **Maior valor**, **Menor valor**, **Mensagem mais recente**, **Mensagem mais antiga**, **Pendência mais antiga** e **Pendência mais recente**. As duas opções de pendência filtram o quadro para exibir **apenas negociações com conversa pendente**.
 
 ## Menu ⋯ do quadro
