@@ -5,14 +5,18 @@ keywords: [ações do fluxograma, blocos do agente, subagente, coletar dados, en
 publico: humano
 tipo: referencia
 fontes:
+  - KIN-8350
+  - kinboxapp/kinbox-api-v2#890
   - web:src/pages/agents/flow/useFlow.tsx
   - web:src/pages/agents/flow/actions/select-action/SelectAction.form.tsx
   - api:src/modules/agents/flow/actions/meta.registry.ts
+  - api:src/modules/agents/flow/flow-execution.consumer.ts
 codigo:
   - web:src/pages/agents/flow/useFlow.tsx
   - web:src/pages/agents/flow/actions/**
   - api:src/modules/agents/flow/actions/**
-verificado_em: 2026-11-26
+  - api:src/modules/agents/flow/flow-execution.consumer.ts
+verificado_em: 2026-12-29
 ---
 
 Lista das ações disponíveis no editor de [Fluxograma](/docs/agente-de-ia/fluxograma-e-etapas) do **agente de texto**.
@@ -80,7 +84,7 @@ Na tela, clicar em um bloco **Ação** abre a janela **Selecione uma ação** co
 | Ação | O que faz | Requer |
 | --- | --- | --- |
 | **Aguardar mensagem do cliente** | Pausa o fluxograma até a próxima mensagem do contato, sem chamar a IA nem enviar mensagem, com follow-ups opcionais. | — |
-| **Delay** | Aguarda o tempo configurado antes de seguir para o próximo bloco, com opção de **Considerar horários**. | — |
+| **Delay** | Aguarda o tempo configurado antes de seguir para o próximo bloco, com opção de **Considerar horários**. Se o contato escrever durante a pausa, o fluxo segue na hora e a pausa é cancelada. | — |
 | **Setar follow-ups** | Define uma lista compartilhada de follow-ups que vale para os blocos de espera seguintes. | — |
 | **Limpar follow-ups** | Desliga a lista criada por **Setar follow-ups**. | — |
 | **Pular para ação** | Redireciona o fluxo diretamente para outro bloco, sem precisar ligar com seta. | — |

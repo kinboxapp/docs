@@ -5,6 +5,8 @@ keywords: [saídas do bloco, condição llm, condição lógica, sem resposta, e
 publico: llm
 tipo: referencia
 fontes:
+  - KIN-8350
+  - kinboxapp/kinbox-api-v2#890
   - web:src/pages/agents/flow/EditFlow.tsx
   - web:src/pages/agents/flow/FlowCanvas.tsx
   - web:src/pages/agents/flow/drawers/EditEdgeDrawer.tsx
@@ -31,7 +33,7 @@ codigo:
   - api:src/modules/agents/flow/flow-runner.service.ts
   - api:src/modules/agents/flow/flow-execution.consumer.ts
   - api:src/modules/agents/flow/actions/**
-verificado_em: 2026-11-26
+verificado_em: 2026-12-29
 ---
 
 Referência técnica complementar de [Montar o fluxograma do agente](/docs/agente-de-ia/fluxograma-e-etapas) e [Ações do fluxograma](/docs/agente-de-ia/acoes-do-fluxograma). Vale somente para o **agente de texto** (não existe no agente de voz; fica oculto em agentes **Gerenciado pelo parceiro**).
@@ -67,7 +69,7 @@ Na janela **Selecione uma ação**, as abas são **Top** (todas), **Apps** (**Go
 | **OCR** (Core) | **Origem do arquivo** (**Último arquivo do contato** ou **URL**), **Tipo de documento**, **Campos**, **Instruções (opcional)**, **Modelo LLM** | D, L, E | Procura nas últimas **30 mensagens**; PDF escaneado até **5 MB** e **30 páginas**; **URL** aceita apenas `https`. | Roda sobre o anexo/URL informado |
 | **Executar outro agente** (Core) | **Agente para executar**, **Iniciar em uma ação específica (opcional)** | D, E | Executa o fluxograma do outro agente e volta para a próxima ação quando terminar. Impede excluir o agente referenciado (**Agente em uso**). | Executa no teste |
 | **Aguardar mensagem do cliente** (Core) | Follow-ups (opcional) | D, SR, E | Pausa o fluxo até a próxima mensagem do contato, sem chamar a IA nem enviar mensagem. | Pausa no teste |
-| **Delay** (Core) | **Duração**, **Unidade** (Segundos/Minutos/Horas/Dias), **Considerar horários** | D, E | **Duração** mínima **1** (sem máximo definido). **Não** conta como bloco de espera para fechar ciclos. | Aguarda o tempo |
+| **Delay** (Core) | **Duração**, **Unidade** (Segundos/Minutos/Horas/Dias), **Considerar horários** | D, E | **Duração** mínima **1** (sem máximo definido). **Não** conta como bloco de espera para fechar ciclos. Se o contato escrever durante a pausa, o fluxo segue na hora e a pausa é cancelada (ver §Execução). | Aguarda o tempo |
 | **Setar follow-ups** (Core) | **Follow-ups compartilhados** | D, E | Vale para todos os blocos de espera seguintes até **Limpar follow-ups**. | Roda na simulação |
 | **Limpar follow-ups** (Core) | Sem campos | D, E | Desliga a lista compartilhada de **Setar follow-ups**. | Roda na simulação |
 | **Pular para ação** (Core) | **Ação de destino** | Sem saída | Redireciona para outro bloco sem seta. | Roda na simulação |
@@ -130,6 +132,7 @@ Blocos que fecham ciclos sem erro de loop infinito: **Subagente**, **Coletar dad
 - **Estado da sessão:** guardado por até **7 dias** por sessão. Conversas em andamento continuam do bloco onde pararam com o desenho publicado; sessões novas começam do **Início**.
 - **Concorrência:** o agente executa uma rodada por vez por conversa; mensagens recebidas no meio ficam no histórico para a próxima rodada.
 - **Interrupção por humano ou resolução:** se um membro assume a conversa ou ela é resolvida durante espera ou execução, a rodada é descartada e os follow-ups pendentes são cancelados.
+- **Delay e mensagem do contato:** se o contato escrever durante um **Delay**, o fluxo segue na hora e a pausa é cancelada; sem mensagem do contato, o bloco seguinte roda uma vez ao fim do tempo. Com dois **Delay** seguidos, a mensagem durante o primeiro inicia o segundo, que cumpre o tempo dele. Se um membro assume a conversa durante a pausa, o agente não continua. Com **Agrupar mensagens em sequência** ligado, se o contato escrever perto do fim da pausa, a continuação espera a rodada do contato.
 - **Trava de repetição:** o mesmo bloco rodando mais de **3 vezes** na mesma rodada interrompe o fluxo com erro.
 - **Subagente após Enviar mensagem:** se uma mensagem já foi enviada na mesma rodada (por exemplo, por **Enviar mensagem**), um **Subagente** logo em seguida não envia outra resposta na mesma rodada e aguarda o contato. Para falar naquela rodada, coloque o texto nas instruções do **Subagente**.
 - **Erros em blocos:** seguem pela seta **Erro** do bloco; sem seta **Erro**, vão para o bloco **Erro não tratado** (se existir). **Exceção:** **Requisição HTTP** que falha não segue pela seta **Erro** — retorna `success: false` e segue pela saída normal; use **Condição lógica** para tratar o resultado.
