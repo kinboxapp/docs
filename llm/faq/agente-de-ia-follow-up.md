@@ -5,19 +5,23 @@ keywords: [follow-up agente de ia, mensagem de retomada, cobrar cliente automati
 publico: llm
 tipo: faq
 fontes:
+  - KIN-8349
+  - kinboxapp/kinbox-api-v2#887
   - api:src/modules/agents/tools/schedule-followup.tool.ts
   - api:src/modules/agents/flow/flow-followup-scheduler.service.ts
   - api:src/modules/agents/flow/flow-followup.consumer.ts
+  - api:src/modules/agents/flow/template-fallback.helper.ts
   - web:src/pages/agents/components/tools/forms/ScheduleFollowupToolForm.tsx
   - lacuna suporte-06-11
 codigo:
   - web:src/pages/agents/components/tools/**
   - web:src/components-old/forms/CredentialSelect/**
   - api:src/modules/agents/tools/**
+  - api:src/modules/agents/flow/template-fallback.helper.ts
   - api:src/modules/tools/**
   - api:src/modules/composio/**
   - api:src/modules/agents/composio-toolkits/**
-verificado_em: 2026-11-26
+verificado_em: 2026-12-29
 ---
 
 ## Pergunta
@@ -32,6 +36,7 @@ Sim, de duas formas: com a ferramenta **Agendar follow-up** (para retomar em uma
 - **Follow-ups no fluxograma:** configurados em **Subagente**, **Coletar dados** (inclusive por dado), **Aguardar mensagem do cliente** ou de forma compartilhada com **Setar follow-ups** (desligada por **Limpar follow-ups**). Aceitam **Duração** mínima `1` em **Segundos**, **Minutos**, **Horas** ou **Dias** (sem limite máximo definido), rodam em cascata e são cancelados se o contato responder antes.
 - **Cancelamento automático:** se um membro assumir a conversa ou ela for resolvida, os follow-ups pendentes são cancelados.
 - **WhatsApp oficial:** se a janela de 24 horas estiver expirada na hora da retomada, a mensagem comum não pode ser enviada; marque **Usar template caso conversa expirada** e escolha o canal oficial e um template aprovado.
+- **O que a IA lê ao escrever:** nos follow-ups escritos por IA (do fluxograma ou da ferramenta **Agendar follow-up**) e nos campos de template preenchidos por IA, a IA lê as **30 últimas mensagens** da sessão atual, na ordem em que ocorreram, distinguindo o que o contato e o atendimento disseram. Mensagens de sessões anteriores não entram; notas internas entram no histórico, mas nunca como fala do contato. Follow-up com mensagem **Manual** sai igual ao configurado.
 - **Por que um follow-up pode não ser enviado (follow-up do fluxograma):**
   - O fluxo não está mais no mesmo bloco que agendou o follow-up (**Subagente**, **Coletar dados** ou **Aguardar mensagem do cliente**), porque o fluxo terminou, avançou para outro bloco ou o contato respondeu antes.
   - O bot do agente foi interrompido na conversa (um membro respondeu pela Kinbox, a conversa foi resolvida ou houve transferência que desliga o agente), cancelando os temporizadores pendentes.
@@ -50,3 +55,4 @@ Veja mais em [Dar ferramentas ao agente](/docs/agente-de-ia/ferramentas) e [Aç�
 - consigo cancelar um follow-up agendado pelo agente
 - por que o follow-up do fluxograma não disparou ou foi pulado
 - por que o follow-up do agente disparou depois que o cliente respondeu
+- quais mensagens da conversa a ia lê para escrever o follow-up

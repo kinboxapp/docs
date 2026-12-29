@@ -7,6 +7,8 @@ tipo: referencia
 fontes:
   - KIN-8350
   - kinboxapp/kinbox-api-v2#890
+  - KIN-8349
+  - kinboxapp/kinbox-api-v2#887
   - web:src/pages/agents/flow/EditFlow.tsx
   - web:src/pages/agents/flow/FlowCanvas.tsx
   - web:src/pages/agents/flow/drawers/EditEdgeDrawer.tsx
@@ -162,6 +164,7 @@ A ferramenta HTTP é cadastrada no workspace em **Selecione uma ferramenta** →
 - Qualquer resposta do contato cancela todos os follow-ups pendentes; se um membro assume ou a conversa é resolvida, também são cancelados.
 - A seta **Sem resposta** dispara somente depois de todos os follow-ups do bloco.
 - Quando a ferramenta **Agendar follow-up** está agendada num bloco de espera, os follow-ups por tempo daquele bloco ficam suspensos até a hora combinada.
+- **O que a IA lê ao escrever:** nos follow-ups escritos por IA (do fluxograma e da ferramenta **Agendar follow-up**) e nos campos de template preenchidos por IA, a IA considera as **30 últimas mensagens** da sessão atual, na ordem em que ocorreram, distinguindo o que o contato e o atendimento disseram. Mensagens de sessões anteriores não entram; notas internas entram no histórico, mas nunca como fala do contato. Follow-up com mensagem **Manual** sai igual ao configurado.
 
 ## Transferir e Etapas (regras de borda)
 
