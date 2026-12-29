@@ -5,6 +5,8 @@ keywords: [canais, conectar canal, adicionar canal, novo canal, excluir canal, m
 publico: humano
 tipo: conceito
 fontes:
+  - KIN-7931
+  - kinboxapp/kinbox-web#947
   - KIN-7901
   - KIN-7568
   - kinboxapp/kinbox-api-v0#161
@@ -18,6 +20,7 @@ fontes:
   - api-v0:server/controllers/CallController.js
   - api-v0:server/controllers/WppController.js
 codigo:
+  - web:src/components-old/ui/ChannelsSelect/index.tsx
   - web:src/pages/settings/channels/index.tsx
   - web:src/pages/settings/channels/AddChannel.tsx
   - web:src/pages/settings/channels/channels.def.tsx
@@ -29,7 +32,7 @@ codigo:
   - api-v0:server/controllers/WppController.js
   - api-v0:server/routes/IntegrationsApiRoutes.js
   - api-v0:server/modules/accessRestriction/**
-verificado_em: 2026-11-30
+verificado_em: 2026-12-29
 ---
 
 Um canal é uma conta de mensagem ligada ao seu workspace. As conversas dos canais chegam na [Caixa de entrada](/docs/conversas/caixa-de-entrada-do-kinbox), onde a equipe responde.
@@ -115,6 +118,7 @@ Confira o histórico nos dois canais antes de excluir o canal de origem.
 - Para abrir a tela de canais, o membro precisa da permissão **Gerenciar Canais**. O proprietário do workspace sempre pode. Veja [Criar papéis e permissões](/docs/configuracoes-no-workspace/configurar-permissoes-dos-usuarios).
 - Com a restrição **Somente pode dar manutenção simples em canais**, o membro só desconecta, reinicia, sincroniza o histórico e recria canais.
 - Outras restrições da seção **Canais** limitam quais canais o membro vê e se ele vê os alertas de desconexão.
+- Um canal com **Restringir visibilidade** ligado aparece nos campos de canal dos bots, dos cenários e das regras de atribuição para quem edita essas telas, mesmo fora dos grupos do canal. Quem tem a restrição **Somente pode ver canais na lista se estiver no grupo do canal** só encontra ali os canais restritos dos próprios grupos. Nos campos de canal da **Caixa de entrada** e das campanhas, ele continua aparecendo só para o proprietário e os membros dos grupos do canal.
 
 ## Limite de canais do plano
 
