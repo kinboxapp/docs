@@ -1,20 +1,25 @@
 ---
 title: Ensinar o agente com arquivos, textos, sites e vídeos
 description: Como dar conhecimento ao agente de IA com arquivos, textos colados, páginas de site e vídeos do YouTube, e o que fazer quando o conhecimento dá erro.
-keywords: [conhecimento do agente, base de conhecimento, treinar agente, ensinar ia, pdf, docx, txt, site, youtube, texto, erro ao treinar conhecimento]
+keywords: [conhecimento do agente, base de conhecimento, treinar agente, ensinar ia, pdf, docx, txt, site, youtube, texto, erro ao treinar conhecimento, mcp]
 publico: humano
 tipo: guia
 fontes:
+  - KIN-8185
+  - kinboxapp/kinbox-api-v2#832
+  - kinboxapp/kinbox-api-v2#831
   - web:src/pages/agents/components/knowledge/KnowledgeBlock.tsx
   - web:src/pages/agents/components/knowledge/KnowledgePicker.tsx
   - web:src/pages/agents/components/knowledge/add-source/KnowledgeAddSource.tsx
   - api:src/modules/knowledges/knowledges.service.ts
   - api:src/modules/knowledges/knowledges.controller.ts
+  - api:src/modules/mcp/tools/knowledge.actions.ts
 codigo:
   - web:src/pages/agents/components/knowledge/**
   - api:src/modules/knowledges/**
   - api:src/modules/agents/agent.runner.ts
-verificado_em: 2026-11-26
+  - api:src/modules/mcp/tools/knowledge.actions.ts
+verificado_em: 2026-12-29
 ---
 
 Adicione arquivos, textos, páginas de site e vídeos do YouTube no cartão **Conhecimento** para que o agente de IA (de texto ou de voz) consulte informações da sua empresa antes de responder.
@@ -63,7 +68,7 @@ O status atualiza sozinho na tela conforme o processamento avança:
 
 ## Renomear, tirar do agente ou excluir
 
-Clique em um item no cartão **Conhecimento** para abrir o painel **Conhecimento**, onde você pode editar o **Nome do conhecimento** ou consultar o conteúdo (pelo texto exibido ou em **Abrir em outra aba**). O conteúdo não pode ser editado depois de enviado; se precisar mudar o texto, adicione um novo conhecimento e retire o antigo.
+Clique em um item no cartão **Conhecimento** para abrir o painel **Conhecimento**, onde você pode editar o **Nome do conhecimento** ou consultar o conteúdo (pelo texto exibido ou em **Abrir em outra aba**). Na tela, o conteúdo não pode ser editado depois de enviado; se precisar mudar o texto, adicione um novo conhecimento e retire o antigo. Um assistente de IA conectado pelo [MCP](/docs/desenvolvedor/mcp) também cria, edita e exclui conhecimentos de texto dos agentes.
 
 - **Tirar do agente:** clique no **X** do item no cartão **Conhecimento** e confirme em **Retirar**. O item continua salvo no workspace e nos outros agentes que o usam.
 - **Excluir:** abra **Selecione um conhecimento** e use o menu do item para excluir permanentemente.
