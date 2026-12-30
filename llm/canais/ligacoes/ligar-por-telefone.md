@@ -1,10 +1,12 @@
 ---
 title: "VoIP: saldo mínimo, transcrição, número com nono dígito e erros"
 description: Regras da ligação por telefone (VoIP) na Kinbox, com o saldo mínimo, como a cobrança e a transcrição funcionam, como o número é ajustado, o SIP reserva e as mensagens de erro.
-keywords: [voip, saldo mínimo voip, você precisa ter mais saldo na carteira para fazer chamadas, seu saldo acabou a chamada será encerrada, não foi possível registrar a cobrança da ligação, você não tem permissão para fazer chamadas voip, nono dígito, número de telefone não informado, número inexistente ou inválido, ocupado ou recusado pelo contato, permita o acesso ao microfone para ligar, iniciando chamada, transcrever, não foi possível transcrever a chamada, sip reserva, falha conexão voz]
+keywords: [voip, saldo mínimo voip, você precisa ter mais saldo na carteira para fazer chamadas, seu saldo acabou a chamada será encerrada, não foi possível registrar a cobrança da ligação, você não tem permissão para fazer chamadas voip, nono dígito, número de telefone não informado, número inexistente ou inválido, ocupado ou recusado pelo contato, permita o acesso ao microfone para ligar, iniciando chamada, transcrever, não foi possível transcrever a chamada, esta ligação já está sendo transcrita, esta ligação não tem gravação, sip reserva, falha conexão voz]
 publico: llm
 tipo: referencia
 fontes:
+  - KIN-8356
+  - kinboxapp/kinbox-api-v2#895
   - KIN-7896
   - kinboxapp/kinbox-web#989
   - kinboxapp/kinbox-api-v2#633
@@ -26,7 +28,7 @@ codigo:
   - web:src/pages/inbox/MessageVoipCall.tsx
   - api:src/modules/voip/**
   - api:src/modules/copilot/copilot.service.ts
-verificado_em: 2026-12-14
+verificado_em: 2026-12-29
 ---
 
 Detalhes de referência da página [Ligar para um contato por telefone (VoIP)](/docs/canais/ligacoes/ligar-por-telefone).
@@ -86,6 +88,8 @@ Detalhes de referência da página [Ligar para um contato por telefone (VoIP)](/
 | `"A operadora não completou a ligação. Tente de novo."` | Na ligação por telefone (VoIP), a operadora não completou a ligação. Aparece no lugar de `"Ligação encerrada"` e a janela fecha sozinha após cerca de 3 segundos. |
 | `"Não foi possível completar a ligação (<código>)."` | Na ligação por telefone (VoIP), outro motivo impediu a ligação de completar, exibindo o número da falha entre parênteses. Aparece no lugar de `"Ligação encerrada"` e a janela fecha sozinha após cerca de 3 segundos. |
 | `"Saldo insuficiente"` | Saldo da carteira de **R$ 0,20 ou menos** ao clicar em **Transcrever**. |
+| `"Esta ligação já está sendo transcrita. Aguarde alguns instantes."` | Clique em **Transcrever** enquanto outra transcrição da mesma ligação já está em andamento (não inicia outra nem cobra de novo). |
+| `"Esta ligação não tem gravação"` | Tentativa de transcrever uma ligação sem gravação. |
 | `"Não foi possível transcrever a chamada"` | Erro ao processar a transcrição da gravação. |
 | `"Não há gravação disponível"` / `"Verifique se a gravação está habilitada no canal de voip."` | Abertura do painel **Ligação de voz** de uma ligação sem áudio gravado. |
 
@@ -94,6 +98,8 @@ Detalhes de referência da página [Ligar para um contato por telefone (VoIP)](/
 - A transcrição no VoIP é **manual**: abra a mensagem **Ligação de voz** na conversa e clique em **Transcrever** (disponível quando a ligação foi gravada).
 - A transcrição é feita em **português** e gera a **Transcrição** (falas separadas por pessoa com horário; clicar em uma fala leva o áudio até aquele ponto) e o **Resumo** com sentimento (**Positivo**, **Negativo** ou **Neutro**).
 - **Custo e saldo mínimo:** a transcrição gasta saldo da carteira por minuto de áudio arredondado para cima (lançamento `"Transcrição de chamada de voz"`) e o resumo também gasta saldo da carteira (lançamento `"Resumo da transcrição de chamada de voz"`). É necessário ter saldo **acima de R$ 0,20** na carteira para iniciar a transcrição.
+- **Cobrança única da transcrição:** cada ligação tem a transcrição cobrada uma única vez. Se a ligação já foi transcrita, **Transcrever** devolve a transcrição existente sem nova cobrança; se outra transcrição da mesma ligação estiver em andamento, exibe `"Esta ligação já está sendo transcrita. Aguarde alguns instantes."` sem iniciar outra nem cobrar de novo; se a transcrição falhar, não há cobrança e é possível tentar de novo.
+- **Personalizar resumo:** as instruções em **Configurações** → **Chat** → **Voip** → **Personalizar resumo** → **Instruções para a IA** (até 10.000 caracteres) valem para o resumo gerado pelo botão **Transcrever**. Alterar **Instruções para a IA** não muda resumos já gerados, e a transcrição automática das ligações do WhatsApp oficial usa o resumo padrão.
 - As gravações podem ser baixadas em **Baixar áudio** (no painel **Ligação de voz**) ou em **Relatórios** → **Ligações** ([Relatório de ligações](/docs/relatorios/ligacoes)), para quem tem a permissão **Gerenciar relatórios** (**Baixar** / **Ver**, filtro `"Telefone (VoIP)"`), com o nome de arquivo `ligacao-voip-<id>.<extensão>`.
 
 ## SIP reserva

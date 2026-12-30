@@ -5,6 +5,8 @@ keywords: [não consigo ligar, ligação não toca, ligação caiu, sem permiss�
 publico: humano
 tipo: solucao-de-problema
 fontes:
+  - KIN-8356
+  - kinboxapp/kinbox-api-v2#895
   - KIN-7896
   - kinboxapp/kinbox-web#989
   - kinboxapp/kinbox-api-v2#633
@@ -23,7 +25,7 @@ codigo:
   - web:src/pages/settings/channels/whatsappCloud/WhatsappCallingChannelSettings.tsx
   - api:src/modules/whatsapp-calling/**
   - api:src/modules/voip/**
-verificado_em: 2026-12-14
+verificado_em: 2026-12-29
 ---
 
 Use esta página quando você não consegue ligar ou atender pelo [WhatsApp oficial](/docs/canais/whatsapp/whatsapp-cloud-api/ligacoes-pelo-whatsapp) ou por [telefone (VoIP)](/docs/canais/ligacoes/ligar-por-telefone), a ligação não toca, cai no meio ou fica sem gravação ou transcrição.
@@ -141,7 +143,7 @@ Use esta página quando você não consegue ligar ou atender pelo [WhatsApp ofic
   </Accordion>
 
   <Accordion title="Não aparece transcrição">
-    - **Telefone (VoIP):** a transcrição não é automática. Abra o painel **Ligação de voz** na mensagem da conversa e clique em **Transcrever** (gasta saldo da carteira). Se não houver saldo suficiente, aparece "Saldo insuficiente"; em caso de erro, "Não foi possível transcrever a chamada".
+    - **Telefone (VoIP):** a transcrição não é automática. Abra o painel **Ligação de voz** na mensagem da conversa e clique em **Transcrever** (gasta saldo da carteira). Se outra transcrição da mesma ligação já estiver em andamento, aparece "Esta ligação já está sendo transcrita. Aguarde alguns instantes.", sem iniciar outra nem cobrar de novo. Se não houver saldo suficiente, aparece "Saldo insuficiente"; em caso de erro, "Não foi possível transcrever a chamada" (sem cobrança, permitindo tentar de novo).
     - **WhatsApp oficial:** quando há gravação, a transcrição e o resumo são gerados automaticamente e podem aparecer um pouco depois do áudio. Enquanto a transcrição automática não chega, o painel mostra o botão **Transcrever** no lugar dela. Aguarde alguns minutos e abra de novo; só clique se ela não aparecer, porque o botão usa o saldo da carteira, mesmo com o plano.
   </Accordion>
 

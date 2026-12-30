@@ -5,6 +5,8 @@ keywords: [gatilhos do cenário, ações do cenário, nova sessão, conversa res
 publico: humano
 tipo: referencia
 fontes:
+  - KIN-8348
+  - kinboxapp/kinbox-api-v2#885
   - KIN-4418
   - kinboxapp/kinbox-api-v2#711
   - KIN-7904
@@ -19,6 +21,7 @@ fontes:
   - web:src/pages/settings/workflows/entities/tasks/task.workflow.def.tsx
   - web:src/pages/settings/workflows/entities/tasks/create-task/CreateTask.action.tsx
   - api:src/modules/workflows/workflow.consumer.ts
+  - api:src/modules/workflows/workflow.helper.ts
   - api:src/modules/workflows/entities/utils.workflow.ts
   - api:src/modules/workflows/entities/task.workflow.ts
 codigo:
@@ -30,7 +33,7 @@ codigo:
   - api-v0:server/services/WorkflowService.js
   - api-v0:server/controllers/CallController.js
   - api-v0:server/modules/EventsEmiter.js
-verificado_em: 2026-12-11
+verificado_em: 2026-12-29
 ---
 
 Consulte aqui os 5 gatilhos e todas as ações disponíveis nos cenários da Kinbox, com o que cada item faz, o que configurar e quais saídas extras oferece.
@@ -194,6 +197,8 @@ Compara o **Campo** escolhido com o **Valor** e segue pela saída **Sim** ou **N
 - **não é vazio**
 - **começa com**
 - **não começa com**
+
+Os operadores **é maior que** e **é menor que** comparam como número quando os dois lados são claramente numéricos (aceitam vírgula ou ponto decimal, como `10,5` e `9.75`, negativos e milhar sem ambiguidade, como `1.500,00` e `1.500.000`). Formatos ambíguos como `1.500` ou `1,500`, além de datas, telefones com `+` e outros textos, são comparados como texto — para comparar 1500, escreva `1500` ou `1.500,00`. Campo vazio não conta como zero.
 
 ## Veja também
 

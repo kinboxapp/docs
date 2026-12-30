@@ -5,6 +5,8 @@ keywords: [limite de iterações, limite de loop excedido, split, buscar negóci
 publico: llm
 tipo: referencia
 fontes:
+  - KIN-8348
+  - kinboxapp/kinbox-api-v2#885
   - KIN-4418
   - kinboxapp/kinbox-api-v2#711
   - KIN-7904
@@ -14,6 +16,7 @@ fontes:
   - lacuna suporte-05-20
   - lacuna suporte-05-44
   - api:src/modules/workflows/workflow.consumer.ts
+  - api:src/modules/workflows/workflow.helper.ts
   - api:src/modules/workflows/entities/utils.workflow.ts
   - api:src/modules/workflows/entities/deal/deal.workflow.ts
   - api:src/modules/workflows/entities/task.workflow.ts
@@ -29,7 +32,7 @@ codigo:
   - api-v0:server/services/WorkflowService.js
   - api-v0:server/controllers/CallController.js
   - api-v0:server/modules/EventsEmiter.js
-verificado_em: 2026-12-11
+verificado_em: 2026-12-29
 ---
 
 Complemento técnico de [Gatilhos e ações dos cenários](/docs/cenarios/gatilhos-e-acoes). Ver, criar e editar cenários exige a permissão **Cenários** (ou ser o proprietário).
@@ -174,7 +177,7 @@ As ações de produto usam o cadastro de produtos (veja [Cadastrar produtos](/do
 
 - **Requisição HTTP**: use um endereço `https://` (a tela orienta: "Apenas links https são permitidos"). Tamanho máximo da resposta: **50 MB**. Se o sistema externo responder com erro ou não responder, o cenário **segue** para o próximo passo sem os campos da resposta (a execução não falha por isso). Erros que fazem falhar: `"URL ou método não setado."` e `"Erro ao parsear o corpo da requisição."` (quando o JSON do **Body** fica inválido após a substituição das variáveis).
 - **Esperar um tempo**: sem duração ou unidade, falha com `"Duração ou unidade não setada."`. Durante a pausa, a execução fica em **Aguardando** (no detalhe: `"Aguardando delay..."`).
-- **Decisão**: campos **Campo**, **Operador** e **Valor**, com 10 operadores (**é igual a**, **não é igual a**, **é maior que**, **é menor que**, **contém**, **não contém**, **é vazio**, **não é vazio**, **começa com**, **não começa com**). Compara como texto (inclusive **é maior que** e **é menor que**), **diferencia maiúsculas de minúsculas**, não combina condições com E/OU e **não possui condição de horário ou data** (objeto `{}` e lista `[]` vazios contam como preenchidos em **não é vazio**). Para horário no cenário, **Esperar um tempo** → **Considerar horários** apenas adia a execução sem criar desvio; para desviar por horário, use **Executar bot** e configure **Decisão** com **Horário** no bot. Sem campo ou operador: `"Faltando campo ou operador."`.
+- **Decisão**: campos **Campo**, **Operador** e **Valor**, com 10 operadores (**é igual a**, **não é igual a**, **é maior que**, **é menor que**, **contém**, **não contém**, **é vazio**, **não é vazio**, **começa com**, **não começa com**). **é maior que** e **é menor que** comparam como número quando os dois lados são claramente numéricos — aceitam vírgula ou ponto decimal (`10,5`, `9.75`), negativo e milhar sem ambiguidade (`1.500,00`, `1.500.000`); formatos ambíguos (`1.500`, `1,500`), datas, telefones com `+` e outros textos são comparados como texto (para comparar 1500, use `1500` ou `1.500,00`), e campo vazio não conta como zero. Os outros oito operadores comparam como texto, **diferenciando maiúsculas de minúsculas**. Não combina condições com E/OU e **não possui condição de horário ou data** (objeto `{}` e lista `[]` vazios contam como preenchidos em **não é vazio**). Para horário no cenário, **Esperar um tempo** → **Considerar horários** apenas adia a execução sem criar desvio; para desviar por horário, use **Executar bot** e configure **Decisão** com **Horário** no bot. Sem campo ou operador: `"Faltando campo ou operador."`.
 - **Loop sobre itens da lista**:
   - **Limite máximo de repetições**: de 1 a **1000** (padrão **300**). Se a lista tiver mais itens que o limite, a execução **falha** com `"Limite máximo de iterações excedido."`.
   - **Tamanho do lote**: de 1 a **500** (padrão **50**).

@@ -1,10 +1,16 @@
 ---
 title: "Ações do fluxograma: parâmetros, saídas e limites de cada uma"
 description: Referência detalhada de cada ação do fluxograma do agente de IA, com campos, saídas, limites, valores padrão, comportamento no teste e as regras de publicação e de execução.
-keywords: [saídas do bloco, condição llm, condição lógica, sem resposta, erro não tratado, transição direta, follow-up, delay, requisição http, publicar fluxograma, erro ao publicar, loop no fluxograma, coletar dados, ordem da coleta, tentar inferir da conversa, validar data, repetir sem resposta, escalonar]
+keywords: [saídas do bloco, condição llm, condição lógica, sem resposta, erro não tratado, transição direta, follow-up, delay, requisição http, publicar fluxograma, erro ao publicar, loop no fluxograma, coletar dados, ordem da coleta, tentar inferir da conversa, validar data, repetir sem resposta, escalonar, valor da negociação]
 publico: llm
 tipo: referencia
 fontes:
+  - KIN-8366
+  - kinboxapp/kinbox-api-v2#903
+  - KIN-8350
+  - kinboxapp/kinbox-api-v2#890
+  - KIN-8349
+  - kinboxapp/kinbox-api-v2#887
   - web:src/pages/agents/flow/EditFlow.tsx
   - web:src/pages/agents/flow/FlowCanvas.tsx
   - web:src/pages/agents/flow/drawers/EditEdgeDrawer.tsx
@@ -31,7 +37,7 @@ codigo:
   - api:src/modules/agents/flow/flow-runner.service.ts
   - api:src/modules/agents/flow/flow-execution.consumer.ts
   - api:src/modules/agents/flow/actions/**
-verificado_em: 2026-11-26
+verificado_em: 2026-12-29
 ---
 
 Referência técnica complementar de [Montar o fluxograma do agente](/docs/agente-de-ia/fluxograma-e-etapas) e [Ações do fluxograma](/docs/agente-de-ia/acoes-do-fluxograma). Vale somente para o **agente de texto** (não existe no agente de voz; fica oculto em agentes **Gerenciado pelo parceiro**).
@@ -58,8 +64,8 @@ Na janela **Selecione uma ação**, as abas são **Top** (todas), **Apps** (**Go
 | **Setar variáveis** (Core) | **Variáveis** (**Add variável**): **Nome** (sem espaços, começar com letra ou underscore) e **Valor** | D, E | Variáveis existem somente durante a execução atual desta conversa. | Simulado na sessão de teste |
 | **Adicionar no contexto** (Core) | **Conteúdo** | D, E | Contexto existe somente durante a execução atual desta conversa. | Simulado na sessão de teste |
 | **Limpar contexto** (Core) | **Mensagem para deixar no contexto (opcional)** | D, E | Em branco limpa totalmente. | Simulado na sessão de teste |
-| **Criar negócio** (Core) | **Nome da negociação**, **Funil de vendas**, **Etapa do funil**, **Responsável**, **Grupo**, **Status** (**Aberto**/**Ganho**/**Perdido**), **Motivo de perda**, **Produtos**, tags, campos personalizados | D, E | — | Simulado |
-| **Atualizar negócio** (Core) | **Que negócios serão afetados** e campos de **Criar negócio** | D, E | — | Simulado |
+| **Criar negócio** (Core) | **Nome da negociação**, **Funil de vendas**, **Etapa do funil**, **Responsável**, **Grupo**, **Status** (**Aberto**/**Ganho**/**Perdido**), **Motivo de perda**, **Produtos**, tags, campos personalizados | D, E | Valor da negociação (**Prompt AI**, **Auto** ou digitado): sem vírgula, ponto seguido de exatamente três dígitos é milhar (`1.500` = 1500; `1.500.000` = 1500000); com vírgula, a vírgula é decimal (`1.500,88` = 1500,88; `675,88` = 675,88; `1,500` = 1,5); ponto com um ou dois dígitos é decimal (`1.5` e `1.50` = 1,5). | Simulado |
+| **Atualizar negócio** (Core) | **Que negócios serão afetados** e campos de **Criar negócio** | D, E | Mesma leitura de valor da negociação de **Criar negócio**. | Simulado |
 | **Criar tarefa** (Core) | **Nome da tarefa**, **Descrição**, **Tipo**, **Responsável**, **Obrigatória**, **Modo de agendamento** (**Daqui X minutos**, **Dias a partir de hoje** + **Horário**, **Em um dia e horário**), **Auto executar** / **Bot** | D, E | Funciona apenas no contexto de uma conversa. | Simulado |
 | **Buscar produtos** (Core) | **Termo de busca**, **Preço mínimo**, **Preço máximo**, **Limite** | D, E | **Limite**: 1 a 30 (padrão 10). | Consulta produtos |
 | **Requisição HTTP** (Core) | **Método**, **URL**, headers (**Add header**), corpo (JSON) | D, E | Tempo limite **30 segundos**. Use endereço `https`. Falha **não** sai pela seta **Erro**: devolve `success: false` e segue pela saída normal. | **Roda de verdade** (chama a URL externa) |
@@ -67,7 +73,7 @@ Na janela **Selecione uma ação**, as abas são **Top** (todas), **Apps** (**Go
 | **OCR** (Core) | **Origem do arquivo** (**Último arquivo do contato** ou **URL**), **Tipo de documento**, **Campos**, **Instruções (opcional)**, **Modelo LLM** | D, L, E | Procura nas últimas **30 mensagens**; PDF escaneado até **5 MB** e **30 páginas**; **URL** aceita apenas `https`. | Roda sobre o anexo/URL informado |
 | **Executar outro agente** (Core) | **Agente para executar**, **Iniciar em uma ação específica (opcional)** | D, E | Executa o fluxograma do outro agente e volta para a próxima ação quando terminar. Impede excluir o agente referenciado (**Agente em uso**). | Executa no teste |
 | **Aguardar mensagem do cliente** (Core) | Follow-ups (opcional) | D, SR, E | Pausa o fluxo até a próxima mensagem do contato, sem chamar a IA nem enviar mensagem. | Pausa no teste |
-| **Delay** (Core) | **Duração**, **Unidade** (Segundos/Minutos/Horas/Dias), **Considerar horários** | D, E | **Duração** mínima **1** (sem máximo definido). **Não** conta como bloco de espera para fechar ciclos. | Aguarda o tempo |
+| **Delay** (Core) | **Duração**, **Unidade** (Segundos/Minutos/Horas/Dias), **Considerar horários** | D, E | **Duração** mínima **1** (sem máximo definido). **Não** conta como bloco de espera para fechar ciclos. Se o contato escrever durante a pausa, o fluxo segue na hora e a pausa é cancelada (ver §Execução). | Aguarda o tempo |
 | **Setar follow-ups** (Core) | **Follow-ups compartilhados** | D, E | Vale para todos os blocos de espera seguintes até **Limpar follow-ups**. | Roda na simulação |
 | **Limpar follow-ups** (Core) | Sem campos | D, E | Desliga a lista compartilhada de **Setar follow-ups**. | Roda na simulação |
 | **Pular para ação** (Core) | **Ação de destino** | Sem saída | Redireciona para outro bloco sem seta. | Roda na simulação |
@@ -130,6 +136,7 @@ Blocos que fecham ciclos sem erro de loop infinito: **Subagente**, **Coletar dad
 - **Estado da sessão:** guardado por até **7 dias** por sessão. Conversas em andamento continuam do bloco onde pararam com o desenho publicado; sessões novas começam do **Início**.
 - **Concorrência:** o agente executa uma rodada por vez por conversa; mensagens recebidas no meio ficam no histórico para a próxima rodada.
 - **Interrupção por humano ou resolução:** se um membro assume a conversa ou ela é resolvida durante espera ou execução, a rodada é descartada e os follow-ups pendentes são cancelados.
+- **Delay e mensagem do contato:** se o contato escrever durante um **Delay**, o fluxo segue na hora e a pausa é cancelada; sem mensagem do contato, o bloco seguinte roda uma vez ao fim do tempo. Com dois **Delay** seguidos, a mensagem durante o primeiro inicia o segundo, que cumpre o tempo dele. Se um membro assume a conversa durante a pausa, o agente não continua. Com **Agrupar mensagens em sequência** ligado, se o contato escrever perto do fim da pausa, a continuação espera a rodada do contato.
 - **Trava de repetição:** o mesmo bloco rodando mais de **3 vezes** na mesma rodada interrompe o fluxo com erro.
 - **Subagente após Enviar mensagem:** se uma mensagem já foi enviada na mesma rodada (por exemplo, por **Enviar mensagem**), um **Subagente** logo em seguida não envia outra resposta na mesma rodada e aguarda o contato. Para falar naquela rodada, coloque o texto nas instruções do **Subagente**.
 - **Erros em blocos:** seguem pela seta **Erro** do bloco; sem seta **Erro**, vão para o bloco **Erro não tratado** (se existir). **Exceção:** **Requisição HTTP** que falha não segue pela seta **Erro** — retorna `success: false` e segue pela saída normal; use **Condição lógica** para tratar o resultado.
@@ -159,6 +166,7 @@ A ferramenta HTTP é cadastrada no workspace em **Selecione uma ferramenta** →
 - Qualquer resposta do contato cancela todos os follow-ups pendentes; se um membro assume ou a conversa é resolvida, também são cancelados.
 - A seta **Sem resposta** dispara somente depois de todos os follow-ups do bloco.
 - Quando a ferramenta **Agendar follow-up** está agendada num bloco de espera, os follow-ups por tempo daquele bloco ficam suspensos até a hora combinada.
+- **O que a IA lê ao escrever:** nos follow-ups escritos por IA (do fluxograma e da ferramenta **Agendar follow-up**) e nos campos de template preenchidos por IA, a IA considera as **30 últimas mensagens** da sessão atual, na ordem em que ocorreram, distinguindo o que o contato e o atendimento disseram. Mensagens de sessões anteriores não entram; notas internas entram no histórico, mas nunca como fala do contato. Follow-up com mensagem **Manual** sai igual ao configurado.
 
 ## Transferir e Etapas (regras de borda)
 

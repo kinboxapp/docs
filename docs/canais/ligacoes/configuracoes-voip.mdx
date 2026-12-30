@@ -5,6 +5,8 @@ keywords: [configurações voip, gravar chamadas, gravação voip, transcrever l
 publico: humano
 tipo: referencia
 fontes:
+  - KIN-8356
+  - kinboxapp/kinbox-api-v2#895
   - web:src/pages/settings/voip/index.tsx
   - web:src/pages/settings/channels/voip/VoipCallDetailsDrawer.tsx
   - web:src/pages/settings/channels/voip/VoipCall.tsx
@@ -15,7 +17,7 @@ codigo:
   - web:src/pages/settings/channels/voip/**
   - api:src/modules/voip/**
   - api:src/modules/copilot/copilot.service.ts
-verificado_em: 2026-11-26
+verificado_em: 2026-12-29
 ---
 
 Os ajustes das ligações por telefone (VoIP) ficam em **Configurações** → **Chat** → **Voip** e valem para o **workspace inteiro** (todos os membros que fazem ligações VoIP).
@@ -33,7 +35,7 @@ Quem pode: proprietário do workspace ou membro com a permissão **Gerenciar Can
 | Opção | O que aparece e o que faz | Padrão |
 | --- | --- | --- |
 | **Gravar chamadas** | Grava as ligações VoIP feitas depois de ativar a opção. A gravação fica na mensagem **Ligação de voz** da conversa e em **Relatórios** → [**Ligações**](/docs/relatorios/ligacoes) (para quem tem a permissão **Gerenciar relatórios**). | Desligado |
-| **Personalizar resumo** | Opção para escrever instruções para o resumo das ligações transcritas. Ligada, mostra o campo **Instruções para a IA** (até 10.000 caracteres). A dica da tela lembra que depende da gravação ligada. | Desligado |
+| **Personalizar resumo** | Define instruções para o resumo gerado pelo botão **Transcrever**. Ligada, mostra o campo **Instruções para a IA** (até 10.000 caracteres). Vale só para novos resumos gerados por **Transcrever** (não altera resumos já gerados, e a transcrição automática das ligações do WhatsApp oficial usa o resumo padrão). A dica da tela lembra que depende da gravação ligada. | Desligado |
 | **Usar SIP reserva** | Enquanto estiver ligada, todas as ligações VoIP do workspace saem pela rota reserva, sem gravação. Ligue só quando o VoIP estiver fora do ar e desligue depois. | Desligado |
 
 Ao alterar qualquer opção, aparecem os botões **Cancelar** e **Salvar mudanças**. Ao salvar, a tela mostra "Configurações de Voip salvas". Se você tentar sair com alterações pendentes, a Kinbox pergunta "Você tem mudanças não salvas, tem certeza que deseja sair?".
@@ -43,6 +45,7 @@ Ao alterar qualquer opção, aparecem os botões **Cancelar** e **Salvar mudanç
 - A transcrição no VoIP **não** é automática. Em uma ligação gravada, clique na mensagem **Ligação de voz** na conversa e clique em **Transcrever**.
 - Depois de transcrever, o painel **Ligação de voz** exibe o player com **Baixar áudio**, a **Transcrição** (falas separadas por pessoa com horário; clicar numa fala leva o áudio até aquele momento) e o **Resumo** com o sentimento (**Positivo**, **Negativo** ou **Neutro**).
 - A ligação atendida, a transcrição e o resumo gastam [saldo da carteira](/docs/conceitos/saldo-e-creditos) (veja [Adicionar saldo e créditos de SMS](/docs/assinatura/adicionar-saldo)).
+- A transcrição de cada ligação é cobrada uma única vez: se a ligação já foi transcrita, **Transcrever** devolve a transcrição existente sem nova cobrança. Se outra transcrição da mesma ligação já estiver em andamento, aparece "Esta ligação já está sendo transcrita. Aguarde alguns instantes.", sem iniciar outra nem cobrar de novo. Se a transcrição falhar, não há cobrança e você pode tentar de novo.
 - Quando não há gravação, o painel mostra "Não há gravação disponível" e "Verifique se a gravação está habilitada no canal de voip." (a opção é **Gravar chamadas**, nesta tela).
 - Quem tem a permissão **Gerenciar relatórios** também encontra as gravações em **Relatórios** → **Ligações**, com as opções **Baixar** e **Ver**.
 

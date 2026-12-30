@@ -5,6 +5,8 @@ keywords: [template de workspace, modelo de workspace, template do parceiro, cop
 publico: humano
 tipo: guia
 fontes:
+  - KIN-8358
+  - kinboxapp/kinbox-web#1258
   - web:src/pages/partner/PartnerTemplates/index.tsx
   - web:src/pages/partner/PartnerTemplates/EditPartnerTemplate.tsx
   - web:src/pages/partner/PartnerWorkspaces/**
@@ -16,7 +18,7 @@ codigo:
   - web:src/pages/partner/ApplyTemplate/**
   - web:src/pages/partner/PartnerWorkspaces/**
   - api:src/modules/partner-templates/**
-verificado_em: 2026-11-26
+verificado_em: 2026-12-29
 ---
 
 Um **template de workspace** é um workspace modelo (na tela, **ambiente**) que você configura uma vez e copia para o workspace de cada cliente. Ele serve para padronizar a implantação e é diferente de um template de mensagem do WhatsApp.
@@ -74,7 +76,7 @@ Canais, contatos, conversas, membros, assinatura e saldo não são copiados. A a
 Você pode aplicar um template em um cliente que já está na carteira se a opção **Aplicar template** aparecer no menu do cliente. Se ela não aparecer, a sua parceria naquele cliente é só de indicação ou o seu papel não tem a permissão **Pode inspecionar clientes (Básico)** ou **(Avançado)** (veja [Inspecionar o workspace de um cliente](/docs/programa-de-parceiros/inspecionar-cliente)).
 
 <Warning>
-  Aplicar um template cria itens no workspace do cliente e não tem como desfazer pela tela. Aplicar de novo repete os itens. Um grupo com nome igual a um que já existe no cliente também é criado, com um código entre parênteses no fim do nome. A etapa **Widget** altera o widget que o cliente já tem; confira como ele ficou depois de aplicar. **Configurações gerais** substitui a configuração atual. Confira bots, agentes de IA, automações e cenários no cliente depois de aplicar.
+  Aplicar um template cria itens no workspace do cliente e não tem como desfazer pela tela. Aplicar de novo repete os itens. Um grupo com nome igual a um que já existe no cliente também é criado, com um código entre parênteses no fim do nome. A etapa **Widget** copia horário, posição, textos e cores do template e mantém o nome e o avatar da empresa do cliente (se o widget do template estiver com as cores padrão da Kinbox, as cores do cliente não mudam); confira como o widget ficou depois de aplicar. **Configurações gerais** substitui a configuração atual. Confira bots, agentes de IA, automações e cenários no cliente depois de aplicar.
 </Warning>
 
 <Steps>

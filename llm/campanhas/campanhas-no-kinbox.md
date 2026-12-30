@@ -5,6 +5,8 @@ keywords: [campanha regras, fila de campanha, aguardando outra campanha, mistura
 publico: llm
 tipo: referencia
 fontes:
+  - KIN-8341
+  - kinboxapp/kinbox-api-v2#873
   - KIN-8273
   - kinboxapp/kinbox-web#1224
   - KIN-8241
@@ -29,6 +31,7 @@ fontes:
   - api:src/modules/campaigns/campaigns.service.ts
   - api:src/modules/campaigns/campaigns.consumer.ts
   - api:src/modules/campaigns/chunks/chunk.worker.ts
+  - api:src/modules/campaigns/chunks/chunk-action.consumer.ts
   - api:src/modules/campaigns/chunks/chunk-message.consumer.ts
   - api:src/shared/utils/helper.ts
   - api:src/modules/reports/session-summary/session-summary.consumer.ts
@@ -45,7 +48,7 @@ codigo:
   - api-v0:server/controllers/CampaignController.js
   - api-v0:server/controllers/**
   - api-v0:server/modules/**
-verificado_em: 2026-12-18
+verificado_em: 2026-12-29
 ---
 
 Referência complementar de [Criar uma campanha](/docs/campanhas/campanhas-no-kinbox), [Criar uma campanha por SMS](/docs/campanhas/campanha-de-sms), [Acompanhar os resultados da campanha](/docs/campanhas/acompanhar-resultados) e [Minha campanha não envia ou parou](/docs/campanhas/problemas-comuns).
@@ -55,7 +58,8 @@ Referência complementar de [Criar uma campanha](/docs/campanhas/campanhas-no-ki
 - **Uma campanha por canal principal:** a fila considera o **primeiro canal** escolhido em **Canais de disparo**. Só barra quando a outra campanha está em **Enviando mensagens** nesse canal principal: aí a nova fica em **Aguardando outra campanha** e inicia automaticamente quando a anterior termina, é excluída ou entra em **Aguardando horário**.
 - **Outra campanha em pausa entre lotes:** se a outra está em **Aguardando lote** (ou **Aguardando horário**), a nova começa a enviar; quando a pausa da primeira acaba, é ela que passa para **Aguardando outra campanha** até a nova terminar.
 - **Canais principais diferentes:** duas campanhas cujo primeiro canal é diferente podem rodar ao mesmo tempo, mesmo que compartilhem canais secundários.
-- **Pausar e retomar na fila:** ao **Pausar** uma campanha que tem outra esperando o mesmo canal, a Kinbox exibe a janela **Iniciar campanha** perguntando se deseja iniciar a campanha da fila (botão **Sim**). Clicar em **Resumir** na campanha em **Aguardando outra campanha** não fura a fila enquanto a outra continuar ativa.
+- **Pausar e retomar na fila:** pausar e retomar uma campanha não repete mensagem para quem já recebeu e não acelera o ritmo (ao retomar, o próximo envio espera o que falta do intervalo entre mensagens). Se a pausa acontece com uma mensagem já entregue ao canal, essa mensagem ainda sai, conta como enviada e o contato não recebe de novo. Campanha em **Pausado** (ou já encerrada) continua parada quando outra campanha do mesmo canal termina — campanha pausada só volta com **Resumir**. Ao **Pausar** uma campanha que tem outra esperando o mesmo canal, a Kinbox exibe a janela **Iniciar campanha** perguntando se deseja iniciar a campanha da fila (botão **Sim**). Clicar em **Resumir** na campanha em **Aguardando outra campanha** não fura a fila enquanto a outra continuar ativa.
+- **Horário comercial no meio do lote:** se o **Horário comercial** fecha no meio de um lote, a campanha fica em **Aguardando horário** e, na abertura, continua de onde parou sem repetir contatos.
 - **WhatsApp oficial e SMS:** apenas um canal por campanha.
 - **WhatsApp por QR Code:** permite selecionar vários canais do mesmo tipo (todos **Express** ou todos **Clássica**). A cada mensagem, a Kinbox sorteia um dos canais escolhidos que esteja **Conectado**; se nenhum estiver conectado, tenta enviar pelo primeiro canal.
 - Para os comportamentos automáticos da conexão **Express** ("digitando..." por 2 segundos e verificação se o número tem WhatsApp antes do envio), consulte [Enviar campanhas pelo QR Code com menos risco de bloqueio](/docs/canais/whatsapp/whatsapp-app/como-fazer-numero-nao-ser-bloqueado-campanhas).
@@ -63,7 +67,7 @@ Referência complementar de [Criar uma campanha](/docs/campanhas/campanhas-no-ki
 ## Canal desconectado durante o envio (só WhatsApp por QR Code na conexão Express)
 
 - Se o canal desconectar durante uma campanha na conexão **Express**, cada mensagem enviada enquanto o canal está desconectado falha na hora (status **Falha**). A campanha não pausa sozinha e não reenvia essas falhas depois, mesmo que os contatos ainda na fila exibam **Aguardando canal conectar**.
-- Para evitar perda de envios, clique em **Pausar** assim que notar a desconexão e use **Resumir** depois de reconectar o canal (pausar devolve o lote em andamento para a fila).
+- Para evitar perda de envios, clique em **Pausar** assim que notar a desconexão e use **Resumir** depois de reconectar o canal.
 - Em campanhas com vários canais **Express**, os canais desconectados são pulados no sorteio e os envios saem pelos canais que continuam conectados.
 
 ## Arquivo de upload e normalização de números
