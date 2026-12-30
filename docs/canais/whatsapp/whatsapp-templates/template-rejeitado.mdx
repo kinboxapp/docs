@@ -23,6 +23,12 @@ fontes:
   - KIN-8275
   - kinboxapp/kinbox-web#1190
   - kinboxapp/kinbox-api-v2#793
+  - KIN-8280
+  - kinboxapp/kinbox-web#1233
+  - kinboxapp/kinbox-api-v2#848
+  - KIN-8321
+  - kinboxapp/kinbox-web#1248
+  - kinboxapp/kinbox-api-v2#882
 codigo:
   - web:src/pages/settings/whatsappApi/sections/TemplatesListSection.tsx
   - web:src/pages/settings/whatsappApi/sections/TemplateBuilder.tsx
@@ -35,7 +41,7 @@ codigo:
   - api:src/modules/whatsapp-api/services/templates/whatsapp-templates.service.ts
   - api:src/modules/whatsapp-api/utils/meta-graph-error.mapper.ts
   - api:src/modules/whatsapp-api/utils/template-variables.ts
-verificado_em: 2026-11-30
+verificado_em: 2026-12-30
 ---
 
 ## Sintoma
@@ -70,9 +76,11 @@ A decisão de aprovar, recusar, pausar, desativar ou reclassificar um template �
   </Accordion>
 
   <Accordion title="A Meta mudou a categoria do template">
-    **Como confirmar:** a coluna **Categoria** muda sozinha (por exemplo, de **Utility** para **Marketing**) e o sino mostra **Categoria alterada:** "A Meta mudou a categoria do template".
+    **Como confirmar:** a coluna **Categoria** muda sozinha (por exemplo, de **Utility** para **Marketing**) e o sino mostra **Categoria alterada:** indicando de qual para qual categoria mudou.
 
-    **O que fazer:** a categoria final é definida pela Meta e a Kinbox não tem ação para pedir a categoria anterior de volta. Se a nova categoria não atender ao uso, edite o conteúdo, salve e clique em **Enviar atualização para a Meta**, ou crie outro template.
+    Quando a Meta avisa antes que vai mudar a categoria, o sino mostra **Categoria vai mudar:** com o nome do template, a categoria atual, a futura, a data e a hora. Quando a Meta avisa que vai recusar o template porque o conteúdo é de Autenticação, o sino mostra **Template será recusado:** com a data e a hora. Contas já advertidas pela Meta por uso errado de categoria não recebem aviso prévio: nelas o sino mostra só **Categoria alterada:** depois da troca.
+
+    **O que fazer:** a categoria final é definida pela Meta e a Kinbox não tem ação para pedir a categoria anterior de volta. Ao receber aviso prévio, dá tempo de ajustar o texto ou pedir a revisão da troca no Gerenciador do WhatsApp, da Meta (a recusa por conteúdo de Autenticação não aceita revisão). Se a nova categoria não atender ao uso, edite o conteúdo, salve e clique em **Enviar atualização para a Meta**, ou crie outro template. Ao enviar um template **Utility** para aprovação, a Kinbox confere se o conteúdo combina com a categoria e pode abrir **A categoria pode não corresponder ao conteúdo** (**Enviar mesmo assim** ou **Voltar e ajustar**): o aviso não bloqueia o envio e é uma estimativa da Kinbox — não aparecer aviso não significa que a Meta vai manter a categoria (se a conferência falhar ou demorar, o template é enviado sem aviso).
   </Accordion>
 
   <Accordion title="Fica em Pendente ou o status não atualiza">
