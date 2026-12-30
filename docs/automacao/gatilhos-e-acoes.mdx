@@ -23,6 +23,11 @@ fontes:
   - api-v0:server/modules/EventsEnum.js
   - api-v0:server/modules/chat/auxiliary/sendMessageToClient.js
   - api-v0:server/services/V2CompatibilityService.js
+  - KIN-8378
+  - kinboxapp/kinbox-web#1279
+  - kinboxapp/kinbox-api-v2#918
+  - KIN-8381
+  - kinboxapp/kinbox-api-v2#922
 codigo:
   - web:src/pages/settings/automations/**
   - web:src/components-old/forms/ActionsInput/**
@@ -33,7 +38,7 @@ codigo:
   - api-v0:server/modules/EventsEnum.js
   - api-v0:server/modules/chat/auxiliary/sendMessageToClient.js
   - api-v0:server/services/V2CompatibilityService.js
-verificado_em: 2026-11-30
+verificado_em: 2026-12-30
 ---
 
 Use esta referência para consultar todos os gatilhos, campos de condição e ações disponíveis ao criar ou editar automações em **Configurações** → **Automação** → **Automações** (exige a permissão **Automações** ou ser o proprietário do workspace).
@@ -126,7 +131,7 @@ Clique em **Ação**, escolha uma opção em **Selecione uma ação...** e preen
 | **Agendar execução de bot** | Agenda a execução de um **Bot** definindo **Para quando?** e a caixa **Não reabrir conversa**. Usa o fuso horário do workspace. | Gatilhos de **Conversa** |
 | **Criar negociação** | Cria uma negociação no CRM com nome, valor, funil, etapa, responsável, grupo e tags ([Funis e negociações: visão geral](/docs/crm/visao-geral)). | Gatilhos de **Conversa** |
 | **Atualizar negociação** | Atualiza campos das negociações da conversa. | Gatilhos de **Conversa** |
-| **Mudar etapa da negociação** | Move o **Negócio mais recente aberto da conversa** ou **Todos os negócios abertos da conversa** para o **Funil de vendas** e a **Etapa do funil** escolhidos. Dispara as [cadências](/docs/crm/cadencias) da etapa. | Gatilhos de **Conversa** |
+| **Mudar etapa da negociação** | Move o **Negócio mais recente aberto da conversa** (apenas a negociação aberta da conversa que foi criada por último) ou **Todos os negócios abertos da conversa** para o **Funil de vendas** e a **Etapa do funil** escolhidos. Ao escolher um funil, a etapa é obrigatória (em fluxos já salvos sem etapa, a mudança de funil leva a negociação para a primeira etapa do funil). Se o funil ou a etapa não existirem mais, a negociação não é movida, o histórico dela registra "não moveu o negócio: …" com o motivo e as outras alterações da ação são aplicadas. Dispara as [cadências](/docs/crm/cadencias) da etapa. | Gatilhos de **Conversa** |
 | **Integração** | Executa ações de apps conectados ao workspace, como o [HubSpot](/docs/integracoes/hubspot). | Gatilhos de **Conversa** |
 | **Atribuir conversas sem atendimento** | Distribui conversas abertas sem responsável do workspace usando **Atribuir ao membro do gatilho** ou **Atribuir para o membro que tem menos atendimentos**, com **Quantidade** e **Limite do membro**. A opção **Atribuir ao membro do gatilho** só existe em **Ao membro ficar online**; se não aparecer, confira o gatilho escolhido. | Gatilhos de **Conversa** e **Ao membro ficar online** |
 | **Iniciar conversa** | Abre uma conversa para o contato novo com **Canal** (obrigatório, WhatsApp), **Bot** (opcional) e **Texto** (obrigatório; em canal de WhatsApp oficial, escolhe-se um template no lugar do texto). É feita para **Tempo sem conversa ao criar contato**; nos gatilhos de **Conversa**, para responder na própria conversa, use **Enviar mensagem**. | **Tempo sem conversa ao criar contato** e gatilhos de **Conversa** |

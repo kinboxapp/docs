@@ -19,8 +19,12 @@ fontes:
   - kinboxapp/kinbox-web#1100
   - kinboxapp/kinbox-web#1102
   - kinboxapp/kinbox-web#1106
+  - KIN-8392
+  - kinboxapp/kinbox-web#1305
+  - kinboxapp/kinbox-api-v2#951
 codigo:
   - web:src/pages/agents/flow/*.tsx
+  - web:src/pages/agents/flow/actions/subagent/**
   - web:src/pages/agents/flow/drawers/**
   - web:src/pages/agents/flow/edges/**
   - web:src/pages/agents/flow/nodes/**
@@ -30,7 +34,7 @@ codigo:
   - web:src/pages/agents/components/AIFormItem/**
   - api:src/modules/agents/flow/flow-runner.service.ts
   - api:src/modules/agents/flow/flow-execution.consumer.ts
-verificado_em: 2026-11-26
+verificado_em: 2026-12-30
 ---
 
 Use o **Fluxograma** quando o atendimento do agente precisa seguir passos definidos, coletar dados obrigatórios ou executar ações em ordem certa.
@@ -103,6 +107,8 @@ Comece só com as instruções se o atendimento for aberto. Use o fluxograma qua
 ## Etapas
 
 As **Etapas** dividem o agente em fases com instruções, conhecimento e ferramentas próprios; o cartão só aparece em agentes que já têm etapas. Em agentes novos, use blocos de **Subagente** no fluxograma.
+
+O interruptor **Herdar instruções** define como as instruções da etapa se combinam com as do agente: ligado, as instruções do agente continuam valendo e as da etapa são somadas ao final; desligado com texto preenchido na etapa, só valem as instruções da etapa; desligado e sem texto na etapa, continuam valendo as instruções do agente.
 
 ## Próximos passos
 
