@@ -22,6 +22,8 @@ fontes:
   - api-v0:server/modules/chat/botFlowV2.js
   - api-v0:server/controllers/WbaCloudController.js
   - widget:src/chat/chat-message-menu-options.tsx
+  - KIN-8284
+  - kinboxapp/kinbox-api-v0#271
 codigo:
   - web:src/pages/settings/bot/panels/MidLeftPanel.tsx
   - web:src/pages/settings/bot/drawers/**
@@ -31,7 +33,7 @@ codigo:
   - web:src/components-old/forms/ConditionsInput/index.tsx
   - api-v0:server/modules/chat/botFlowV2.js
   - widget:src/chat/chat-message.tsx
-verificado_em: 2026-12-12
+verificado_em: 2026-12-30
 ---
 
 Referência dos 17 blocos disponíveis no editor de bot, o que cada um faz e quais saídas ele possui.
@@ -168,7 +170,7 @@ Encerra o fluxo no ponto escolhido (você pode usar mais de um bloco **Fim do bo
 
 ### Notificar
 
-Envia uma mensagem por um canal escolhido em **Do canal**, para o contato da conversa ou para outra pessoa. **Do canal** lista canais de WhatsApp, SMS e e-mail do workspace (além do e-mail de envio da Kinbox), sem exigir que seja o mesmo canal atendido pelo bot; no WhatsApp oficial, **Para celular** é opcional (em branco envia para o contato da conversa) e o envio exige um template aprovado, inclusive para avisar um membro. No envio por e-mail, informe apenas **um** endereço em **Para e-mail** por bloco — para avisar vários endereços, adicione um bloco **Notificar** para cada destinatário. Não inclua a chave de link da conversa nos textos do **Notificar**, pois ela sai em branco na conversa real.
+Envia uma mensagem por um canal escolhido em **Do canal**, para o contato da conversa ou para outra pessoa. **Do canal** lista canais de WhatsApp, SMS e e-mail do workspace (além do e-mail de envio da Kinbox), sem exigir que seja o mesmo canal atendido pelo bot; no WhatsApp oficial, **Para celular** é opcional (em branco envia para o contato da conversa) e o envio exige um template aprovado, inclusive para avisar um membro. No envio por e-mail, informe apenas **um** endereço em **Para e-mail** por bloco — para avisar vários endereços, adicione um bloco **Notificar** para cada destinatário. O texto de **Assunto** é usado no e-mail tanto pelo e-mail de envio da Kinbox quanto por um canal de e-mail do workspace; em branco, o assunto é "Notificação Kinbox". Não inclua a chave de link da conversa nos textos do **Notificar**, pois ela sai em branco na conversa real.
 
 Casos comuns:
 
