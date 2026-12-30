@@ -15,6 +15,8 @@ fontes:
   - api-v0:server/controllers/WppController.js
   - api-v0:server/controllers
   - lacuna suporte-03-26
+  - KIN-8149
+  - kinboxapp/kinbox-api-v0#257
 codigo:
   - web:src/pages/settings/channels/whatsapp/RecreateWhatsAppConfirm.tsx
   - web:src/pages/settings/channels/whatsapp/EditWhatsApp.tsx
@@ -24,7 +26,7 @@ codigo:
   - api-v0:server/controllers/IntegrationsController.js
   - api-v0:server/controllers/WppController.js
   - api-v0:server/controllers/**
-verificado_em: 2026-11-30
+verificado_em: 2026-12-30
 ---
 
 Passe um canal de WhatsApp por QR Code da conexão **Clássica** para a **Express** pelo próprio canal. O canal continua o mesmo: mesmo ID, mesmas conversas e mesmas configurações. "Alternativa" era o nome antigo da **Express**.
@@ -76,7 +78,7 @@ Se o seletor **Tipo de conexão** não aparecer na janela, cancele e fale com o 
 
 ## O que muda depois
 
-- **Sincronizar histórico** continua disponível, mas na **Express** importa apenas as mensagens recentes que o celular enviou ao conectar (até 50 por conversa, sem mídia — fotos, áudios e arquivos aparecem como indisponíveis) e, no canal inteiro, pula conversas que já existem na Kinbox (para completar uma conversa existente, use a ação dentro dela).
+- **Sincronizar histórico** continua disponível: na **Express**, importa apenas as mensagens recentes que o celular enviou ao conectar (até 50 por conversa, sem mídia — fotos, áudios e arquivos aparecem como indisponíveis) e, no canal inteiro, também completa conversas que já existem na Kinbox com as mensagens que faltam depois da última já gravada, sem reabrir atendimento nem acionar bot (mensagens mais antigas que a última gravada continuam sendo trazidas pela ação dentro da conversa).
 - **Recriar** passa a só reiniciar a conexão.
 - O canal ganha **Conectar com número de telefone** (conexão por código, sem câmera).
 - Depois de conectar, o campo **Número** pode mudar para o número confirmado pelo WhatsApp.
