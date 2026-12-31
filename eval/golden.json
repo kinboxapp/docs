@@ -2858,5 +2858,19 @@
       "llm/faq/api-listar-contatos"
     ],
     "tipo": "faq"
+  },
+  {
+    "pergunta": "Por que um administrador não aparece no relatório por membro?",
+    "esperado": [
+      "llm/faq/relatorio-membro-nao-aparece"
+    ],
+    "tipo": "faq"
+  },
+  {
+    "pergunta": "Membro convidado aparece no relatório?",
+    "esperado": [
+      "llm/faq/relatorio-membro-nao-aparece"
+    ],
+    "tipo": "faq"
   }
 ]
