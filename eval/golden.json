@@ -2872,5 +2872,12 @@
       "llm/faq/relatorio-membro-nao-aparece"
     ],
     "tipo": "faq"
+  },
+  {
+    "pergunta": "Existe gatilho para quando um campo personalizado é alterado?",
+    "esperado": [
+      "llm/faq/automacao-campo-personalizado-mudou"
+    ],
+    "tipo": "faq"
   }
 ]
