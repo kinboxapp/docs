@@ -23,6 +23,8 @@ fontes:
   - lacuna suporte-06-25
   - lacuna suporte-06-10
   - lacuna suporte-06-11
+  - KIN-8354
+  - kinboxapp/kinbox-api-v2#893
 codigo:
   - web:src/pages/agents/flow/*.tsx
   - web:src/pages/agents/flow/drawers/**
@@ -37,7 +39,7 @@ codigo:
   - api:src/modules/agents/flow/flow-runner.service.ts
   - api:src/modules/agents/flow/flow-execution.consumer.ts
   - api:src/modules/agents/flow/actions/**
-verificado_em: 2026-12-29
+verificado_em: 2026-12-31
 ---
 
 Referência técnica complementar de [Montar o fluxograma do agente](/docs/agente-de-ia/fluxograma-e-etapas) e [Ações do fluxograma](/docs/agente-de-ia/acoes-do-fluxograma). Vale somente para o **agente de texto** (não existe no agente de voz; fica oculto em agentes **Gerenciado pelo parceiro**).
@@ -64,7 +66,7 @@ Na janela **Selecione uma ação**, as abas são **Top** (todas), **Apps** (**Go
 | **Setar variáveis** (Core) | **Variáveis** (**Add variável**): **Nome** (sem espaços, começar com letra ou underscore) e **Valor** | D, E | Variáveis existem somente durante a execução atual desta conversa. | Simulado na sessão de teste |
 | **Adicionar no contexto** (Core) | **Conteúdo** | D, E | Contexto existe somente durante a execução atual desta conversa. | Simulado na sessão de teste |
 | **Limpar contexto** (Core) | **Mensagem para deixar no contexto (opcional)** | D, E | Em branco limpa totalmente. | Simulado na sessão de teste |
-| **Criar negócio** (Core) | **Nome da negociação**, **Funil de vendas**, **Etapa do funil**, **Responsável**, **Grupo**, **Status** (**Aberto**/**Ganho**/**Perdido**), **Motivo de perda**, **Produtos**, tags, campos personalizados | D, E | Valor da negociação (**Prompt AI**, **Auto** ou digitado): sem vírgula, ponto seguido de exatamente três dígitos é milhar (`1.500` = 1500; `1.500.000` = 1500000); com vírgula, a vírgula é decimal (`1.500,88` = 1500,88; `675,88` = 675,88; `1,500` = 1,5); ponto com um ou dois dígitos é decimal (`1.5` e `1.50` = 1,5). | Simulado |
+| **Criar negócio** (Core) | **Nome da negociação**, **Funil de vendas**, **Etapa do funil**, **Responsável**, **Grupo**, **Status** (**Aberto**/**Ganho**/**Perdido**), **Motivo de perda**, **Produtos**, tags, campos personalizados | D, E | Grava os campos personalizados preenchidos. Valor da negociação (**Prompt AI**, **Auto** ou digitado): sem vírgula, ponto seguido de exatamente três dígitos é milhar (`1.500` = 1500; `1.500.000` = 1500000); com vírgula, a vírgula é decimal (`1.500,88` = 1500,88; `675,88` = 675,88; `1,500` = 1,5); ponto com um ou dois dígitos é decimal (`1.5` e `1.50` = 1,5). | Simulado |
 | **Atualizar negócio** (Core) | **Que negócios serão afetados** e campos de **Criar negócio** | D, E | Mesma leitura de valor da negociação de **Criar negócio**. | Simulado |
 | **Criar tarefa** (Core) | **Nome da tarefa**, **Descrição**, **Tipo**, **Responsável**, **Obrigatória**, **Modo de agendamento** (**Daqui X minutos**, **Dias a partir de hoje** + **Horário**, **Em um dia e horário**), **Auto executar** / **Bot** | D, E | Funciona apenas no contexto de uma conversa. | Simulado |
 | **Buscar produtos** (Core) | **Termo de busca**, **Preço mínimo**, **Preço máximo**, **Limite** | D, E | **Limite**: 1 a 30 (padrão 10). | Consulta produtos |

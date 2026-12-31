@@ -11,6 +11,8 @@ fontes:
   - web:src/pages/agents/components/tools/EditComposioTool.tsx
   - api:src/modules/agents/tools/schedule-followup.tool.ts
   - api-v0:server/controllers/CallController.js
+  - KIN-8354
+  - kinboxapp/kinbox-api-v2#893
 codigo:
   - web:src/pages/agents/components/tools/**
   - web:src/components-old/forms/CredentialSelect/**
@@ -18,7 +20,7 @@ codigo:
   - api:src/modules/tools/**
   - api:src/modules/composio/**
   - api:src/modules/agents/composio-toolkits/**
-verificado_em: 2026-11-26
+verificado_em: 2026-12-31
 ---
 
 Sem ferramentas (e sem ações no fluxograma), o agente de IA só conversa. Com o cartão **Ferramentas**, o agente de texto executa ações na conversa e em apps conectados — ele decide quando usar cada ferramenta lendo a descrição configurada e as condições que você escreve.
@@ -52,14 +54,16 @@ Nas ferramentas do **Core**, você pode deixar a **Descrição (opcional)** em b
 | Ferramenta | O que faz |
 | --- | --- |
 | **Enviar notas** | Escreve uma nota interna na conversa, visível apenas para a equipe. |
-| **Atualizar contato** | Grava dados informados pelo contato nos campos padrão (**Nome**, **E-mail**, **Telefone**, **Notas**) ou personalizados. |
-| **Atualizar sessão** | Grava informações nos [campos personalizados](/docs/configuracoes-no-workspace/campos-personalizados-no-kinbox) da [sessão](/docs/conceitos/conversas-e-sessoes). |
+| **Atualizar contato** | Grava dados informados pelo contato nos campos padrão (**Nome**, **E-mail**, **Telefone**, **Notas**) ou personalizados (inclusive campos de data), mantendo o valor atual quando não há dado novo. |
+| **Atualizar sessão** | Grava informações nos [campos personalizados](/docs/configuracoes-no-workspace/campos-personalizados-no-kinbox) da [sessão](/docs/conceitos/conversas-e-sessoes) (inclusive campos de data), mantendo o valor atual quando não há dado novo. |
 | **Executar bot** | Inicia um bot na conversa conforme a condição configurada. |
 | **Adicionar tag** | Aplica uma tag na conversa quando a condição acontecer. |
 | **Resolver conversa** | Encerra a conversa quando o contato indica que o atendimento terminou. |
 | **Transferir para humano** | Atribui a conversa a um membro da lista de **Humanos permitidos**. |
 | **Agendar follow-up** | Marca uma data e hora para o agente retomar a conversa com o contato. |
 | **Mover para grupo** | Muda a conversa para um dos grupos em **Grupos permitidos**. |
+
+Em **Atualizar contato** e **Atualizar sessão**, datas sem hora valem meia-noite no fuso do workspace, datas inválidas são ignoradas mantendo o valor atual e nenhuma das duas ferramentas apaga campos já preenchidos.
 
 ## Transferir para humano e Mover para grupo
 
