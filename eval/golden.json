@@ -2844,5 +2844,19 @@
       "llm/faq/conversa-privada-com-participante-de-grupo"
     ],
     "tipo": "faq"
+  },
+  {
+    "pergunta": "Como pego a próxima página de contatos na API?",
+    "esperado": [
+      "llm/faq/api-listar-contatos"
+    ],
+    "tipo": "faq"
+  },
+  {
+    "pergunta": "A API de contatos filtra por data de atualização?",
+    "esperado": [
+      "llm/faq/api-listar-contatos"
+    ],
+    "tipo": "faq"
   }
 ]
