@@ -5,6 +5,9 @@ keywords: [presença, tempo online, online e offline, horário de trabalho, pont
 publico: humano
 tipo: guia
 fontes:
+  - KIN-8382
+  - kinboxapp/kinbox-web#1284
+  - kinboxapp/kinbox-api-v2#926
   - web:src/pages/reports/ReportPresenceBlock/index.tsx
   - web:src/pages/reports/ReportPresenceBlock/IndividualPresences.tsx
   - api:src/modules/reports/presence-block/presence-block.service.ts
@@ -15,7 +18,7 @@ codigo:
   - api:src/modules/reports/presence-block/**
   - api:src/modules/scheduler/scheduler.service.ts
   - api:src/modules/shared-state/shared-state.service.ts
-verificado_em: 2026-11-26
+verificado_em: 2026-12-30
 ---
 
 O relatório de **Presença** mostra quanto tempo cada membro ficou online na Kinbox por dia e em quais horários esteve conectado.
@@ -26,6 +29,7 @@ O relatório de **Presença** mostra quanto tempo cada membro ficou online na Ki
 
 - **Intervalos de 5 minutos:** a cada 5 minutos, a Kinbox registra quais membros estão com a plataforma aberta e conectada naquele instante. Cada registro conta 5 minutos online; quem não estava conectado no momento da verificação conta como offline naquele intervalo. Por isso, todos os tempos são múltiplos de 5 minutos.
 - **Online não é o mesmo que disponível ou atendendo:** a **Presença** mede apenas se o membro estava conectado, sem verificar o status **Disponível** (veja [Ficar disponível ou indisponível](/docs/conta/disponibilidade)) nem se ele respondeu conversas. Para ver quem está disponível ou em pausa agora, abra o [Atendimento e vendas ao vivo](/docs/relatorios/ao-vivo); para ver em quantas sessões cada membro interagiu, use o [Relatório de interação](/docs/relatorios/interacao).
+- **Dia no fuso do workspace:** cada dia vai de 00h00 a 23h59 no [**Fuso horário**](/docs/configuracoes-no-workspace/configuracoes-gerais#preferências) do workspace (sem fuso válido, vale o de Brasília). Na grade de horários, as horas dentro do dia seguem o fuso do seu navegador.
 - **Histórico de 90 dias:** a **Presença** guarda os últimos 90 dias. Períodos mais antigos aparecem vazios.
 
 ## Passo a passo

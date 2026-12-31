@@ -33,6 +33,9 @@ fontes:
   - KIN-8275
   - kinboxapp/kinbox-web#1190
   - kinboxapp/kinbox-api-v2#793
+  - KIN-8280
+  - kinboxapp/kinbox-web#1233
+  - kinboxapp/kinbox-api-v2#848
 codigo:
   - web:src/pages/settings/whatsappApi/sections/TemplatesListSection.tsx
   - web:src/pages/settings/whatsappApi/sections/TemplateBuilder.tsx
@@ -47,7 +50,7 @@ codigo:
   - api:src/modules/whatsapp-api/dto/whatsapp-template-draft.zod.ts
   - api:src/modules/whatsapp-api/utils/meta-graph-error.mapper.ts
   - api:src/modules/whatsapp-api/utils/template-variables.ts
-verificado_em: 2026-12-22
+verificado_em: 2026-12-30
 ---
 
 Crie templates com cabeçalho, variáveis e botões direto na Kinbox e envie para a aprovação da Meta. Templates existem apenas no **WhatsApp oficial** — no WhatsApp por QR Code esse recurso não existe (veja [Qual WhatsApp usar: oficial ou QR Code](/docs/canais/whatsapp/visao-geral)).
@@ -123,7 +126,9 @@ Para criar um template com Flow ou carrossel, veja [Criar WhatsApp Flows (formul
     Confira a prévia à direita e clique em **Salvar**. O template fica salvo como **Rascunho** apenas na Kinbox e ainda não vai para a Meta.
   </Step>
   <Step title="Envie para análise da Meta">
-    Clique em **Solicitar Aprovação** (no topo do editor ou no menu de três pontos da linha) e confirme o envio. A Kinbox envia o template direto para a Meta e o status muda para **Pendente**.
+    Clique em **Solicitar Aprovação** (no topo do editor ou no menu de três pontos da linha) e confirme o envio. A Kinbox envia o template para a Meta e o status muda para **Pendente**.
+
+    Em templates da categoria **Utility**, após confirmar o envio a Kinbox confere se o conteúdo combina com a categoria. Se parecer que não combina, abre **A categoria pode não corresponder ao conteúdo**, com **Enviar mesmo assim** e **Voltar e ajustar**. O aviso não bloqueia o envio e é uma estimativa da Kinbox: quem decide a categoria é a Meta. Não aparecer aviso não significa que a Meta vai manter a categoria (se a conferência falhar ou demorar, o template é enviado sem aviso).
   </Step>
 </Steps>
 

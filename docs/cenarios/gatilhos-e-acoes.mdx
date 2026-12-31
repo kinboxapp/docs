@@ -5,6 +5,16 @@ keywords: [gatilhos do cenário, ações do cenário, nova sessão, conversa res
 publico: humano
 tipo: referencia
 fontes:
+  - KIN-8378
+  - kinboxapp/kinbox-web#1279
+  - kinboxapp/kinbox-api-v2#918
+  - KIN-8381
+  - kinboxapp/kinbox-api-v2#922
+  - KIN-8371
+  - kinboxapp/kinbox-api-v2#909
+  - KIN-8342
+  - kinboxapp/kinbox-api-v2#877
+  - kinboxapp/kinbox-api-v0#282
   - KIN-8348
   - kinboxapp/kinbox-api-v2#885
   - KIN-4418
@@ -33,7 +43,8 @@ codigo:
   - api-v0:server/services/WorkflowService.js
   - api-v0:server/controllers/CallController.js
   - api-v0:server/modules/EventsEmiter.js
-verificado_em: 2026-12-29
+  - api:src/shared/utils/decimal.util.ts
+verificado_em: 2026-12-30
 ---
 
 Consulte aqui os 5 gatilhos e todas as ações disponíveis nos cenários da Kinbox, com o que cada item faz, o que configurar e quais saídas extras oferece.
@@ -91,7 +102,7 @@ Os passos **Buscar conversa**, **Criar conversa** e **Enviar mensagem** funciona
 | **Resolver conversa** | Encerra a sessão aberta da conversa. | **Conversa** (referência). | — |
 | **Executar bot** | Inicia um bot na conversa (executa o bot mesmo que ele esteja desligado; veja [Criar e publicar um bot](/docs/bot/aprender-a-usar-o-bot)). | **Conversa**, **Bot** e **Opções** → **Reabrir conversa**. | — |
 | **Enviar mensagem** | Envia uma mensagem na conversa (só canais de WhatsApp). | **Conversa** (obrigatória) e **Canal**. No WhatsApp oficial, escolha um [**Modelo de mensagem**](/docs/canais/whatsapp/whatsapp-templates/enviar-template) aprovado (**Cabeçalho**, **Corpo**, **Mídia** com **URL da mídia** e **Nome do arquivo**, e **Botões**). No WhatsApp por QR Code, informe a **Mensagem** em texto livre. | — |
-| **Atribuir para membro** | Atribui a conversa a um membro ou a membros de um [grupo](/docs/configuracoes-no-workspace/criar-e-gerenciar-grupos). | **Conversa**, **Tipo** e **Condições de elegibilidade**. **Cíclico** faz rodízio entre os membros; **Cíclico com fila** põe a conversa numa fila até alguém ter vaga (o cenário segue para o próximo passo). | **Nenhum membro elegível** (exceto em **Cíclico com fila**) |
+| **Atribuir para membro** | Atribui a conversa a um membro ou a membros de um [grupo](/docs/configuracoes-no-workspace/criar-e-gerenciar-grupos). | **Conversa**, **Tipo** e **Condições de elegibilidade**. **Cíclico** faz rodízio entre os membros; **Cíclico com fila** põe a conversa numa fila até alguém ter vaga (o cenário segue para o próximo passo). Nos modos **Cíclico** e **Cíclico com fila**, lista de membros ou grupos vazia não atribui a ninguém: no **Cíclico**, o cenário segue pela saída **Nenhum membro elegível**; no **Cíclico com fila**, a conversa não entra na fila e o cenário segue. O modo de último membro usa a conversa escolhida em **Conversa**; sem atendimento anterior, segue por **Nenhum membro elegível**. | **Nenhum membro elegível** (exceto em **Cíclico com fila**) |
 
 ### Contato
 
@@ -108,8 +119,10 @@ Os rótulos das ações usam "negócio" para as negociações dos [funis](/docs/
 | Ação | O que faz | O que configurar | Saídas extras |
 | --- | --- | --- | --- |
 | **Buscar negócio** | Localiza uma negociação ou lista negociações de um funil. | **Modo de busca**: **Um negócio** (por **ID**, **Contato** e/ou **Conversa**, com filtros) ou **Todos por funil** (**Funil** obrigatório; retorna até 500 negociações, as mais novas primeiro, para uso em **Loop sobre itens da lista**). | **Não encontrado** |
-| **Criar negócio** | Cria uma nova negociação em um funil e etapa. | **Funil** e **Etapa** (obrigatórios), **Nome** ou **Contato**, **Produtos** e campos da negociação. | — |
-| **Atualizar negócio** | Altera dados, etapa, tags ou produtos de uma negociação. | **Negócio** (referência), **Mudar etapa** e os campos a alterar. | — |
+| **Criar negócio** | Cria uma nova negociação em um funil e etapa. | **Funil** e **Etapa** (obrigatórios; se a etapa escolhida não existir mais no funil, a negociação entra na primeira etapa e o histórico mostra "não usou a etapa escolhida" com o motivo), **Nome** ou **Contato**, **Produtos** e campos da negociação. | — |
+| **Atualizar negócio** | Altera dados, etapa, tags ou produtos de uma negociação. | **Negócio** (referência), **Mudar etapa** (ao escolher um funil para mover a negociação, a etapa é obrigatória; em fluxos já salvos sem etapa, a mudança de funil leva para a primeira etapa; se o funil ou a etapa não existirem mais, a negociação não é movida, o histórico registra "não moveu o negócio: …" com o motivo e as outras alterações da ação são aplicadas) e os campos a alterar. | — |
+
+Nos campos de valor da negociação e preço do produto (em **Negócio** e **Produto**), são aceitos formatos como `1500`, `1.500` e `R$ 1.500,00`; um valor ilegível ou ambíguo (como dois preços no mesmo texto) faz a ação falhar e nada é gravado. Na **quantidade** do produto, `1.500` continua sendo lido como `1,5`.
 
 ### Produto
 
@@ -198,7 +211,7 @@ Compara o **Campo** escolhido com o **Valor** e segue pela saída **Sim** ou **N
 - **começa com**
 - **não começa com**
 
-Os operadores **é maior que** e **é menor que** comparam como número quando os dois lados são claramente numéricos (aceitam vírgula ou ponto decimal, como `10,5` e `9.75`, negativos e milhar sem ambiguidade, como `1.500,00` e `1.500.000`). Formatos ambíguos como `1.500` ou `1,500`, além de datas, telefones com `+` e outros textos, são comparados como texto — para comparar 1500, escreva `1500` ou `1.500,00`. Campo vazio não conta como zero.
+Os operadores **é maior que** e **é menor que** comparam como número quando os dois lados são numéricos. Em textos, ponto seguido de exatamente três dígitos é lido como milhar (`1.500` vale `1500` e `1.500.000` vale `1500000`), enquanto `1.50`, `675.88` e `0.500` continuam decimais; só com vírgula, ela é decimal (`1,500` vale `1,5`). Valores que já chegam como número (variável numérica) não mudam. Datas, telefones com `+` e outros textos continuam comparados como texto, e campo vazio não conta como zero.
 
 ## Veja também
 

@@ -12,6 +12,12 @@ fontes:
   - api-v0:server/controllers/WorkspaceController.js
   - api-v0:server/auxiliary/Utils.js
   - api:src/modules/push-notifications/push-notifications.service.ts
+  - KIN-8376
+  - kinboxapp/kinbox-web#1275
+  - kinboxapp/kinbox-api-v2#916
+  - KIN-8382
+  - kinboxapp/kinbox-web#1284
+  - kinboxapp/kinbox-api-v2#926
 codigo:
   - web:src/pages/settings/workspace/**
   - web:src/pages/settings/index.tsx
@@ -19,7 +25,7 @@ codigo:
   - web:src/lib/currencies.json
   - web:src/hooks/useCurrency.ts
   - api-v0:server/controllers/WorkspaceController.js
-verificado_em: 2026-11-26
+verificado_em: 2026-12-30
 ---
 
 A tela **Geral** reúne as informações básicas, as preferências e as regras de atendimento do seu workspace (na tela, **ambiente**). Tudo o que você configura nesta tela vale para todos os membros do workspace.
@@ -50,7 +56,7 @@ A tela salva as alterações de dois jeitos:
 
 | Campo | O que faz |
 | --- | --- |
-| **Fuso horário** | Define o fuso usado pelas regras do workspace: horários de atendimento, **Mensagem quando fora do horário comercial**, [bot](/docs/bot/visao-geral), automações, campanhas e limites de horário do papel. |
+| **Fuso horário** | Define o fuso usado pelas regras do workspace: horários de atendimento, **Mensagem quando fora do horário comercial**, [bot](/docs/bot/visao-geral), automações, campanhas, limites de horário do papel e os números por dia dos [dashboards](/docs/relatorios/dashboard) e dos relatórios de [Presença](/docs/relatorios/presenca), [Saldo](/docs/relatorios/saldo) e [Ligações](/docs/relatorios/ligacoes) (sem fuso válido, vale o horário de Brasília). |
 | **Horário comercial** | Escolhe um horário cadastrado em [Horários](/docs/configuracoes-no-workspace/criar-e-gerenciar-horarios) para o cálculo de TME, TMP e TMA nos [relatórios](/docs/relatorios/como-funcionam) e para a **Mensagem quando fora do horário comercial**. |
 | **Idioma padrão do ambiente** | Idioma das notificações de quem não escolheu idioma no perfil (**Português (Brasil)** ou **English**). Não muda o idioma das telas (cada membro escolhe em [Editar seu perfil](/docs/configuracoes-no-workspace/configurar-o-perfil-do-usuario)) nem traduz as mensagens da **Caixa de Entrada**. |
 | **Moeda** | Define o símbolo e o formato dos valores nas [negociações (funis)](/docs/crm/visao-geral) e [metas](/docs/metas/criando-metas-no-kinbox), sem converter valores já cadastrados (vazio usa real). O preço dos produtos continua em R$. |

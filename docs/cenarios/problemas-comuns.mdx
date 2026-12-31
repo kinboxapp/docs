@@ -13,6 +13,9 @@ fontes:
   - api:src/modules/workflows/workflows.service.ts
   - api:src/modules/workflows/entities/utils.workflow.ts
   - api:src/modules/webhooks/webhooks.service.ts
+  - KIN-8378
+  - kinboxapp/kinbox-web#1279
+  - kinboxapp/kinbox-api-v2#918
 codigo:
   - web:src/pages/settings/workflows/**
   - web:src/components-old/forms/InputVariable/**
@@ -20,7 +23,7 @@ codigo:
   - api:src/modules/webhooks/**
   - api:src/modules/campaigns/**
   - api-v0:server/services/WorkflowService.js
-verificado_em: 2026-11-26
+verificado_em: 2026-12-30
 ---
 
 Use este guia para identificar por que um cenário não começou, terminou sem executar tudo, apareceu com falha ou seguiu rodando após ser desligado.
@@ -106,6 +109,7 @@ Abra o cenário pelo computador e clique no botão **Analítico** no topo do edi
   <Accordion title="O passo Atualizar contato ou Atualizar negócio apagou ou não alterou campos">
     - **Atualizar contato apaga valores quando recebe campo vazio:** cada campo adicionado em **Campos** começa vazio, e um campo deixado em branco ou mapeado para uma variável que resolve vazia grava vazio e **apaga** o valor atual de **Nome**, **E-mail**, **Celular**, **Notas** e campos personalizados (diferente de **Criar contato**, que descarta campos vazios). Sem contato referenciado, o passo falha com `"Referência de contato não setada."` ou `"Necessário informar id do contato para atualizar."`.
     - **Atualizar negócio:** campos nativos vazios (**Nome**, **Etapa**, **Funil**, **Status**, **Responsável**, **Grupo** e **Valor**) são descartados e **não** apagam os dados atuais; já campos personalizados do negócio com variável vazia gravam vazio. Sem nenhum campo configurado, o passo não altera nada e não gera erro (falha apenas com `"Referência de negócio não setada."` ou `"Negócio não encontrado."`).
+    - **Mover negociação de funil sem etapa ou com funil/etapa excluídos:** ao escolher um funil para mover uma negociação, a etapa é obrigatória. Ao tentar publicar um cenário com bloco de negócio sem etapa, aparece `"Escolha a etapa do funil no bloco {{nome}} #{{id}}"` e o bloco abre com o campo marcado. Em fluxos já salvos sem etapa, a mudança de funil leva a negociação para a primeira etapa do funil. Se o funil ou a etapa não existirem mais, a negociação não é movida, o histórico dela registra `"não moveu o negócio: …"` com o motivo, e as outras alterações da ação são aplicadas.
     - **Como evitar apagar dados no Atualizar contato:** coloque uma **Decisão** antes do passo:
       1. Em **Campo**, escolha a variável que será gravada.
       2. Em **Operador**, selecione **não é vazio** (atenção: objeto `{}` e lista `[]` vazios contam como preenchidos).

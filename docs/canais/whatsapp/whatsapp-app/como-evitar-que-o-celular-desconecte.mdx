@@ -14,6 +14,8 @@ fontes:
   - lacuna suporte-03-02
   - lacuna suporte-03-11
   - lacuna suporte-03-15
+  - KIN-8149
+  - kinboxapp/kinbox-api-v0#257
 codigo:
   - web:src/pages/settings/channels/whatsapp/**
   - api-v0:server/controllers/**
@@ -22,7 +24,7 @@ codigo:
   - web:src/pages/settings/channels/index.tsx
   - web:src/pages/inbox/Conversations/index.tsx
   - motor-qr:apps/docs/webhooks/instance-status.mdx
-verificado_em: 2026-11-26
+verificado_em: 2026-12-30
 ---
 
 ## Sintoma
@@ -98,7 +100,7 @@ Reiniciar o canal não apaga conversas nem configurações.
     3. Se continuar, clique em **Desconectar** e leia o QR Code de novo com o mesmo número e o mesmo celular (na **Express**, **Desconectar** já encerra a sessão e pede um QR Code novo).
     4. Na **Clássica**, se o problema persistir, clique em **Recriar** e escolha **Express** em **Tipo de conexão** (veja [Migrar da conexão Clássica para a Express](/docs/canais/whatsapp/whatsapp-app/migracao-tipo-classico-para-alternativo)).
 
-    Mensagens que não chegaram à Kinbox durante a queda não são recuperadas depois. Na **Express**, você pode trazer apenas o histórico recente enviado pelo celular ao conectar usando **Sincronizar histórico** (veja [Configurações do WhatsApp por QR Code](/docs/canais/whatsapp/whatsapp-app/configuracoes)).
+    Mensagens que não chegaram à Kinbox durante a queda não são recuperadas automaticamente. Na **Express**, você pode recuperar as mensagens recentes do período desconectado (entre as enviadas pelo celular ao conectar, até 50 por conversa, sem mídia) usando **Sincronizar histórico** do canal inteiro — ele também completa conversas que já existem na Kinbox com o que falta depois da última mensagem gravada, sem reabrir atendimento nem acionar bot (veja [Configurações do WhatsApp por QR Code](/docs/canais/whatsapp/whatsapp-app/configuracoes)).
   </Accordion>
 
   <Accordion title="O canal fica em Criando... ou não consigo excluir, desconectar ou recriar">

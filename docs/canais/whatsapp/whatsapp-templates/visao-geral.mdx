@@ -11,6 +11,12 @@ fontes:
   - web:src/pages/settings/whatsappApi/sections/templateBuilder/TemplateKindChoice.tsx
   - web:src/pages/settings/whatsappApi/helpers/templates.ts
   - api:src/modules/whatsapp-api/credentials/whatsapp-api-credentials.service.ts
+  - KIN-8280
+  - kinboxapp/kinbox-web#1233
+  - kinboxapp/kinbox-api-v2#848
+  - KIN-8321
+  - kinboxapp/kinbox-web#1248
+  - kinboxapp/kinbox-api-v2#882
 codigo:
   - web:src/pages/settings/whatsappApi/sections/OverviewSection.tsx
   - web:src/pages/settings/whatsappApi/constants.ts
@@ -18,7 +24,7 @@ codigo:
   - web:src/pages/settings/whatsappApi/helpers/templates.ts
   - web:src/pages/settings/index.tsx
   - api:src/modules/whatsapp-api/credentials/whatsapp-api-credentials.service.ts
-verificado_em: 2026-11-26
+verificado_em: 2026-12-30
 ---
 
 No WhatsApp oficial, um **template** é uma mensagem pronta aprovada pela Meta, necessária para começar uma conversa ou falar com um contato fora da [janela de 24 horas](/docs/canais/whatsapp/whatsapp-cloud-api/janela-de-24-horas).
@@ -55,7 +61,7 @@ Flows e carrosséis não são enviados sozinhos: eles chegam ao contato dentro d
 
 Ao criar um template na Kinbox, você escolhe uma categoria no campo **Categoria**: **Marketing**, **Utility** (utilidade) ou **Authentication** (autenticação). Na coluna **Categoria** da lista de templates, as duas últimas aparecem como **Utility** e **Autenticação**. Em **Template + Carrossel**, a categoria é sempre **Marketing**.
 
-A categoria final é decisão da Meta, que pode alterá-la durante ou após a análise. Quando isso ocorre, a Kinbox atualiza a coluna **Categoria** automaticamente e envia uma notificação no sino.
+Ao enviar um template **Utility** para aprovação, a Kinbox confere se o conteúdo combina com a categoria e pode exibir o aviso **A categoria pode não corresponder ao conteúdo** sem bloquear o envio (é apenas uma estimativa da Kinbox: não aparecer aviso não significa que a Meta vai manter a categoria). A categoria final é decisão da Meta, que pode alterá-la durante ou após a análise. Quando a Meta avisa antes, o sino mostra **Categoria vai mudar:** (com nome do template, categoria atual, futura, data e hora) ou **Template será recusado:** (para conteúdo de Autenticação, com data e hora), dando tempo de ajustar o texto ou pedir a revisão da troca no Gerenciador do WhatsApp, da Meta (a recusa por conteúdo de Autenticação não aceita revisão). Quando a troca ocorre — ou em contas já advertidas pela Meta por uso errado de categoria, que não recebem aviso prévio —, a Kinbox atualiza a coluna **Categoria** automaticamente e envia no sino **Categoria alterada:** indicando de qual para qual categoria mudou.
 
 ## Do rascunho ao envio
 

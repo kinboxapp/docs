@@ -5,6 +5,15 @@ keywords: [ações do fluxograma, blocos do agente, subagente, coletar dados, en
 publico: humano
 tipo: referencia
 fontes:
+  - KIN-8392
+  - kinboxapp/kinbox-web#1305
+  - kinboxapp/kinbox-api-v2#951
+  - KIN-8378
+  - kinboxapp/kinbox-web#1279
+  - kinboxapp/kinbox-api-v2#918
+  - KIN-8342
+  - kinboxapp/kinbox-api-v2#877
+  - kinboxapp/kinbox-api-v0#282
   - KIN-8350
   - kinboxapp/kinbox-api-v2#890
   - web:src/pages/agents/flow/useFlow.tsx
@@ -14,9 +23,10 @@ fontes:
 codigo:
   - web:src/pages/agents/flow/useFlow.tsx
   - web:src/pages/agents/flow/actions/**
+  - web:src/pages/agents/flow/actions/subagent/**
   - api:src/modules/agents/flow/actions/**
   - api:src/modules/agents/flow/flow-execution.consumer.ts
-verificado_em: 2026-12-29
+verificado_em: 2026-12-30
 ---
 
 Lista das ações disponíveis no editor de [Fluxograma](/docs/agente-de-ia/fluxograma-e-etapas) do **agente de texto**.
@@ -34,6 +44,8 @@ Na tela, clicar em um bloco **Ação** abre a janela **Selecione uma ação** co
 | **Subagente** | Abre uma fase de conversa com instruções, conhecimento, ferramentas e follow-ups próprios; permanece no bloco até uma condição de saída acontecer. | — |
 | **Coletar dados** | Pergunta e guarda informações do contato, da sessão ou variáveis temporárias; só sai quando todos os dados obrigatórios são coletados. | — |
 
+No bloco **Subagente**, o campo de instruções tem o seletor **Herdar** / **Substituir**. Blocos novos já vêm em **Herdar**: as instruções do agente continuam valendo e as do passo são somadas ao final. Em **Substituir**, com texto preenchido no passo, só valem as instruções do passo, e a tela avisa: As instruções do agente não valem neste passo. Para somar as duas, escolha "Herdar". Em **Substituir** com o campo vazio, continuam valendo as instruções do agente.
+
 ## Mensagens
 
 | Ação | O que faz | Requer |
@@ -46,7 +58,7 @@ Na tela, clicar em um bloco **Ação** abre a janela **Selecione uma ação** co
 
 | Ação | O que faz | Requer |
 | --- | --- | --- |
-| **Transferir** | Atribui a conversa a um membro, grupo, atribuição automática, distribuição cíclica, cíclica com fila ou último membro que atendeu. | — |
+| **Transferir** | Atribui a conversa a um membro, grupo, atribuição automática, distribuição cíclica, cíclica com fila ou último membro que atendeu. Com distribuição cíclica e lista vazia, não atribui a ninguém. | — |
 | **Resolver conversa** | Resolve a conversa, com motivo opcional. | — |
 | **Executar bot** | Inicia um bot na conversa, passando o atendimento para ele. | — |
 | **Encerrar agente** | Para o agente nessa conversa sem enviar resposta; a próxima sessão começa do **Início**. | — |
@@ -66,7 +78,7 @@ Na tela, clicar em um bloco **Ação** abre a janela **Selecione uma ação** co
 | Ação | O que faz | Requer |
 | --- | --- | --- |
 | **Criar negócio** | Cria uma [negociação](/docs/conceitos/contatos-e-negocios) em um [funil](/docs/crm/visao-geral) e etapa definidos. | — |
-| **Atualizar negócio** | Atualiza negociações existentes do contato. | — |
+| **Atualizar negócio** | Atualiza negociações existentes do contato. Ao escolher um funil para mover a negociação, a etapa é obrigatória (em fluxos já salvos sem etapa, a mudança de funil leva a negociação para a primeira etapa do funil). Se o funil ou a etapa não existirem mais, a negociação não é movida, o histórico dela registra "não moveu o negócio: …" com o motivo e as outras alterações da ação são aplicadas. | — |
 | **Criar tarefa** | Cria uma tarefa vinculada ao contato e à conversa, com opção de execução automática de bot. | — |
 | **Buscar produtos** | Procura produtos cadastrados por termo de busca e faixa de preço. | — |
 

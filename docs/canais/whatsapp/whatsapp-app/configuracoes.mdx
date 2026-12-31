@@ -18,6 +18,8 @@ fontes:
   - web:src/pages/inbox/ChatHeader/index.tsx
   - api-v0:server/controllers/IntegrationsController.js
   - api-v0:server/controllers/WppController.js
+  - KIN-8149
+  - kinboxapp/kinbox-api-v0#257
 codigo:
   - web:src/pages/settings/channels/whatsapp/**
   - web:src/pages/inbox/ChatHeader/index.tsx
@@ -26,7 +28,7 @@ codigo:
   - api-v0:server/controllers/IntegrationsController.js
   - web:src/pages/settings/channels/warmbox/**
   - web:src/pages/settings/channels/index.tsx
-verificado_em: 2026-12-09
+verificado_em: 2026-12-30
 ---
 
 O painel do canal reúne os campos, as ações e as opções de um canal de WhatsApp por QR Code (**Express** e **Clássica**). Para abrir, vá em **Configurações** → **Chat** → **Canais** e clique no canal. O título do painel é o nome do canal.
@@ -67,7 +69,7 @@ As ações ficam no bloco **Ações** do painel. No menu de três pontos da list
 | --- | --- | --- |
 | **Desconectar** | Encerra a conexão do número e já pede um QR Code novo. | Desconecta o número. |
 | **Reiniciar canal** | Reinicia a conexão. Não apaga conversas nem configurações. | Reinicia o canal. Se aparecer "Necessário recriar o canal para reiniciar", use **Recriar**. |
-| **Sincronizar histórico** | Só com o canal conectado. Traz apenas as mensagens recentes que o celular enviou ao conectar (até 50 por conversa, sem mídia — fotos, áudios e arquivos aparecem como indisponíveis). No canal inteiro, conversas que já existem na Kinbox são puladas (para completar uma delas, use **Sincronizar histórico** no menu de três pontos dentro da conversa), e as conversas importadas na mesma rodada aparecem da mais recente para a mais antiga entre si com a prévia da última mensagem. Na **Express**, o canal executa apenas uma sincronização do canal inteiro por vez (aguarde terminar antes de iniciar outra; sincronizar dentro de uma conversa continua liberado). Logo depois de conectar, aguarde alguns minutos antes de sincronizar; canais conectados antes desse recurso precisam ser reconectados. | Traz conversas recentes do WhatsApp. Só com o canal conectado. |
+| **Sincronizar histórico** | Só com o canal conectado. Traz apenas as mensagens recentes que o celular enviou ao conectar (até 50 por conversa, sem mídia — fotos, áudios e arquivos aparecem como indisponíveis). Na **Express**, a sincronização do canal inteiro também completa conversas que já existem na Kinbox com as mensagens que faltam depois da última já gravada (por exemplo, as de um período desconectado), sem reabrir atendimento nem acionar bot; mensagens mais antigas que a última gravada continuam sendo trazidas pelo **Sincronizar histórico** no menu de três pontos dentro da conversa. As conversas importadas na mesma rodada aparecem da mais recente para a mais antiga entre si com a prévia da última mensagem. Na **Express**, o canal executa apenas uma sincronização do canal inteiro por vez (aguarde terminar antes de iniciar outra; sincronizar dentro de uma conversa continua liberado). Logo depois de conectar, aguarde alguns minutos antes de sincronizar; canais conectados antes desse recurso precisam ser reconectados. | Traz conversas recentes do WhatsApp. Só com o canal conectado. |
 | **Migrar** | Move as conversas para outro canal de WhatsApp. Veja [Migrar conversas](/docs/canais/visao-geral#migrar-conversas). | Igual. |
 | **Recriar** | Só reinicia a conexão. | Recria o canal. Canais **Multidevice** podem passar para a **Express** aqui. Veja [Migrar da conexão Clássica para a Express](/docs/canais/whatsapp/whatsapp-app/migracao-tipo-classico-para-alternativo). |
 

@@ -8,13 +8,16 @@ fontes:
   - web:src/pages/crm/deals/ImportDeals/**
   - web:src/pages/settings/pipelines/wizard/PipelineImportStep.tsx
   - api:src/modules/deal-imports/**
+  - KIN-8371
+  - kinboxapp/kinbox-api-v2#909
 codigo:
   - web:src/pages/crm/deals/ImportDeals/**
   - web:src/pages/crm/deals/DealsActions/**
   - web:src/pages/settings/pipelines/wizard/PipelineImportStep.tsx
   - api:src/modules/deal-imports/**
   - api:src/modules/deals/**
-verificado_em: 2026-11-26
+  - api:src/shared/utils/decimal.util.ts
+verificado_em: 2026-12-30
 ---
 
 Importe uma planilha `.csv` ou `.xlsx` para criar várias negociações (ou tickets, em um **Funil Operacional**) de uma vez em um funil da Kinbox.
@@ -33,7 +36,7 @@ Monte a planilha antes de abrir a importação (pelo menu **⋯** → **Importar
 - **Telefone e e-mail:** são usados para identificar contatos existentes (para importar só contatos, sem negociações, veja [Importar contatos de uma planilha](/docs/clientes/importar-contatos)). Sem telefone e sem e-mail, cada linha cria um contato novo. Formate a coluna de telefone como texto no CSV (ou envie em `.xlsx`) e comece números de outros países com `+` e o código do país.
 - **Etapa:** informe o nome exato de uma etapa do funil; se ficar vazia, a negociação entra na primeira etapa.
 - **Status:** escreva `aberto`, `ganho` ou `perdido` (no **Funil Operacional**, escreva `ganho` para resolvido e `perdido` para não resolvido). Células vazias ou outros textos entram como aberto.
-- **Valor (só no Funil Comercial):** no CSV, escreva apenas números e ponto para os centavos (por exemplo, `1500.50`), sem `R$` e sem ponto de milhar; no Excel, use célula numérica.
+- **Valor (só no Funil Comercial):** aceita formatos como `1500.50`, `1.500,50` e `R$ 1.500,50`; a Kinbox decide o formato olhando a coluna inteira (se todos os valores da coluna forem como `10.125`, são lidos como milhar). Célula vazia ou texto sem número entra com valor zero; no Excel, prefira célula numérica. Valor com números que não dá para entender gera erro na linha ("Valor não reconhecido") e a negociação não é criada.
 - **Datas:** no CSV, use `DD/MM/AAAA` (com dois dígitos para dia e mês); no Excel, células no formato de data são convertidas automaticamente. Confira as datas na planilha antes de importar: uma data que não existe, como `31/02/2026`, pode ser gravada como outro dia (`03/03/2026`). No **Funil Operacional**, a coluna **Prazo** grava a previsão de fechamento do ticket, não o prazo de SLA, e não aparece no painel **Ticket** da negociação (que mostra o **SLA**).
 - **Responsável:** se você não preencher, a negociação fica atribuída a quem fez a importação. Para distribuir as negociações depois de importar, use **Atribuir todos os negócios para um membro** em [Ações em lote no funil](/docs/crm/acoes-em-lote).
 
