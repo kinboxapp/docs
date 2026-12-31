@@ -36,13 +36,17 @@ fontes:
   - KIN-8176
   - kinboxapp/kinbox-api-v2#788
   - api:src/modules/mcp/tools/media.tools.ts
+  - KIN-8395
+  - kinboxapp/kinbox-api-v2#949
+  - kinboxapp/kinbox-web#1303
 codigo:
   - web:src/pages/settings/mcp/**
   - web:src/pages/oauth/McpConsent.tsx
   - api:src/modules/mcp/**
   - api:src/modules/mcp/tools/media.tools.ts
   - api:src/modules/api-tokens/api-token-scopes.ts
-verificado_em: 2026-12-22
+  - api:src/shared/helpers/subscription-access.helper.ts
+verificado_em: 2026-12-31
 ---
 
 Com o MCP, você liga o Claude, o ChatGPT e outros assistentes de IA ao seu workspace. Você escolhe as permissões ao conectar e pode revogar quando quiser.
@@ -234,7 +238,7 @@ Para encerrar uma conexão, clique em **Revogar** e confirme a mensagem `Revogar
 
 ## Quanto dura a conexão
 
-A conexão OAuth se renova sozinha: o acesso vale 1 hora e é renovado automaticamente enquanto estiver em uso. Se ficar 30 dias sem renovar, ela expira e você precisa conectar o aplicativo novamente.
+A conexão OAuth se renova sozinha: o acesso vale 1 hora e é renovado automaticamente enquanto estiver em uso. Se ficar 30 dias sem renovar, ela expira e você precisa conectar o aplicativo novamente. Se a assinatura ou o teste grátis do workspace passar de 3 dias depois de **Expira em**, as conexões OAuth são encerradas e você precisa regularizar a assinatura e conectar novamente.
 
 ## Usar um token de API em vez de OAuth
 
@@ -259,3 +263,4 @@ Na Kinbox, o tratamento dos dados segue a [Política de Privacidade](https://www
 - **Parou de funcionar depois de revogar.** Ao clicar em **Revogar**, o aplicativo perde o acesso de vez, e a conexão não volta sozinha. O mesmo acontece quando ela expira depois de 30 dias sem renovar. Para usar de novo, refaça o passo a passo no aplicativo de IA (se ele ainda mostrar a Kinbox, desconecte ou remova o conector antes) e autorize outra vez.
 - **A IA conectou no workspace errado.** A autorização usa sempre o workspace aberto no navegador naquele momento. Revogue a conexão em **Conexões ativas**, troque para o workspace certo na Kinbox e refaça a conexão.
 - **A IA recusa executar ações por restrições do papel.** Se o seu papel tiver restrições de visualização ou de envio, o MCP pode recusar o uso e pedir que o proprietário do workspace use o MCP ou ajuste o seu papel.
+- **Acesso recusado por assinatura expirada.** A partir do 4º dia depois de **Expira em** (assinatura ou teste grátis), o workspace perde o acesso pelo MCP: conexões OAuth são encerradas e precisam ser conectadas novamente após regularizar em [Minha assinatura venceu ou o pagamento falhou](/docs/assinatura/assinatura-vencida), enquanto tokens de API continuam ativos e voltam a funcionar no MCP sozinhos ao regularizar.
