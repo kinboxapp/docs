@@ -2879,5 +2879,19 @@
       "llm/faq/automacao-campo-personalizado-mudou"
     ],
     "tipo": "faq"
+  },
+  {
+    "pergunta": "Como agendo o envio de uma mensagem pela API pública?",
+    "esperado": [
+      "llm/faq/api-agendar-mensagem"
+    ],
+    "tipo": "faq"
+  },
+  {
+    "pergunta": "O plugin com kinboxjs consegue enviar mensagem?",
+    "esperado": [
+      "llm/faq/api-agendar-mensagem"
+    ],
+    "tipo": "faq"
   }
 ]
