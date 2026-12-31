@@ -44,11 +44,15 @@ fontes:
   - KIN-8395
   - kinboxapp/kinbox-api-v2#949
   - kinboxapp/kinbox-web#1303
+  - KIN-8034
+  - kinboxapp/kinbox-api-v2#956
+  - kinboxapp/kinbox-web#1314
 codigo:
   - web:src/pages/settings/mcp/**
   - web:src/pages/oauth/McpConsent.tsx
   - web:src/pages/settings/audit/Audit.tsx
   - api:src/modules/mcp/**
+  - api:src/modules/mcp/guides/agent.md
   - api:src/shared/auth/operator-access.ts
   - api:src/shared/auth/partner-access.service.ts
   - api:src/shared/helpers/subscription-access.helper.ts
@@ -104,6 +108,7 @@ A IA só enxerga as ferramentas das permissões concedidas na conexão: uma ferr
   - **Não gera `REF_NOT_FOUND`:** id vazio, `0`, id com variável (`{...}` ou começando com `$`) ou fora do formato esperado; referência a outro nó; e entidades sem essa consulta — campo personalizado, template, credencial e itens de agenda (recurso e serviço).
   - **Erros que bloqueiam em vez de só avisar:** referências a bot ou agente dentro de fluxos e, em automações, tag, grupo, canal ou bot inexistentes são apontados como **erro** pelo validador do fluxo (`REF_MISSING` na automação), impedindo salvar — nesses caminhos não sai aviso duplicado.
 - **Webhook de entrada em cenário:** cenário com gatilho de webhook de entrada (`webhook_inbound`) sem URL de webhook (`webhookUrl`) passa a dar erro (`REQUIRED_FIELD`), bloqueando o salvamento pela API e pelo MCP.
+- **IDs das etapas de agente de IA ao salvar (`automations_write`):** os IDs das etapas seguem o padrão do editor — números sequenciais em texto (`"1"`, `"2"`), com o início em `"start"`. Um ID novo fora do padrão vira o próximo número ao salvar, e as referências a ele no fluxo são trocadas junto; a resposta devolve `idMap`, com o ID enviado e o ID gravado. IDs em texto já salvos antes não mudam. Bots e cenários não mudam.
 
 ## Exemplos de pedidos
 
