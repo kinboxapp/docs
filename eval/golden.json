@@ -2802,5 +2802,96 @@
       "llm/faq/api-listar-negociacoes"
     ],
     "tipo": "faq"
+  },
+  {
+    "pergunta": "Qual é o horário de atendimento do suporte da Kinbox?",
+    "esperado": [
+      "llm/faq/falar-com-o-suporte"
+    ],
+    "tipo": "faq"
+  },
+  {
+    "pergunta": "O suporte atende no fim de semana?",
+    "esperado": [
+      "llm/faq/falar-com-o-suporte"
+    ],
+    "tipo": "faq"
+  },
+  {
+    "pergunta": "As instruções extras do bloco Agente de IA substituem as do agente?",
+    "esperado": [
+      "llm/faq/agente-de-ia-no-bot-com-agente-pausado"
+    ],
+    "tipo": "faq"
+  },
+  {
+    "pergunta": "Como passo meu número do QR Code para a API oficial mantendo as conversas?",
+    "esperado": [
+      "llm/faq/whatsapp-trocar-oficial-e-qr-code"
+    ],
+    "tipo": "faq"
+  },
+  {
+    "pergunta": "Dá para voltar do WhatsApp oficial para o QR Code com o mesmo número?",
+    "esperado": [
+      "llm/faq/whatsapp-trocar-oficial-e-qr-code"
+    ],
+    "tipo": "faq"
+  },
+  {
+    "pergunta": "Como chamo no privado alguém que está num grupo do WhatsApp?",
+    "esperado": [
+      "llm/faq/conversa-privada-com-participante-de-grupo"
+    ],
+    "tipo": "faq"
+  },
+  {
+    "pergunta": "Como pego a próxima página de contatos na API?",
+    "esperado": [
+      "llm/faq/api-listar-contatos"
+    ],
+    "tipo": "faq"
+  },
+  {
+    "pergunta": "A API de contatos filtra por data de atualização?",
+    "esperado": [
+      "llm/faq/api-listar-contatos"
+    ],
+    "tipo": "faq"
+  },
+  {
+    "pergunta": "Por que um administrador não aparece no relatório por membro?",
+    "esperado": [
+      "llm/faq/relatorio-membro-nao-aparece"
+    ],
+    "tipo": "faq"
+  },
+  {
+    "pergunta": "Membro convidado aparece no relatório?",
+    "esperado": [
+      "llm/faq/relatorio-membro-nao-aparece"
+    ],
+    "tipo": "faq"
+  },
+  {
+    "pergunta": "Existe gatilho para quando um campo personalizado é alterado?",
+    "esperado": [
+      "llm/faq/automacao-campo-personalizado-mudou"
+    ],
+    "tipo": "faq"
+  },
+  {
+    "pergunta": "Como agendo o envio de uma mensagem pela API pública?",
+    "esperado": [
+      "llm/faq/api-agendar-mensagem"
+    ],
+    "tipo": "faq"
+  },
+  {
+    "pergunta": "O plugin com kinboxjs consegue enviar mensagem?",
+    "esperado": [
+      "llm/faq/api-agendar-mensagem"
+    ],
+    "tipo": "faq"
   }
 ]
