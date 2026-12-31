@@ -2802,5 +2802,19 @@
       "llm/faq/api-listar-negociacoes"
     ],
     "tipo": "faq"
+  },
+  {
+    "pergunta": "Qual é o horário de atendimento do suporte da Kinbox?",
+    "esperado": [
+      "llm/faq/falar-com-o-suporte"
+    ],
+    "tipo": "faq"
+  },
+  {
+    "pergunta": "O suporte atende no fim de semana?",
+    "esperado": [
+      "llm/faq/falar-com-o-suporte"
+    ],
+    "tipo": "faq"
   }
 ]
