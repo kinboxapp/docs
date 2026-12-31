@@ -2816,5 +2816,12 @@
       "llm/faq/falar-com-o-suporte"
     ],
     "tipo": "faq"
+  },
+  {
+    "pergunta": "As instruções extras do bloco Agente de IA substituem as do agente?",
+    "esperado": [
+      "llm/faq/agente-de-ia-no-bot-com-agente-pausado"
+    ],
+    "tipo": "faq"
   }
 ]
