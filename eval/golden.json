@@ -2823,5 +2823,19 @@
       "llm/faq/agente-de-ia-no-bot-com-agente-pausado"
     ],
     "tipo": "faq"
+  },
+  {
+    "pergunta": "Como passo meu número do QR Code para a API oficial mantendo as conversas?",
+    "esperado": [
+      "llm/faq/whatsapp-trocar-oficial-e-qr-code"
+    ],
+    "tipo": "faq"
+  },
+  {
+    "pergunta": "Dá para voltar do WhatsApp oficial para o QR Code com o mesmo número?",
+    "esperado": [
+      "llm/faq/whatsapp-trocar-oficial-e-qr-code"
+    ],
+    "tipo": "faq"
   }
 ]
