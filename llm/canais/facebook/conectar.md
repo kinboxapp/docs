@@ -10,9 +10,13 @@ fontes:
   - api-v0:server/controllers/IntegrationsController.js
   - api-v0:server/controllers/MessengerController.js
   - api-v0:server/modules/accessRestriction/funcionalitiesAccess.js
+  - KIN-8322
+  - kinboxapp/kinbox-web#1254
+  - kinboxapp/kinbox-api-v0#284
 codigo:
   - web:src/pages/settings/channels/AddChannel.tsx
   - web:src/pages/settings/channels/facebook/**
+  - web:src/lib/whatsappEmbeddedSignup.ts
   - api-v0:server/controllers/IntegrationsController.js
   - api-v0:server/controllers/MessengerController.js
   - api-v0:server/routes/IntegrationsApiRoutes.js
@@ -23,7 +27,7 @@ codigo:
   - web:src/pages/inbox/Message.tsx
   - web:src/pages/inbox/MessageDrop.tsx
   - api-v0:server/modules/chat/auxiliary/sendMessageToClient.js
-verificado_em: 2026-11-26
+verificado_em: 2026-12-31
 ---
 
 Detalhes de referência da página humana [Conectar o Facebook Messenger](/docs/canais/facebook/conectar).
@@ -42,7 +46,7 @@ Detalhes de referência da página humana [Conectar o Facebook Messenger](/docs/
 - Uma página que já é canal ativo deste workspace aparece desativada e não pode ser clicada, mesmo que esteja **Desconectado**.
 - Uma página que já é canal ativo em outro workspace é recusada com `"Esse canal já está ativado em outro ambiente"` ("ambiente" significa workspace).
 - Na janela da Meta (em português), a Kinbox pede acesso para listar as páginas, enviar e receber mensagens da página, gerenciar os dados da página e acessar a empresa (`pages_show_list`, `pages_messaging`, `pages_manage_metadata` e `business_management`).
-- Se a janela da Meta for fechada antes do fim ou o login falhar, nenhum canal é criado e nenhum aviso aparece na Kinbox.
+- Se a janela da Meta for fechada antes do fim, nenhum canal é criado e aparece o aviso `"A conexão com a Meta foi cancelada antes de terminar. Clique em conectar para tentar de novo."`. Se o login da Meta não abrir porque foi bloqueado, pode aparecer `"Não foi possível abrir o login da Meta. Desative bloqueadores de anúncio ou pop-up e tente de novo."`. Nos dois casos, dá para clicar no botão de conectar outra vez.
 
 ## Plano e teste grátis
 
