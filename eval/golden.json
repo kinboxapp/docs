@@ -2837,5 +2837,12 @@
       "llm/faq/whatsapp-trocar-oficial-e-qr-code"
     ],
     "tipo": "faq"
+  },
+  {
+    "pergunta": "Como chamo no privado alguém que está num grupo do WhatsApp?",
+    "esperado": [
+      "llm/faq/conversa-privada-com-participante-de-grupo"
+    ],
+    "tipo": "faq"
   }
 ]
