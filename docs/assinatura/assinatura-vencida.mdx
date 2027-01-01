@@ -20,6 +20,9 @@ fontes:
   - KIN-8045
   - kinboxapp/kinbox-api-v0#203
   - kinboxapp/kinbox-web#1030
+  - KIN-8395
+  - kinboxapp/kinbox-api-v2#949
+  - kinboxapp/kinbox-web#1303
 codigo:
   - web:src/hooks/useInit.tsx
   - web:src/stores/sessionStore.jsx
@@ -31,7 +34,8 @@ codigo:
   - api-v0:server/modules/scheduler/deleteChannelsScheduler.js
   - api-v0:server/modules/payment/**
   - api-v0:server/services/WorkspacePlatformService.js
-verificado_em: 2026-12-24
+  - api:src/shared/helpers/subscription-access.helper.ts
+verificado_em: 2026-12-31
 ---
 
 ## Sintoma
@@ -48,7 +52,7 @@ verificado_em: 2026-12-24
 | 5 dias antes do vencimento (ou de 1 a 10 dias no **Boleto**) | A fatura da mensalidade é gerada e enviada para os **E-mails de cobrança**. No **Boleto**, em assinaturas **PRO** ativas no novo sistema de pagamento, o prazo pode ser configurado de 1 a 10 dias antes em **Emissão do boleto** (veja [Faturas, boletos e nota fiscal](/docs/assinatura/faturas)). No **Cartão de crédito** e no **Pix**, o prazo segue em 5 dias, e no cartão a cobrança é automática nessa hora. |
 | No vencimento (**Expira em**) sem pagamento | O status muda para **Expirado** em **Configurações** → **Assinatura** e a faixa no topo informa quantos dias de acesso restam. |
 | Do 1º ao 3º dia depois do vencimento | Carência: as restrições abaixo ainda não começam. Regularize o pagamento nesse prazo. |
-| A partir do 4º dia depois do vencimento | O campo de mensagem some das conversas e não é possível convidar membros nem criar canais de WhatsApp ou Instagram. |
+| A partir do 4º dia depois do vencimento | O campo de mensagem some das conversas, não é possível convidar membros nem criar canais de WhatsApp ou Instagram, e o workspace perde o acesso pelo [MCP](/docs/desenvolvedor/mcp) (conexões OAuth são encerradas e precisam ser autorizadas novamente após regularizar; tokens de API voltam a funcionar no MCP sozinhos ao pagar). |
 
 A mesma carência de **3 dias** vale depois dos **7 dias** do teste grátis.
 
@@ -91,7 +95,7 @@ A Kinbox não envia e-mail automático avisando que a assinatura venceu — o av
     Quando a assinatura está com status **Cancelado**, vá em **Configurações** → **Assinatura**, clique em **Assinar um plano** e contrate novamente (veja [Assinar ou mudar o plano](/docs/assinatura/assinar-ou-mudar-plano)). Se o botão não aparecer porque o plano é gerenciado por um parceiro, fale com o parceiro ou com o suporte.
   </Accordion>
   <Accordion title="Teste grátis acabou">
-    Depois dos 7 dias de teste grátis e dos 3 dias de carência, o campo de mensagem some das conversas e não dá para convidar membros nem criar canais de WhatsApp ou Instagram até você contratar um plano. Vá em **Configurações** → **Assinatura**, clique em **Assinar um plano** e siga [Assinar ou mudar o plano](/docs/assinatura/assinar-ou-mudar-plano). Se o botão não aparecer porque o plano é gerenciado por um parceiro, fale com o parceiro ou com o suporte.
+    Depois dos 7 dias de teste grátis e dos 3 dias de carência, o campo de mensagem some das conversas, não dá para convidar membros nem criar canais de WhatsApp ou Instagram, e o workspace perde o acesso pelo [MCP](/docs/desenvolvedor/mcp) até você contratar um plano (conexões OAuth são encerradas e precisam ser conectadas novamente depois de assinar; tokens de API voltam a funcionar no MCP sozinhos). Vá em **Configurações** → **Assinatura**, clique em **Assinar um plano** e siga [Assinar ou mudar o plano](/docs/assinatura/assinar-ou-mudar-plano). Se o botão não aparecer porque o plano é gerenciado por um parceiro, fale com o parceiro ou com o suporte.
   </Accordion>
   <Accordion title="Não vejo a página Assinatura ou os botões do plano">
     Só o proprietário do workspace e membros com a permissão **Assinatura** conseguem abrir **Configurações** → **Assinatura**. Peça ao proprietário ou a alguém com a permissão **Assinatura** para acessar a página e regularizar a cobrança.

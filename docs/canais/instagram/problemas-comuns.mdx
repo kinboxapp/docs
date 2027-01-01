@@ -13,10 +13,14 @@ fontes:
   - api-v0:server/modules/scheduler/facebookScheduler.js
   - lacuna suporte-03-05
   - lacuna suporte-03-27
+  - KIN-8322
+  - kinboxapp/kinbox-web#1254
+  - kinboxapp/kinbox-api-v0#284
 codigo:
   - web:src/pages/settings/channels/facebook/**
   - web:src/pages/settings/channels/instagram/**
   - web:src/pages/settings/channels/index.tsx
+  - web:src/lib/whatsappEmbeddedSignup.ts
   - web:src/pages/inbox/Message.tsx
   - api-v0:server/controllers/IntegrationsController.js
   - api-v0:server/controllers/KinboxDirectController.js
@@ -24,7 +28,7 @@ codigo:
   - api-v0:server/controllers/NewPaymentController.js
   - api-v0:server/modules/scheduler/facebookScheduler.js
   - api-v0:server/modules/accessRestriction/**
-verificado_em: 2026-11-26
+verificado_em: 2026-12-31
 ---
 
 Use esta página quando o Instagram ou o Facebook não conecta, a página não aparece na lista, o canal fica **Desconectado**, as mensagens não chegam ou uma mensagem falha ao enviar.
@@ -50,9 +54,12 @@ Use esta página quando o Instagram ou o Facebook não conecta, a página não a
   </Accordion>
 
   <Accordion title="Cliquei em Conectar página do Instagram ou Conectar página do Facebook e nada aconteceu">
-    A conexão abre uma janela (pop-up) da Meta. Se o navegador bloquear o pop-up ou se você fechar a janela antes do fim, nenhum canal é criado e nenhum aviso aparece na Kinbox.
+    A conexão abre uma janela (pop-up) da Meta.
 
-    Libere pop-ups para a Kinbox no navegador e clique no botão de conectar de novo.
+    - Se você fechar a janela da Meta antes do fim, nenhum canal é criado e aparece o aviso "A conexão com a Meta foi cancelada antes de terminar. Clique em conectar para tentar de novo."
+    - Se o login da Meta não abrir porque foi bloqueado, pode aparecer o aviso "Não foi possível abrir o login da Meta. Desative bloqueadores de anúncio ou pop-up e tente de novo."
+
+    Libere pop-ups para a Kinbox no navegador (e desative bloqueadores de anúncio ou pop-up, se houver) e clique no botão de conectar de novo.
   </Accordion>
 
   <Accordion title='Apareceu "Não encontramos nenhuma página com as permissões necessárias."'>

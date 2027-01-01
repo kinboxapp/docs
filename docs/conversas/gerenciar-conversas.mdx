@@ -22,9 +22,13 @@ fontes:
   - web:src/pages/inbox/ChatHeader/index.tsx
   - web:src/pages/inbox/MessageDrop.tsx
   - api-v0:server/controllers/CallController.js
+  - KIN-8365
+  - kinboxapp/kinbox-web#1273
+  - kinboxapp/kinbox-api-v0#293
 codigo:
   - web:src/pages/inbox/ChatTextEditorPure.tsx
   - web:src/pages/inbox/Chat/index.tsx
+  - web:src/pages/inbox/Chat/historyWindow.ts
   - web:src/pages/inbox/ChatHeader/index.tsx
   - web:src/pages/inbox/MessageDrop.tsx
   - web:src/pages/inbox/Message.tsx
@@ -37,7 +41,7 @@ codigo:
   - api-v0:server/controllers/CustomerController.js
   - api-v0:server/controllers/WppController.js
   - api-v0:server/modules/chat/auxiliary/sendMessageByClient.js
-verificado_em: 2026-12-09
+verificado_em: 2026-12-31
 ---
 
 Na conversa aberta você responde o contato, troca notas internas com o time, usa o menu de cada mensagem e resolve ou reabre a conversa.
@@ -70,6 +74,8 @@ No editor você também pode:
 - Clicar em **Anexar**, arrastar e soltar arquivos na conversa ou colar arquivos no campo. Cada arquivo vai como uma mensagem separada.
 - Clicar em **Áudio** para gravar uma mensagem de voz (o botão só aparece nos canais que aceitam áudio).
 - Responder citando uma mensagem pelo menu da mensagem → **Responder** (nos canais que aceitam citação).
+
+Ao clicar na citação de uma mensagem antiga, a conversa abre só o trecho em volta dela, com a mensagem destacada. Use **Carregar mais** para trazer as anteriores, **Carregar mensagens seguintes** para trazer as posteriores e **Ir para as mais recentes** para voltar ao fim da conversa (o botão mostra entre parênteses quantas mensagens novas chegaram; enviar uma mensagem também volta ao fim).
 
 Se a conversa está resolvida, o editor some e aparece **Reabrir conversa** no rodapé. No WhatsApp oficial, a regra é outra: veja [Resolver e reabrir](#resolver-e-reabrir).
 

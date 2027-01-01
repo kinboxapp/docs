@@ -11,6 +11,8 @@ fontes:
   - web:src/components-old/inbox/EditSegmentDrawer.tsx
   - web:src/pages/inbox/index.tsx
   - api-v0:server/controllers/SegmentController.js
+  - KIN-8324
+  - kinboxapp/kinbox-web#1325
 codigo:
   - web:src/components-old/ManageFilters/**
   - web:src/components-old/inbox/EditSegmentDrawer.tsx
@@ -21,7 +23,7 @@ codigo:
   - api-v0:server/controllers/SegmentController.js
   - api-v0:server/services/SegmentService.js
   - api-v0:server/services/CustomerPlatformService.js
-verificado_em: 2026-11-26
+verificado_em: 2026-12-31
 ---
 
 Um filtro de conversa é uma lista salva da [Caixa de entrada](/docs/conversas/caixa-de-entrada-do-kinbox) que se atualiza sozinha sempre que uma conversa passa a atender ou deixa de atender às condições definidas.
@@ -88,8 +90,9 @@ Em **Gerenciar Filtros**, clique em um filtro para abrir as opções **Esconder*
 
 O número ao lado de **Abertos**, **Meus**, **Seguindo** e de cada filtro salvo conta só as conversas abertas que você pode ver (**Arquivados** não tem contador). Acima de 999 conversas, aparece `999+`.
 
-- O botão **Atualizar contadores** (ícone de atualizar) fica no cabeçalho da seção **Filtros**, ao lado de **Adicionar filtro**, e aparece ao passar o mouse sobre a seção **Filtros** (em telas de toque, fica sempre visível).
-- Enquanto a contagem ainda está carregando, o número não aparece; quando o filtro tem conversas demais para contar na hora, aparece `—`. Nesses casos, clique em **Atualizar contadores** ou recarregue a página (`F5`). Não há opção para ocultar ou exibir os contadores.
+- O botão **Atualizar contadores** (ícone de atualizar, dica "Atualizar contadores dos filtros padrão e do filtro aberto") fica no cabeçalho da seção **Filtros**, ao lado de **Adicionar filtro**, e aparece ao passar o mouse sobre a seção **Filtros** (em telas de toque, fica sempre visível).
+- Clicar em **Atualizar contadores** conta de novo **Abertos**, **Meus**, **Seguindo** e o filtro salvo que estiver aberto — os outros filtros salvos mantêm o número que tinham. Durante a atualização, só os números que estão sendo contados mostram carregamento, e cliques repetidos são ignorados.
+- Um número com mais de 30 minutos some até o filtro ser contado de novo. Enquanto a contagem ainda está carregando, o número não aparece; quando o filtro tem conversas demais para contar na hora, aparece `—`. Nesses casos, clique em **Atualizar contadores** ou recarregue a página (`F5`). Não há opção para ocultar ou exibir os contadores.
 
 Os filtros também aparecem no aplicativo de celular da Kinbox, onde você pode editá-los.
 

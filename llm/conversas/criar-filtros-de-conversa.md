@@ -13,6 +13,8 @@ fontes:
   - api-v0:server/controllers/SegmentController.js
   - api-v0:server/services/CustomerPlatformService.js
   - api-v0:server/services/SegmentService.js
+  - KIN-8324
+  - kinboxapp/kinbox-web#1325
 codigo:
   - web:src/components-old/ManageFilters/**
   - web:src/components-old/inbox/EditSegmentDrawer.tsx
@@ -26,7 +28,7 @@ codigo:
   - api-v0:server/routes/InboxApiRoutes.js
   - api:src/modules/reports/session-summary/session-summary.helper.ts
   - mobile:src/app/segment-edit.tsx
-verificado_em: 2026-11-26
+verificado_em: 2026-12-31
 ---
 
 Referência complementar de [Criar filtros de conversa](/docs/conversas/criar-filtros-de-conversa).
@@ -87,16 +89,17 @@ Marcar uma opção desmarca automaticamente a outra:
 - Contam apenas conversas **abertas** que o membro pode ver (dica: "Conversas abertas: {{count}}"). Um filtro com **Resolvido** marcado sempre mostra `0`.
 - Teto de contagem: 999. Acima disso, a dica exibe "Conversas abertas: mais de 999" (exibe `999+`).
 - Tempo limite: se a contagem demorar mais de 2 segundos, exibe "—" com a dica "Esse filtro tem conversas demais para contar agora".
-- Memória (cache): dura 90 segundos. O filtro aberto consulta o número atual ao ser selecionado; os demais exibem o último valor conhecido (mais apagado, com "atualizado {{time}}" na dica).
-- **Atualizar contadores** (dica "Atualizar contadores de conversas"): recarrega sem usar a memória de 90 segundos para os filtros padrão e o filtro aberto (exibe "Atualizando...").
+- Memória (cache): dura 90 segundos. O filtro aberto consulta o número atual ao ser selecionado; os demais exibem o último valor conhecido (mais apagado, com "atualizado {{time}}" na dica) enquanto tiver até 30 minutos — um número com mais de 30 minutos some até o filtro ser contado de novo.
+- **Atualizar contadores** (dica "Atualizar contadores dos filtros padrão e do filtro aberto"): recarrega sem usar a memória de 90 segundos para **Abertos**, **Meus**, **Seguindo** e o filtro salvo que estiver aberto; os outros filtros salvos mantêm o número que tinham. Durante a atualização, só os números que estão sendo contados mostram carregamento, cliques repetidos são ignorados e a dica exibe "Atualizando...".
+- **Falhas ao atualizar:** `"Alguns contadores não foram atualizados. Tente novamente."` e `"Não foi possível atualizar os contadores. Tente novamente."`.
 
 ### Contadores: onde ficam e quando não aparecem
 
 - **Onde há contador:** **Abertos**, **Meus**, **Seguindo** e cada filtro salvo. **Arquivados** não tem contador.
 - **Onde fica o botão:** **Atualizar contadores** fica no cabeçalho da seção **Filtros**, ao lado do botão **Adicionar filtro** (`+`), e aparece ao passar o mouse sobre a seção **Filtros** ou navegar até ela pelo teclado (em telas de toque, fica sempre visível).
-- **Quando atualiza e quando some:** não há atualização periódica; os contadores atualizam ao abrir um filtro ou ao clicar em **Atualizar contadores** (ao recarregar com `F5`, aparece a última contagem guardada no navegador). O número `0` só aparece quando a contagem real é zero; enquanto não carrega, o número fica oculto.
+- **Quando atualiza e quando some:** não há atualização periódica; os contadores atualizam ao abrir um filtro ou ao clicar em **Atualizar contadores** (que atualiza **Abertos**, **Meus**, **Seguindo** e o filtro salvo aberto). Ao recarregar com `F5`, a última contagem guardada no navegador aparece apenas se tiver até 30 minutos; números com mais de 30 minutos somem até o filtro ser contado de novo. O número `0` só aparece quando a contagem real é zero; enquanto não carrega, o número fica oculto.
 - **Preferência:** não existe configuração, permissão nem opção para ocultar ou exibir os contadores.
-- **Se os números sumirem ou mostrarem "—":** atualizar a página (`F5`) e clicar em **Atualizar contadores** costuma resolver.
+- **Se os números sumirem ou mostrarem "—":** abrir o filtro, atualizar a página (`F5`) ou clicar em **Atualizar contadores** costuma resolver.
 
 ## Pastas
 

@@ -12,6 +12,9 @@ fontes:
   - web:src/pages/inbox/ChatHeader/index.tsx
   - web:src/components-old/chat/side/ContactSchedules/index.tsx
   - api-v0:server/modules/scheduler/scheduleCallMessagesScheduler.js
+  - KIN-8377
+  - kinboxapp/kinbox-api-v0#294
+  - kinboxapp/kinbox-api-v2#913
 codigo:
   - web:src/components-old/inbox/ScheduleMessageModal/**
   - web:src/components-old/chat/side/ContactSchedules/**
@@ -19,9 +22,10 @@ codigo:
   - web:src/pages/inbox/ChatHeader/ConversationInfoModal.tsx
   - web:src/pages/campaigns/index2.tsx
   - web:src/pages/campaigns/MessageSchedules/**
+  - api-v0:server/controllers/CampaignController.js
   - api-v0:server/modules/scheduler/scheduleCallMessagesScheduler.js
   - api-v0:server/modules/scheduler/schedulerManager.js
-verificado_em: 2026-12-29
+verificado_em: 2026-12-31
 ---
 
 Programe o envio de uma mensagem em uma conversa para uma data e horário futuros, com opção de repetição mensal.
@@ -57,12 +61,14 @@ Escolha a data antes de escrever. O texto livre só aparece quando a data cai de
 - O cabeçalho da conversa exibe o selo **Mensagem Agendada** (passar o mouse mostra a data do envio).
 - Clique no selo **Mensagem Agendada** — ou abra **Mais ações** → **Ver Informações** — e vá em **Agendamentos** para consultar todos os agendamentos da conversa.
 - Clique em um agendamento que ainda não saiu para editar ou excluir (não existe estado "cancelado": cancelar é excluir o agendamento). Os que já saíram abrem só para consulta, sem botão de salvar.
-- O envio é feito pela Kinbox, então você não precisa manter o navegador aberto. Quando chega a hora, o agendamento passa para **Enviado** e o selo some; se o canal recusar ou estiver fora do ar, a falha de entrega aparece na própria mensagem dentro da conversa, sem nova tentativa.
-- Se a aba **Individual** aparecer para o seu papel em [Campanhas](/docs/campanhas/visao-geral), você também vê a lista geral de **Agendamentos**, com a coluna **Status** (**Aguardando** e **Enviado**) e opções para editar, excluir e exportar.
+- O envio é feito pela Kinbox, então você não precisa manter o navegador aberto. Quando chega a hora, o agendamento passa para **Enviado** e o selo some; se o canal estiver apenas desconectado, recusar ou ficar fora do ar, o agendamento ainda passa para **Enviado** e a falha de entrega aparece na própria mensagem dentro da conversa, sem nova tentativa.
+- Se, na hora do envio, o canal do agendamento foi excluído ou está desativado, a mensagem não sai. A conversa recebe o aviso do sistema "Mensagem agendada #123 não enviada: o canal foi excluído ou está desativado" (com o número do agendamento), e o agendamento não é reenviado sozinho. Para tentar de novo, edite o agendamento escolhendo um canal ativo e uma nova data para recolocá-lo na fila de envio.
+- Se a aba **Individual** aparecer para o seu papel em [Campanhas](/docs/campanhas/visao-geral), você também vê a lista geral de **Agendamentos**, com a coluna **Status** (**Aguardando**, **Enviado** e **Falha ao enviar**) e opções para editar, excluir e exportar.
 
 ## Se a mensagem não saiu
 
 - Confira **Agendamentos** na conversa e olhe o histórico para ver se a mensagem ficou com erro. Se o agendamento não existe mais, ele foi excluído ou a mensagem já foi enviada à mão.
+- Se o histórico mostrar "Mensagem agendada #... não enviada: o canal foi excluído ou está desativado" ou a lista geral mostrar **Falha ao enviar**, o canal do agendamento foi excluído ou desativado. Edite o agendamento com um canal ativo e uma nova data para recolocá-lo na fila de envio (ele não é reenviado sozinho).
 - Verifique se o canal não está desconectado ou desatualizado na tela de [Canais](/docs/canais/visao-geral).
 - Usar o WhatsApp no celular e a Kinbox ao mesmo tempo no canal pode atrapalhar o envio.
 - Em canal do WhatsApp oficial ou coexistente desatualizado, reconectar ou recriar o canal costuma resolver (veja [Canais: conectar e gerenciar](/docs/canais/visao-geral)).
@@ -72,5 +78,5 @@ Escolha a data antes de escrever. O texto livre só aparece quando a data cai de
 - A mensagem pode sair alguns minutos depois do horário definido.
 - Chaves como `{{name}}` e `{{first_name}}` são trocadas pelos dados do contato na hora do envio; se o contato não tiver valor naquele campo, a chave some do texto.
 - Se a conversa estiver resolvida quando chegar a hora do envio, a Kinbox abre uma nova sessão atribuída a quem criou o agendamento.
-- Com **Repetir mensalmente** marcado, a Kinbox agenda a próxima para o mês seguinte assim que dispara o envio deste mês.
+- Com **Repetir mensalmente** marcado, a Kinbox agenda a próxima para o mês seguinte assim que dispara o envio deste mês — mesmo quando o envio deste mês falha porque o canal foi excluído ou está desativado.
 - O agendamento sempre envia a mensagem ao contato e não aceita nota interna (nem na janela **Agendar mensagem**, nem ao editar o agendamento).

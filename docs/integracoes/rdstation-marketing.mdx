@@ -8,6 +8,8 @@ fontes:
   - web:src/pages/settings/integrations/**
   - web:src/components-old/chat/side/integrationApps/RDStationMarketingApp/**
   - api-v0:server/modules/chat/**
+  - KIN-8351
+  - kinboxapp/kinbox-web#1253
 codigo:
   - web:src/pages/settings/integrations/**
   - web:src/pages/settings/integrations/rdstation-marketing/**
@@ -15,7 +17,7 @@ codigo:
   - web:src/pages/settings/bot/drawers/integration/UpdateContactRDMarketing.tsx
   - api-v0:server/services/RdStationService.js
   - api-v0:server/modules/**
-verificado_em: 2026-11-26
+verificado_em: 2026-12-31
 ---
 
 A integração com o RD Station Marketing **envia** dados da Kinbox para o RD: no quadro da conversa, você procura o contato no RD pelo e-mail, vê os dados dele e cria ou atualiza o contato com nome, e-mail, celular, observações e tags da conversa (com opção de registrar também uma conversão). A mesma conexão libera a ação pronta do RD Station Marketing no bot.
@@ -85,3 +87,4 @@ A integração em **Apps** só envia dados da Kinbox para o RD. Para trazer lead
 - **Add contato aparece para um contato que já existe no RD.** O e-mail cadastrado na Kinbox é diferente do e-mail no RD, ou a conexão expirou. Confira o e-mail; se estiver igual, abra o app, clique em **Desconectar** e depois em **Conectar** novamente.
 - **Aviso "Necessário setar o e-mail para criar contato no RD Marketing."** Preencha o e-mail do contato na Kinbox antes de clicar em **Add contato**.
 - **Bot registra "O contato precisa ter um e-mail".** Peça e salve o e-mail do contato em um bloco anterior do fluxo antes da ação do RD Station Marketing.
+- **Aviso de falha ao renovar o acesso ou buscar o contato na conversa.** Quando a renovação do acesso ao RD Station Marketing falha, a Kinbox mantém a conexão em vez de desconectar e exibe no painel do RD Station Marketing na conversa `"Não foi possível renovar o acesso ao RD Station Marketing. Tente novamente em instantes. Se o erro continuar, reconecte a integração."` ou `"Não foi possível buscar o contato no RD Station Marketing. Tente novamente em instantes."`. Tente novamente em instantes; se o erro continuar, abra o app em **Apps**, clique em **Desconectar** e depois em **Conectar**.

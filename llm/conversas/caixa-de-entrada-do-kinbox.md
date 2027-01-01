@@ -29,6 +29,12 @@ fontes:
   - api-v0:server/modules/scheduler/scheduleCallMessagesScheduler.js
   - web:src/pages/settings/profile/Profile.tsx
   - api-v0:server/services/CustomerPlatformService.js
+  - KIN-8377
+  - kinboxapp/kinbox-api-v0#294
+  - kinboxapp/kinbox-api-v2#913
+  - KIN-8365
+  - kinboxapp/kinbox-web#1273
+  - kinboxapp/kinbox-api-v0#293
 codigo:
   - web:src/pages/settings/roles/permissionSections.tsx
   - web:src/lib/inboxUtils.ts
@@ -38,16 +44,19 @@ codigo:
   - web:src/pages/inbox/Conversations/index.tsx
   - web:src/pages/inbox/ChatTextEditorPure.tsx
   - web:src/pages/inbox/Chat/index.tsx
+  - web:src/pages/inbox/Chat/historyWindow.ts
   - web:src/pages/inbox/ChatHeader/index.tsx
   - web:src/pages/inbox/ChatHeader/FocusMode.tsx
   - web:src/pages/inbox/MessageDrop.tsx
   - web:src/components-old/chat/side/index.tsx
   - web:src/components-old/inbox/SearchMessageDrawer.tsx
+  - web:src/pages/campaigns/MessageSchedules/index.tsx
   - api-v0:server/controllers/CallController.js
+  - api-v0:server/controllers/CampaignController.js
   - api-v0:server/modules/scheduler/scheduleCallMessagesScheduler.js
   - api-v0:server/services/CustomerPlatformService.js
   - api-v0:server/mongodb/services/CallMessageMDBService.js
-verificado_em: 2026-12-09
+verificado_em: 2026-12-31
 ---
 
 Referência complementar de [Caixa de entrada: visão geral](/docs/conversas/caixa-de-entrada-do-kinbox), [Atender uma conversa: responder, notas, resolver e reabrir](/docs/conversas/gerenciar-conversas), [Atribuir, mover para um grupo ou transferir uma conversa](/docs/conversas/atribuir-e-transferir), [Agendar uma mensagem](/docs/conversas/agendar-mensagem), [Não consigo responder ou ver uma conversa](/docs/conversas/problemas-comuns).
@@ -158,6 +167,7 @@ Configurado em **Configurações** → **Ambiente** → **Permissões** (uma op�
 ## Responder citando, encaminhar, excluir mensagem, transcrever áudio e bloquear contato
 
 - **Responder** (citar uma mensagem): só no WhatsApp e no Instagram, em mensagens que passaram pelo canal (têm ID do canal). Em canais de Instagram ligados por uma conexão antiga, feita por integração de terceiro, o item não aparece.
+- **Abrir citação de mensagem antiga**: clicar na citação de uma mensagem antiga abre só o trecho em volta dela, com a mensagem destacada. **Carregar mais** traz as anteriores, **Carregar mensagens seguintes** traz as posteriores e **Ir para as mais recentes** volta ao fim da conversa (o botão mostra entre parênteses quantas mensagens novas chegaram; enviar uma mensagem também volta ao fim).
 - Anexos: cada arquivo vai como uma mensagem; até 100 MB por arquivo e 20 por vez.
 - Botão **Áudio** do editor (gravar): só no WhatsApp, Instagram, Facebook, Widget e Telegram; não aparece no SMS, no e-mail nem no canal customizado.
 - **Encaminhar mensagem**:
@@ -188,10 +198,12 @@ Configurado em **Configurações** → **Ambiente** → **Permissões** (uma op�
 - Aviso ao criar: "Agendamento realizado.".
 - Conteúdo: texto com frases rápidas, emojis, anexos e chaves `{}`. A janela não tem botão de gravar áudio: para agendar um áudio, escolha uma frase rápida de voz (a janela troca o texto pelo áudio da frase).
 - Frequência de conferência: a cada 3 minutos (a mensagem pode sair alguns minutos após o horário agendado).
-- Estado do agendamento: a Kinbox marca o agendamento como enviado quando dispara o envio, antes de o canal aceitar a mensagem. Se o canal recusar (ex.: canal desconectado), a mensagem fica com erro na conversa e o agendamento não tenta de novo. Por isso, oriente a conferir a mensagem na conversa (sem erro) em vez de confiar só no agendamento. Uma falha antes do disparo (ex.: dados do contato) é tentada de novo no ciclo seguinte, até 2 vezes.
+- Estado do agendamento: a lista geral de **Agendamentos** mostra três status — **Aguardando**, **Enviado** e **Falha ao enviar**.
+  - Se, na hora do envio, o canal do agendamento foi excluído ou está desativado, a mensagem não sai, o status fica **Falha ao enviar** e a conversa recebe o aviso do sistema `"Mensagem agendada #123 não enviada: o canal foi excluído ou está desativado"` (`123` é o número do agendamento). O agendamento que falhou não é reenviado sozinho; editá-lo com um canal ativo e uma nova data o devolve para a fila de envio.
+  - Se o canal estiver apenas desconectado (ou recusar o envio), a Kinbox marca o agendamento como **Enviado** quando dispara o envio e o erro aparece na própria mensagem dentro da conversa, sem nova tentativa. Por isso, oriente a conferir a mensagem na conversa (sem erro) em vez de confiar só no status **Enviado**. Uma falha antes do disparo (ex.: dados do contato) é tentada de novo no ciclo seguinte, até 2 vezes.
 - Envio: segue o mesmo fluxo do chat ativo em nome de quem agendou; se a conversa estiver resolvida na hora do envio, cria uma nova sessão atribuída a quem agendou.
 - Chaves reservadas (como `{{name}}`): trocadas no momento do envio, apenas na primeira ocorrência de cada chave; chaves sem valor somem do texto.
-- **Repetir mensalmente**: quando dispara o envio, a Kinbox já cria o agendamento do mês seguinte, mesmo que o canal recuse a mensagem deste mês.
+- **Repetir mensalmente**: quando dispara o envio, a Kinbox já cria o agendamento do mês seguinte, mesmo se o envio deste mês falhar por canal excluído ou desativado ou se o canal recusar a mensagem.
 - WhatsApp oficial: se a data agendada cair fora da janela de 24 h (ou se a janela já estiver fechada), exige **Modelo de mensagem** (template).
 
 ## Matriz de diagnóstico: não consigo responder ou ver uma conversa

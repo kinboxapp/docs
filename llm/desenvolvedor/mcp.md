@@ -41,14 +41,22 @@ fontes:
   - api:src/modules/mcp/tools/knowledge.actions.ts
   - api:src/modules/mcp/oauth/mcp-oauth.service.ts
   - api:src/shared/auth/operator-access.ts
+  - KIN-8395
+  - kinboxapp/kinbox-api-v2#949
+  - kinboxapp/kinbox-web#1303
+  - KIN-8034
+  - kinboxapp/kinbox-api-v2#956
+  - kinboxapp/kinbox-web#1314
 codigo:
   - web:src/pages/settings/mcp/**
   - web:src/pages/oauth/McpConsent.tsx
   - web:src/pages/settings/audit/Audit.tsx
   - api:src/modules/mcp/**
+  - api:src/modules/mcp/guides/agent.md
   - api:src/shared/auth/operator-access.ts
   - api:src/shared/auth/partner-access.service.ts
-verificado_em: 2026-12-29
+  - api:src/shared/helpers/subscription-access.helper.ts
+verificado_em: 2026-12-31
 ---
 
 Referência técnica do MCP da Kinbox, complementando [Conectar o Claude, o ChatGPT e outros agentes de IA (MCP)](/docs/desenvolvedor/mcp).
@@ -100,6 +108,7 @@ A IA só enxerga as ferramentas das permissões concedidas na conexão: uma ferr
   - **Não gera `REF_NOT_FOUND`:** id vazio, `0`, id com variável (`{...}` ou começando com `$`) ou fora do formato esperado; referência a outro nó; e entidades sem essa consulta — campo personalizado, template, credencial e itens de agenda (recurso e serviço).
   - **Erros que bloqueiam em vez de só avisar:** referências a bot ou agente dentro de fluxos e, em automações, tag, grupo, canal ou bot inexistentes são apontados como **erro** pelo validador do fluxo (`REF_MISSING` na automação), impedindo salvar — nesses caminhos não sai aviso duplicado.
 - **Webhook de entrada em cenário:** cenário com gatilho de webhook de entrada (`webhook_inbound`) sem URL de webhook (`webhookUrl`) passa a dar erro (`REQUIRED_FIELD`), bloqueando o salvamento pela API e pelo MCP.
+- **IDs das etapas de agente de IA ao salvar (`automations_write`):** os IDs das etapas seguem o padrão do editor — números sequenciais em texto (`"1"`, `"2"`), com o início em `"start"`. Um ID novo fora do padrão vira o próximo número ao salvar, e as referências a ele no fluxo são trocadas junto; a resposta devolve `idMap`, com o ID enviado e o ID gravado. IDs em texto já salvos antes não mudam. Bots e cenários não mudam.
 
 ## Exemplos de pedidos
 
@@ -167,18 +176,27 @@ Restrições que ativam essa trava (rótulos de **Configurações** → **Ambien
 - **Papel sem permissão (`PERMISSION_DENIED`):** `"Seu papel não permite usar <ferramenta>..."` ou `"Seu papel não permite <ferramenta> com action <ação>..."`. O que fazer: pedir a quem gerencia os papéis para ajustar o papel.
 - **Na autenticação (HTTP 401):** `Missing or invalid Authorization header`, `Invalid, expired or revoked access token`, `Invalid or revoked API token`, `Unsupported token type`, `Operador inativo ou removido do workspace`.
 - **Nas ferramentas:** `FORBIDDEN`, `PERMISSION_DENIED` (`"Seu papel não permite..."`), `SCOPE_REQUIRED`, `PROVISIONAL_LOCK`, `CONFIRMATION_REQUIRED`, `NOT_FOUND`, `RATE_LIMITED`, `TIMEOUT`, `VALIDATION_FAILED`, `LIMIT_REACHED`, `PARTNER_ACCESS_DENIED`, `PARTNER_CONVERSATIONS_BLOCKED` e `TOOL_ERROR`.
+- **Assinatura ou teste grátis vencidos:** a partir do 4º dia depois de **Expira em** (carência de 3 dias; status **Cancelado** sozinho não bloqueia), o acesso pelo MCP é recusado com as mensagens:
+  - Autorização OAuth: `"A assinatura deste ambiente está expirada. Não é possível realizar a autenticação."`
+  - Token de API (`kb_live_`, HTTP 403) ou uso: `"A assinatura deste ambiente está expirada. O acesso pelo MCP volta quando ela for regularizada."`
+  - Conexão OAuth encerrada: `"Esta conexão foi encerrada porque a assinatura do ambiente expirou. Regularize a assinatura e autentique novamente."`
+  - Falha temporária ao conferir a assinatura: `"Não foi possível conferir a assinatura do ambiente agora. Tente novamente em instantes."`
+  - Parceiro em workspace cliente vencido: `"A assinatura deste workspace cliente está expirada. O acesso pelo MCP volta quando ela for regularizada."`
 
 ## Duração, renovação e revogação
 
 - **Renovação OAuth:** o acesso dura 1 hora e é renovado automaticamente. Se ficar 30 dias sem renovação, expira e exige nova conexão.
 - **Revogação:** clicar em **Revogar** em **Conexões ativas** encerra o acesso imediatamente; a renovação também deixa de funcionar e as chamadas seguintes recebem HTTP 401 (`Invalid, expired or revoked access token`). A conexão não volta sozinha: para usar de novo, refaça a conexão no aplicativo de IA (desconectando ou removendo o conector da Kinbox, se ele ainda aparecer) e autorize outra vez.
 - **Membro desativado ou removido:** a conexão para na chamada seguinte e não renova (o mesmo vale para token de API).
+- **Assinatura ou teste grátis vencidos:** a partir do 4º dia depois de **Expira em** (mesma carência de 3 dias para assinatura e teste grátis; status **Cancelado** sozinho não bloqueia), o workspace perde o acesso pelo MCP. No OAuth, autorizar, renovar e usar são recusados, e as conexões do workspace são encerradas (na chamada ou por uma verificação que roda de hora em hora); pagar não reativa a conexão — é preciso conectar o aplicativo e autorizar de novo. Com token de API (`kb_live_`), apenas o MCP é recusado (HTTP 403): o token não é revogado, a API pública `/v1` não muda e o token volta a funcionar no MCP sozinho quando a assinatura é regularizada.
 
 ## Parceiros
 
 Com a permissão de parceiro (OAuth ou token de API com **Parceiro**, exigindo workspace de parceiro e **Pode inspecionar clientes (Básico)** ou **(Avançado)**), a IA lista os workspaces clientes via `list_partner_workspaces` e age neles dentro da restrição de ambientes do papel do parceiro. Num workspace cliente, a IA age com o papel de proprietário daquele cliente, mas continua sujeita às permissões de parceiro do seu papel (sem elas, `PERMISSION_DENIED`) e à opção **Permitir que o parceiro veja as conversas** do cliente.
 
 Se o workspace cliente desativar **Permitir que o parceiro veja as conversas** (**Configurações** → **Ambiente** → **Geral**), o acesso a conversas e mensagens pelo parceiro retorna `PARTNER_CONVERSATIONS_BLOCKED`.
+
+Se um workspace cliente estiver vencido (a partir do 4º dia depois de **Expira em**), o parceiro perde leitura e escrita pelo MCP apenas nesse workspace cliente (mensagem: `"A assinatura deste workspace cliente está expirada. O acesso pelo MCP volta quando ela for regularizada."`); os outros workspaces clientes seguem funcionando normalmente.
 
 ## Privacidade
 

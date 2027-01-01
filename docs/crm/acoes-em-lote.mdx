@@ -10,13 +10,16 @@ fontes:
   - web:src/pages/crm/deals/DealsActions/**
   - web:src/pages/crm/deals/*.tsx
   - api:src/modules/deals/**
+  - KIN-8379
+  - kinboxapp/kinbox-api-v2#957
+  - kinboxapp/kinbox-web#1316
 codigo:
   - web:src/pages/crm/deals/DealsActions/**
   - web:src/components/data/AnalyticDrawer/**
   - web:src/components-old/ExecutingActionModal.tsx
   - web:src/lib/export.helper.ts
   - api:src/modules/deals/**
-verificado_em: 2026-12-12
+verificado_em: 2026-12-31
 ---
 
 Use as ações em lote para mover, atribuir, mudar o status, excluir, iniciar bots, associar conversas ou gerar relatórios de várias negociações de um funil de uma só vez.
@@ -30,8 +33,8 @@ Use as ações em lote para mover, atribuir, mudar o status, excluir, iniciar bo
 - **Pelo quadro do funil (**Funis**):** atua sobre **todas as negociações do funil aberto que aparecem com a pesquisa, os filtros e o período atuais** — de todas as etapas e de todos os status (abertas, ganhas e perdidas) — respeitando o que você pode ver pelas permissões do seu papel e pela visibilidade do funil.
 - **Pelo painel lateral de um cartão de Negócios (**Relatórios** → **Dashboards**):** só aparece quando o cartão tem um funil definido e atua sobre **todas as negociações da lista do cartão**, com os mesmos filtros e período do cartão (consultando dados ao vivo, não o snapshot do cartão; veja [Criar dashboards](/docs/relatorios/dashboard)).
 - **Não há seleção individual de cartões ou linhas:** nem no funil nem no dashboard existe seleção por checkbox; antes de executar pelo funil, filtre o quadro para deixar apenas as negociações que você quer alterar (veja [Trabalhar com negociações no funil](/docs/crm/gerenciando-funil-de-vendas)).
-- **Exceções de etapa e funil:** **Iniciar bot em uma etapa** e **Excluir negociações** permitem limitar a ação a uma etapa em **De qual etapa?**, e **Associar conversas** usa o funil e a etapa escolhidos dentro da janela (combinados aos filtros ativos).
-- **Sem desfazer e confirmação:** nenhuma ação em lote pode ser desfeita. No quadro do funil (CRM), apenas **Atribuir todos os negócios para um membro** pede confirmação antes de começar. No painel lateral do dashboard, **toda ação** conta as negociações alcançadas e pede confirmação antes de começar (`Esta ação vale para N negociações. Deseja continuar?`), inclusive **Excluir negociações**, com **Cancelar** para voltar sem executar (se a contagem for zero, aparece **Nenhuma negociação para esta ação.** e a janela permanece aberta). Durante a execução, clique em **Abortar** para interromper depois da negociação em andamento (o que já foi feito permanece).
+- **Exceções de etapa e funil:** **Mover todos os negócios** pede a etapa de origem em **De qual etapa?** (obrigatório; sem precisar filtrar por **Etapa** antes). **Iniciar bot em uma etapa** e **Excluir negociações** permitem limitar a ação a uma etapa em **De qual etapa?**, e **Associar conversas** usa o funil e a etapa escolhidos dentro da janela (combinados aos filtros ativos).
+- **Sem desfazer e confirmação:** nenhuma ação em lote pode ser desfeita. No quadro do funil (CRM), **Mover todos os negócios** sempre conta as negociações e pede confirmação antes de mover, e **Atribuir todos os negócios para um membro** também pede confirmação antes de começar. No painel lateral do dashboard, **toda ação** conta as negociações alcançadas e pede confirmação antes de começar (`Esta ação vale para N negociações. Deseja continuar?`), inclusive **Excluir negociações**, com **Cancelar** para voltar sem executar (se a contagem for zero, aparece **Nenhuma negociação para esta ação.** e a janela permanece aberta). Durante a execução, clique em **Abortar** para interromper depois da negociação em andamento (o que já foi feito permanece).
 
 ## Passo a passo
 
@@ -45,11 +48,7 @@ Use as ações em lote para mover, atribuir, mudar o status, excluir, iniciar bo
   </Step>
 
   <Step title="Escolha a ação e execute">
-    Na janela **Executar ação em lote**, selecione a opção em **Ação**, preencha os campos solicitados e clique em **Executar**. No painel do dashboard, confirme a quantidade de negociações exibida na janela de confirmação antes de iniciar.
-
-    <Frame caption="Janela Executar ação em lote com a ação Mover todos os negócios selecionada">
-      <img src="/images/ajuda/funis/acoes-em-lote.webp" alt="Janela Executar ação em lote mostrando o campo Ação definido como Mover todos os negócios, os campos Funil e Etapa e o botão Executar" />
-    </Frame>
+    Na janela **Executar ação em lote**, selecione a opção em **Ação**, preencha os campos solicitados e clique em **Executar**. No painel do dashboard e em **Mover todos os negócios**, confirme a quantidade de negociações exibida na janela de confirmação antes de iniciar.
   </Step>
 </Steps>
 
@@ -57,8 +56,10 @@ Use as ações em lote para mover, atribuir, mudar o status, excluir, iniciar bo
 
 ### Mover todos os negócios
 
-Escolha o **Funil** (a lista mostra apenas os funis visíveis para você) e a **Etapa** de destino. Negociações que já estão nesse funil e etapa são puladas e não entram na contagem do aviso final (tanto no CRM quanto no dashboard, o aviso mostra apenas quantas negociações foram realmente movidas).
+Preencha **De qual etapa?** (obrigatório — escolha uma etapa específica ou **Todas as etapas do funil**, que alcança também negociações de etapas já excluídas), **Para qual funil?** (mostra apenas os funis visíveis para você) e **Para qual etapa?**. Não é mais preciso filtrar o quadro por **Etapa** antes. A ação respeita pesquisa, filtros e período ativos, sempre conta as negociações alcançadas e pede confirmação antes de mover (também no quadro do funil).
 
+- Para esvaziar uma etapa por completo, limpe a pesquisa e os filtros, use o período **Fluxo geral** e escolha a etapa em **De qual etapa?**.
+- Escolher a mesma etapa na origem e no destino exibe `"Escolha uma etapa diferente da etapa de origem."`. Negociações que já estão nesse funil e etapa são puladas e não entram na contagem do aviso final (tanto no CRM quanto no dashboard, o aviso mostra apenas quantas negociações foram realmente movidas).
 - O status da negociação não muda, e a movimentação cria as tarefas de [cadência](/docs/crm/cadencias) configuradas na etapa de destino.
 - **Mover para um Funil Operacional:** o valor é zerado, os produtos são removidos e cada negociação recebe um número de ticket.
 

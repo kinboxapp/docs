@@ -13,6 +13,9 @@ fontes:
   - web:src/components-old/ui/PrivacyField/index.tsx
   - api:src/modules/pipelines/**
   - lacuna suporte-08-22
+  - KIN-8379
+  - kinboxapp/kinbox-api-v2#957
+  - kinboxapp/kinbox-web#1316
 codigo:
   - web:src/pages/settings/pipelines/index.tsx
   - web:src/pages/settings/pipelines/PipelineWizard.tsx
@@ -22,7 +25,7 @@ codigo:
   - web:src/components-old/ui/PrivacyField/**
   - api:src/modules/pipelines/**
   - api:src/modules/pipelines/pipeline.schema.ts
-verificado_em: 2026-11-26
+verificado_em: 2026-12-31
 ---
 
 Crie funis comerciais ou operacionais na Kinbox para definir as etapas do seu processo, quem pode visualizar cada funil e quais campos são obrigatórios.
@@ -120,9 +123,13 @@ Na lista **Funis**, clique na linha do funil ou em **⋯** → **Editar**. O ass
 
 ## Excluir uma etapa
 
-Ao remover uma etapa na edição do funil e clicar em **Salvar funil**, as negociações que estavam nela **não são apagadas**, mas deixam de aparecer nas colunas do quadro.
+A Kinbox bloqueia salvar o funil sem uma etapa que ainda tenha negociações (abertas, ganhas ou perdidas) — isso vale na tela, na API pública e no MCP. Quando há negociações na etapa removida, abre a janela **Esta etapa ainda tem negociações**, com os botões **Abrir funil em nova aba** e **Voltar à edição**, preservando as alterações feitas no funil.
 
-Antes de excluir uma etapa, abra o funil em **Fluxo geral**, filtre por **Etapa** para deixar só as negociações dessa etapa e use **Mover todos os negócios** em [Ações em lote no funil](/docs/crm/acoes-em-lote) para levá-las a outra etapa.
+Para esvaziar a etapa antes de excluí-la:
+
+1. Abra o funil no quadro, limpe pesquisa e filtros e selecione o período **Fluxo geral**.
+2. Use **Mover todos os negócios** em [Ações em lote no funil](/docs/crm/acoes-em-lote) (não é mais preciso filtrar por **Etapa** antes), escolhendo a etapa em **De qual etapa?**, além de **Para qual funil?** e **Para qual etapa?**.
+3. Volte à edição do funil e salve. Com a etapa vazia, o funil salva e as regras de mover ao ganhar ou perder que apontavam para ela são removidas.
 
 ## Excluir um funil
 
@@ -131,7 +138,7 @@ Na lista **Funis**, clique em **⋯** → **Excluir** e confirme. Excluir um fun
 A Kinbox bloqueia a exclusão de qualquer funil que ainda tenha negociações (abertas, ganhas ou perdidas) e exibe a mensagem `"Não pode deletar funil enquanto tiver negociações associadas a ele."`. Para excluir o funil:
 
 1. Abra o funil no quadro e verifique se não há filtros escondendo negociações (use **Fluxo geral**).
-2. Mova todas as negociações para outro funil com **Mover todos os negócios** (ou exclua-as) — veja [Ações em lote no funil](/docs/crm/acoes-em-lote). Sem filtro de **Etapa**, a ação alcança também as negociações de etapas já excluídas, que não aparecem no quadro mas impedem a exclusão do funil.
+2. Mova todas as negociações para outro funil com **Mover todos os negócios** (ou exclua-as), escolhendo **Todas as etapas do funil** em **De qual etapa?** — veja [Ações em lote no funil](/docs/crm/acoes-em-lote). Essa opção alcança também negociações de etapas que já foram excluídas antes do bloqueio e impedem a exclusão do funil.
 3. Volte em **Configurações** → **CRM** → **Funis** e exclua o funil.
 
 ## Problemas comuns

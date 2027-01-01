@@ -23,16 +23,19 @@ fontes:
   - api:src/modules/workflows/executions/workflow-log.schema.ts
   - api:src/modules/webhooks/webhooks.service.ts
   - web:src/pages/settings/workflows/workflow.defs.tsx
+  - KIN-8397
+  - kinboxapp/kinbox-api-v2#944
 codigo:
   - web:src/pages/settings/workflows/**
   - web:src/components-old/forms/InputVariable/**
   - api:src/modules/workflows/**
   - api:src/modules/webhooks/**
   - api:src/modules/campaigns/**
+  - api:src/shared/utils/json-path.ts
   - api-v0:server/services/WorkflowService.js
   - api-v0:server/controllers/CallController.js
   - api-v0:server/modules/EventsEmiter.js
-verificado_em: 2026-12-29
+verificado_em: 2026-12-31
 ---
 
 Complemento técnico de [Gatilhos e ações dos cenários](/docs/cenarios/gatilhos-e-acoes). Ver, criar e editar cenários exige a permissão **Cenários** (ou ser o proprietário).
@@ -201,6 +204,7 @@ As ações de produto usam o cadastro de produtos (veja [Cadastrar produtos](/do
   - **Campo ausente ou requisição com erro (ex.: 404):** o conteúdo do erro não fica disponível para as ações seguintes; a variável fica vazia ou usa o **Fallback** e o cenário segue normalmente.
   - **Múltiplas requisições no mesmo cenário:** cada variável lê a resposta do seu próprio passo de **Requisição HTTP**.
   - **Uso no Loop sobre itens da lista:** o campo **Lista** aceita **$json** com caminho até uma lista dentro da resposta (por exemplo, `$.users`, até 1000 iterações). Se a resposta já for uma lista diretamente na raiz, sem um campo em volta, não funciona como **Lista** (resulta em `"A variável da lista não retornou uma lista."`).
+  - **Caminhos JSONPath aceitos:** filtros aceitam apenas leitura de dados — caminho com chamada de método dentro de filtro ou com índice calculado `[(...)]` não é aceito (para o último item de uma lista, use `[-1:]`, por exemplo `$.itens[-1:]`). Limite de 2.000 caracteres e 500 ms por caminho. Caminho não aceito fica vazio ou usa o **Fallback**.
 - **Loop sobre itens da lista**: **$item** (item atual do loop), **Índice** (começa em 0), **Iteração**, **Total**, **Processados**, **Concluído**, **Cursor**.
 
 ## Mensagens de falha no Analítico

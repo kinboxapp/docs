@@ -36,6 +36,9 @@ fontes:
   - api:src/modules/pipelines/**
   - api-v0:server/modules/mirrorConversationTagsToDeals.js
   - api-v0:server/controllers/LabelController.js
+  - KIN-8379
+  - kinboxapp/kinbox-api-v2#957
+  - kinboxapp/kinbox-web#1316
 codigo:
   - web:src/pages/crm/deals/*.tsx
   - web:src/pages/crm/deals/*.ts
@@ -51,7 +54,7 @@ codigo:
   - api:src/modules/userInfo/**
   - api-v0:server/modules/mirrorConversationTagsToDeals.js
   - api-v0:server/controllers/LabelController.js
-verificado_em: 2026-12-29
+verificado_em: 2026-12-31
 ---
 
 Detalhes de referência de [Trabalhar com negociações no funil](/docs/crm/gerenciando-funil-de-vendas). Veja também [Funis e negociações: visão geral](/docs/crm/visao-geral), [Criar um funil e as etapas](/docs/crm/criar-funil-de-vendas), [Ações em lote no funil](/docs/crm/acoes-em-lote) e [Motivos de perda, campos obrigatórios e regras do funil](/docs/crm/motivos-de-perda-e-regras).
@@ -216,7 +219,7 @@ Mensagens de bloqueio na criação:
 
 - **Passos do assistente (comercial / operacional):** 1. **Como você quer criar seu funil?** (só na criação); 2. **Comece com nome e visibilidade**; 3. **Configure as etapas do funil** / **Configure as etapas operacionais**; 4. **Cadência** / **Cadência operacional**; 5. **Motivos e regras** / **Encerramento e regras**; 6. **Revise o funil antes de salvar**; 7. **Importe suas negociações** / **Importe seus tickets** (só na criação e com **Gerenciar negociações**).
 - **Tipo do funil:** não pode ser alterado após a criação. Durante a criação, voltar ao passo 1 e trocar o tipo repõe os motivos padrão e descarta os motivos editados.
-- **Etapas:** mínimo de 1 etapa (`"Configure pelo menos uma etapa para salvar o funil."`), sem limite máximo. Renomear ou reordenar etapas mantém as negociações intactas; excluir uma etapa não apaga as negociações, mas elas deixam de aparecer nas colunas do quadro.
+- **Etapas:** mínimo de 1 etapa (`"Configure pelo menos uma etapa para salvar o funil."`), sem limite máximo. Renomear ou reordenar etapas mantém as negociações intactas. Salvar o funil sem uma etapa que ainda tenha negociações (abertas, ganhas ou perdidas) é bloqueado na tela, na API pública e no MCP, com a mensagem `"Não é possível excluir etapas com negociações: {{stages}}. A contagem inclui abertas, ganhas e perdidas. Mova essas negociações para outra etapa ou funil antes de excluir."` (`{{stages}}` no formato `Nome (N)`). Na tela, abre a janela **Esta etapa ainda tem negociações**, com **Abrir funil em nova aba** e **Voltar à edição**, preservando as edições do funil. Com a etapa vazia, o funil salva e as regras de mover ao ganhar ou perder que apontavam para ela são removidas.
 - **Excluir funil:** bloqueado se existir qualquer negociação (aberta, ganha ou perdida) no funil, com `"Não pode deletar funil enquanto tiver negociações associadas a ele."`. A exclusão é definitiva (sem lixeira).
 - **Outras mensagens do assistente:** `"Obrigatório"` (nome do funil), `"Obrigatório."` (nome da etapa), **Fechar sem salvar?** / `"As alterações feitas neste funil serão perdidas."`, `"Existem alterações não salvas neste funil. Deseja sair?"`, `"Funil criado."`, `"Funil salvo."`, `"Salve o funil antes de importar."` e `"Salve o funil antes de baixar o modelo."`.
 - **Motivos e regras:** remover um motivo não altera negociações já encerradas. Evite cadastrar a mesma regra duas vezes (nas regras de mover etapa e de mostrar campos selecionados, vale a primeira da lista).
@@ -235,6 +238,7 @@ Mensagens de bloqueio na criação:
 
 - **Permissões:** exige **Gerenciar negociações**. As ações seguem as permissões e restrições do papel (veja [Referência de permissões](/docs/administracao/referencia-de-permissoes)).
 - **Processamento:** sem limite de quantidade; busca as negociações em blocos de 400 (pausa de 1 s) e aplica a ação uma por vez.
+- **Mover todos os negócios:** pede **De qual etapa?** (obrigatório; **Todas as etapas do funil** alcança também negociações de etapas já excluídas antes do bloqueio de exclusão), **Para qual funil?** e **Para qual etapa?**. Não é mais preciso filtrar por **Etapa** antes; respeita pesquisa, filtros e período ativos, sempre conta as negociações e pede confirmação antes de mover (também no quadro do funil). Escolher a mesma etapa na origem e no destino exibe `"Escolha uma etapa diferente da etapa de origem."`. Para esvaziar uma etapa, limpe pesquisa e filtros, use o período **Fluxo geral** e escolha a etapa em **De qual etapa?**.
 - **Contagem final:** em **Mover todos os negócios**, **Atribuir todos os negócios para um membro** e **Atribuir todos os negócios para um grupo**, o aviso de conclusão conta apenas as negociações realmente alteradas (negociações já no destino são puladas e não entram na contagem, tanto no CRM quanto no dashboard; pode exibir `0` quando todas já estavam no destino). Nas demais ações, conta todas as negociações processadas. Em **Associar conversas**, exibe `"{{associated}} negociações associadas. {{skipped}} ignoradas."`.
 - **Interrupção:** clicar em **Abortar** encerra após a negociação em andamento (`"Ação cancelada durante execução"`). Alterações já aplicadas permanecem; em **Gerar relatório com dados de contato**, nenhum arquivo é baixado se a ação for abortada.
 - **Gerar relatório com dados de contato:** consulta cada contato (pausa de 0,4 s por contato), baixa o arquivo `relatorio_negocios` diretamente no navegador (`"{{total}} negociações foram exportadas."`) e traz, por negociação, os dados da negociação, os campos personalizados de negociação e os dados atuais do contato: **Nome do contato**, **E-mail do contato**, **Telefone do contato**, **Criação do contato**, **Contato criado por**, os campos personalizados do contato com o sufixo `(contato)` (ou `(campo-contato)` para campos chamados Nome, Membro, Criado em, E-mail ou Celular), **Facebook do contato**, **Instagram do contato**, **Telegram do contato**, **ID Externo do contato** e **Notas do contato**.

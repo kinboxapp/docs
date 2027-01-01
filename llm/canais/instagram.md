@@ -11,11 +11,15 @@ fontes:
   - api-v0:server/controllers/IntegrationsController.js
   - api-v0:server/controllers/KinboxDirectController.js
   - api-v0:server/controllers/NewPaymentController.js
+  - KIN-8322
+  - kinboxapp/kinbox-web#1254
+  - kinboxapp/kinbox-api-v0#284
 codigo:
   - web:src/pages/settings/channels/AddChannel.tsx
   - web:src/pages/settings/channels/facebook/AddMetaChannel.tsx
   - web:src/pages/settings/channels/facebook/getPageDisplay.ts
   - web:src/pages/settings/channels/instagram/**
+  - web:src/lib/whatsappEmbeddedSignup.ts
   - web:src/pages/inbox/MessageContent.tsx
   - api-v0:server/controllers/IntegrationsController.js
   - api-v0:server/controllers/KinboxDirectController.js
@@ -28,7 +32,7 @@ codigo:
   - web:src/pages/inbox/Message.tsx
   - api-v0:server/modules/chat/auxiliary/sendMessageToClient.js
   - api-v0:server/modules/accessRestriction/**
-verificado_em: 2026-11-26
+verificado_em: 2026-12-31
 ---
 
 Detalhes de referência da página humana [Conectar o Instagram](/docs/canais/instagram).
@@ -46,7 +50,7 @@ Detalhes de referência da página humana [Conectar o Instagram](/docs/canais/in
 
 Na janela de login da Meta (em português), a Kinbox pede acesso para listar as páginas, enviar e receber mensagens da página, gerenciar os dados da página, acessar a empresa, ler a conta do Instagram e gerenciar as mensagens do Instagram (`pages_show_list`, `pages_messaging`, `pages_manage_metadata`, `business_management`, `instagram_basic` e `instagram_manage_messages`).
 
-Se a janela da Meta for fechada antes do fim ou o login falhar, nenhum canal é criado e nenhum aviso aparece na Kinbox.
+Se a janela da Meta for fechada antes do fim, nenhum canal é criado e aparece o aviso `"A conexão com a Meta foi cancelada antes de terminar. Clique em conectar para tentar de novo."`. Se o login da Meta não abrir porque foi bloqueado, pode aparecer `"Não foi possível abrir o login da Meta. Desative bloqueadores de anúncio ou pop-up e tente de novo."`. Nos dois casos, dá para clicar no botão de conectar outra vez.
 
 ## Plano e teste grátis
 

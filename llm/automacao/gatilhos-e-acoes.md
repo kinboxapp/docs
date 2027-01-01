@@ -25,17 +25,22 @@ fontes:
   - api-v0:server/mongodb/services/AutomationService.js
   - api-v0:server/modules/chat/auxiliary/sendMessageToClient.js
   - api-v0:server/services/V2CompatibilityService.js
+  - KIN-8372
+  - kinboxapp/kinbox-api-v0#291
+  - kinboxapp/kinbox-api-v2#912
+  - kinboxapp/kinbox-web#1271
 codigo:
   - web:src/pages/settings/automations/**
   - web:src/components-old/forms/ActionsInput/**
   - web:src/components-old/forms/ConditionsInput/**
+  - web:src/pages/crm/deals/AddDeal/DealForm.tsx
   - web:src/pages/settings/index.tsx
   - api-v0:server/controllers/AutomationController.js
   - api-v0:server/controllers/AutomationEventsController.js
   - api-v0:server/modules/EventsEnum.js
   - api-v0:server/modules/chat/auxiliary/sendMessageToClient.js
   - api-v0:server/services/V2CompatibilityService.js
-verificado_em: 2026-11-30
+verificado_em: 2026-12-31
 ---
 
 Referência complementar de [Gatilhos, condições e ações das automações](/docs/automacao/gatilhos-e-acoes), [Automações: visão geral](/docs/automacao/visao-geral) e [Minha automação não disparou](/docs/automacao/problemas-comuns).
@@ -174,7 +179,7 @@ Não possui condições (condições ligadas são ignoradas).
 - **Agendar mensagem template:** **Para quando?** igual a **Agendar mensagem**, **Canal** obrigatório (só WhatsApp oficial) e **Modelo de mensagem**. O template sai pelo **canal da conversa** em que a automação rodou, não pelo **Canal** escolhido na ação — use em conversas do WhatsApp oficial em que o template está aprovado. Templates com mídia no cabeçalho não funcionam nesta ação ([Enviar um template aprovado](/docs/canais/whatsapp/whatsapp-templates/enviar-template)). Sai em ciclos de até 3 minutos, no fuso do workspace.
 - **Agendar execução de bot:** **Para quando?** igual a **Agendar mensagem**, **Bot** obrigatório e **Não reabrir conversa**. Funciona apenas em conversas de WhatsApp e sai em ciclos de até 30 segundos, no fuso do workspace.
 - **Criar negociação:** cria uma negociação no CRM com nome, valor, funil, etapa, responsável, grupo e tags ([Funis e negociações: visão geral](/docs/crm/visao-geral)).
-- **Atualizar negociação:** altera campos das negociações da conversa.
+- **Atualizar negociação:** altera campos das negociações abertas escolhidas em **Que negócios serão afetados** — **Todos os negócios abertos da conversa**, **Todos os negócios abertos da conversa de determinado funil** (abre o campo **Funil de vendas**) ou **Todos os negócios abertos do contato** (atualiza as negociações abertas do contato mesmo quando estão em outras conversas). Negociações fechadas e de outros contatos não mudam.
 - **Mudar etapa da negociação:** **Que negócios serão afetados** (**Negócio mais recente aberto da conversa** ou **Todos os negócios abertos da conversa**), **Funil de vendas** e **Etapa do funil**. Mudar a etapa por automação dispara as [cadências](/docs/crm/cadencias) da etapa.
 - **Integração:** executa ações de apps conectados. No [HubSpot](/docs/integracoes/hubspot), aparecem quatro opções, mas **Mudar etapa do negócio no Hubspot** não altera a etapa; apenas **Atualizar responsável do negócio**, **Salvar mensagens no negócio do Hubspot** e **Salvar mensagens no contato do Hubspot** atuam. Ações de outros apps dependem do app conectado.
 - **Atribuir conversas sem atendimento** *(gatilhos de **Conversa** e **Ao membro ficar online**)*: **Atribuir ao membro do gatilho** (opção que só existe em **Ao membro ficar online**) ou **Atribuir para o membro que tem menos atendimentos**, **Quantidade** e **Limite do membro**. Atribui conversas abertas sem responsável do workspace (não só a conversa do gatilho) e apenas a membros disponíveis.
